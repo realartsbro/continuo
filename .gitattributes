@@ -213,3 +213,4 @@ ci/** text eol=lf
 tests/conftest.py text eol=lf
 tests/tiers.txt text eol=lf
 tests/known-failures.txt text eol=lf
+tests/backend/test_krea_create_earlier_pin.py text eol=lf

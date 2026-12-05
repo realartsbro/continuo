@@ -285,6 +285,10 @@ class Krea2CreateAdapter:
             validate_snapshot(snapshot)
         except (ContractError, TypeError, ValueError, RecursionError) as exc:
             raise Krea2AdapterError("invalid image request snapshot") from exc
+        # validate_snapshot also reads a job stored under an earlier recorded pin. This adapter compiles today's
+        # graph and stamps the current pin on what it sends, so it sends a snapshot of the current pin only.
+        if (snapshot["capability_manifest_sha256"], snapshot["api_graph_sha256"]) != (CAPABILITY_SHA256, GRAPH_SHA256):
+            raise Krea2AdapterError("image request snapshot carries an earlier pin")
 
         loaded_manifest, loaded_graph = self.load_assets()
         if manifest is not None and not _json_equal(manifest, loaded_manifest):

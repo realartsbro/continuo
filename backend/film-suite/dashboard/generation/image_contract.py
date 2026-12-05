@@ -13,6 +13,7 @@ import re
 import struct
 import zlib
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Mapping
 
 
@@ -226,6 +227,22 @@ def validate_render_spec(value: Any, *, check_files: bool = True) -> dict[str, A
     return validate_spec(value, check_files=check_files)
 
 
+# The create capability's pin history. CAPABILITY_SHA256 is the sha256 of the capability manifest, so it changes
+# whenever that file changes; a job an install already holds carries the pin of its day and must keep decoding.
+# Same file and mechanism as the workflow and edit targets (workflow_pin_history.v1.json), keyed by TARGET_ID.
+# Append only: when CAPABILITY_SHA256 or GRAPH_SHA256 changes, add the old pair there in the same change.
+_CREATE_PIN_HISTORY: list[frozenset[tuple[str, str]]] = []
+
+
+def earlier_create_pins() -> frozenset[tuple[str, str]]:
+    """(capability_manifest_sha256, api_graph_sha256) of every earlier committed pin of the create capability."""
+    if not _CREATE_PIN_HISTORY:
+        doc = json.loads(Path(__file__).with_name("workflow_pin_history.v1.json").read_text(encoding="utf-8"))
+        _CREATE_PIN_HISTORY.append(frozenset(
+            (pin["manifest_sha256"], pin["api_sha256"]) for pin in doc["earlier"].get(TARGET_ID, ())))
+    return _CREATE_PIN_HISTORY[0]
+
+
 def build_snapshot(
     prompt: str,
     seed: int,
@@ -238,9 +255,12 @@ def build_snapshot(
     render_spec: dict[str, Any] | None = None,
     *,
     check_files: bool = True,
+    stored: bool = False,
 ) -> dict[str, Any]:
     """The canonical create snapshot.  ``check_files=False`` rebuilds a STORED snapshot (w24-models):
-    shape and integrity only, never whether today's disk still holds the named model files."""
+    shape and integrity only, never whether today's disk still holds the named model files.
+    ``stored=True`` (validate_snapshot only) also accepts an earlier recorded pin of the create
+    capability: a job keeps the pin of its day. A new snapshot carries the current pin, never another."""
     _strict_str(prompt, "prompt", 1, 16_384)
     _strict_int(seed, "seed", 0, 18_446_744_073_709_551_615)
     _strict_int(width, "width", 16, MAX_DIMENSION, 8)
@@ -259,7 +279,8 @@ def build_snapshot(
     validate_policy(attach_policy)
     _hex64(capability_hash, "capability-hash")
     _hex64(graph_hash, "graph-hash")
-    if capability_hash != CAPABILITY_SHA256 or graph_hash != GRAPH_SHA256:
+    pin = (capability_hash, graph_hash)
+    if pin != (CAPABILITY_SHA256, GRAPH_SHA256) and not (stored and pin in earlier_create_pins()):
         raise ContractError("unrecognized-capability-or-graph")
     if spec.get("schema") == "studio.krea2-render-spec/2":
         # Additive v2: the chosen files are the effective files, and a ledger
@@ -405,6 +426,7 @@ def validate_snapshot(snapshot: dict[str, Any]) -> bytes:
         snapshot["capability_manifest_sha256"], snapshot["api_graph_sha256"],
         snapshot["effective_input"].get("render_spec") if type(snapshot.get("effective_input")) is dict else None,
         check_files=False,  # w24-models: a stored job is read by shape and integrity, never against today's disk
+        stored=True,  # and under the pin it was made with, when that pin is a recorded earlier one
     )
     snapshot_bytes = canonical_bytes(snapshot)
     if snapshot_bytes != canonical_bytes(expected):

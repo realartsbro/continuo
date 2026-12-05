@@ -41,7 +41,7 @@
     "plugin_manifest": {
       "repository_path": "backend/film-suite/plugin.yaml",
       "live_path_relative_to_hermes_home": "plugins/film-suite/plugin.yaml",
-      "sha256": "91ddaf49a7260be81e5eb0a724fdf6bed8fc3b2e3478642a33bfa2f8220e54e7"
+      "sha256": "99efd0bf0d6f72fad0f88529649628a16a9e47571d18752b5b49cff0d84297f1"
     },
     "dashboard_manifest": {
       "repository_path": "backend/film-suite/dashboard/manifest.json",
@@ -544,7 +544,7 @@
         "image_box_find.py": "11cd025795f981f326681e769b8c4f7470357926f4a0d33fa3b6ebd6a89c1f4e",
         "image_collect.py": "b4ce62792264dd11a82b2285a8f09da55492ab805a8b788b1f1cc3e99df7336d",
         "image_compose.py": "f720ba6cdb7a1ae25de46c05efd94361623559784a0082453bdaa3e1f391ce2f",
-        "image_contract.py": "bc530b297bda772f645d97c73da4abcf346ce32781f623caf940ade824d25fe3",
+        "image_contract.py": "1bcd36ae2c88abe4c5cd32b8ec5ddb2f6152da2c33d9a73f4fe1faeea1ea6656",
         "image_coordinator.py": "fd490ce81ccc72aa7622f123a9ad5dbaa350577f67fcd9d14d331de42460e884",
         "image_edit_capabilities.v1.json": "8ae6e387e3d9542c17491f3af738e8617daf8cbe562f0e25da9391b0b652d8f8",
         "image_edit_contract.py": "c50883e3bd194f76090859b92ecb81790ea6d0763cb94c33c0b16a3dd762e79c",
@@ -563,7 +563,7 @@
         "image_workflow_run.py": "74726490c91d44c3764777089d159afad6c7eb4f386dea11719d0464a32135a9",
         "image_workflow_runtime.py": "d5b397252585718d0ba82319ac425d8d765b07393a1a84aa6cc548a399d590e9",
         "job_store.py": "e52d893c15f11c257c281378ca35dce0997825ef8ed345c4222b33a3dee6e5f7",
-        "krea2_create_adapter.py": "cdc3dfbeb354906d6a2ab964f5690bc103b9d59a41e455ea00fce27667ecedff",
+        "krea2_create_adapter.py": "01d9263b536cc0b302f379793519a4adbacbbddfeb32c39a68fcec8cbe4ee8e8",
         "krea2_edit_adapter.py": "edf086595f4f6cb0cfbd1ad8326a34929d3b4d113d2276d1b66fbe1939d726d5",
         "krea2_edit_workflow_adapter.py": "8ff5a43338ab420055e1a9f255b42dfde85c963f1542565c2cde80d71cf6311e",
         "krea2_render_spec.py": "7a19fdca4c309f8c61b2e2ba18858111d7e108b92753edd1afab162624bb6c91",
