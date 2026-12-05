@@ -562,6 +562,12 @@ class ComfyUIClientTests(unittest.TestCase):
                     task = asyncio.create_task(self.client.stream_view_to_sink({"filename": "x.mp4", "type": "output"}, sink=sink, min_bytes=65536, max_bytes=1 << 30))
                     await asyncio.to_thread(entered.wait, 2)
                     task.cancel()
+                    # Release the worker only once the cancellation has reached the sink. Released earlier, a fast
+                    # worker can write and close the sink first; the sink then ends closed, with every byte.
+                    for _ in range(1500):
+                        if sink.state != "open":
+                            break
+                        await asyncio.sleep(0.001)
                     gate.set()
                     with self.assertRaises(asyncio.CancelledError):
                         await task
