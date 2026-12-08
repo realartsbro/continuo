@@ -27,7 +27,7 @@ page open: say so, or use the route tools (they work on the project files withou
 | A picture as a video keyframe or Film image | `continuo_use_in_shoot`, `continuo_film_image_*` |
 | Video takes: targets, submit, poll, continue, finish, chains | `continuo_targets_catalog`, `continuo_target_health`, `continuo_models_*`, `continuo_video_*`, `continuo_h3_*`, `continuo_take_*`, `continuo_chain_*` |
 | The open Audio page: play, IN-OUT, markers, grid, stems | `continuo_music_state`, `continuo_music_action` |
-| A song: open, analyse, beats, sections, map, stems | `continuo_music_*`, `continuo_song_map_*`, `continuo_audio_stems_*` |
+| A song: open, analyse, beats, sections, map, stems, effects | `continuo_music_*`, `continuo_song_map_*`, `continuo_audio_*` |
 | Make music | `continuo_music_gen_*` |
 | Voices and spoken lines | `continuo_voice_*` |
 | The Cut: read, edit verbs, sound tracks, footage; a song or its IN-OUT into the cut (Use in Cut) | `continuo_timeline_*`, `continuo_use_in_cut` |

@@ -214,6 +214,7 @@ _load_route_area("voice/voice_1.py", globals())
 _load_route_area("generation/h3_controls_1.py", globals())  # H3 inspector controls + Generate x N (lane w2-h3ctl)
 _load_route_area("image/box_1.py", globals())
 _load_route_area("audio/stems_1.py", globals())  # Audio page stems (lane w3-audio)
+_load_route_area("audio/effects_1.py", globals())  # Audio page effects: a saved VST3 chain on the local engine
 _load_route_area("audio/takes_1.py", globals())  # Audio page takes: recording, words, re-cut, history (lane w4-audio)
 _load_route_area("projects/review_1.py", globals())  # Take A/B review: comparisons, notes, decisions (lane w5-review)
 _load_route_area("projects/timeline_qc_1.py", globals())  # File QC of the written movie in Deliver (lane w5-review)

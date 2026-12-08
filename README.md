@@ -8,7 +8,7 @@ music and render the film. Hermes works in the same project, on the page you hav
 **Start without any model.** Open the Sample film, change the cut and render an MP4. Only ffmpeg is needed for that.
 Script, Cut, beat analysis and Deliver run on the CPU.
 
-**You and Hermes work on the same film.** Hermes gets 214 tools that cover every page, and the open page shows
+**You and Hermes work on the same film.** Hermes gets 221 tools that cover every page, and the open page shows
 what Hermes did. On Script and Cut you can undo each of its changes. Only you can approve a folder for Continuo.
 
 ```
@@ -207,7 +207,7 @@ Each generation feature runs a ComfyUI workflow. Install only the models of the 
 | **Image › Create** | 10 | 5.6–37.8 GB |
 | **Image › Edit** | 9 | 11.0–31.2 GB |
 | **Video** | 8 | 4.5–45.6 GB |
-| **Audio** (5 in progress) | 7 | 0.5–40.1 GB |
+| **Audio** (5 in progress) | 8 | 0.0–40.1 GB |
 
 **All workflows and model sizes**
 
@@ -226,6 +226,7 @@ Face, custom nodes on GitHub.
 | omnivoice-clone-v1 | Audio: a voice from a reference recording (in progress) | 2.45 GB | 1 | Bgeorge/OmniVoice; Nodes: Saganaki22/ComfyUI-OmniVoice-TTS |
 | foundation1-loop-v1 | Audio: loops and keybeds (in progress) | 5.75 GB | 3 | RoyalCities/Foundation-1; google-t5/t5-base |
 | sa3-small-music-v1 | Audio: music from a prompt (Stable Audio 3 Small) | 3.46 GB | 2 | Comfy-Org/stable-audio-3 |
+| audio-effects-v1 | Audio: run a sound through your own VST3 plugins | 0.00 GB | 0 | ; Nodes: awknode/comfyui-vst-chain |
 | audio-stems-v1 | Audio: split a song into stems | 0.46 GB | 1 | Kijai/MelBandRoFormer_comfy |
 | flux3-klein-sd-create-v1 | Image › Create | 20.77 GB | 4 | Comfy-Org/Flux-2-Dev; Comfy-Org/Krea-2; KoalaNation/FLUX-3-KLEIN-MODELS; black-forest-labs/flux-3-image-klein-comfy |
 | anima-turbo-create-v1 | Image › Create (Anima Turbo) | 5.63 GB | 3 | Comfy-Org/Qwen-Image; circlestone-labs/Anima |
@@ -309,7 +310,7 @@ Thanks to @ShawnCRMer for reporting the missing installer (#1) and for the macOS
 
 ## Talk to Hermes
 
-Continuo gives Hermes 214 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
+Continuo gives Hermes 221 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
 sentence, and the page you have open shows the result live.
 
 | You say | Hermes uses |

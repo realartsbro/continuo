@@ -1,0 +1,42 @@
+{
+ "1": {
+  "class_type": "LoadAudio",
+  "inputs": {
+   "audio": "__SOURCE__ [temp]"
+  },
+  "_meta": {
+   "title": "Sound"
+  }
+ },
+ "2": {
+  "class_type": "VSTChain",
+  "inputs": {
+   "audio": [
+    "1",
+    0
+   ],
+   "chain": "__CHAIN__",
+   "loudness": "chain default",
+   "target_lufs": -14.0,
+   "ceiling_dbtp": -1.0,
+   "tail_seconds": -1.0,
+   "expected_revision": ""
+  },
+  "_meta": {
+   "title": "VST chain"
+  }
+ },
+ "3": {
+  "class_type": "SaveAudio",
+  "inputs": {
+   "audio": [
+    "2",
+    0
+   ],
+   "filename_prefix": "fs-effects/result"
+  },
+  "_meta": {
+   "title": "Result"
+  }
+ }
+}

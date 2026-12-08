@@ -79,6 +79,7 @@ _ALLOWED_ACTIONS = frozenset({
     # w3-audio: the Audio page's Create | Edit and its stems panel (separate / stop / play / to_media / solo / mute).
     "set_audio_mode",
     "stems",
+    "effects",  # the Audio page's Effects section: the same functions as its buttons
     # w7-spur: the Music track heads (eyes and "+ N hidden"): hidden is the complete list of hidden track ids.
     "set_rows",
     # Lane w17-ainsp item 1 (AUD-077; the Image inspector's ✕ and Ctrl+[): hide / show the Audio inspector.
@@ -96,6 +97,7 @@ ACTION_PAYLOADS: dict[str, tuple[tuple[str, bool, str], ...]] = {
     "set_audio_mode": (("mode", True, "create|edit"),),
     "stems": (("do", True, "separate|stop|play|to_media|solo|mute|split"), ("split", False, "vocals_rest|four"),
               ("stem", False, "vocals|drums|bass|other|rest"), ("on", False, "bool")),
+    "effects": (("do", True, "apply|stop|play|play_source|to_media|chain|loudness"), ("chain", False, "name (a chain from continuo_audio_effects_chains)"), ("loudness", False, "chain|off|-14|-16|-23")),
     "set_snap": (("enabled", True, "bool"),),
     "add_marker": (("snap", False, "bool"),),
     "set_cue": (("n", True, "1-9"),),
@@ -444,6 +446,12 @@ def _validate_action_payload(action: str, payload: Any) -> dict[str, Any]:
             raise MusicBridgeValidationError("stems stem is invalid")
         if "on" in payload and not isinstance(payload["on"], bool):
             raise MusicBridgeValidationError("stems on is invalid")
+        return dict(payload)
+    if action == "effects":  # a chain is a name, never a path or JSON; chain / loudness carry their value
+        do, chain, loud = payload.get("do"), payload.get("chain", ""), payload.get("loudness", "chain")
+        if (set(payload) - {"do", "chain", "loudness"} or do not in {"apply", "stop", "play", "play_source", "to_media", "chain", "loudness"} or not isinstance(chain, str)
+                or ("chain" in payload or do == "chain") and not re.fullmatch(r"[A-Za-z0-9][\w.-]{0,79}", chain) or loud not in {"chain", "off", "-14", "-16", "-23"} or do == "loudness" and "loudness" not in payload):
+            raise MusicBridgeValidationError(f"effects payload is invalid: {payload_spec('effects')}")
         return dict(payload)
     if action == "set_snap":
         if set(payload) != {"enabled"} or not isinstance(payload["enabled"], bool):

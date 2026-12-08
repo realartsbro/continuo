@@ -4,12 +4,13 @@ from __future__ import annotations
 # --- Audio jobs in the Jobs list (lane w24-rest, Jobs parity) -------------------------------------------------------
 # The Jobs popover lists the Audio page's runs (Stems, the beat analysis, the song map / words, subtitles from audio);
 # continuo_jobs_list listed image, shoot and export only, so Hermes did not see what the panel showed. These runs live in
-# this process's job tables (audio/stems_1.py, music/analysis_jobs_1.py, music/song_map_1.py, projects/subtitles_1.py);
+# this process's job tables (audio/stems_1.py, audio/effects_1.py, music/analysis_jobs_1.py, music/song_map_1.py, projects/subtitles_1.py);
 # they are listed as module "music" rows of the same shape as every other row. Reference: Resolve's / Logic's one
 # background-task list for every kind of work.
 _AUDIO_JOB_STATE = {"running": "running", "done": "done", "error": "failed", "failed": "failed", "stopped": "cancelled"}
 _AUDIO_JOB_TABLES = (
     ("_AUDIO_STEMS_JOBS", "Stems"),
+    ("_AUDIO_EFFECTS_JOBS", "Effects"),
     ("_MUSIC_JOBS", "Beat analysis"),
     ("_SONG_MAP_JOBS", "Song map"),
     ("_SUBTITLES_JOBS", "Subtitles from audio"),

@@ -1,0 +1,48 @@
+{
+ "schema": "studio.audio-effects-workflow/1",
+ "id": "audio-effects-v1",
+ "provider_id": "comfyui-local",
+ "engine_label": "VST chain",
+ "apply": {
+  "label": "Apply chain",
+  "api_file": "apply.json",
+  "api_sha256": "aa7be7b5123fa7c8254186f38178e097ac12f0e0612d8b977b9b38a277d7fe02",
+  "source_pointer": "/1/inputs/audio",
+  "setting_pointers": {
+   "chain": "/2/inputs/chain",
+   "loudness": "/2/inputs/loudness",
+   "target_lufs": "/2/inputs/target_lufs",
+   "ceiling_dbtp": "/2/inputs/ceiling_dbtp",
+   "expected_revision": "/2/inputs/expected_revision"
+  },
+  "output": {
+   "id": "result",
+   "label": "Result",
+   "node_id": "3"
+  },
+  "required_classes": [
+   "LoadAudio",
+   "VSTChain",
+   "SaveAudio"
+  ],
+  "models": []
+ },
+ "node_pack": {
+  "repo": "https://github.com/awknode/comfyui-vst-chain",
+  "chains_route": "/vst_chain/chains",
+  "health_route": "/vst_chain/health"
+ },
+ "contract": {
+  "max_channels": 2,
+  "ceiling_dbtp": -1.0,
+  "loudness_targets": [-14.0, -16.0, -23.0],
+  "output_format": "flac (SaveAudio, 16-bit)"
+ },
+ "source": "The comfyui-vst-chain node pack (GPL-3.0, Spotify's pedalboard) installed on the artist's ComfyUI: VSTChain runs a saved chain by name in the pack's strict mode (named chains from its own folders, installed VST3 plugins by name, no paths) with a true-peak ceiling; outputs saved by core SaveAudio (FLAC).",
+ "policy": {
+  "graph_mutation": "declared_pointers_only",
+  "custom_node_install": "never",
+  "model_download": "never_automatic",
+  "submission_requires_explicit_user_intent": true
+ }
+}

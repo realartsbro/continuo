@@ -697,6 +697,15 @@
     "diffusion_models/MelBandRoformer_fp16.safetensors"
    ]
   },
+  "audio-effects-v1": {
+   "models": [],
+   "node_packages": [
+    {
+     "repo": "https://github.com/awknode/comfyui-vst-chain",
+     "commit": "8ee77ddf4ff86c230cbe52f2d84d063e932c9e98"
+    }
+   ]
+  },
   "drama3-clone-v1": {
    "models": [
     "diffusion_models/drama3_fp8experts_bf16.safetensors",
