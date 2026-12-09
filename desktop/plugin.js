@@ -116935,7 +116935,7 @@ var START_CSS = `
 .fss-tile.is-missing .fss-name{color:var(--ui-text-secondary)}
 .fss-tile.is-missing .fss-sub{color:var(--ui-text-primary)}
 .fss-tile.is-missing .fss-noimg{color:var(--ui-red)}
-.fss .fss-gear{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;justify-content:center;width:28px;aspect-ratio:1;padding:0;border:0;background:transparent;color:var(--ui-text-secondary);cursor:pointer}
+.fss .fss-gear{align-self:center;display:inline-flex;align-items:center;justify-content:center;width:28px;aspect-ratio:1;padding:0;border:0;background:transparent;color:var(--ui-text-secondary);cursor:pointer}
 .fss .fss-gear:hover{color:var(--ui-text-primary)}
 .fss .fss-gear .fw-ic{width:var(--fss-ic);height:var(--fss-ic);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .fss-status{display:flex;align-items:center;gap:10px;margin:16px 0 0;color:var(--ui-text-primary)}
@@ -117276,9 +117276,12 @@ function ProjectStartScreen({ onDropFiles = null } = {}) {
     jsx146("p", { className: "fss-kicker", "data-testid": "start-kicker", children: "Film Suite" }, "k"),
     jsx146("h1", { className: "fss-word wordmark", "data-testid": "start-wordmark", children: "Continuo" }, "w")
   ] }, "lock");
+  const settingsHref = typeof pluginSettingsHref === "function" && host6 && typeof host6.navigate === "function" ? pluginSettingsHref(ID) : "";
+  const gear = settingsHref ? jsx146(Tip5, { label: "Continuo settings", children: jsx146(Button5, { type: "button", variant: "ghost", className: "fw-b fss-gear", "data-testid": "start-settings", "aria-label": "Continuo settings", onClick: () => host6.navigate(settingsHref), children: jsx146(FwIcon, { name: "gear" }) }) }, "gear") : null;
   const actions = jsxs125("div", { className: "fss-bar", "data-testid": "start-actions", children: [
     jsx146(Tip5, { label: "Pick a folder for a new project", children: jsx146(Button5, { type: "button", className: "fw-b fss-primary", onClick: guarded(() => openDirectory(true)), children: jsxs125("span", { className: "fss-act", children: [jsx146(FwIcon, { name: "plus" }, "i"), "New project…"] }) }) }, "new"),
-    jsx146(Tip5, { label: "Open a folder that already holds a project", children: jsx146(Button5, { type: "button", variant: "secondary", className: "fw-b", onClick: guarded(() => openDirectory(false)), children: jsxs125("span", { className: "fss-act", children: [jsx146(FwIcon, { name: "folder" }, "i"), "Open folder…"] }) }) }, "open")
+    jsx146(Tip5, { label: "Open a folder that already holds a project", children: jsx146(Button5, { type: "button", variant: "secondary", className: "fw-b", onClick: guarded(() => openDirectory(false)), children: jsxs125("span", { className: "fss-act", children: [jsx146(FwIcon, { name: "folder" }, "i"), "Open folder…"] }) }) }, "open"),
+    gear
   ] }, "bar");
   const sample3 = !decided && !recent.some((project) => project.available !== false) || recent.some((project) => project.available === false && /^Sample film(?: \d+)?$/.test(project.name || "")) || chooser.error === SAMPLE_INTERRUPTED;
   const grid = jsxs125("section", { className: "fss-recent", style: { "--fss-n": shown.length + (sample3 ? 2 : 1) }, "aria-labelledby": "fss-recent-h", "data-testid": "start-recent", children: [
@@ -117292,8 +117295,6 @@ function ProjectStartScreen({ onDropFiles = null } = {}) {
       jsx146(LooseTile, { current: looseNow, onPick: pickLoose }, "loose")
     ] }, "g")
   ] }, "recent");
-  const settingsHref = typeof pluginSettingsHref === "function" && host6 && typeof host6.navigate === "function" ? pluginSettingsHref(ID) : "";
-  const gear = settingsHref ? jsx146(Tip5, { label: "Continuo settings", children: jsx146(Button5, { type: "button", variant: "ghost", className: "fw-b fss-gear", "data-testid": "start-settings", "aria-label": "Continuo settings", onClick: () => host6.navigate(settingsHref), children: jsx146(FwIcon, { name: "gear" }) }) }, "gear") : null;
   let body2;
   if (restoring && !slow) body2 = [lockup, opening];
   else if (create) body2 = [lockup, CreateStep({ chooser })];
@@ -117309,7 +117310,6 @@ function ProjectStartScreen({ onDropFiles = null } = {}) {
     ...dropProps,
     children: [
       jsx146("style", { children: START_CSS }, "css"),
-      gear,
       jsxs125("div", { className: "fss-in", children: [
         ...body2,
         !create && chooser.error ? jsxs125("p", { className: "fss-error", role: "alert", children: [chooser.error, chooser.errorCode ? jsx146("small", { children: ` (${chooser.errorCode})` }) : null] }, "error") : null,
@@ -117318,6 +117318,61 @@ function ProjectStartScreen({ onDropFiles = null } = {}) {
       drag ? jsx146("div", { className: "fss-drop", "data-testid": "start-drop", "aria-hidden": "true", children: jsx146("span", { className: "fss-drop-t", children: "Drop to open" }) }, "drop") : null
     ]
   });
+}
+
+// desktop/film-suite/src/page/window-controls-room.js
+var BLOCK = "[data-window-controls]";
+var COMPACT_PX = 640;
+function windowControlsBox(doc2 = document) {
+  const root = doc2.documentElement;
+  if (!root || !root.hasAttribute("data-window-controls-end")) return null;
+  const el = doc2.querySelector(BLOCK);
+  if (el) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+  }
+  if (root.getAttribute("data-shell") !== "portal") return null;
+  const view = doc2.defaultView;
+  const rem = parseFloat(view.getComputedStyle(root).fontSize) || 16;
+  const right = view.innerWidth - (0.375 * rem + 1), top2 = 0.375 * rem + 1;
+  return { left: right - 3 * 2.875 * rem, right, top: top2, bottom: top2 + 3 * rem };
+}
+function measureRoom(node) {
+  const box = windowControlsBox(node.ownerDocument);
+  const r = node.getBoundingClientRect();
+  const meets = Boolean(box && r.width > 0 && r.height > 0 && r.top < box.bottom && r.bottom > box.top && r.left < box.right && r.right > box.left);
+  if (!meets) {
+    if (node.hasAttribute("data-wc-room")) {
+      node.removeAttribute("data-wc-room");
+      node.style.removeProperty("--fsp-wc-top");
+      node.style.removeProperty("--fsp-wc-right");
+    }
+    return;
+  }
+  node.style.setProperty("--fsp-wc-top", Math.ceil(box.bottom - r.top) + "px");
+  node.style.setProperty("--fsp-wc-right", Math.ceil(r.right - box.left) + "px");
+  node.setAttribute("data-wc-room", r.width < COMPACT_PX ? "below" : "side");
+}
+function useWindowControlsRoom(ref) {
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof window === "undefined") return void 0;
+    const update = () => measureRoom(node);
+    update();
+    const html = new MutationObserver(update);
+    html.observe(node.ownerDocument.documentElement, { attributes: true, attributeFilter: ["data-window-controls-end", "data-shell", "style"] });
+    const size = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    if (size) size.observe(node);
+    window.addEventListener("resize", update);
+    return () => {
+      html.disconnect();
+      if (size) size.disconnect();
+      window.removeEventListener("resize", update);
+      node.removeAttribute("data-wc-room");
+      node.style.removeProperty("--fsp-wc-top");
+      node.style.removeProperty("--fsp-wc-right");
+    };
+  }, [ref]);
 }
 
 // desktop/film-suite/src/music/pro/mpro-css.js
@@ -130696,6 +130751,25 @@ var FILM_SUITE_PAGE_CSS = FW_SPIN_CSS + `
 .fsp-film-details{color:var(--ui-text-secondary);font-size:var(--fw-fs,.75rem)}
 .fsp-film-details code{display:block;white-space:pre-wrap;word-break:break-all;font-size:var(--fw-fs,.75rem)}
 .fsp-film-acts{display:flex;gap:16px;align-items:center}
+/* Lane 1.2.6 (issue #18): room under Hermes' self-drawn window buttons. The page root carries data-wc-room (and the
+   lengths --fsp-wc-top / --fsp-wc-right, from its own edges) only while Hermes publishes html[data-window-controls-end]
+   AND its block [data-window-controls] lies over this page (page/window-controls-room.js); never in the classic look,
+   on macOS, in a browser host or in a split tile away from the corner. Each frame page's top-right element makes room
+   once, here: a right column starts below the buttons, a full-width top bar ends before them. A page narrower than
+   Hermes' compact breakpoint (data-wc-room=below) starts below the buttons as a whole. */
+.fsp[data-wc-room=below]{box-sizing:border-box;padding-top:var(--fsp-wc-top)}
+.fsp[data-wc-room=side] .fw.is-right>.fw-insp,.fsp[data-wc-room=side] .fw.fsh>.fw-insp,.fsp[data-wc-room=side] .tlv-main>.tli,.fsp[data-wc-room=side] .tlv-over,
+.fsp[data-wc-room=side] .fim.fmu[data-aei=docked] .aei.mpro-aside,.fsp[data-wc-room=side] .tldp:not(.is-compact) .tldq{padding-top:var(--fsp-wc-top)}
+.fsp[data-wc-room=side] .fss2-top,.fsp[data-wc-room=side] .fw.no-controls .fw-bar,.fsp[data-wc-room=side] .tlv-main:not(:has(>.tli)) .tlv-bar,
+.fsp[data-wc-room=side] .fim.fmu:not([data-aei=docked])>.fmu-head,.fsp[data-wc-room=side] .tldp.is-compact .tldp-cuthead{padding-right:var(--fsp-wc-right)}
+/* Script: the inspector column and the narrow drawers start under the page's own top bar. */
+.fsp[data-wc-room=side] .fss2-insp{padding-top:max(0px,calc(var(--fsp-wc-top) - var(--fw-bar-h,36px)))}
+@container fim (max-width:899px){
+  /* Image and Video below 900 px: the bar is the top row up to the right edge; an open side sheet covers the page. */
+  .fsp[data-wc-room=side] .fw .fw-bar{padding-right:var(--fsp-wc-right)}
+  .fsp[data-wc-room=side] .fw.is-right>.fw-insp,.fsp[data-wc-room=side] .fw.fsh>.fw-insp{padding-top:0}
+  .fsp[data-wc-room=side] .fw[data-sheet]:not([data-ws=edit][data-sheet=controls])>.fw-insp,.fsp[data-wc-room=side] .fw[data-sheet=dock]>.fw-dock{padding-top:var(--fsp-wc-top)}
+}
 `;
 var FILM_SUITE_PAGE_CSS_ALL = FILM_SUITE_PAGE_CSS + EMPTY_WELL_CSS;
 
@@ -131744,6 +131818,7 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
   const [mounted, setMounted] = useState(() => ({ script: module === "script", image: module === "image", shoot: shootSideOf(module), timeline: module === "timeline" }));
   const [shootTab, setShootTab] = useState(() => ({ tab: module === "music" ? "music" : "create", n: 1 }));
   const rootRef = useRef(null);
+  useWindowControlsRoom(rootRef);
   const [wide, setWide] = useState(false);
   const [dock, setDock] = useState(false);
   useEffect(() => {

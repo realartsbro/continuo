@@ -122,10 +122,12 @@ hermes plugins enable film-suite
 
 No GitHub login is needed. The plugin's id in Hermes is `film-suite`; Continuo is its name in the app.
 
-> **The install scan says "caution".** Hermes scans every plugin before it installs it. Continuo runs ffmpeg and talks
-> to your local ComfyUI (`127.0.0.1`), so the scan asks you to confirm. Answer `y`. The reasons are listed under
-> [Install scan](#install-scan). The installer then asks whether to enable the plugin and whether to set up its Python
-> packages (numpy, librosa, soundfile, httpx, Pillow; 511 MB). Answer `y` to both.
+> **The install stops at the security scan.** Hermes scans every plugin before it installs it. Continuo runs ffmpeg and
+> talks to your local ComfyUI (`127.0.0.1`), so the scan rates it "caution"; the reasons are listed under
+> [Install scan](#install-scan). Hermes 1.0 then stops the install with `Use --force to override.` Run the same command
+> again with `--force` at the end. Earlier Hermes versions ask instead: answer `y`. If the installer asks whether to
+> enable the plugin and whether to set up its Python packages (numpy, librosa, soundfile, httpx, Pillow; 511 MB),
+> answer `y` to both.
 
 1. Restart Hermes.
 2. Open **Capabilities > Plugins**, find **Continuo** and turn its switch on. Continuo appears in the sidebar at once.
@@ -409,7 +411,7 @@ Continuo uses no private Hermes interface. Hermes signs in every request to Cont
 
 | You see | Do this |
 |:---|:---|
-| The install asks about a **caution** rating | Expected for this plugin (see [Install](#install)). Answer `y`, or run the install again with `--force`. |
+| The install stops at a **caution** rating (`Use --force to override.`) | Expected for this plugin (see [Install](#install)). Run the install again with `--force`; an earlier Hermes asks instead: answer `y`. |
 | Continuo is not in the sidebar | Open **Capabilities > Plugins**, find **Continuo** and turn its switch on. A restart does not do this. |
 | "Preparing the Audio engine, or restart Hermes" or "Preparing picture import, or restart Hermes" | A Python package is unavailable in this process. Hermes may still be setting it up, or may need a restart after setup. Hermes can check with `continuo_dependencies`. |
 | The Sample film tile says "ffmpeg not found" | Install ffmpeg and put it on `PATH`, set `FFMPEG_PATH`, or place it in `C:\ffmpeg\bin`; then choose **Sample film** again. No half-made sample is left behind. |

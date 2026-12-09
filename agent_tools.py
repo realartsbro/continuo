@@ -236,15 +236,26 @@ _LOAD_LOCK = threading.RLock()
 _API_PATH = Path(__file__).with_name("dashboard") / "plugin_api.py"
 
 
+def _serves_route_tools(module: Any) -> bool:
+    """A facade loaded in this process from an earlier version of plugin_api.py keeps its file path but lacks the routes
+    this agent_tools.py maps (an update on disk, then Hermes' plugin re-discovery in the same process). Reuse only a
+    facade that serves every route tool; otherwise backend_api() loads the file as it is now."""
+    router = getattr(module, "router", None)
+    if router is None:
+        return False
+    served = {(getattr(route, "path", None), method) for route in router.routes for method in (getattr(route, "methods", None) or ())}
+    return all((path, method) in served for _name, method, path, _description in ROUTE_TOOLS)
+
+
 def backend_api() -> Any:
     """Reuse this checkout's mounted facade; load once for CLI-only sessions."""
     with _LOAD_LOCK:
         mounted = sys.modules.get("hermes_dashboard_plugin_film-suite")
-        if mounted is not None and getattr(mounted, "__file__", None) and Path(mounted.__file__).resolve() == _API_PATH.resolve() and hasattr(mounted, "router"):
+        if mounted is not None and getattr(mounted, "__file__", None) and Path(mounted.__file__).resolve() == _API_PATH.resolve() and _serves_route_tools(mounted):
             return mounted
         for module in tuple(sys.modules.values()):
             file = getattr(module, "__file__", None)
-            if file and Path(file).resolve() == _API_PATH.resolve() and hasattr(module, "router"):
+            if file and Path(file).resolve() == _API_PATH.resolve() and _serves_route_tools(module):
                 return module
         name = "film_suite_agent_backend_api"
         spec = importlib.util.spec_from_file_location(name, _API_PATH)
@@ -303,7 +314,9 @@ def _route_body_model(route: Any) -> Any:
 def schemas_for(api: Any) -> dict[str, dict[str, Any]]:
     schemas = {}
     for name, method, path, description in ROUTE_TOOLS:
-        route = next(route for route in api.router.routes if route.path == path and method in route.methods)
+        route = next((route for route in api.router.routes if route.path == path and method in route.methods), None)
+        if route is None:  # a bare StopIteration reaches Hermes' load warning as an empty message
+            raise RuntimeError(f"The Continuo backend has no route {method} {path} for {name}")
         body_model = _route_body_model(route) if method != "GET" else None
         parameters = body_model.model_json_schema(by_alias=True) if body_model is not None else _query_schema(path)
         # New agent submissions never take the legacy model-specific shortcut.
