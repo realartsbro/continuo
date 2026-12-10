@@ -1124,7 +1124,8 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Lane l130-video item 6b (VID-010, LBH at any size + Refine): +2 bootstrap_1.py _h3u_module, _h3u_profile. 2061 -> 2063.
     # Wave-1 integration (lane130/int): catalog +18 and video +10 on 2053 add up. 2053 -> 2081.
     # Release 1.2.7: PR #22 (audio effects, 2053 -> 2073) and wave 1 (2053 -> 2081) on one head: 2053 + 20 + 28 = 2101.
-    assert len(declarations) == 2101
+    # Sample rollback on POSIX: +1 in projects/sample_1.py (_SAMPLE_TOMBSTONE_NAME). 2101 -> 2102.
+    assert len(declarations) == 2102
     # Lane p13c-safe item 1: body changed: recipe_stamp (_rebase_pending_refusal before the confinement; the
     # refusal answers reason_code project_rebase_pending), _stamp_v4_take (the published take at the old place).
     # 1445 unchanged; sha 42cbdc54.. -> 3cb8bcfb..
@@ -1579,8 +1580,10 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Wave-1 integration (lane130/int): body changed generation/controls_1.py _controls_sources (the catalog also reads the
     # SeedVR2 and LBH upscale modules, so their bound graph inputs have rows). Declaration count unchanged. 2afa1bbd.. -> 62b0633b..
     # Release 1.2.7: PR #22 and wave 1 on one head; 00aeffbd.. / 62b0633b.. -> 6e1280f1..
+    # Sample rollback on POSIX: +1 in projects/sample_1.py (_SAMPLE_TOMBSTONE_NAME); body changed _sample_owned (the
+    # stores' own tombstones of a failed build go with it). 2101 -> 2102; 6e1280f1.. -> 8e5d4cd0..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        '6e1280f164c7ff00501ed28ba58c5cc14513554b4b15155fbc0142c3376ad794'
+        '8e5d4cd003697729f26035b3406f0df28ccc366de88b40f8129c4f4deb52eb89'
     )
 
 

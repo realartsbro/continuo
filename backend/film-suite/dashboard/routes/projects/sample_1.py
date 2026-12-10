@@ -68,6 +68,10 @@ def _sample_tools_error(missing: list[str]) -> dict[str, Any]:
 # their store names) written since the build started. Anything else stays, and so does the folder that holds it.
 _SAMPLE_OWN_NAMES = re.compile(r"^(\.continuo-building|project\.json|script/script\.(fountain|json)|state/[a-z0-9][a-z0-9-]*\.json)(\.r\d+)?$"
                                r"|(^|/)\.studio-[0-9a-f]{32}\.tmp$")
+# On POSIX the stores' safe delete never unlinks a checked name: it moves the file to a private tombstone beside it
+# (path_boundary._posix_unlink_exact). Those names belong to the stores alone, so a build's tombstones are the build's
+# own leftovers and go with it; without this a failed build's folder is never empty and always stays.
+_SAMPLE_TOMBSTONE_NAME = re.compile(studio_core.legacy_plugin_migration.TOMBSTONE_PATTERN)
 
 
 def _sample_owned(target: Path, path: Path, since_ns: int) -> bool:
@@ -77,6 +81,8 @@ def _sample_owned(target: Path, path: Path, since_ns: int) -> bool:
         if not path.is_file() or path.is_symlink() or info.st_mtime_ns < since_ns:
             return False
         if _SAMPLE_OWN_NAMES.search(rel):  # search: the .studio-*.tmp alternative also matches nested (state/...)
+            return True
+        if os.name != "nt" and _SAMPLE_TOMBSTONE_NAME.fullmatch(path.name):
             return True
         source = _SAMPLE_DIR / rel
         return (rel != "sample.json" and source.is_file() and source.stat().st_size == info.st_size
