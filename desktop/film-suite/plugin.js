@@ -120161,7 +120161,7 @@ var AUDIO_EDIT_INSPECTOR_CSS = AUDIO_INSP_BLOCKS_CSS + LYRICS_CSS + AUDIO_EFFECT
    bottom edge with the Media column and the work (one bottom line), the bar and the work end at its left edge. */
 .fim.fmu[data-aei=docked]{position:relative}
 .fim.fmu[data-aei=docked]>.fmu-head,.fim.fmu[data-aei=docked]>.fmu-main{margin-right:var(--aei-w)}
-.fim.fmu[data-aei=docked]>.fmu-main{padding-right:16px;position:static!important}
+.fim.fmu[data-aei=docked]>.fmu-main{padding-right:0;position:static!important}
 .fim.fmu[data-aei=docked] .fmu-main .mpro,.fim.fmu[data-aei=docked] .fmu-main .mpro-root,.fim.fmu[data-aei=docked] .fmu-main .fmu-tl{position:static}
 .fim.fmu[data-aei=docked] .mpro .aei.mpro-aside{position:absolute;top:0;right:0;bottom:0;width:var(--aei-w);margin:0;z-index:7}
 .aei>.fw-split[data-side=right]{left:-4px;margin-left:0}
@@ -124963,12 +124963,15 @@ var FMU_CSS = `
 .fim.fmu .mpro-lane-empty,.fim.fmu .mpro-note:not(.is-warn){color:var(--ui-text-secondary)}
 .fmu-grow{flex:1 1 auto}
 .fmu .fim-btn{height:28px;padding:0 10px;font-size:var(--fw-fs,.75rem)}
-.fmu-main{position:relative;flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;padding:12px 16px;color:var(--ui-text-secondary)}
-.fmu-tl{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+/* r128ui (the Audio page's padding bands; DESIGN.md Page skeleton, decision 5 "No gutter"): the work sits flush like
+   Cut: no padding around it, it starts at the Media column's 1 px line, under the bar, ends at the inspector's line and on
+   the suite bar. The rows keep their own insets (tool row and transport 0 8px, as Cut's .tlv-tools / .tlt). */
+.fmu-main{position:relative;flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;padding:0;color:var(--ui-text-secondary)}
+.fmu-tl{display:flex;flex-direction:column;gap:12px}
 /* R-14: the waveform is the sticky work surface; Tempo & meter is an inspector
    column beside it (<= 340 px) at full size and below it in the split pane.
    Full size: two scrollers (work column, inspector), the module never scrolls. */
-.fmu-main.has-aside{overflow:hidden;display:flex;flex-direction:column;padding-right:12px}
+.fmu-main.has-aside{overflow:hidden;display:flex;flex-direction:column}
 .fmu-main.has-aside>.fmu-tl{max-width:none;width:100%;margin:0;flex:1 1 auto;min-height:0}
 .fmu-main.has-aside .mpro-root{flex:1 1 auto;min-height:0}
 .mpro.has-aside{flex:1 1 auto;min-height:0;flex-direction:row;align-items:stretch;gap:12px}
@@ -124979,8 +124982,10 @@ var FMU_CSS = `
 .fim.fmu .mpro-aside .fmu-timing-body [data-testid=timing-save-bar]{bottom:0!important;padding-bottom:8px!important}
 .fmu-main .mpro-tl{position:sticky;top:0;z-index:6}
 .mpro-root{display:flex;flex-direction:column;gap:10px;outline:none}
-.mpro-err{margin:0;color:var(--ui-red,#e75e78);font-size:var(--fw-fs,.75rem)}
-.mpro-wait{display:flex;align-items:center;gap:12px;padding:14px 0;color:var(--ui-text-secondary);font-size:var(--fw-fs,.75rem)}
+/* r128ui: the region's keyboard focus ring is drawn inside it (flush edges and overflow:hidden would cut an outer one). */
+.mpro-root:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-2px}
+.mpro-err{margin:0;padding:8px;color:var(--ui-red,#e75e78);font-size:var(--fw-fs,.75rem)}
+.mpro-wait{display:flex;align-items:center;gap:12px;padding:14px 8px;color:var(--ui-text-secondary);font-size:var(--fw-fs,.75rem)}
 .fmu-timing{border:1px solid var(--fw-line);border-radius:8px;background:var(--ui-bg-elevated,var(--ui-bg-chrome));display:flex;flex-direction:column;min-width:0}
 .fmu-timing-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px}
 .fmu-timing-toggle{display:inline-flex;align-items:center;height:28px;padding:0 8px;border:0;border-radius:4px;background:transparent;color:var(--ui-text-primary);font:inherit;font-size:var(--fw-fs,.75rem);font-weight:600;cursor:pointer}
@@ -125019,10 +125024,13 @@ var FMU_CSS = `
 .fim.fmu .mti-sure,.fim.fmu .mti-dot{color:var(--ui-text-secondary)}
 .fim.fmu .fmu-timing-body button.mti-reset{margin-left:auto}
 .fim.fmu .mti>div:has(>span.font-medium):not(:first-child){margin-top:8px}
-.fmu-empty{border:1px dashed var(--fw-line-strong);border-radius:8px;padding:20px 24px;display:flex;flex-direction:column;gap:6px;min-height:160px;justify-content:center}
+/* r128ui: the empty page's well fills the work flush; its dashed drop frame is drawn 8 px inside it (like the Media
+   column's Import box), so it never doubles the Media column's or the bars' 1 px lines. */
+.fmu-empty{position:relative;border:0;padding:20px 24px;display:flex;flex-direction:column;gap:6px;min-height:160px;justify-content:center}
 /* No track yet: the timeline's place is the empty card, filling the module
    (no dead band under a short card, at any size). */
-.fmu-main[data-state=none] .fmu-tl{min-height:100%}
+.fmu-main[data-state=none] .fmu-tl{min-height:100%;gap:0}
+.fmu-empty::before{content:'';position:absolute;inset:8px;border:1px dashed var(--fw-line-strong);border-radius:8px;pointer-events:none}
 .fmu-main[data-state=none] .fmu-empty{flex:1 1 auto;align-items:center;text-align:center}
 .fmu-empty h2{margin:0;font-size:var(--fw-fs-title,.875rem);font-weight:600;color:var(--ui-text-primary)}
 .fmu-empty .fmu-empty-choose{align-self:center;height:32px!important;padding:0 14px!important}
@@ -125036,12 +125044,14 @@ var FMU_CSS = `
   .mpro.has-aside{flex-direction:column;gap:10px}
   .mpro.has-aside>.mpro-col{display:contents}
   .mpro.has-aside .mpro-events{order:2}
+  /* r128ui: the stacked inspector starts on the transport's bottom line (no 10 px band between the work and it). */
   .mpro-aside{order:1;flex:0 0 auto;width:auto;overflow:visible}
+  .mpro.has-aside>.mpro-aside{margin-top:calc(-1 * var(--mp-col-gap,10px))}
   .fmu-main[data-state=none]{flex:1 1 auto;display:flex;flex-direction:column}
   .fmu-main[data-state=none] .fmu-tl{flex:1 1 auto;width:100%}
   .fmu-head{padding:0 6px;gap:8px}
   .fmu-track{max-width:20ch}
-  .fmu-main{padding:10px 12px}
+  .fmu-main{padding:0}
   .fim.fmu .fmu-timing-body [data-testid=timing-save-bar]{bottom:0!important;padding-bottom:8px!important}
 }
 `;
