@@ -369,6 +369,67 @@ def _profile_state_exists(paths: _Paths) -> bool:
         return True
 
 
+MAX_SIGNED_RECORD_PROBES = 256
+MAX_SIGNED_RECORD_BYTES = 192 * 1024  # private_operations.MAX_RECORD_BYTES
+_RECORD_NAME_RE = re.compile(r"^[0-9a-f]{64}\.json$")
+
+
+def _key_signs_private_records(paths: _Paths, key: bytes) -> bool:
+    """Report whether ``key`` already signs one of this profile's own take records.
+
+    The video side signs its private operation records (``v4-private/records``,
+    ``private_operations.PrivateOperations``) with the profile key before the
+    image side ever enrolls it.  Such a key is not inert: retiring it makes
+    every earlier take unreadable.  Proof is cryptographic, never a mere file
+    count: a record counts only when its file name is the key's HMAC of the
+    record's own client request id and its ``mac`` verifies under the key -
+    the same scheme as ``PrivateOperations._record_name`` / ``_signed``.  A
+    planted key signs none of the records it finds, so it is still retired.
+
+    Bounded: at most ``MAX_SIGNED_RECORD_PROBES`` names are examined, no link
+    is followed and an unreadable single record is simply no proof.  An
+    unreadable records directory is uncertainty and refuses rather than
+    retires, as ``_profile_state_exists`` does.
+    """
+    records = paths.data_dir / "v4-private" / "records"
+    try:
+        if records.is_symlink() or not records.is_dir():
+            return False
+        names = []
+        for entry in records.iterdir():
+            if _RECORD_NAME_RE.fullmatch(entry.name) is not None:
+                names.append(entry)
+                if len(names) >= MAX_SIGNED_RECORD_PROBES:
+                    break
+    except OSError:
+        _fail("image_key_unavailable")
+    for entry in names:
+        try:
+            info = entry.lstat()
+            if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_SIGNED_RECORD_BYTES:
+                continue
+            payload = json.loads(entry.read_bytes().decode("utf-8"))
+        except (OSError, UnicodeError, ValueError, RecursionError):
+            continue
+        if type(payload) is not dict:
+            continue
+        mac = payload.get("mac")
+        client = payload.get("client_request_id")
+        if type(mac) is not str or type(client) is not str or not mac.isascii():
+            continue
+        expected_name = hmac.new(key, b"record\0" + client.encode("utf-8", "surrogatepass"), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(entry.name, expected_name + ".json"):
+            continue
+        unsigned = {name: value for name, value in payload.items() if name != "mac"}
+        try:
+            signed = json.dumps(unsigned, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        except (TypeError, ValueError, UnicodeError, RecursionError):
+            continue
+        if hmac.compare_digest(mac, hmac.new(key, signed, hashlib.sha256).hexdigest()):
+            return True
+    return False
+
+
 def _new_lock(paths: _Paths) -> Any:
     try:
         return path_boundary._profile_identity_lock(paths.data_dir)
@@ -1889,11 +1950,26 @@ def _open_or_bootstrap(hermes_home: os.PathLike[str] | str | None) -> ReceiptKey
                 # is a refusal, unchanged.
                 if _profile_state_exists(paths):
                     _fail("image_key_unavailable")
-                # Nothing is enrolled under it, so the key is inert.  Retire it
-                # under the held lock and fall through to a normal bootstrap:
-                # the enrolled key stays one we reserved ourselves, which is
-                # what keeps a planted key from inheriting authority.
-                _retire_unenrolled_key(paths)
+                # Release 1.2.8: a key the video side already signs its own
+                # take records with is this profile's key, not a stranger's.
+                # Retiring it made every earlier take unreadable.  It is kept
+                # and enrolled through the normal fenced bootstrap below (the
+                # helper there returns this same key).  Only a private,
+                # well-formed key with a verifying record qualifies; anything
+                # else keeps the earlier path.
+                signs_takes = (
+                    key_snapshot.private
+                    and key_snapshot.size == PROFILE_KEY_SIZE
+                    and len(key_snapshot.raw) == PROFILE_KEY_SIZE
+                    and _key_signs_private_records(paths, key_snapshot.raw)
+                )
+                if not signs_takes:
+                    # Nothing is enrolled or signed under it, so the key is
+                    # inert.  Retire it under the held lock and fall through to
+                    # a normal bootstrap: the enrolled key stays one we
+                    # reserved ourselves, which is what keeps a planted key
+                    # from inheriting authority.
+                    _retire_unenrolled_key(paths)
             pending_raw = _canonical(
                 {"creator_id": "boot_" + secrets.token_hex(16), "schema": PENDING_SCHEMA}
             )
