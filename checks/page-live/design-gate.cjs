@@ -47,7 +47,7 @@ module.exports = PL => async () => {
       const F = await sample()
       const res = G.judge(F, { page: pageId, size, mode }).filter(r => !lines || lines.includes(r.line))
       rows.push({ page: pageId, size, mode, note, res, edge: F.edge, work: F.work, hmarks: F.hmarks, disabled: F.disabled, unclassed: F.unclassed, empties: F.empties, bottoms: F.bottoms, footCtl: F.footCtl })
-      console.log(`dg-edge ${pageId} ${size} ${mode}: ` + (F.edge ? `on ${F.edge.on} left ${F.edge.left} top ${F.edge.top} right ${F.edge.right} bottom ${F.edge.bottom} content ${JSON.stringify(F.edge.content)} against ${JSON.stringify(F.edge.against)} work ${JSON.stringify(F.work)} via ${JSON.stringify(F.edge.path)} rows ${JSON.stringify(F.edge.rows)}` : 'no work'))
+      console.log(`dg-edge ${pageId} ${size} ${mode}: ` + (F.edge ? `on ${F.edge.on} left ${F.edge.left} top ${F.edge.top} right ${F.edge.right} bottom ${F.edge.bottom} content ${JSON.stringify(F.edge.content)} against ${JSON.stringify(F.edge.against)} work ${JSON.stringify(F.work)} via ${JSON.stringify(F.edge.path)} rows ${JSON.stringify(F.edge.rows)} lines ${JSON.stringify(F.edge.lines)} foot ${JSON.stringify(F.footLines)}` : 'no work'))
       console.log(`dg ${pageId} ${size} ${mode}: ` + res.filter(r => r.status !== 'na').map(r => `${r.line}=${r.status === 'ok' ? 'ok' : r.status === 'pending' ? 'p' : 'FAIL'}`).join(' '))
     }
     await theme(page, 'dark')

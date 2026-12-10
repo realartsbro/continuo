@@ -138,7 +138,45 @@ function facts(page) {
         // below 900 px the side panel stacks under the work inside the same container: the bottom edge is its top
         const under = all(skip, edgeWork).filter(e => e.getClientRects().length).map(box).filter(b => b.y >= c.b - 1 && b.x < c.r && b.r > c.x).map(b => b.y)
         const bottom = Math.min(W.b, ...under)
-        F.edge = { on: tid(edgeWork), content: c, left: c.x - left, top: c.y - W.y, right: right - c.r, bottom: bottom - c.b, against: { left, top: W.y, right, bottom }, path,
+        // r128ui (one line per edge): where the work touches a neighbour that draws its own 1 px line (the Media
+        // column's right edge, the page bar's bottom, the docked inspector's left edge, the suite bar's top), no visible
+        // element of the work may draw a border on that side within 2 px of it: two lines side by side read as a band.
+        // A border clipped away (overflow, clip-path) draws nothing and does not count.
+        const lines = []
+        const sb = all('[data-testid="frame-bar"]').find(vis), susy = sb && Math.abs(box(sb).y - W.b) <= 2 ? box(sb).y : null
+        const nb = { Left: cb && cb.r <= W.x + 1 ? cb.r : null, Top: (F.bars.filter(x => x.b <= W.y + 1 && x.r > W.x && x.x < W.r).map(x => x.b).sort((m, n) => n - m)[0]) ?? null, Right: ib && ib.x >= W.r - 1 ? ib.x : null, Bottom: susy }
+        // the part of an element left visible by its own clip-path and every clipping ancestor (overflow, clip-path inset)
+        const inset = (cp, r) => { const m = /^inset\(([^)]*)\)/.exec(cp || ''); if (!m) return r; const v = m[1].split(/\s+/).map(px); const [t1, r1 = t1, b1 = t1, l1 = r1] = v; return { l: r.l + l1, t: r.t + t1, r: r.r - r1, b: r.b - b1 } }
+        const visRect = e => {
+          const q = e.getBoundingClientRect(); let v = inset(getComputedStyle(e).clipPath, { l: q.left, t: q.top, r: q.right, b: q.bottom })
+          for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) {
+            const ns = getComputedStyle(n), nr = n.getBoundingClientRect(); let k = inset(ns.clipPath, { l: -1e6, t: -1e6, r: 1e6, b: 1e6 })
+            if (ns.clipPath && ns.clipPath !== 'none') k = inset(ns.clipPath, { l: nr.left, t: nr.top, r: nr.right, b: nr.bottom })
+            if (ns.overflowX !== 'visible') { k.l = Math.max(k.l, nr.left); k.r = Math.min(k.r, nr.right) }
+            if (ns.overflowY !== 'visible') { k.t = Math.max(k.t, nr.top); k.b = Math.min(k.b, nr.bottom) }
+            v = { l: Math.max(v.l, k.l), t: Math.max(v.t, k.t), r: Math.min(v.r, k.r), b: Math.min(v.b, k.b) }
+          }
+          return v
+        }
+        for (const e of edgeWork.querySelectorAll('*')) {
+          if (e.closest(skip) || !e.getClientRects().length) continue
+          const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.position === 'fixed') continue
+          const q = box(e); if (q.w < 1 || q.h < 1) continue
+          for (const s of ['Left', 'Top', 'Right', 'Bottom']) {
+            const bw = px(cs['border' + s + 'Width'])
+            if (nb[s] == null || !(bw > 0) || cs['border' + s + 'Style'] === 'none' || clear(cs['border' + s + 'Color'])) continue
+            const at = s === 'Left' ? q.x : s === 'Right' ? q.r : s === 'Top' ? q.y : q.b
+            const len = s === 'Left' || s === 'Right' ? q.h : q.w
+            if (Math.abs(at - nb[s]) > 2 || len < 4) continue
+            // the border's own pixels must still be visible (a clipped border draws nothing)
+            const r = e.getBoundingClientRect(), v = visRect(e)
+            const shown = s === 'Left' ? v.l < r.left + bw - 0.5 : s === 'Right' ? v.r > r.right - bw + 0.5 : s === 'Top' ? v.t < r.top + bw - 0.5 : v.b > r.bottom - bw + 0.5
+            const along = s === 'Left' || s === 'Right' ? v.b - v.t : v.r - v.l
+            if (!shown || along < 4) continue
+            lines.push(`${s.toLowerCase()} ${(cls(e).split(' ')[0] || e.tagName)}[${tid(e)}] at ${at} vs ${nb[s]}`)
+          }
+        }
+        F.edge = { on: tid(edgeWork), lines: [...new Set(lines)].slice(0, 12), content: c, left: c.x - left, top: c.y - W.y, right: right - c.r, bottom: bottom - c.b, against: { left, top: W.y, right, bottom }, path,
           rows: rows.slice(0, 6).map(r => `${(cls(r).split(' ')[0] || r.tagName)}[${tid(r)}] ${box(r).x},${box(r).y} ${box(r).w}x${box(r).h}`) }
       }
     }
@@ -196,6 +234,26 @@ function facts(page) {
     const colBottom = e => { if (!e) return null; const r = e.getBoundingClientRect(); return Math.round(r.bottom - pr.top) }
     const workCol = work && (work.closest('.fsp-row > *') || work)
     F.bottoms = { media: col ? colBottom(col) : null, work: workCol ? colBottom(workCol) : null, insp: insp ? colBottom(insp) : null }
+    // r128ui: the inspector footer's top line stands alone: no other horizontal line of the panel (a border at least
+    // 40 px long, inside every clipping ancestor) lies 1-12 px above it. Every size, every page.
+    F.footLines = []
+    for (const foot of all('.fw-insp-f, .fw-ins-f').filter(seen)) {
+      const fr = foot.getBoundingClientRect(), panel = foot.closest(INSP) || foot.parentElement
+      const clr = c => !c || /rgba\(0, 0, 0, 0\)|transparent/.test(c)
+      for (const e of panel.querySelectorAll('*')) {
+        if (foot.contains(e) || !e.getClientRects().length) continue
+        const cs = getComputedStyle(e), r = e.getBoundingClientRect(); if (r.width < 40 || cs.visibility === 'hidden') continue
+        for (const [s, y] of [['Top', r.top], ['Bottom', r.bottom - 1]]) {
+          if (!(px(cs['border' + s + 'Width']) > 0) || cs['border' + s + 'Style'] === 'none' || clr(cs['border' + s + 'Color'])) continue
+          const gap = fr.top - y; if (gap < 1 || gap > 12) continue
+          // shown: the line's row lies inside every clipping ancestor (a section scrolled out of the body draws nothing)
+          let inView = true
+          for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) { const ns = getComputedStyle(n); if (ns.overflowY === 'visible') continue; const nr = n.getBoundingClientRect(); if (y < nr.top || y > nr.bottom - 1) { inView = false; break } }
+          if (!inView) continue
+          F.footLines.push(`${(cls(e).split(' ')[0] || e.tagName)}[${tid(e)}] ${s.toLowerCase()} ${Math.round(gap)} px above ${tid(foot) || cls(foot).split(' ')[0]}`)
+        }
+      }
+    }
     F.footCtl = all('.fw-insp-f button, .fw-insp-f select, .fw-ins-f button, .fw-ins-f select').filter(seen).map(e => ({ name: name(e), h: box(e).h }))
     // ---- line H (GEM-207): the Hermes mark ----
     F.hmarks = all('img.fw-hmark').filter(vis).map(e => ({ cls: cls(e).slice(0, 40), ...box(e) }))
@@ -225,6 +283,16 @@ const EDGE_EXCEPTIONS = {
   'image-survey': { wide: [12, 12, 12, 12], narrow: [12, 12, 12, 12] },
   // Script: the sheet's top margin inside the editor (CodeMirror content starts 24 px under the page bar), 0/24/0/0
   script: { wide: [0, 24, 0, 0], narrow: [0, 24, 0, 0] }
+}
+// r128ui: pages whose work draws its own border beside a neighbour's line (count per size class, measured on 44a8793):
+// none needed; every page is held to none.
+const EDGE_LINE_EXCEPTIONS = {}
+// r128ui: pages with a second line just above the inspector footer at base (the count of such lines; at 496 only,
+// measured on 44a8793; not fixed here, the orchestrator decides). Image: the prompt wrapper's bottom border 1 px above
+// the footer's top line; Video: the composer's bottom border 1 px above fsh-foot.
+const FOOT_LINE_EXCEPTIONS = {
+  image: { narrow: 1 }, 'image-empty': { narrow: 1 }, 'image-hermes': { narrow: 1 }, // .fim-pwrap bottom, 1 px above .fw-insp-f
+  video: { narrow: 1 }, 'video-empty': { narrow: 1 } // .fw-composer bottom, 1 px above fsh-foot
 }
 const EDGE_SIDES = ['left', 'top', 'right', 'bottom']
 // The sides of a measured content edge that sit in further than allowed: 1 px everywhere, the named ceiling on EDGE_EXCEPTIONS.
@@ -304,6 +372,8 @@ function judge(F, ctx) {
       if (gap > 1) bad.push(`gap ${gap}`)
     }
     if (F.edge) { const off = edgeExcept(F.edge, ctx.page, narrow); if (off.length) bad.push(`content edge ${off.join(', ')} (content ${JSON.stringify(F.edge.content)} against ${JSON.stringify(F.edge.against)})`) }
+    if (F.edge && F.edge.lines && F.edge.lines.length > ((EDGE_LINE_EXCEPTIONS[ctx.page] || {})[narrow ? 'narrow' : 'wide'] || 0)) bad.push(`double line at the edge ${JSON.stringify(F.edge.lines.slice(0, 4))}`)
+    if ((F.footLines || []).length > ((FOOT_LINE_EXCEPTIONS[ctx.page] || {})[narrow ? 'narrow' : 'wide'] || 0)) bad.push(`double line above the inspector footer ${JSON.stringify(F.footLines.slice(0, 3))}`)
     put('5', bad.length ? 'fail' : 'ok', bad.join('; ') || `gap ${gap}, ${F.splits.length} grips, content edge ${F.edge ? EDGE_SIDES.map(s => F.edge[s]).join('/') : 'none'}`)
   }
   // 6, 7 pending: measured and listed
@@ -381,7 +451,7 @@ if (require.main === module) {
     ['1', F => { F.bars[0].h = 44 }], ['1', F => { F.bars[0].framed = ['Import…'] }], ['2', F => { F.bars[0].undo = 3; F.bars[0].redo = 4 }], ['2', F => { F.bars[0].docGap = 600 }],
     ['3', F => { F.heads[1].h = 40 }], ['3', F => { F.heads[1].y = 48 }], ['4', F => { F.col.selects = 1 }], ['4', F => { F.col.footer = 'Import…4 of 5 results' }],
     ['4', F => { F.col.footer = ''; F.empties = [{ testid: 'fmu-empty', buttons: 1, blank: 0, texts: [] }] }],
-    ['5', F => { F.work.x = 292 }], ['5', F => { F.edge.left = 17; F.edge.top = 12 }], ['5', F => { F.edge.right = 16 + 1; F.edge.bottom = 12 }], ['8', F => { F.suite.h = 34 }], ['8', F => { F.suite.tabs[0].w = 26 }], ['9', F => { F.video.tabs = [40] }],
+    ['5', F => { F.work.x = 292 }], ['5', F => { F.edge.left = 17; F.edge.top = 12 }], ['5', F => { F.edge.right = 16 + 1; F.edge.bottom = 12 }], ['5', F => { F.edge.lines = ['left mpro-hd[trk-head] at 256 vs 255'] }], ['5', F => { F.footLines = ['fw-sec[aud-sec-analysis] bottom 8 px above aud-insp-foot'] }], ['8', F => { F.suite.h = 34 }], ['8', F => { F.suite.tabs[0].w = 26 }], ['9', F => { F.video.tabs = [40] }],
     ['11', F => { F.empties[0].texts = ['Nothing matches this filter.'] }], ['11', F => { F.empties[0].blank = 1 }], ['12', F => { F.disabled[0].opacity = 1 }], ['12', F => { F.disabled[0].tip = 'Undo (Ctrl+Z)' }],
     ['13', F => { F.unclassed = ['media-layer-filter'] }], ['H', F => { F.hmarks[0].w = 160; F.hmarks[0].h = 160 }], ['S', F => { F.samples = ['a', 'b'] }], ['B', F => { F.bottoms.insp = 742 }], ['B', F => { F.footCtl[0].h = 42 }]
   ]
