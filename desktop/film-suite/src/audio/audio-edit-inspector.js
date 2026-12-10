@@ -263,7 +263,7 @@ const AUDIO_EDIT_INSPECTOR_CSS = AUDIO_INSP_BLOCKS_CSS + LYRICS_CSS + AUDIO_EFFE
    bottom edge with the Media column and the work (one bottom line), the bar and the work end at its left edge. */
 .fim.fmu[data-aei=docked]{position:relative}
 .fim.fmu[data-aei=docked]>.fmu-head,.fim.fmu[data-aei=docked]>.fmu-main{margin-right:var(--aei-w)}
-.fim.fmu[data-aei=docked]>.fmu-main{padding-right:16px;position:static!important}
+.fim.fmu[data-aei=docked]>.fmu-main{padding-right:0;position:static!important}
 .fim.fmu[data-aei=docked] .fmu-main .mpro,.fim.fmu[data-aei=docked] .fmu-main .mpro-root,.fim.fmu[data-aei=docked] .fmu-main .fmu-tl{position:static}
 .fim.fmu[data-aei=docked] .mpro .aei.mpro-aside{position:absolute;top:0;right:0;bottom:0;width:var(--aei-w);margin:0;z-index:7}
 .aei>.fw-split[data-side=right]{left:-4px;margin-left:0}

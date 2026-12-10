@@ -106,6 +106,23 @@ module.exports = PL => async () => {
     // w39-p2-wins item 1: Audio Create is measured too (its head was 45 px), and Create|Edit lands at the same x/y.
     const modeAt = () => page.evaluate(s => { const e = document.querySelector(s + '[data-testid="aud-mode"]'); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)] }, SH)
     const editAt = await modeAt(); await PL.shot(`dg-audio-edit-${size}`)
+    // r128ui: the timeline region's keyboard focus ring stays visible with the work flush: drawn, and inside every
+    // clipping ancestor (an outer ring would be cut at the Media column, the bar and the inspector).
+    const ring = await page.evaluate(s => {
+      const e = document.querySelector(s + '.mpro-root'); if (!e) return null
+      e.focus({ focusVisible: true })
+      const cs = getComputedStyle(e), w = parseFloat(cs.outlineWidth) || 0, off = parseFloat(cs.outlineOffset) || 0, r = e.getBoundingClientRect()
+      const out = w + off // how far the ring reaches past the box
+      let cut = 0
+      // an ancestor that clips (hidden / clip) cuts the ring; a scroller only moves it out of view, and what lies above a
+      // scroller clips the scroller's viewport, not the ring (that axis stops counting there)
+      const clips = v => v === 'hidden' || v === 'clip', scrolls = v => v === 'auto' || v === 'scroll'
+      let ax = true, ay = true
+      for (let p = e.parentElement; p && p !== document.body && (ax || ay); p = p.parentElement) { const ps = getComputedStyle(p), q = p.getBoundingClientRect(); if (ax && clips(ps.overflowX)) cut = Math.max(cut, q.left - (r.left - out), (r.right + out) - q.right); if (ay && clips(ps.overflowY)) cut = Math.max(cut, q.top - (r.top - out), (r.bottom + out) - q.bottom); if (scrolls(ps.overflowX)) ax = false; if (scrolls(ps.overflowY)) ay = false }
+      const res = { focused: document.activeElement === e, style: cs.outlineStyle, width: w, offset: off, cut: Math.round(cut) }
+      e.blur(); return res
+    }, SH)
+    PL.step(Boolean(ring && ring.focused && ring.style !== 'none' && ring.width >= 2 && ring.cut <= 0), `${at} ${size}: the Audio timeline region shows its focus ring, not clipped ${JSON.stringify(ring)}`)
     // r128ui: the inspector hidden (Ctrl+[): the work reaches the page's right edge, flush like Cut.
     if (!narrow && (!ONLY || ONLY.has('audio-noinsp'))) {
       await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur() })
