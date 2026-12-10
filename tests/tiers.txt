@@ -32,6 +32,7 @@ tests/backend/test_engine_installer_sources.py::SceneInstallerSourcesTest::test_
 tests/backend/test_engine_installer_sources.py::SceneInstallerSourcesTest::test_wrong_pin_refused | local | needs a GPU engine, the private overlay, a Chrome/Playwright browser or a model file (not in CI)
 tests/backend/test_engine_installer_sources.py::SongInstallerSourcesTest::test_file_remote_installs_pinned_code_and_records_it | local | needs a GPU engine, the private overlay, a Chrome/Playwright browser or a model file (not in CI)
 tests/backend/test_engine_installer_sources.py::SongInstallerSourcesTest::test_source_root_offline_and_wrong_pin_refused | local | needs a GPU engine, the private overlay, a Chrome/Playwright browser or a model file (not in CI)
+tests/backend/test_fcpxml_dtd_fetch.py | core | runs on the core machine (nothing beyond ci/requirements.txt)
 tests/backend/test_flux3_provider.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_gate_cache.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_gate_fixed_env.py | local | needs a GPU engine, the private overlay, a Chrome/Playwright browser or a model file (not in CI)
@@ -334,6 +335,7 @@ tests/backend/test_plugin_identity_migration.py::test_real_default_consumers_kee
 tests/backend/test_plugin_identity_migration.py::test_real_default_consumers_keep_legacy_authority_and_bytes[staging] | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_plugin_identity_migration.py::test_real_default_consumers_keep_legacy_authority_and_bytes[step-history] | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_plugin_reload.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_posix_named_lock.py | core | runs on the core machine (nothing beyond ci/requirements.txt); skipped on Windows, which uses the named mutex itself
 tests/backend/test_private_operations.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_project_rebase.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_project_routes.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
