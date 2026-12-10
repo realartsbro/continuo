@@ -537,7 +537,6 @@ tests/backend/test_w22_pv_sample_block.py | hermes | needs the Hermes Agent chec
 tests/backend/test_w22_pv_worksafety.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w23_bins_cut_routes.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w23_bins_nest_export.py | media | needs ffmpeg and ffprobe
-tests/backend/test_w23_bins_nest_export.py::test_fcpxml_keeps_the_nested_cut_as_a_compound_clip | core | runs on the core machine (nothing beyond ci/requirements.txt)
 tests/backend/test_w23_first_sample.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w23_img_replace.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w23_pvlook2_block.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
