@@ -74,6 +74,32 @@ def test_the_test_session_never_asks_the_shared_engine(ep):
         assert ep.reachable("http://127.0.0.1:8188") is False and ep.reachable("http://127.0.0.1:8000") is False
 
 
+def test_a_request_to_the_shared_engine_ports_is_refused_before_it_leaves_the_process(monkeypatch):
+    """The search is blocked above; a client that falls back to 127.0.0.1:8188 must not reach an engine running there."""
+    import errno
+    import socket
+    from urllib.parse import urlsplit
+
+    from tests.backend import conftest
+
+    module = endpoint()
+    assert {urlsplit(origin).port for origin in module.LOCAL_CANDIDATES} <= conftest.ENGINE_PORTS_REFUSED
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:  # stands in for the artist's running engine
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        listener.settimeout(0.3)
+        port = listener.getsockname()[1]
+        with socket.create_connection(("127.0.0.1", port), 2):  # an ordinary local port still connects
+            listener.accept()[0].close()
+        monkeypatch.setattr(conftest, "ENGINE_PORTS_REFUSED", conftest.ENGINE_PORTS_REFUSED | {port})
+        with pytest.raises(ConnectionRefusedError):
+            socket.create_connection(("127.0.0.1", port), 2)
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client:
+            assert client.connect_ex(("127.0.0.1", port)) == errno.ECONNREFUSED
+        with pytest.raises(TimeoutError):
+            listener.accept()  # nothing arrived
+
+
 def test_environment_address_wins_and_every_client_reads_it(ep, fake_engine):
     with mock.patch.dict(os.environ, {ep.ENV: fake_engine}):
         assert ep.comfy_origin() == fake_engine

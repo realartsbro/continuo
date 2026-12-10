@@ -56,6 +56,41 @@ _endpoint_spec.loader.exec_module(_endpoint_guard)
 _endpoint_guard.block(_endpoint_guard.LOCAL_CANDIDATES)
 os.environ[_endpoint_guard.NO_PROBE_ENV] = "1"  # child processes inherit it
 
+# The block above stops the search for an engine. With no engine found, every client still uses the first candidate
+# (127.0.0.1:8188) for its requests, so on a machine where the artist's ComfyUI is running a test read that engine's
+# real model lists: its submit was refused model_file_missing for the session's placeholder models, and the shared
+# engine was asked by tests. To this process those two local ports are therefore closed: a connect is refused, as on
+# a machine with no ComfyUI. A test that needs an engine runs its own fake on a free port (test_w39_comfy_port.py).
+import errno as _engine_errno
+import socket as _engine_socket
+from urllib.parse import urlsplit as _engine_urlsplit
+
+ENGINE_PORTS_REFUSED = {_engine_urlsplit(origin).port for origin in _endpoint_guard.LOCAL_CANDIDATES}
+_ENGINE_LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+_engine_connect = _engine_socket.socket.connect
+_engine_connect_ex = _engine_socket.socket.connect_ex
+
+
+def _engine_port_refused(address) -> bool:
+    return (isinstance(address, tuple) and len(address) >= 2 and address[1] in ENGINE_PORTS_REFUSED
+            and address[0] in _ENGINE_LOCAL_HOSTS)
+
+
+def _engine_refusing_connect(self, address):
+    if _engine_port_refused(address):
+        raise ConnectionRefusedError(_engine_errno.ECONNREFUSED, "test isolation: this machine's ComfyUI is not asked")
+    return _engine_connect(self, address)
+
+
+def _engine_refusing_connect_ex(self, address):
+    if _engine_port_refused(address):
+        return _engine_errno.ECONNREFUSED
+    return _engine_connect_ex(self, address)
+
+
+_engine_socket.socket.connect = _engine_refusing_connect
+_engine_socket.socket.connect_ex = _engine_refusing_connect_ex
+
 # w45-s8: the product keeps this machine's own records (job authors, voice and music state, footage indexes, model
 # hashes) under <LOCALAPPDATA>/hermes (dashboard/local_data records_base; LOCALAPPDATA wins on every platform), and
 # Hermes' own default home is <LOCALAPPDATA>/hermes when HERMES_HOME is unset. A test that did not point LOCALAPPDATA
