@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
-import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -19,12 +18,11 @@ from pathlib import Path
 import pytest
 
 from tests.backend.fixtures.timeline_export import support
-from tests.backend.helpers import ffmpeg_path
+from tests.backend.helpers import ffmpeg_path, pinned_fcpxml_dtd
 
 FFMPEG = ffmpeg_path()
 FFPROBE = FFMPEG.with_name("ffprobe.exe" if FFMPEG.suffix.lower() == ".exe" else "ffprobe")
 assert FFMPEG.is_file() and FFPROBE.is_file(), "ffmpeg and ffprobe are required (fail closed, never skipped)"
-DTD_SHA256 = "a93b8974035de3b7da4956800db64078c5dee0dab5e5d985f4b21be9ea912db2"
 REPO = Path(__file__).resolve().parents[2]
 RATES = {"23.976": (24000, 1001), "25": (25, 1), "29.97": (30000, 1001)}
 TC = re.compile(r"\b\d\d[:;]\d\d[:;]\d\d[:;]\d\d\b")
@@ -64,10 +62,8 @@ def env(tmp_path_factory):
 
 
 def _dtd() -> Path:
-    raw = os.environ.get("FCPXML_DTD") or str(Path(os.environ.get("LOCALAPPDATA", "")) / "hermes" / "cache" / "reference" / "FCPXMLv1_9.dtd")
-    path = Path(raw)
-    assert path.is_file(), f"the pinned FCPXML 1.9 DTD is missing at {raw} (set FCPXML_DTD; fail closed)"
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == DTD_SHA256, f"{path} is not the pinned FCPXML 1.9 DTD"
+    path = pinned_fcpxml_dtd()
+    assert path is not None, "the pinned FCPXML 1.9 DTD is missing (set FCPXML_DTD or run ci/fetch-fcpxml-dtd.py; fail closed)"
     return path
 
 

@@ -41,6 +41,13 @@ jobs:
           ffmpeg -version | head -1
       - name: Python packages
         run: python -m pip install --require-hashes --no-deps -r ci/requirements.txt
+      # Apple's FCPXML 1.9 DTD is never committed: it is fetched once and accepted only with its pinned sha256
+      # (ci/fetch-fcpxml-dtd.py). A wrong file stops the job here; the export tests read it through FCPXML_DTD.
+      - name: FCPXML DTD
+        shell: bash
+        run: |
+          dtd=$(python ci/fetch-fcpxml-dtd.py "$RUNNER_TEMP/fcpxml-dtd")
+          echo "FCPXML_DTD=$dtd" >> "$GITHUB_ENV"
       - name: core and media tiers
         env:
           CI_SCRATCH: ${{ runner.temp }}/continuo
@@ -82,6 +89,12 @@ jobs:
         run: python -m pip install --require-hashes --no-deps -r src/x/continuo/ci/requirements-hermes.txt
       - name: Node packages
         run: bash src/x/continuo/ci/node-packages.sh "$GITHUB_WORKSPACE/hermes-agent"
+      # The pinned FCPXML 1.9 DTD, as in the first job.
+      - name: FCPXML DTD
+        shell: bash
+        run: |
+          dtd=$(python src/x/continuo/ci/fetch-fcpxml-dtd.py "$RUNNER_TEMP/fcpxml-dtd")
+          echo "FCPXML_DTD=$dtd" >> "$GITHUB_ENV"
       - name: hermes tier
         env:
           # The runner's own locale; checks/run-gate.sh sets its fixed one for the checks it starts.
@@ -108,6 +121,12 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION_DESKTOP }}
       - name: Python packages
         run: python -m pip install --require-hashes --no-deps -r ci/requirements.txt
+      # The pinned FCPXML 1.9 DTD, as in the first job.
+      - name: FCPXML DTD
+        shell: bash
+        run: |
+          dtd=$(python ci/fetch-fcpxml-dtd.py "$RUNNER_TEMP/fcpxml-dtd")
+          echo "FCPXML_DTD=$dtd" >> "$GITHUB_ENV"
       - name: core tier
         env:
           CI_SCRATCH: ${{ runner.temp }}/continuo
@@ -126,6 +145,12 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION_DESKTOP }}
       - name: Python packages
         run: python -m pip install --require-hashes --no-deps -r ci/requirements.txt
+      # The pinned FCPXML 1.9 DTD, as in the first job.
+      - name: FCPXML DTD
+        shell: bash
+        run: |
+          dtd=$(python ci/fetch-fcpxml-dtd.py "$RUNNER_TEMP/fcpxml-dtd")
+          echo "FCPXML_DTD=$dtd" >> "$GITHUB_ENV"
       - name: core tier
         env:
           CI_SCRATCH: ${{ runner.temp }}/continuo

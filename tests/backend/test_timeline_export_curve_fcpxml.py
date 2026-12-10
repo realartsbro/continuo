@@ -14,9 +14,7 @@ pinned copy; skipped only when it is not cached, as test_timeline_volume_keys_ex
 """
 from __future__ import annotations
 
-import hashlib
 import importlib.util
-import os
 import sys
 import xml.etree.ElementTree as ET
 from fractions import Fraction
@@ -25,9 +23,8 @@ from pathlib import Path
 import pytest
 
 from tests.backend.fixtures.timeline_export import curve_cut, support
-from tests.backend.helpers import repository_root
+from tests.backend.helpers import pinned_fcpxml_dtd, repository_root
 
-DTD_SHA256 = "a93b8974035de3b7da4956800db64078c5dee0dab5e5d985f4b21be9ea912db2"
 RATE = Fraction(24)
 
 
@@ -176,21 +173,12 @@ def test_the_package_verifier_passes(written):
     assert report["retimed_clips"] == len(curve_cut.CLIPS) and report["dtd_valid"]
 
 
-def _pinned_dtd() -> Path | None:
-    candidates = [os.environ.get("FCPXML_DTD")] + [str(p) for p in Path(os.environ.get("TMPDIR", ".")).glob(f"fcpxml-dtd-cache/{DTD_SHA256}.dtd")]
-    for raw in candidates:
-        if raw and Path(raw).is_file() and hashlib.sha256(Path(raw).read_bytes()).hexdigest() == DTD_SHA256:
-            return Path(raw)
-    return None
-
-
 def test_the_curved_fcpxml_is_valid_against_apples_dtd(written):
-    dtd = _pinned_dtd()
+    # Fail closed where the DTD is promised (CI, the gate and the owner's verify set FCPXML_DTD): the shared lookup
+    # fails on a set path that is missing or carries another sha; only a machine without any pinned copy skips.
+    dtd = pinned_fcpxml_dtd()
     if dtd is None:
-        # Fail closed where the DTD is promised (the gate and the owner's verify set FCPXML_DTD): a set path
-        # that is missing or carries another sha is a broken bench, not a reason to skip.
-        assert not os.environ.get("FCPXML_DTD"), f"FCPXML_DTD={os.environ.get('FCPXML_DTD')} is not the pinned FCPXML 1.9 DTD"
-        pytest.skip("the pinned FCPXML 1.9 DTD is not cached (checks/fcpxml-dtd.cjs fetches it)")
+        pytest.skip("the pinned FCPXML 1.9 DTD is not cached (ci/fetch-fcpxml-dtd.py fetches it)")
     spec = importlib.util.spec_from_file_location("dtd_validate_curve", repository_root() / "checks" / "lib" / "dtd_validate.py")
     validator = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = validator
