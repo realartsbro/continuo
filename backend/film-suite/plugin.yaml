@@ -241,6 +241,7 @@ provides_tools:
   - continuo_video_cancel
   - continuo_video_poll
   - continuo_take_length
+  - continuo_controls
   - continuo_video_step_support
   - continuo_video_steps
   - continuo_video_submit

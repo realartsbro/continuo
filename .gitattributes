@@ -199,6 +199,9 @@ workflows/foundation1-loop-v1/*.json text eol=lf
 
 # pinned RelayVSR workflow bytes
 workflows/relayvsr-video-upscale-v1/*.json -text
+# Lane l130-video (VID-226): the pinned SeedVR2 graph is hashed byte-exact, as RelayVSR's.
+workflows/seedvr2-video-upscale-v1/*.json -text
+workflows/lbh-video-upscale-v1/*.json -text
 tests/backend/fixtures/vsr/*.json -text
 # pinned P-H3-Image workflow bytes
 workflows/p-h3-image-lora-t2i-v1/*.json -text

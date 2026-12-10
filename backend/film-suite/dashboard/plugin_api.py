@@ -226,6 +226,7 @@ _load_route_area("music/range_1.py", globals())  # song IN-OUT stored per projec
 _load_route_area("scene/scene_1.py", globals())  # scene analysis: cuts, speakers, sync, motion -> studio.scene-map/1 (lane w6-scene)
 _load_route_area("generation/video_steps_1.py", globals())  # studio.video-step/1 manifests + support (lane w9-chain)
 _load_route_area("generation/take_length_1.py", globals())  # POST /generation/take-length: what a target renders for a wanted length (VID-214)
+_load_route_area("generation/controls_1.py", globals())  # POST /generation/controls: studio.controls/1, every control value (GEM-245)
 _load_route_area("projects/chain_1.py", globals())  # shot chain studio.shot-chain/1: guide, marks, pictures, takes (lane w9-chain)
 _load_route_area("generation/job_causes_1.py", globals())  # why a Video job failed; refused submits as jobs (lane w11-backend)
 _load_route_area("generation/video_line_1.py", globals())  # one line for local video takes, started by itself (lane w46-a)

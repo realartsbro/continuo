@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .comfy_endpoint import process_client_id
 from .image_contract import PROVIDER_ID, ContractError, sha256, validate_snapshot
 from .image_edit_contract import EDIT_TARGETS, QWEN_TARGET_ID
 from .comfy_failure import failure_reason as _comfy_failure_reason  # lane w24-rest (GEM-056)
@@ -69,7 +70,7 @@ ENHANCER_GUARD_SWITCH_NODE_ID = _guard.SWITCH_NODE_ID
 ENHANCER_SWITCH_NODE = "505"
 ENHANCER_SEED_POINTER = "/504/inputs/sampling_mode.seed"
 
-LIVE_PREVIEW_CLIENT_ID = "filmsuite-image-preview"
+LIVE_PREVIEW_CLIENT_ID = process_client_id()  # BCK-249: this process's own preview reader id
 LIVE_PREVIEW_METHOD = "latent2rgb"
 LIVE_PREVIEW_NODE_CLASS = "ModelPreviewOverrideKJ"
 LIVE_PREVIEW_NODE_ID = "900"

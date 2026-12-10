@@ -42,15 +42,19 @@ _COMFY_PROVIDER_WITH_SAMPLING_V2_SHA256 = (
     "378e8e4bacf034888c01968a8925134778235f97b1588eab5cdb2d08c2e87a88",
     1910,
 )
+# Lane l130-video (VID-005, VID-007, VID-008, GEM-224): Frames and References gain the 3:2 / 2:3 aspect ratios,
+# megapixels becomes a free range (min 0.1, max 16, step 0.01), sampler_name lists 64 samplers and scheduler 11
+# schedulers. The four-target pin (2233dcf3.., 4217) and the sound pin (38a4d198.., 4408) move to the values below;
+# the two-target pin is unchanged. The assertions stay exact (sha256, size) matches.
 _COMFY_PROVIDER_WITH_H3_CONDITIONING_SHA256 = (
-    "2233dcf3d11399ed7b6675e742487811e21b7a19247f6d8feab1083f20c859c4",
-    4217,
+    "169d3bbdac59a7ae3db55ff222fa99a42a089ccf5370329b9f091d5b54889f93",
+    6309,
 )
 # H3 sound (lane fs-h3aud): Frames gains sound_track, References gains reference_audios,
 # reference_video_sound and sound_track, appended after their existing controls. With those three
 # control ids taken out, the provider is byte-identical to the fs-h3b3 pin above; the full catalog is pinned here.
 _H3_SOUND_CONTROL_IDS = ("reference_audios", "reference_video_sound", "sound_track")
-_COMFY_PROVIDER_WITH_H3_SOUND_SHA256 = ("38a4d19831ca0a3382ba9fb3ac465bf296a8d843939c3e1493f2c89ad106cf54", 4408)
+_COMFY_PROVIDER_WITH_H3_SOUND_SHA256 = ("8b96fba9eeb0527a07e56f88a25e696feed37745d9dc92935f309c72b93defae", 6500)  # l130-video, see above
 _COMFY_TARGET_IDS = ["minimax-h3-t2v", "minimax-h3-t2v-sampling-v2", "minimax-h3-frames-v1", "minimax-h3-references-v1"]
 # H3 continuation (lane fs-obvb): three targets appended after the four above, which stay byte-identical.
 _H3_CONTINUATION_TARGET_IDS = ["minimax-h3-extend-mctx-v1", "minimax-h3-prepend-mctx-v1", "minimax-h3-bridge-mctx-v1"]

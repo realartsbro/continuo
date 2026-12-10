@@ -183,6 +183,9 @@ def test_route_surface_matches_c599f7f():
         # Take length (VID-214): what a video target renders for a wanted length, from its own rules; agent tool
         # continuo_take_length. Read-only.
         ['POST', '/generation/take-length'],
+        # Control catalog (GEM-245, lane l130-catalog): studio.controls/1, every control value of Video, Image, Audio and
+        # Cut with its graph input, route field and tool argument; agent tool continuo_controls. Read-only.
+        ['POST', '/generation/controls'],
     ]
     assert all(pair not in expected for pair in additions)
     assert actual == sorted(expected + additions)
@@ -1108,7 +1111,20 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Take length (VID-214): new generation/take_length_1.py +7 (_load_take_length_module, _take_length_module,
     # TakeLengthRequest, _take_length_manifest, _take_length_named_rules, _take_length_answer and the route
     # generation_take_length). No existing declaration changed. 2013 -> 2020.
-    assert len(declarations) == 2073
+    # Control catalog (GEM-245, lane l130-catalog): new generation/controls_1.py +18 (its two aliased imports ast and
+    # typing, _load_controls_module, _controls_module, _CONTROLS_ARTIST, ControlsRequest, _controls_timeline_verbs,
+    # _controls_image_entries, _controls_artist, _controls_sources, _controls_catalog, _controls_routes,
+    # _controls_free_keys, _controls_field_ok, _controls_check, _controls_tool_schemas, _controls_answer and the route
+    # generation_controls). No existing declaration changed. 2053 -> 2071.
+    # Lane l130-video item 2 (VID-005/VID-008): +1 generation/h3_controls_1.py _h3k_admit_sampling (a sampler or scheduler
+    # beyond the 1.2.6 three / two is checked against the live engine before the ledger). 2053 -> 2054.
+    # Lane l130-video item 5 (MOD-059): +2 generation/h3_controls_1.py _h3_files_admit, _h3_files_apply. 2054 -> 2056.
+    # Lane l130-video item 6a (VID-226, SeedVR2 upscale): +5 bootstrap_1.py _sv2_module, _sv2_profile; video_upscale_1.py
+    # _SV2_SETTING_FIELDS, the _SV2_ONLY/_VSR_ONLY pair, _vsr_method_module. 2056 -> 2061.
+    # Lane l130-video item 6b (VID-010, LBH at any size + Refine): +2 bootstrap_1.py _h3u_module, _h3u_profile. 2061 -> 2063.
+    # Wave-1 integration (lane130/int): catalog +18 and video +10 on 2053 add up. 2053 -> 2081.
+    # Release 1.2.7: PR #22 (audio effects, 2053 -> 2073) and wave 1 (2053 -> 2081) on one head: 2053 + 20 + 28 = 2101.
+    assert len(declarations) == 2101
     # Lane p13c-safe item 1: body changed: recipe_stamp (_rebase_pending_refusal before the confinement; the
     # refusal answers reason_code project_rebase_pending), _stamp_v4_take (the published take at the old place).
     # 1445 unchanged; sha 42cbdc54.. -> 3cb8bcfb..
@@ -1532,8 +1548,39 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # tail is cut too, so it loops without a gap). Declaration count unchanged. 288beaff.. -> 1bd521b9..
     # Body changed: the old-pack refusals in routes/audio/effects_1.py state the fact ("is older than 0.3: it cannot
     # build chains") instead of an instruction. Declaration count unchanged. 1bd521b9.. -> 00aeffbd..
+    # Control catalog (GEM-245, lane l130-catalog): new generation/controls_1.py (POST /generation/controls, read-only,
+    # loaded after generation/take_length_1.py); no existing body changed. 2053 -> 2071; 088f4634.. -> 5e98b6eb..
+    # GEM-245 item 4 (lane l130-catalog): body changed projects/chain_1.py _chain_env.check_step (on H3 Frames/References
+    # the step also takes the H3 controls the graph binds, h3_controls.CONTROL_KEYS; the batch keys stay out).
+    # Declaration count unchanged. 5e98b6eb.. -> 65a8d42e..
+    # Lane l130-video item 2 (VID-005/VID-008, every sampler / scheduler in every H3 mode): new
+    # generation/h3_controls_1.py _h3k_admit_sampling; bodies changed _h3k_admit (calls it first), h3_controls (answers
+    # sampling_names), generation/managed_media_1.py _h3x_prepare_fresh (continuation calls it) and
+    # generation/managed_submit_1.py _v4_submit_route (a continuation's H3ControlError is a named refusal before the
+    # ledger). 2053 -> 2054; 088f4634.. -> b22dbf06..
+    # Lane l130-video items 3/4 (VID-008 split LoRA, VID-009 LoRA list): body changed generation/h3_controls_1.py _h3k_admit
+    # (only enabled LoRA rows are listed-checked and loaded; an off row is a take fact). Count unchanged; b22dbf06.. -> b0e81d49..
+    # Lane l130-video item 5 (MOD-059, MOD-021): new generation/h3_controls_1.py _h3_files_admit, _h3_files_apply (a model
+    # file per role: fit check before the ledger, written at the role's loader); bodies changed _h3k_admit (calls the
+    # check), generation/managed_media_1.py _h3_upload_and_compile, _h3x_prepare_fresh, _h3x_stage_and_compile and
+    # generation/managed_submit_1.py _v4_submit_route (the take records files). 2054 -> 2056; b0e81d49.. -> 300c1d5d..
+    # Lane l130-video item 6a (VID-226): SeedVR2 as a second upscale method. New bootstrap_1.py _sv2_module/_sv2_profile,
+    # video_upscale_1.py _SV2_SETTING_FIELDS, _SV2_ONLY/_VSR_ONLY, _vsr_method_module; bodies changed VideoUpscaleRequest
+    # and VideoUpscaleSettingsRequest (method + SeedVR2 fields), _vsr_is_upscale (both targets), _vsr_prepare_request,
+    # _vsr_prepare_fresh (RAM rule only for RelayVSR), _vsr_upload_and_compile, video_take_upscale (method, named refusal of
+    # the other method's settings), video_take_upscale_settings, _comfy_assets, _comfy_static_health and comfy_catalog_1's
+    # upscale facts. 2056 -> 2061; 300c1d5d.. -> 06b39b93..
+    # Lane l130-video item 6b (VID-010): LBH at any size + the RC2 Refine pass on the finish route. New bootstrap_1.py
+    # _h3u_module/_h3u_profile; bodies changed H3TakeFinishRequest (megapixels, refine, seed), _h3f_is_finish, _h3f_source,
+    # _h3f_prepare_request, _h3f_stage_and_compile, h3_take_finish (target by megapixels, named refusals), _comfy_assets,
+    # _comfy_static_health, managed_media_1.py _h3x_release_after and managed_submit_1.py _v4_submit_route (an upscale's
+    # prepare refusal is named before the ledger) and comfy_catalog_1's upscale facts. 2061 -> 2063; 06b39b93.. -> 3ba6325f..
+    # Wave-1 integration (lane130/int): both lanes' changes together; declarations 2081; 65a8d42e../3ba6325f.. -> 2afa1bbd..
+    # Wave-1 integration (lane130/int): body changed generation/controls_1.py _controls_sources (the catalog also reads the
+    # SeedVR2 and LBH upscale modules, so their bound graph inputs have rows). Declaration count unchanged. 2afa1bbd.. -> 62b0633b..
+    # Release 1.2.7: PR #22 and wave 1 on one head; 00aeffbd.. / 62b0633b.. -> 6e1280f1..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        '00aeffbd807ae3494738582ec2ff8ff30b39c297204242f2a3ffd70cc96fb634'
+        '6e1280f164c7ff00501ed28ba58c5cc14513554b4b15155fbc0142c3376ad794'
     )
 
 

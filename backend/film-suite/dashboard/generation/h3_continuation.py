@@ -51,8 +51,17 @@ STAGED = FOLDER + "/staged"
 PROMPT_SENTINEL = "__STUDIO_PROMPT__"
 WINDOW, GRID, GROUP = 39, 51, 17
 MAX_RAW_FRAMES = 396
-SAMPLERS = ("res_multistep", "er_sde", "euler")
-SCHEDULERS = ("simple", "beta")
+# Lane l130-video item 2 (VID-005/VID-008): the stored lists of the installed engine (h3_samplers.py, by path); a name
+# beyond the 1.2.6 three / two is checked against the live engine before the ledger.
+_samplers_spec = _win_io_import.spec_from_file_location("film_suite_h3_continuation_samplers", Path(__file__).with_name("h3_samplers.py"))
+H3_SAMPLING = _win_io_import.module_from_spec(_samplers_spec)
+_samplers_spec.loader.exec_module(H3_SAMPLING)
+SAMPLERS = H3_SAMPLING.ordered(("res_multistep", "er_sde", "euler"))
+# Lane l130-video item 5: a model file per role (h3_files.py shape rule; the submit route checks and writes it).
+_files_spec = _win_io_import.spec_from_file_location("film_suite_h3_continuation_files", Path(__file__).with_name("h3_files.py"))
+H3_FILES = _win_io_import.module_from_spec(_files_spec)
+_files_spec.loader.exec_module(H3_FILES)
+SCHEDULERS = H3_SAMPLING.ordered(("simple", "beta"), H3_SAMPLING.SCHEDULERS)
 SCALAR_KEYS = frozenset({"prompt", "duration_seconds", "seed", "steps", "sampler_name", "scheduler"})
 MEDIA_KEYS = {EXTEND_TARGET_ID: ("source",), PREPEND_TARGET_ID: ("source",), BRIDGE_TARGET_ID: ("source", "target")}
 MAX_SIDECAR_BYTES = 96 * 1024 * 1024  # ComfyUI's default upload limit is 100 MB
@@ -316,7 +325,7 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
         raise H3ContinuationError("args must be an object")
     role = ROLES[target_id]
     allowed = SCALAR_KEYS | set(MEDIA_KEYS[target_id])
-    optional = {"source_frame"} if role in SOURCE_FRAME_ROLES else set()
+    optional = ({"source_frame"} if role in SOURCE_FRAME_ROLES else set()) | {H3_FILES.KEY}
     names = set(args)
     if names - allowed - optional:
         raise H3ContinuationError("args contain an unknown field: " + ", ".join(sorted(map(str, names - allowed - optional))))
@@ -340,9 +349,9 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
     if type(steps) is not int or not 1 <= steps <= 100:
         raise H3ContinuationError("steps must be a whole number from 1 to 100")
     if type(args["sampler_name"]) is not str or args["sampler_name"] not in SAMPLERS:
-        raise H3ContinuationError("sampler_name is not an approved preset")
+        raise H3ContinuationError(f"sampler_name {str(args['sampler_name'])[:40]!r} is not a sampler of the engine's KSamplerSelect")
     if type(args["scheduler"]) is not str or args["scheduler"] not in SCHEDULERS:
-        raise H3ContinuationError("scheduler is not an approved preset")
+        raise H3ContinuationError(f"scheduler {str(args['scheduler'])[:40]!r} is not a scheduler of the engine's BasicScheduler")
     raw = raw_frames(role, duration)
     plan = {
         "target_id": target_id, "role": role, "prompt": prompt, "duration_seconds": duration, "seed": seed,
@@ -352,6 +361,11 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
         "target": _media_path(args["target"], "target") if role == "bridge" else None,
         "source_frame": source_frame if "source_frame" in names else None,
     }
+    if H3_FILES.KEY in names:
+        try:
+            plan["files"] = H3_FILES.normalize(args[H3_FILES.KEY])
+        except ValueError as exc:
+            raise H3ContinuationError(str(exc)) from None
     return plan
 
 

@@ -3,7 +3,7 @@
 // (fit = contain, fill = cover, stretch = fill) and a CSS transform zooms about the frame's centre and shifts by x/y
 // permille of the frame, on the record frame shown (a move at frameProgress, like the export's per-frame move; a split
 // clip's move.part shows its own frames of the original move, lane w47-p3).
-import { frameProgress } from "../ops/timeline-frame.js";
+import { frameProgress, transformAt } from "../ops/timeline-frame.js";
 
 const OBJECT_FIT = { fit: 'contain', fill: 'cover', stretch: 'fill' }
 
@@ -13,7 +13,10 @@ export function frameLook(clip, frame, cutFit) {
   if (!f) return { fit: cutFit, zoom: 1000, x: 0, y: 0 }
   const m = f.move, p = m ? frameProgress(f, frame - clip.start, clip.duration) : 0
   const at = key => (m ? f[key] + (m[key] - f[key]) * p : f[key])
-  return { fit: f.fit || cutFit, zoom: at('zoom'), x: at('x'), y: at('y') }
+  if (!f.keys && !f.rotate && !f.crop && f.opacity === undefined && !f.shake) return { fit: f.fit || cutFit, zoom: at('zoom'), x: at('x'), y: at('y') }
+  // Lane l130-cut2 (Cut part 2): a frame with keys or part-2 values reads every value from transformAt, the numbers the
+  // export draws (rotate, opacity, crop_*, shake_* ride along for handles drawn on top; applyLook shows zoom and x/y).
+  return { ...transformAt(f, frame - clip.start, clip.duration, clip.rate || 24), fit: f.fit || cutFit }
 }
 
 /** Put the look on a shown media element (and name it in data-* for checks). */

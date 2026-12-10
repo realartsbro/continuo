@@ -177,6 +177,17 @@ tests/backend/test_jobs_list_route.py::StoreListRecentTests::test_video_list_rec
 tests/backend/test_kj_live_preview.py::LiveRouteTests::test_contract_rev_and_etag | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_kj_live_preview.py::LiveRouteTests::test_done_drops_the_picture | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_kj_live_preview.py::LiveRouteTests::test_unknown_foreign_and_invalid | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_l130_client_id.py | core | runs on the core machine (aiohttp and websockets from ci/requirements.txt, a fake ComfyUI on loopback)
+tests/backend/test_l130_release_check.py | core | runs on the core machine (git and the script under test only)
+tests/backend/test_l130_release_runtime.py | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_l130_video_files.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_l130_video_lbh.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_l130_video_routes.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_l130_video_samplers.py | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_l130_video_sampling_set.py | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_l130_video_seedvr2.py | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_l130_video_seedvr2_route.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_l130_video_size.py | core | runs on the core machine (nothing beyond ci/requirements.txt)
 tests/backend/test_media_feed_route.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_media_list_bounds.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_media_marks.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
@@ -881,3 +892,8 @@ tests/backend/test_w33_rel2_project_lock_loop.py::test_export_status_and_stop_do
 tests/backend/test_w33_rel2_project_lock_loop.py::test_other_routes_keep_answering_while_another_process_holds_the_project_lock[open recent] | local | Windows-only and needs the Hermes Agent: the hermes CI job runs on Linux, where this test skips
 tests/backend/test_w33_rel2_project_lock_loop.py::test_other_routes_keep_answering_while_another_process_holds_the_project_lock[state read] | local | Windows-only and needs the Hermes Agent: the hermes CI job runs on Linux, where this test skips
 tests/backend/test_w33_rel2_project_lock_loop.py::test_other_routes_keep_answering_while_another_process_holds_the_project_lock[state write] | local | Windows-only and needs the Hermes Agent: the hermes CI job runs on Linux, where this test skips
+tests/backend/test_l130_cut2_model.py | core | runs on the core machine (nothing beyond ci/requirements.txt)
+tests/backend/test_l130_cut2_preview.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_l130_cut2_render.py | media | needs ffmpeg and ffprobe
+tests/backend/test_l130_cut2_hermes.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_l130_controls_catalog.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages

@@ -137,11 +137,15 @@ _H3_CAMERA_IDENTITY_KEYS = frozenset({"camera", "prompt_compiled"})
 # A take length on the model's frame grid (h3_conditioning.OPTIONAL_LENGTH_KEYS): a request without it keeps exactly
 # its earlier identity, one with it is another request.
 _H3_LENGTH_IDENTITY_KEYS = frozenset({"frames"})
+# A model file per role (lane l130-video item 5, h3_files.py): a request without it keeps exactly its earlier identity.
+_H3_FILES_IDENTITY_KEYS = frozenset({"files"})
 _H3_CAMERA_FIELDS = frozenset({"move", "direction", "amplitude", "speed"})
 # Inspector controls and Generate x N (lane w2-h3ctl): scalars plus the user LoRA list; a request
 # without them keeps exactly its earlier identity.  count/take_index name one take of a batch.
 _H3_CONTROL_IDENTITY_KEYS = frozenset({"turbo", "turbo_strength", "recipe", "sigma_shift_video", "sigma_shift_audio",
-                                       "attention", "sparse", "sparsity", "cache", "engine", "count", "take_index"})
+                                       "attention", "sparse", "sparsity", "cache", "engine", "count", "take_index",
+                                       # l130-video item 3: SPLIT LoRA share (h3_controls.TURBO_SPLIT)
+                                       "turbo_split"})
 # Continuation targets on take sidecars (lane fs-obvb): each source take enters
 # the durable identity as {path HMAC, content SHA-256 of its mp4}.
 H3_CONTINUATION_MEDIA_KEYS = {
@@ -152,8 +156,10 @@ H3_CONTINUATION_MEDIA_KEYS = {
 H3_CONTINUATION_TARGETS = frozenset(H3_CONTINUATION_MEDIA_KEYS)
 # Finishing on a finished take (lane w1-h3): {take: job id, sha256: its mp4, upscale, rife}.
 H3_FINISH_TARGET = "minimax-h3-finish-v1"
+H3_UPSCALE_TARGET = "lbh-video-upscale-v1"  # lane l130-video item 6b (VID-010)
 # Video upscale on a finished take (lane w23-vsr): {take, sha256, model, detail, size, width?, height?, filter, seed, in_frame?, out_frame?}.
 VSR_UPSCALE_TARGET = "relayvsr-video-upscale-v1"
+SEEDVR2_UPSCALE_TARGET = "seedvr2-video-upscale-v1"  # lane l130-video item 6a (VID-226)
 _H3_CONTINUATION_SCALARS = frozenset({"prompt", "duration_seconds", "seed", "steps", "sampler_name", "scheduler"})
 _H3_MEDIA_KEYS = frozenset().union(*H3_CONDITIONING_MEDIA_KEYS.values())
 _H3_MEDIA_LIMITS = {"keyframes": 10, "reference_images": 9, "reference_videos": 3, "reference_audios": 3}
@@ -575,7 +581,7 @@ def _validate_durable_payload(payload: dict[str, Any]) -> None:
     if type(args) is not dict:
         raise _invalid("request_json.args must be an object")
     if payload["target_id"] in H3_CONDITIONING_TARGETS or payload["target_id"] in H3_CONTINUATION_TARGETS \
-            or payload["target_id"] in (H3_FINISH_TARGET, VSR_UPSCALE_TARGET):
+            or payload["target_id"] in (H3_FINISH_TARGET, H3_UPSCALE_TARGET, VSR_UPSCALE_TARGET, SEEDVR2_UPSCALE_TARGET):
         _comfy_args(args, target_id=payload["target_id"])
         if "approved_roots" in payload:
             roots = payload["approved_roots"]
@@ -742,7 +748,7 @@ def _h3_conditioning_args(args: Any, target_id: str) -> dict[str, Any]:
     if not isinstance(args, Mapping):
         raise _invalid("args must be an object")
     allowed = (COMFY_H3_KEYS | _COMFY_H3_V2_KEYS | H3_CONDITIONING_MEDIA_KEYS[target_id] | _H3_CAMERA_IDENTITY_KEYS
-               | _H3_CONTROL_IDENTITY_KEYS | _H3_LENGTH_IDENTITY_KEYS | {"loras", "passes", "sigmas"})
+               | _H3_CONTROL_IDENTITY_KEYS | _H3_LENGTH_IDENTITY_KEYS | {"loras", "passes", "sigmas"} | _H3_FILES_IDENTITY_KEYS)
     names = _safe_mapping_keys(args, "args")
     if any(type(name) is not str or name not in allowed for name in names):
         raise _invalid("H3 args contain an unknown key")
@@ -800,12 +806,16 @@ def _h3_conditioning_args(args: Any, target_id: str) -> dict[str, Any]:
         elif name == "megapixels":
             _megapixels(target_id, value)
             result[name] = value
-        elif name == "loras":
-            if type(value) is not list or len(value) > 8 or any(
-                    type(item) is not dict or set(item) != {"file", "strength"} or type(item["file"]) is not str
+        elif name == "loras":  # l130-video item 4: up to 64 rows, each {file, strength, enabled?} (h3_controls.LORA_MAX)
+            if type(value) is not list or len(value) > 64 or any(
+                    type(item) is not dict or not {"file", "strength"} <= set(item) <= {"file", "strength", "enabled"}
+                    or type(item["file"]) is not str or type(item.get("enabled", True)) is not bool
                     or type(item["strength"]) not in (int, float) or not math.isfinite(item["strength"]) for item in value):
-                raise _invalid("args.loras must list {file, strength}")
-            result[name] = [{"file": item["file"], "strength": item["strength"]} for item in value]
+                raise _invalid("args.loras must list {file, strength, enabled?}")
+            result[name] = [{"file": item["file"], "strength": item["strength"],
+                             **({"enabled": False} if item.get("enabled") is False else {})} for item in value]
+        elif name == "files":  # l130-video item 5: {role: file}; the shape rule is h3_files.normalize
+            result[name] = _h3_files_identity(value)
         elif name == "sigmas":  # w46-b: the drawn curve; the shape rules are h3_controls.normalize_sigmas
             if type(value) is not list or len(value) > 101:
                 raise _invalid("args.sigmas must list at most 101 numbers")
@@ -827,7 +837,7 @@ def _h3_continuation_args(args: Any, target_id: str) -> dict[str, Any]:
     media = H3_CONTINUATION_MEDIA_KEYS[target_id]
     names = _safe_mapping_keys(args, "args")
     # lane p7-vid (VID-097): extend / prepend may name the take's chosen frame (source_frame, optional).
-    optional = {"source_frame"} if target_id != "minimax-h3-bridge-mctx-v1" else set()
+    optional = ({"source_frame"} if target_id != "minimax-h3-bridge-mctx-v1" else set()) | _H3_FILES_IDENTITY_KEYS
     if set(names) - optional != _H3_CONTINUATION_SCALARS | set(media) or any(type(name) is not str for name in names):
         raise _invalid("H3 continuation args do not match the allowlist")
     result: dict[str, Any] = {}
@@ -837,9 +847,19 @@ def _h3_continuation_args(args: Any, target_id: str) -> dict[str, Any]:
             result[name] = _validate_prompt(value)
         elif name in media:
             result[name] = _h3_media_entry(value, f"args.{name}")
+        elif name == "files":
+            result[name] = _h3_files_identity(value)
         else:
             result[name] = _scalar(value, f"args.{name}")
     return result
+
+
+def _h3_files_identity(value: Any) -> dict[str, str]:
+    """``files`` {role: file} in the durable identity (another file is another request; l130-video item 5)."""
+    if type(value) is not dict or not 1 <= len(value) <= 12 or any(
+            type(k) is not str or type(v) is not str or not v or len(v) > 400 for k, v in value.items()):
+        raise _invalid("args.files must map roles to model file names")
+    return {k: value[k] for k in sorted(value)}
 
 
 def _h3_finish_args(args: Any) -> dict[str, Any]:
@@ -859,6 +879,59 @@ def _h3_finish_args(args: Any) -> dict[str, Any]:
     if any(type(value) is not bool for value in switches.values()) or not any(switches.values()):
         raise _invalid("args.upscale and args.rife are booleans, at least one on")
     return {"take": take, "sha256": digest, **switches}
+
+
+def _h3_upscale_args(args: Any) -> dict[str, Any]:
+    """Exact durable allowlist of the H3 LBH upscale (lane l130-video item 6b): source job + SHA-256 + size, refine, seed."""
+    if not isinstance(args, Mapping):
+        raise _invalid("args must be an object")
+    names = _safe_mapping_keys(args, "args")
+    if set(names) != {"take", "sha256", "megapixels", "refine", "seed"} or any(type(name) is not str for name in names):
+        raise _invalid("H3 upscale args do not match the allowlist")
+    take = _safe_mapping_item(args, "take", "args")
+    digest = _safe_mapping_item(args, "sha256", "args")
+    if type(take) is not str or re.fullmatch(r"studio:[0-9a-f]{32}", take) is None:
+        raise _invalid("args.take must be a studio job id")
+    if type(digest) is not str or _SHA256_HEX.fullmatch(digest) is None:
+        raise _invalid("args.sha256 must be 64 lowercase hex characters")
+    mp, refine, seed = (_safe_mapping_item(args, name, "args") for name in ("megapixels", "refine", "seed"))
+    if type(mp) not in (int, float) or not math.isfinite(mp) or not 0 < mp <= 16:
+        raise _invalid("args.megapixels must be a number")
+    if type(refine) is not bool:
+        raise _invalid("args.refine must be a boolean")
+    if type(seed) is not int or seed < 0:
+        raise _invalid("args.seed must be a non-negative whole number")
+    return {"take": take, "sha256": digest, "megapixels": mp, "refine": refine, "seed": seed}
+
+
+def _seedvr2_upscale_args(args: Any) -> dict[str, Any]:
+    """Exact durable allowlist of the SeedVR2 video upscale (lane l130-video item 6a): source job + SHA-256 + every setting."""
+    if not isinstance(args, Mapping):
+        raise _invalid("args must be an object")
+    names = _safe_mapping_keys(args, "args")
+    required = {"take", "sha256", "scale", "color", "seed"}
+    optional = {"multiplier", "megapixels", "in_frame", "out_frame"}
+    if any(type(name) is not str for name in names) or not required <= set(names) or set(names) - required - optional:
+        raise _invalid("video upscale args do not match the allowlist")
+    take = _safe_mapping_item(args, "take", "args")
+    digest = _safe_mapping_item(args, "sha256", "args")
+    if type(take) is not str or re.fullmatch(r"studio:[0-9a-f]{32}", take) is None:
+        raise _invalid("args.take must be a studio job id")
+    if type(digest) is not str or _SHA256_HEX.fullmatch(digest) is None:
+        raise _invalid("args.sha256 must be 64 lowercase hex characters")
+    result: dict[str, Any] = {"take": take, "sha256": digest}
+    for name in sorted(set(names) - {"take", "sha256"}):
+        value = _safe_mapping_item(args, name, "args")
+        if name in ("multiplier", "megapixels"):
+            if type(value) not in (int, float) or not math.isfinite(value) or not 0 < value <= 16:
+                raise _invalid(f"args.{name} must be a number")
+        elif name in ("scale", "color"):
+            if type(value) is not str or not 0 < len(value) <= 20:
+                raise _invalid(f"args.{name} must be a short string")
+        elif type(value) is not int or value < 0:
+            raise _invalid(f"args.{name} must be a non-negative whole number")
+        result[name] = value
+    return result
 
 
 def _vsr_upscale_args(args: Any) -> dict[str, Any]:
@@ -923,8 +996,12 @@ def _comfy_args(args: Any, *, target_id: str = "minimax-h3-t2v") -> dict[str, An
         return _h3_continuation_args(args, target_id)
     if target_id == H3_FINISH_TARGET:
         return _h3_finish_args(args)
+    if target_id == H3_UPSCALE_TARGET:
+        return _h3_upscale_args(args)
     if target_id == VSR_UPSCALE_TARGET:
         return _vsr_upscale_args(args)
+    if target_id == SEEDVR2_UPSCALE_TARGET:
+        return _seedvr2_upscale_args(args)
     result: dict[str, Any] = {}
     try:
         items = _safe_mapping_items(args, "args")

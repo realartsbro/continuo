@@ -2,7 +2,7 @@
 from __future__ import annotations
 import asyncio
 from collections.abc import Mapping
-from . import comfyui_client, image_contract as c, image_workflow_contract as workflow
+from . import comfy_endpoint, comfyui_client, image_contract as c, image_workflow_contract as workflow
 from . import image_workflow_run as run
 from .comfy_failure import failure_reason as _comfy_failure_reason  # lane w24-rest (GEM-056)
 from .image_edit_service import upload_crop
@@ -12,7 +12,8 @@ from .qwen_image_workflow_adapter import echo_owned
 # client_id, and draws a preview only when the prompt's extra_data asks for a method. The plugin's one preview reader
 # listens as this id (comfyui_preview.PREVIEW_CLIENT_ID); latent2rgb is ComfyUI's own preview. Both go into the submit
 # call only: the body recover/poll compare (_body, _owned) stays what 1.1.x sent, so its jobs still poll as theirs.
-PREVIEW_CLIENT_ID = "filmsuite-image-preview"
+# BCK-249: the id is this process's own (comfy_endpoint.process_client_id), so two processes keep their own previews.
+PREVIEW_CLIENT_ID = comfy_endpoint.process_client_id()
 PREVIEW_METHOD = "latent2rgb"
 
 

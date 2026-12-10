@@ -12,6 +12,7 @@ import copy
 import importlib
 import io
 import json
+import re
 import struct
 from unittest import mock
 
@@ -44,7 +45,10 @@ def test_a_catalog_job_is_submitted_under_the_preview_reader_with_latent2rgb():
         answer = (await scene.http.post("/projects/image-producer/workflow-submit", json=body)).json()
         assert answer["state"] == "queued", answer
         sent = scene.engine.submits[0]
-        assert sent["client_id"] == hub_module.PREVIEW_CLIENT_ID == "filmsuite-image-preview"
+        # BCK-249 (lane l130-relcmd): the process's own reader id (filmsuite-image-preview-<16 hex>), where it was the
+        # bare prefix for every process.
+        assert sent["client_id"] == hub_module.PREVIEW_CLIENT_ID
+        assert re.fullmatch(r"filmsuite-image-preview-[0-9a-f]{16}", sent["client_id"]), sent["client_id"]
         assert set(sent["extra_data"]) == {"studio", "preview_method"}
         assert sent["extra_data"]["preview_method"] == "latent2rgb"
         job = scene.root.scratch_operations().producer_jobs().get_job(answer["image_producer_job_id"])

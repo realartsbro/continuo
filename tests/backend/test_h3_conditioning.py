@@ -216,9 +216,11 @@ class H3CompileTests(unittest.TestCase):
             {**_scalars(), "reference_images": []},
             {**_scalars(), "input_image": "C:/x.png"},
             {k: v for k, v in _scalars().items() if k != "steps"},
-            _scalars(megapixels=1.5),
+            # l130-video item 1 (VID-005): 1.5 MP is a size now (free 0.1-16 MP); 16.5 is outside the size node's limit.
+            _scalars(megapixels=16.5),
             _scalars(duration_seconds=3),
-            _scalars(sampler_name="dpmpp_2m"),
+            # l130-video item 2 (VID-008): dpmpp_2m is a sampler of the engine now (h3_samplers); an unknown name stays refused.
+            _scalars(sampler_name="dpmpp_9x"),
             _scalars(prompt="__STUDIO_PROMPT__"),
         ):
             with self.subTest(broken=broken), self.assertRaises(self.h3c.H3ConditioningError):

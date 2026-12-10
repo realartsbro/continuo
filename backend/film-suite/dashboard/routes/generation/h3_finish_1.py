@@ -13,6 +13,11 @@ class H3TakeFinishRequest(BaseModel):
     studio_job_id: str = Field(pattern=r"^studio:[0-9a-f]{32}$")
     upscale: bool = True
     rife: bool = False
+    # Lane l130-video item 6b (VID-010): LBH at any size (megapixels 0.1-16) and the RC2 Refine pass. With megapixels the
+    # request runs lbh-video-upscale-v1; without it the request is exactly the earlier finish (minimax-h3-finish-v1).
+    megapixels: float | None = None
+    refine: bool | None = None
+    seed: int | None = None
     save_to: str | None = None
     requested_basename: str | None = None
     approved_roots: list[str] = Field(default_factory=list)
@@ -21,14 +26,14 @@ class H3TakeFinishRequest(BaseModel):
 
 
 def _h3f_is_finish(request: SubmitRequest) -> bool:
-    return request.provider_id == "comfyui-local" and request.target_id == _h3f_module.TARGET_ID
+    return request.provider_id == "comfyui-local" and request.target_id in (_h3f_module.TARGET_ID, _h3u_module.TARGET_ID)
 
 
 def _h3f_source(request: SubmitRequest, plan: Mapping[str, Any]) -> tuple[Any, Path, dict[str, Any]]:
     """The finished source take of this scope, its published file and its verified pair facts."""
     row = _read_ledger_row(plan["take"])
     if (row is None or getattr(row, "row_contract", None) != 4 or not _h3_is_take(row)
-            or row.target_id == _h3f_module.TARGET_ID or row.state != "ready" or row.project_id != request.project_id):
+            or row.target_id in (_h3f_module.TARGET_ID, _h3u_module.TARGET_ID) or row.state != "ready" or row.project_id != request.project_id):
         raise _h3f_module.H3FinishError("That take is not a finished H3 take of this scope")
     try:
         ops = _private_ops()
@@ -43,6 +48,19 @@ def _h3f_source(request: SubmitRequest, plan: Mapping[str, Any]) -> tuple[Any, P
 
 
 def _h3f_prepare_request(request: SubmitRequest) -> tuple[dict[str, Any], dict[str, Any], tuple[Any, Path, dict[str, Any]]]:
+    if request.target_id == _h3u_module.TARGET_ID:  # lane l130-video item 6b: LBH at any size / LBH + Refine
+        try:
+            plan = _h3u_module.validate_args(request.args)
+        except _h3u_module.H3UpscaleError as exc:
+            raise _h3f_module.H3FinishError(str(exc), exc.reason_code) from None
+        source = _h3f_source(request, plan)
+        prompt = None
+        if plan["refine"]:  # the guider is conditioned by the take's own prompt, as it was sent
+            prompt = (_h3m_module.read_take_facts(_h3_facts_root(), plan["take"]) or {}).get("prompt_sent")
+            if type(prompt) is not str or not prompt.strip():
+                raise _h3f_module.H3FinishError("Refine needs the take's prompt; this take has no stored prompt")
+        plan = {**plan, "prompt": prompt}
+        return plan, _h3u_module.identity_args(plan, source[2]["self_id"]), source
     plan = _h3f_module.validate_args(request.args)
     source = _h3f_source(request, plan)
     return plan, _h3f_module.identity_args(plan, source[2]["self_id"]), source
@@ -66,8 +84,15 @@ async def _h3f_stage_and_compile(manifest: Any, graph: Any, studio_job_id: str, 
 
     try:
         await asyncio.to_thread(stage)
-        compiled = _h3f_module.compile_request(graph=graph, manifest=manifest, plan=prepared["plan"],
-                                               facts=prepared["facts"], staged=staged[0])
+        if prepared["plan"].get("megapixels") is not None:  # lane l130-video item 6b
+            try:
+                compiled = _h3u_module.compile_request(graph=graph, manifest=manifest, plan=prepared["plan"], facts=prepared["facts"],
+                                                       staged=staged[0], prompt=prepared["plan"].get("prompt"))
+            except _h3u_module.H3UpscaleError as exc:
+                raise _h3f_module.H3FinishError(str(exc), exc.reason_code) from None
+        else:
+            compiled = _h3f_module.compile_request(graph=graph, manifest=manifest, plan=prepared["plan"],
+                                                   facts=prepared["facts"], staged=staged[0])
     except BaseException:
         await _h3x_release_paths(staged)
         raise
@@ -83,10 +108,23 @@ async def h3_take_finish(request: H3TakeFinishRequest) -> dict[str, Any]:
         roots = _request_roots(request.approved_roots, request.project_ref)
     except _FolderNotApproved as exc:
         return _folder_refusal(exc)
+    if request.megapixels is not None or request.refine is not None or request.seed is not None:
+        # lane l130-video item 6b: LBH at any size (+ Refine) is its own target; RIFE stays the earlier finish's
+        if request.megapixels is None:
+            return {"error": "Generation submission failed: refine and seed need megapixels (0.1-16)", "reason_code": "invalid_request"}
+        if request.rife:
+            return {"error": "Generation submission failed: RIFE 48 fps runs on the 1.5 MP finish; an upscale with megapixels "
+                             "has no RIFE", "reason_code": "invalid_request"}
+        target_id = _h3u_module.TARGET_ID
+        args = {"take": request.studio_job_id, "megapixels": request.megapixels, "refine": bool(request.refine),
+                "seed": request.seed if request.seed is not None else 0}
+    else:
+        target_id = _h3f_module.TARGET_ID
+        args = {"take": request.studio_job_id, "upscale": request.upscale, "rife": request.rife}
     submit_request = SubmitRequest(
-        schema="studio.generation-request/1", provider_id="comfyui-local", target_id=_h3f_module.TARGET_ID,
+        schema="studio.generation-request/1", provider_id="comfyui-local", target_id=target_id,
         client_request_id=request.client_request_id,
-        args={"take": request.studio_job_id, "upscale": request.upscale, "rife": request.rife},
+        args=args,
         save_to=request.save_to, requested_basename=request.requested_basename,
         approved_roots=roots,
         **({"project_id": request.project_id, "project_ref": request.project_ref} if request.project_id is not None else {}),

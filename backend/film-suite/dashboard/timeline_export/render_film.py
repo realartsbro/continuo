@@ -138,7 +138,7 @@ def _picture_chain(plan: Plan, clip: PlanClip, *, pad: bool, first: int = 0) -> 
     if not frame_chain.moves(clip.frame):
         return _fit_chain(plan.width, plan.height, pad=pad, fit=frame_chain.clip_fit(clip.frame, plan.fit))
     return frame_chain.chain_for(plan.width, plan.height, clip.info.width, clip.info.height, clip.frame, plan.fit,
-                                 clip.frame_offset + first, clip.frame_whole or clip.duration)
+                                 clip.frame_offset + first, clip.frame_whole or clip.duration, plan.rate)
 
 
 def _clip_input(clip: PlanClip, rate: Fraction) -> list[str]:
@@ -318,10 +318,11 @@ def run_mapped(command: list[str], plan: Plan, *, on_frame=None, should_cancel=N
     pw, ph, post = plan.width, plan.height, ""
     if clip.frame is not None and frame_chain.moves(clip.frame):
         # Lane w46-d: the source frames are fitted onto the bordered canvas; the move is drawn on the mapped frames.
-        fit, (pw, ph) = frame_chain.pre_chain(plan.width, plan.height, clip.info.width, clip.info.height,
-                                              frame_chain.clip_fit(clip.frame, plan.fit))
-        post = frame_chain.post_chain(plan.width, plan.height, (pw, ph), clip.frame, clip.frame_offset + first,
-                                      clip.frame_whole or clip.duration) + ","
+        clip_fit = frame_chain.clip_fit(clip.frame, plan.fit)
+        fit, (pw, ph) = frame_chain.pre_chain(plan.width, plan.height, clip.info.width, clip.info.height, clip_fit)
+        fitted = frame_chain.fitted_size(plan.width, plan.height, clip.info.width, clip.info.height, clip_fit)
+        post = frame_chain.post_any(plan.width, plan.height, (pw, ph), fitted, clip.frame, clip.frame_offset + first,
+                                    clip.frame_whole or clip.duration, plan.rate) + ","  # lane l130-cut2: part 2 too
     seek = max(Fraction(0), (Fraction(lo) - Fraction(1, 2)) / clip.source_rate)
     head = f"trim=end_frame={hi - lo + 1},setpts=PTS-STARTPTS," + ("reverse," if retime.reverse else "")
     size = pw * ph * 3 // 2

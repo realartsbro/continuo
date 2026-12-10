@@ -30,6 +30,12 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 INSTALLED_PLUGIN_ID = "film-suite"
 INSTALL_MANIFEST_NAME = "install-manifest.json"
 BACKUP_PREFIX = "install-backup-"
+# BCK-247: the install backups kept after a successful install (each holds every replaced file, about 30 MB); older
+# ones are removed with their blob folders. --keep-backups N or CONTINUO_INSTALL_BACKUPS_KEPT sets another number.
+DEFAULT_KEEP_BACKUPS = 5
+KEEP_BACKUPS_VARIABLE = "CONTINUO_INSTALL_BACKUPS_KEPT"
+_BACKUP_TX_RE = re.compile(r"\d{8}T\d{6}Z-\d+")
+_MARKER_TX_RE = re.compile(r"tx-\d+-[0-9a-f]{32}")
 RECOVERY_NAME = "install-recovery.json"
 _SHA256_PATTERN = re.compile(r"[0-9a-fA-F]{64}")
 _MAX_PACKAGE_FILES = 4096
@@ -469,12 +475,13 @@ def _installed_manifest(hermes_home: Path) -> dict[str, Any] | None:
 
 
 def _manifest_payload(
-    head: str,
+    head: str | None,
     installed: dict[str, str],
     packages: dict[str, dict[str, Any]],
     *,
     installed_at: str,
     rolled_back_from: str | None = None,
+    rolled_back_from_commit: str | None = None,
 ) -> dict[str, Any]:
     value: dict[str, Any] = {
         "schema": "studio.local-install/2",
@@ -492,6 +499,8 @@ def _manifest_payload(
     }
     if rolled_back_from is not None:
         value["rolled_back_from"] = rolled_back_from
+        # BCK-248: the commit that was live before the rollback; source_commit names the one it went back to.
+        value["rolled_back_from_commit"] = rolled_back_from_commit
     return value
 
 
@@ -525,8 +534,12 @@ def _record_backup(
     head: str,
     *,
     package_surfaces: dict[str, dict[str, Any]] | None = None,
+    previous_source_commit: str | None = None,
 ) -> Path:
-    """Create a bounded, durable backup record with only Hermes-relative paths."""
+    """Create a bounded, durable backup record with only Hermes-relative paths.
+
+    ``source_commit`` is the commit this install brings; ``previous_source_commit`` the one the backed-up files came
+    from (the install manifest before it), which is what a rollback to this record restores (BCK-248)."""
     backup_dir = _backup_dir(hermes_home)
     backup_dir.mkdir(parents=True, exist_ok=True)
     tx_name = f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}-{time.time_ns()}"
@@ -536,6 +549,7 @@ def _record_backup(
         "schema": "studio.install-backup/1",
         "created_at": tx_name,
         "source_commit": head,
+        "previous_source_commit": previous_source_commit,
         "files": {},
         "package_surfaces": package_surfaces or {},
         "blob_dir": _relative_live_path(hermes_home, tx_dir, "backup blob directory"),
@@ -1063,7 +1077,8 @@ def _build_marker_entries(
     return entries
 
 
-def _rewrite_manifest_from_backup(hermes_home: Path, record_path: Path) -> None:
+def _rewrite_manifest_from_backup(hermes_home: Path, record_path: Path, rolled_back_from_commit: str | None = None) -> str | None:
+    """Write the install manifest of the restored files; returns the source commit it names (None when unknown)."""
     try:
         record = json.loads(record_path.read_text(encoding="utf-8"))
     except (OSError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -1102,7 +1117,11 @@ def _rewrite_manifest_from_backup(hermes_home: Path, record_path: Path) -> None:
                     "repository_directory": entry["repository_directory"],
                     "owned_files": dict(sorted(owned.items())),
                 }
-    source_commit = record.get("source_commit") if isinstance(record.get("source_commit"), str) else ""
+    # BCK-248: the restored files are those of the install BEFORE this record's one. The record's own source_commit
+    # is the newer install, which the manifest named after a rollback until now. A record written before the
+    # previous commit was kept names none, never the newer one.
+    previous = record.get("previous_source_commit")
+    source_commit = previous if isinstance(previous, str) and previous else None
     manifest_path = _confined_live_path(hermes_home, f"plugins/{INSTALLED_PLUGIN_ID}/{INSTALL_MANIFEST_NAME}", "install manifest")
     payload = _manifest_payload(
         source_commit,
@@ -1110,8 +1129,10 @@ def _rewrite_manifest_from_backup(hermes_home: Path, record_path: Path) -> None:
         package_payload,
         installed_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         rolled_back_from=record_path.name,
+        rolled_back_from_commit=rolled_back_from_commit,
     )
     _atomic_json(manifest_path, payload)
+    return source_commit
 
 
 def _restore_backup(record_path: Path, hermes_home: Path | None = None) -> None:
@@ -1201,6 +1222,74 @@ def _restore_backup(record_path: Path, hermes_home: Path | None = None) -> None:
                     _atomic_copy(blob, target)
 
 
+def _rmtree(path: Path) -> None:
+    """Remove a backup folder; blobs are written 0o600, so a read-only one is made writable and tried once more."""
+    def retry_writable(function: Any, target: str, _exc: Any) -> None:
+        os.chmod(target, stat.S_IWRITE)
+        function(target)
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=retry_writable)
+    else:
+        shutil.rmtree(path, onerror=retry_writable)
+
+
+def keep_backups_setting(value: Any = None) -> int:
+    """The number of install backups kept: the argument, else CONTINUO_INSTALL_BACKUPS_KEPT, else the default (5)."""
+    raw = value if value is not None else os.environ.get(KEEP_BACKUPS_VARIABLE) or DEFAULT_KEEP_BACKUPS
+    try:
+        number = int(raw)
+    except (TypeError, ValueError):
+        number = 0
+    if isinstance(raw, bool) or number < 1 or number > 1000:
+        raise InstallError(f"keep backups is {raw!r}; it is a whole number from 1 to 1000")
+    return number
+
+
+def _backups_beyond(hermes_home: Path, keep: int) -> list[tuple[Path, Path | None]]:
+    """(record, blob folder) of every install backup older than the newest ``keep``, oldest first."""
+    folder = _backup_dir(hermes_home)
+    if not folder.is_dir():
+        return []
+    records = sorted(path for path in folder.glob(f"{BACKUP_PREFIX}*.json")
+                     if _BACKUP_TX_RE.fullmatch(path.name[len(BACKUP_PREFIX):-len(".json")]))
+    old = []
+    for record in records[:max(len(records) - keep, 0)]:
+        blobs = folder / record.name[len(BACKUP_PREFIX):-len(".json")]
+        old.append((record, blobs if blobs.is_dir() and not _is_reparse_or_symlink(blobs) else None))
+    return old
+
+
+def _stale_marker_blobs(hermes_home: Path) -> list[Path]:
+    """Blob folders of finished install transactions (``tx-*``): only a pending recovery marker reads them."""
+    folder = _backup_dir(hermes_home)
+    if not folder.is_dir() or _recovery_path(hermes_home).exists():
+        return []
+    return sorted(path for path in folder.iterdir()
+                  if _MARKER_TX_RE.fullmatch(path.name) and path.is_dir() and not _is_reparse_or_symlink(path))
+
+
+def prune_backups(hermes_home: Path, keep: int) -> dict[str, Any]:
+    """BCK-247: keep the newest ``keep`` install backups; remove older records with their blob folders and the blob
+    folders of finished transactions. Files the installer did not write are never touched."""
+    removed: list[str] = []
+    kept_back: list[str] = []
+    for record, blobs in _backups_beyond(hermes_home, keep):
+        try:
+            if blobs is not None:
+                _rmtree(_confined_live_path(hermes_home, _relative_live_path(hermes_home, blobs, "old backup"), "old backup"))
+            record.unlink()
+            removed.append(record.name)
+        except (OSError, InstallError) as exc:
+            kept_back.append(f"{record.name}: {exc}")
+    for blobs in _stale_marker_blobs(hermes_home):
+        try:
+            _rmtree(_confined_live_path(hermes_home, _relative_live_path(hermes_home, blobs, "finished transaction"), "finished transaction"))
+        except (OSError, InstallError) as exc:
+            kept_back.append(f"{blobs.name}: {exc}")
+    _fsync_parent(_backup_dir(hermes_home))
+    return {"kept": keep, "removed": len(removed), "not_removed": kept_back}
+
+
 def _latest_backup(hermes_home: Path) -> Path | None:
     backup_dir = _backup_dir(hermes_home)
     if not backup_dir.is_dir():
@@ -1264,10 +1353,12 @@ def install_local(
     include_workflows: bool = True,
     accept_live_drift: bool = False,
     overlay: Path | str | None = None,
+    keep_backups: int | None = None,
 ) -> dict[str, Any]:
     if plugin_id != INSTALLED_PLUGIN_ID:
         raise InstallError(f"unsupported plugin id: {plugin_id}; expected {INSTALLED_PLUGIN_ID}")
     home = hermes_home or _hermes_home()
+    keep = keep_backups_setting(keep_backups)
     baseline = baseline_path or (repository_root / "docs" / "references" / "baseline.json")
     legacy_recovery = _confined_live_path(
         home, f"plugins/{LEGACY_PLUGIN_ID}/backups/{RECOVERY_NAME}", "legacy install recovery"
@@ -1384,7 +1475,9 @@ def install_local(
             {"label": item["label"], "source": str(item["source"]), "destination": str(item["destination"]), "sha256": item["source_sha256"]}
             for item in plan
         ]
-        return {"dry_run": True, "head": head, "drift": drift, "surfaces": surfaces, "legacy_retirement": retirement_note}
+        old = _backups_beyond(home, keep - 1)  # the install adds one record, then keeps the newest ``keep``
+        return {"dry_run": True, "head": head, "drift": drift, "surfaces": surfaces, "legacy_retirement": retirement_note,
+                "backups": {"kept": keep, "would_remove": len(old), "finished_transactions": len(_stale_marker_blobs(home))}}
 
     installed: dict[str, str] = {}
     for item in plan:
@@ -1410,6 +1503,8 @@ def install_local(
             }
             for name, (source_dir, _) in sorted(package_info.items())
         },
+        previous_source_commit=(installed_manifest or {}).get("source_commit")
+        if isinstance((installed_manifest or {}).get("source_commit"), str) else None,
     )
     # Keep marker blobs in the same backup transaction namespace.  The marker
     # itself is written before any live target changes.
@@ -1487,11 +1582,17 @@ def install_local(
         except Exception as restore_exc:
             raise InstallError(f"install failed and automatic restore also failed: {exc}; restore error: {restore_exc}") from exc
         raise InstallError(f"install failed; all changed surfaces were restored. {exc}") from exc
+    # BCK-247: only after the install is committed; a failure here never undoes it.
+    try:
+        pruned = prune_backups(home, keep)
+    except Exception as exc:  # noqa: BLE001 - the install stands; the old backups stay for the next install
+        pruned = {"kept": keep, "removed": 0, "not_removed": [f"{type(exc).__name__}: {exc}"]}
     return {
         "installed": True,
         "legacy_retirement": retirement_note,
         "head": head,
         "backup_record": str(backup_record),
+        "backups": pruned,
         "surfaces": [{"label": item["label"], "destination": str(item["destination"])} for item in plan],
     }
 
@@ -1502,9 +1603,11 @@ def rollback_local(*, repository_root: Path = REPOSITORY_ROOT, hermes_home: Path
     record = _latest_backup(home)
     if record is None:
         raise InstallError("no install backup exists to roll back to")
+    live = (_installed_manifest(home) or {}).get("source_commit")
+    live = live if isinstance(live, str) and live else None
     _restore_backup(record, home)
-    _rewrite_manifest_from_backup(home, record)
-    return {"rolled_back": True, "backup_record": str(record)}
+    restored = _rewrite_manifest_from_backup(home, record, rolled_back_from_commit=live)
+    return {"rolled_back": True, "backup_record": str(record), "source_commit": restored, "rolled_back_from_commit": live}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1514,6 +1617,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-workflows", action="store_true", help="skip the workflows surface")
     parser.add_argument("--accept-live-drift", action="store_true", help="explicitly acknowledge live drift")
     parser.add_argument("--repo", type=Path, default=REPOSITORY_ROOT)
+    parser.add_argument("--keep-backups", type=int, default=None,
+                        help=f"install backups kept after an install (1-1000; else ${KEEP_BACKUPS_VARIABLE}, else {DEFAULT_KEEP_BACKUPS})")
     parser.add_argument("--overlay", type=Path, default=None,
                         help=f"private overlay folder copied over the installed plugin tree (else ${OVERLAY_ENV}; no default)")
     args = parser.parse_args(argv)
@@ -1521,7 +1626,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.rollback:
             result = rollback_local(repository_root=args.repo)
         else:
-            result = install_local(repository_root=args.repo, dry_run=args.dry_run, include_workflows=not args.no_workflows, accept_live_drift=args.accept_live_drift, overlay=args.overlay)
+            result = install_local(repository_root=args.repo, dry_run=args.dry_run, include_workflows=not args.no_workflows, accept_live_drift=args.accept_live_drift, overlay=args.overlay, keep_backups=args.keep_backups)
     except InstallError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

@@ -396,10 +396,22 @@ def runtime_verdict(manifest: Mapping[str, Any], identity: Mapping[str, str] | N
     if policy == EXACT_TESTED:
         return "blocked"
     target_id = manifest.get("id")
-    for entry in tested:
+    for entry in (*RELEASE_TESTED, *tested):
         if entry.get("target_id") == target_id and entry.get("versions") == dict(identity):
             return "tested"
     return "untested"
+
+
+# --------------------------------------------------------------------------- runtimes the release renders proved
+# MOD-061 (lane l130-relcmd): the release renders ran on ComfyUI 0.45.0, and their Frames and References takes passed
+# verify_take_output there. That runtime counts as tested on every install, like a record of its own; the manifests'
+# lists (bytes pinned) stay as they are. Extend and Bridge took 0.45.0 takes that failed the frame check and t2v has
+# none on 0.45.0: those read untested there until a take on the install passes.
+_RELEASE_RUNTIME_0_45_0 = {"comfyui_version": "0.45.0", "required_frontend_version": "1.59.1",
+                           "installed_templates_version": "0.11.107", "required_templates_version": "0.11.107"}
+RELEASE_TESTED: tuple[dict[str, Any], ...] = tuple(
+    {"target_id": target_id, "versions": dict(_RELEASE_RUNTIME_0_45_0)}
+    for target_id in ("minimax-h3-frames-v1", "minimax-h3-references-v1"))
 
 
 # --------------------------------------------------------------------------- per-install tested record
@@ -571,4 +583,4 @@ def unverified_facts(manifest: Mapping[str, Any], stats: Any) -> tuple[dict[str,
     return facts, sentence
 
 
-__all__ += ["unverified_facts"]
+__all__ += ["unverified_facts", "RELEASE_TESTED"]

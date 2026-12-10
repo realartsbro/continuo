@@ -22127,10 +22127,10 @@ function setValueV4ui(gl, v) {
 }
 function setValueT1(gl, v, textures) {
   const cache2 = this.cache;
-  const unit2 = textures.allocateTextureUnit();
-  if (cache2[0] !== unit2) {
-    gl.uniform1i(this.addr, unit2);
-    cache2[0] = unit2;
+  const unit3 = textures.allocateTextureUnit();
+  if (cache2[0] !== unit3) {
+    gl.uniform1i(this.addr, unit3);
+    cache2[0] = unit3;
   }
   let emptyTexture2D;
   if (this.type === gl.SAMPLER_2D_SHADOW) {
@@ -22139,34 +22139,34 @@ function setValueT1(gl, v, textures) {
   } else {
     emptyTexture2D = emptyTexture;
   }
-  textures.setTexture2D(v || emptyTexture2D, unit2);
+  textures.setTexture2D(v || emptyTexture2D, unit3);
 }
 function setValueT3D1(gl, v, textures) {
   const cache2 = this.cache;
-  const unit2 = textures.allocateTextureUnit();
-  if (cache2[0] !== unit2) {
-    gl.uniform1i(this.addr, unit2);
-    cache2[0] = unit2;
+  const unit3 = textures.allocateTextureUnit();
+  if (cache2[0] !== unit3) {
+    gl.uniform1i(this.addr, unit3);
+    cache2[0] = unit3;
   }
-  textures.setTexture3D(v || empty3dTexture, unit2);
+  textures.setTexture3D(v || empty3dTexture, unit3);
 }
 function setValueT6(gl, v, textures) {
   const cache2 = this.cache;
-  const unit2 = textures.allocateTextureUnit();
-  if (cache2[0] !== unit2) {
-    gl.uniform1i(this.addr, unit2);
-    cache2[0] = unit2;
+  const unit3 = textures.allocateTextureUnit();
+  if (cache2[0] !== unit3) {
+    gl.uniform1i(this.addr, unit3);
+    cache2[0] = unit3;
   }
-  textures.setTextureCube(v || emptyCubeTexture, unit2);
+  textures.setTextureCube(v || emptyCubeTexture, unit3);
 }
 function setValueT2DArray1(gl, v, textures) {
   const cache2 = this.cache;
-  const unit2 = textures.allocateTextureUnit();
-  if (cache2[0] !== unit2) {
-    gl.uniform1i(this.addr, unit2);
-    cache2[0] = unit2;
+  const unit3 = textures.allocateTextureUnit();
+  if (cache2[0] !== unit3) {
+    gl.uniform1i(this.addr, unit3);
+    cache2[0] = unit3;
   }
-  textures.setTexture2DArray(v || emptyArrayTexture, unit2);
+  textures.setTexture2DArray(v || emptyArrayTexture, unit3);
 }
 function getSingularSetter(type) {
   switch (type) {
@@ -46374,8 +46374,8 @@ function cutFragments(fragments, from, to) {
   return TreeFragment.applyChanges(fragments, [{ fromA: from, toA: to, fromB: from, toB: to }]);
 }
 function getIndentUnit(state) {
-  let unit2 = state.facet(indentUnit);
-  return unit2.charCodeAt(0) == 9 ? state.tabSize * unit2.length : unit2.length;
+  let unit3 = state.facet(indentUnit);
+  return unit3.charCodeAt(0) == 9 ? state.tabSize * unit3.length : unit3.length;
 }
 function indentString(state, cols) {
   let result = "", ts = state.tabSize, ch = state.facet(indentUnit)[0];
@@ -47089,10 +47089,10 @@ var init_dist5 = __esm({
       combine: (values2) => {
         if (!values2.length)
           return "  ";
-        let unit2 = values2[0];
-        if (!unit2 || /\S/.test(unit2) || Array.from(unit2).some((e) => e != unit2[0]))
+        let unit3 = values2[0];
+        if (!unit3 || /\S/.test(unit3) || Array.from(unit3).some((e) => e != unit3[0]))
           throw new Error("Invalid indent unit: " + JSON.stringify(values2[0]));
-        return unit2;
+        return unit3;
       }
     });
     IndentContext = class {
@@ -48576,8 +48576,8 @@ function printed2(state) {
   return scenesOf(state).map((scene) => {
     const elements = read(write(scene.elements));
     const lines = [];
-    for (const element of scene.elements) element.text.split("\n").forEach((unit2, k) => {
-      if (unit2.trim() || element.type === "page_break") lines.push(element.lines[k]);
+    for (const element of scene.elements) element.text.split("\n").forEach((unit3, k) => {
+      if (unit3.trim() || element.type === "page_break") lines.push(element.lines[k]);
     });
     const units = [];
     elements.forEach((element, e) => element.text.split("\n").forEach((_, u) => units.push([e, u])));
@@ -48591,8 +48591,8 @@ function linesOf(elements, sid = null, shots = null) {
   elements.forEach((element, k) => {
     const text2 = element.type === "page_break" ? "===" : element.text;
     const h = element.type === "shot" && Array.isArray(shots) ? shots[shot++] || null : null;
-    text2.split("\n").forEach((unit2, u) => {
-      lines.push(unit2);
+    text2.split("\n").forEach((unit3, u) => {
+      lines.push(unit3);
       metas.push(meta2(element.type, { c: u > 0, d: !!element.dual, s: k === 0 && u === 0 ? sid : null, h: u === 0 ? h : null }));
     });
   });
@@ -49080,7 +49080,7 @@ function autoContd(scenes) {
 }
 function rowsOf(element, s, e, m, contd = false) {
   const cpl = m.cpl[element.type] ?? 60;
-  return unitsOf(cueText(element, contd)).map(([u, unit2]) => ({ n: count2(unit2, cpl), at: [s, e, u], kind: element.type }));
+  return unitsOf(cueText(element, contd)).map(([u, unit3]) => ({ n: count2(unit3, cpl), at: [s, e, u], kind: element.type }));
 }
 function groups(scenes, m) {
   const flat2 = [];
@@ -49259,7 +49259,7 @@ var init_pages = __esm({
       return metrics({ lines: spec.lines, cpl: spec.cpl });
     };
     SPEECH2 = /* @__PURE__ */ new Set(["parenthetical", "dialogue"]);
-    unitsOf = (text2) => String(text2).split("\n").map((unit2, u) => [u, printed(unit2), unit2]).filter(([, p, unit2]) => !(unit2.trim() && !p.trim()));
+    unitsOf = (text2) => String(text2).split("\n").map((unit3, u) => [u, printed(unit3), unit3]).filter(([, p, unit3]) => !(unit3.trim() && !p.trim()));
     EM_DASH = "—";
     isAlnum = (ch) => /^[\p{L}\p{N}]$/u.test(ch);
     count2 = (text2, cpl) => wrap(text2, cpl).length;
@@ -62404,18 +62404,18 @@ function FshMediaSlots({ wb, target, providerLabel, ownerScope, takeOf = null })
       const max = catalogMediaMax(control);
       const full = items.length >= max;
       const label2 = fsmLabel(target, control);
-      const unit2 = FSM_UNITS[control.kind] || "files";
+      const unit3 = FSM_UNITS[control.kind] || "files";
       return jsxs19("div", { className: "fsm-group", ...slotAttrs(control, items), children: [
         jsx24("span", { className: "fsh-slot-name", hidden: true, children: label2 }, "n"),
-        jsx24("span", { className: "fsm-count", "data-testid": "fsh-slot-count", title: label2, children: `${items.length} of ${max} ${unit2}` }, "c"),
+        jsx24("span", { className: "fsm-count", "data-testid": "fsh-slot-count", title: label2, children: `${items.length} of ${max} ${unit3}` }, "c"),
         ...items.map((path, index) => jsx24(FshMediaItem, { ...itemProps, control, path, index, items, variant: "tile", number: control.kind === "image" ? ++number2 : 0 }, path + "|" + index)),
         jsxs19(MediaSlotTile, {
           type: "button",
           className: "fsm-addt",
           "data-testid": "fsh-slot-add",
           disabled: full,
-          title: full ? `${label2} hold at most ${max}` : `Add ${unit2} (${CATALOG_KIND_HINTS[control.kind] || ""})`,
-          "aria-label": `Add ${unit2} to ${label2}`,
+          title: full ? `${label2} hold at most ${max}` : `Add ${unit3} (${CATALOG_KIND_HINTS[control.kind] || ""})`,
+          "aria-label": `Add ${unit3} to ${label2}`,
           onClick: () => void wb.pickCatalogMedia(control.id),
           children: [
             jsx24(FwIcon, { name: "plus" }, "p"),
@@ -62569,9 +62569,9 @@ function FshCatalogChips({ wb, target }) {
         seed = jsx25(FshSeedRow, { input, value: text2, always: catalogHasDefault(control), min, max, invalid: invalid2, onChange: set }, "seed");
         continue;
       }
-      const unit2 = /\(s\)$/.test(label2) ? "s" : "";
-      const why = invalid2 && range ? jsx25("span", { className: "fsh-ctl-why", id: testid + "-why", "data-testid": testid + "-why", role: "status", children: `${min}–${max}${unit2 ? " " + unit2 : ""}` }, "w") : null;
-      rows.push(fshRow(id, shown, [input, unit2 ? jsx25("span", { className: "fw-unit", "aria-hidden": "true", children: unit2 }, "u") : null, why], { className: cn7("fw-prow", invalid2 && "is-invalid") }));
+      const unit3 = /\(s\)$/.test(label2) ? "s" : "";
+      const why = invalid2 && range ? jsx25("span", { className: "fsh-ctl-why", id: testid + "-why", "data-testid": testid + "-why", role: "status", children: `${min}–${max}${unit3 ? " " + unit3 : ""}` }, "w") : null;
+      rows.push(fshRow(id, shown, [input, unit3 ? jsx25("span", { className: "fw-unit", "aria-hidden": "true", children: unit3 }, "u") : null, why], { className: cn7("fw-prow", invalid2 && "is-invalid") }));
     } else if (control.kind === "select") {
       const options = (Array.isArray(control.options) ? control.options : []).map((option) => ({ id: String(option), label: sizeTierText(control, option, catalogOptionText(control, option)) }));
       if (options.length === 1) {
@@ -67705,9 +67705,9 @@ function MusicTimingInspector({
   const showDetectedMeter = meter.mode === "inherit" && !numeratorText && !denominatorText && detectedBeats !== null && detectedBeats <= MUSIC_TIMING_METER_NUMERATOR_MAX;
   const numeratorValue = meter.mode === "fixed" && Number.isInteger(meter.numerator) ? meter.numerator : Number(numeratorText) || (showDetectedMeter ? detectedBeats : "");
   const denominatorValue = meter.mode === "fixed" && Number.isInteger(meter.denominator) ? meter.denominator : Number(denominatorText) || "";
-  const setMeterPart = (part2, value) => {
-    const numerator = part2 === "numerator" ? value : Number(numeratorValue) || 4;
-    const denominator = part2 === "denominator" ? value : Number(denominatorValue) || 4;
+  const setMeterPart = (part3, value) => {
+    const numerator = part3 === "numerator" ? value : Number(numeratorValue) || 4;
+    const denominator = part3 === "denominator" ? value : Number(denominatorValue) || 4;
     setNumeratorText(String(numerator));
     setDenominatorText(String(denominator));
     setMeterError("");
@@ -67718,9 +67718,9 @@ function MusicTimingInspector({
   const ghost = (key, icon, label2, title, onClick, extra = {}) => jsx31("button", { type: "button", className: "fw-btn fw-btn-ghost fw-btn-icon", "aria-label": label2, title, onClick, ...extra, children: jsx31(FwIcon, { name: icon }) }, key);
   const textBtn = (key, text2, label2, title, onClick, extra = {}) => jsx31("button", { type: "button", className: "fw-btn fw-btn-ghost mti-t", "aria-label": label2, title, onClick, ...extra, children: text2 }, key);
   const segOf = (key, label2, items) => jsx31("div", { className: "fw-seg is-fill", role: "group", "aria-label": label2, children: items.map((it) => jsx31("button", { type: "button", className: "fw-seg-b", "aria-pressed": it.on, "aria-label": it.aria, title: it.title || it.text, onClick: it.onClick, children: it.text }, it.id)) }, key);
-  const num5 = ({ id, value, label: label2, unit: unit2, onText, down, up, placeholder, key, testid }) => jsxs26("span", { className: "fw-num mti-num", "data-testid": testid, children: [
+  const num5 = ({ id, value, label: label2, unit: unit3, onText, down, up, placeholder, key, testid }) => jsxs26("span", { className: "fw-num mti-num", "data-testid": testid, children: [
     jsx31("input", { id, value, inputMode: "decimal", "aria-label": label2, placeholder, onChange: (event) => onText(String(event.target.value)) }, "i"),
-    unit2 ? jsx31("span", { className: "fw-num-u", "aria-hidden": "true", children: unit2 }, "u") : null,
+    unit3 ? jsx31("span", { className: "fw-num-u", "aria-hidden": "true", children: unit3 }, "u") : null,
     down ? jsx31("button", { type: "button", className: "fw-num-b", "aria-label": down.label, title: down.label, disabled: down.disabled, onClick: down.onClick, children: jsx31(FwIcon, { name: "minus" }) }, "d") : null,
     up ? jsx31("button", { type: "button", className: "fw-num-b", "aria-label": up.label, title: up.label, disabled: up.disabled, onClick: up.onClick, children: jsx31(FwIcon, { name: "plus" }) }, "p") : null
   ] }, key);
@@ -67790,7 +67790,7 @@ function MusicTimingInspector({
         if (currentBpm !== null) setFixedBpm(currentBpm);
       }, { disabled: currentBpm === null, "data-testid": "mti-my-tempo", "data-mine": "false" })
     ], "fix") : null,
-    row2("Beat", jsx31("select", { className: "fw-select", "aria-label": "Beat unit", title: "Beat unit", value: tempo.beat_unit || "quarter", onChange: (event) => commitTempo({ beat_unit: event.target.value, ...mine }), children: musicTimingBeatUnitChoices().primary.map((unit2) => jsx31("option", { value: unit2, children: MUSIC_TIMING_BEAT_UNIT_LABELS[unit2] || unit2 }, unit2)) }), "beat"),
+    row2("Beat", jsx31("select", { className: "fw-select", "aria-label": "Beat unit", title: "Beat unit", value: tempo.beat_unit || "quarter", onChange: (event) => commitTempo({ beat_unit: event.target.value, ...mine }), children: musicTimingBeatUnitChoices().primary.map((unit3) => jsx31("option", { value: unit3, children: MUSIC_TIMING_BEAT_UNIT_LABELS[unit3] || unit3 }, unit3)) }), "beat"),
     typeof onGridCorrect === "function" ? row2("Grid", [
       num5({
         id: "timing-grid",
@@ -75127,8 +75127,8 @@ function maskBrushPlane(strokes, w, h) {
   gl.disable(gl.BLEND);
   return readPlane(g, w, h);
 }
-var upload = (gl, t2, unit2, internal, format, w, h, data) => {
-  gl.activeTexture(gl.TEXTURE0 + unit2);
+var upload = (gl, t2, unit3, internal, format, w, h, data) => {
+  gl.activeTexture(gl.TEXTURE0 + unit3);
   gl.bindTexture(gl.TEXTURE_2D, t2);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, gl.UNSIGNED_BYTE, data);
@@ -76967,13 +76967,13 @@ function useImageCutout({ doc: doc2, layers, latest, write: write2, scope, pictu
   const button2 = jsx45(FwButton, { variant: "secondary", className: "fw-gen-cutout-run", "data-testid": "fw-gen-cutout", icon: "object", disabled: Boolean(why), title: why || "Remove background", onClick: () => {
     void run();
   }, children: "Remove background" }, "cutout");
-  const slider = (l, key, label2, r, unit2) => {
+  const slider = (l, key, label2, r, unit3) => {
     const reset = () => setMask(l.id, { [key]: r.def });
     return jsxs38("div", { className: "fw-prow fw-gen-mrow", "data-testid": `fw-gen-mask-${key}`, children: [
       jsx45("span", { className: "fw-lbl", title: `${label2} · double-click resets`, onDoubleClick: reset, children: label2 }, "l"),
       jsxs38("div", { className: "fw-pctl fw-gen-mctl", children: [
         jsx45(FwSlider, { label: `${label2} slider`, value: l[key], min: r.min, max: r.max, step: 1, onChange: (v) => setMask(l.id, { [key]: v }, true) }, "s"),
-        jsx45(FwNumber, { label: label2, testid: `fw-gen-mask-${key}-n`, value: l[key], min: r.min, max: r.max, integer: true, steppers: false, format: (v) => `${Math.round(v)} ${unit2}`, onCommit: (v) => setMask(l.id, { [key]: v }) }, "n")
+        jsx45(FwNumber, { label: label2, testid: `fw-gen-mask-${key}-n`, value: l[key], min: r.min, max: r.max, integer: true, steppers: false, format: (v) => `${Math.round(v)} ${unit3}`, onCommit: (v) => setMask(l.id, { [key]: v }) }, "n")
       ] }, "c")
     ] }, key);
   };
@@ -77595,17 +77595,17 @@ function createRelightEngine(canvas2) {
   gl.enableVertexAttribArray(aPos);
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
   const U = (name2) => gl.getUniformLocation(prog, name2);
-  const tex = (unit2, name2) => {
+  const tex = (unit3, name2) => {
     const t2 = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + unit2);
+    gl.activeTexture(gl.TEXTURE0 + unit3);
     gl.bindTexture(gl.TEXTURE_2D, t2);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    gl.uniform1i(U(name2), unit2);
+    gl.uniform1i(U(name2), unit3);
     return t2;
   };
   const tSrc = tex(0, "uSrc"), tNrm = tex(1, "uNrm"), tSub = tex(2, "uSub"), tDep = tex(3, "uDep");
-  for (const [t2, unit2] of [[tNrm, 1], [tSub, 2], [tDep, 3]]) {
-    gl.activeTexture(gl.TEXTURE0 + unit2);
+  for (const [t2, unit3] of [[tNrm, 1], [tSub, 2], [tDep, 3]]) {
+    gl.activeTexture(gl.TEXTURE0 + unit3);
     gl.bindTexture(gl.TEXTURE_2D, t2);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -80260,23 +80260,23 @@ function createDevelopEngine(canvas2, { gpu: useGpu2 = true } = {}) {
   gl.enableVertexAttribArray(aPos);
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
   const U = (name2) => gl.getUniformLocation(prog, name2);
-  const tex = (unit2, name2) => {
+  const tex = (unit3, name2) => {
     const t2 = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + unit2);
+    gl.activeTexture(gl.TEXTURE0 + unit3);
     gl.bindTexture(gl.TEXTURE_2D, t2);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    gl.uniform1i(U(name2), unit2);
+    gl.uniform1i(U(name2), unit3);
     return t2;
   };
   const tSrc = tex(0, "uSrc"), tBase = tex(1, "uBase"), tTone = tex(2, "uTone");
   const tClar = tex(3, "uClarity"), tTexr = tex(4, "uTexture"), tDark = tex(5, "uDark"), tCurve = tex(6, "uCurve"), tLin = tex(7, "uLin");
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  const upR32 = (t2, unit2, data, w, h) => {
-    gl.activeTexture(gl.TEXTURE0 + unit2);
+  const upR32 = (t2, unit3, data, w, h) => {
+    gl.activeTexture(gl.TEXTURE0 + unit3);
     gl.bindTexture(gl.TEXTURE_2D, t2);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, w, h, 0, gl.RED, gl.FLOAT, data);
   };
-  for (const [t2, unit2] of [[tBase, 1], [tClar, 3], [tTexr, 4], [tDark, 5], [tCurve, 6]]) upR32(t2, unit2, new Float32Array(1), 1, 1);
+  for (const [t2, unit3] of [[tBase, 1], [tClar, 3], [tTexr, 4], [tDark, 5], [tCurve, 6]]) upR32(t2, unit3, new Float32Array(1), 1, 1);
   const upRgb32 = (data, w, h) => {
     gl.activeTexture(gl.TEXTURE7);
     gl.bindTexture(gl.TEXTURE_2D, tLin);
@@ -80345,7 +80345,7 @@ function createDevelopEngine(canvas2, { gpu: useGpu2 = true } = {}) {
       gl.uniform1i(U("uBaseOn"), baseOn ? 1 : 0);
       const linTex = linOn ? pic.linTex || tLin : null;
       const gL = () => pic.gL || (pic.gL = gpu2.plane("logL", w, h, wb, linTex));
-      const plane = (key2, t2, unit2, onGpu, onCpu) => {
+      const plane = (key2, t2, unit3, onGpu, onCpu) => {
         if (pic[key2]) return;
         const g = gpu2.ok ? onGpu() : null;
         if (g) {
@@ -80355,7 +80355,7 @@ function createDevelopEngine(canvas2, { gpu: useGpu2 = true } = {}) {
         }
         pic[key2] = t2;
         pic.planePath = "cpu";
-        upR32(t2, unit2, onCpu(), w, h);
+        upR32(t2, unit3, onCpu(), w, h);
       };
       if (baseOn) plane("base", tBase, 1, () => gL() && gpu2.plane("base", gL(), w, h), () => lightBase(logL(), w, h));
       if (need.clarity) plane("clarity", tClar, 3, () => gL() && gpu2.plane("clarity", gL(), w, h), () => clarityPlane(logL(), w, h));
@@ -80369,8 +80369,8 @@ function createDevelopEngine(canvas2, { gpu: useGpu2 = true } = {}) {
         pic.air = airlight(d);
         return d;
       });
-      for (const [key2, t2, unit2] of [["base", tBase, 1], ["clarity", tClar, 3], ["texture", tTexr, 4], ["dark", tDark, 5]]) {
-        gl.activeTexture(gl.TEXTURE0 + unit2);
+      for (const [key2, t2, unit3] of [["base", tBase, 1], ["clarity", tClar, 3], ["texture", tTexr, 4], ["dark", tDark, 5]]) {
+        gl.activeTexture(gl.TEXTURE0 + unit3);
         gl.bindTexture(gl.TEXTURE_2D, pic[key2] || t2);
       }
       for (const [k, v] of Object.entries(effectsUniforms(fx, pic.air, light.exposure, Math.max(w, h)))) gl.uniform1f(U(k), v);
@@ -85920,7 +85920,7 @@ function useImageEditWorkspace(ctx) {
     }, children: "Reset" }, "r"), jsx65(FwButton, { variant: "primary", "data-testid": "fw-qm-done", onClick: () => ctx.setQmOptsOpen(false), children: "Done" }, "d")] }, "f")
   ] }, "qm") : null;
   const canvasOverlays = [modifyEl, qmEl, editMode === "crop" ? develop.outpaintStage : null, box.overlay];
-  const smRow = (label2, title, testid, value, min, max, step2, key, unit2) => jsxs56(FieldRow, { className: "fw-prow", children: [selLbl(`${label2} · ${unit2}`, () => ctx.smSet({ [key]: SEL_SM_DEFAULT[key] }), testid + "-lbl"), jsxs56("div", { className: "fw-pctl", children: [jsx65(FwSlider, { label: `${label2} slider`, min, max, step: step2, value, onChange: (n) => ctx.smSet({ [key]: n }) }, "s"), jsx65(FwNumber, { label: label2, testid, value, min, max, step: step2, integer: step2 >= 1, onCommit: (n) => ctx.smSet({ [key]: n }) }, "n")] }, "c")] }, key);
+  const smRow = (label2, title, testid, value, min, max, step2, key, unit3) => jsxs56(FieldRow, { className: "fw-prow", children: [selLbl(`${label2} · ${unit3}`, () => ctx.smSet({ [key]: SEL_SM_DEFAULT[key] }), testid + "-lbl"), jsxs56("div", { className: "fw-pctl", children: [jsx65(FwSlider, { label: `${label2} slider`, min, max, step: step2, value, onChange: (n) => ctx.smSet({ [key]: n }) }, "s"), jsx65(FwNumber, { label: label2, testid, value, min, max, step: step2, integer: step2 >= 1, onCommit: (n) => ctx.smSet({ [key]: n }) }, "n")] }, "c")] }, key);
   const smOpacity = ctx.sm && ctx.smView ? ctx.sm.opacity && ctx.sm.opacity[ctx.smView.id] != null ? ctx.sm.opacity[ctx.smView.id] : ctx.smView.opacity : 0;
   const smPanel = ctx.sm ? [
     jsxs56(FwSection, { id: "sm-view", testid: "fw-sm-view", title: "View", icon: "eye", fixed: true, children: [
@@ -92773,8 +92773,8 @@ function CompareView({ cmp }) {
       event.stopPropagation();
       const c = liveRef.current, hit2 = c.hit(event.clientX, event.clientY, node);
       if (!hit2) return;
-      const unit2 = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? c.box.h || 800 : 1;
-      const dx = event.deltaX * unit2, dy = event.deltaY * unit2;
+      const unit3 = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? c.box.h || 800 : 1;
+      const dx = event.deltaX * unit3, dy = event.deltaY * unit3;
       if (event.altKey || event.ctrlKey || event.metaKey) c.zoomBy(hit2.side, navWheelFactor(dy || dx), hit2);
       else c.pan(hit2.side, event.shiftKey ? -(dx || dy) : -dx, event.shiftKey ? 0 : -dy);
     };
@@ -94528,8 +94528,8 @@ function FilmSuiteImageModule({ visible, onOpenLarge, onOpenMedia, onOpenJobs, o
         return;
       }
       event.preventDefault();
-      const unit2 = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? ctx.box.h || 800 : 1;
-      const dx = event.deltaX * unit2, dy = event.deltaY * unit2;
+      const unit3 = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? ctx.box.h || 800 : 1;
+      const dx = event.deltaX * unit3, dy = event.deltaY * unit3;
       if (zoomKey) {
         const r = node.getBoundingClientRect();
         ctx.zoomBy(navWheelFactor(dy || dx), { x: event.clientX - r.left - node.clientLeft, y: event.clientY - r.top - node.clientTop });
@@ -96797,7 +96797,7 @@ function useMediaColumn({ ownerScope, feed, page, project, jobs = [], narrow, on
   };
   const enlarge = () => onEnlarge && onEnlarge({ selected, types: types2, query: view.query, bin, sort: view.sort, minRating: view.minRating });
   const count3 = sorted.length;
-  const unit2 = sounds ? "sounds" : withFiles ? "items" : "results";
+  const unit3 = sounds ? "sounds" : withFiles ? "items" : "results";
   const soundPath = (item) => item.source === "file" ? item.path : item.kind === "audio" ? takeSoundPath(item.id) : "";
   const picked = sounds && openSong && selected ? byId2(selected) : null;
   const current2 = !sounds || !openSong ? "" : picked && soundPath(picked) === openSong ? picked.id : (base2.find((item) => soundPath(item) === openSong) || {}).id || "";
@@ -96813,7 +96813,7 @@ function useMediaColumn({ ownerScope, feed, page, project, jobs = [], narrow, on
     page,
     view: { ...view, bin },
     types: types2,
-    unit: unit2,
+    unit: unit3,
     libTypes,
     setLibTypes,
     server,
@@ -98394,7 +98394,7 @@ function PrevizView({ data, plan, scene, pv, active, onActive, playT, setPlayT, 
     }) }, "strip")
   ] });
 }
-function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure, onBox }) {
+function TopView({ set, shot, shots = [], keyName: keyName3, onCamera, onFigure, onBox }) {
   const box = useRef(null);
   const map = useRef(null);
   const [drag, setDrag] = useState(null);
@@ -98411,13 +98411,13 @@ function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure,
     return () => ro.disconnect();
   }, []);
   const cam = shot && shot.camera;
-  const k = cam ? keyName2 === "end" && cam.end ? cam.end : cam.start : null;
+  const k = cam ? keyName3 === "end" && cam.end ? cam.end : cam.start : null;
   const fit4 = [...(set && set.boxes || []).filter((b) => /wall/i.test(b.name)).map((b) => [b.pos[0], b.pos[2]]), ...shots.filter((o) => o.camera).flatMap((o) => [o.camera.start, o.camera.end].filter(Boolean).flatMap((q) => [[q.pos[0], q.pos[2]], [q.at[0], q.at[2]]]))];
   const draw = (R3, c) => {
-    map.current = R3.topInto(c, set, { id: shot.id, camera: cam }, keyName2 === "end" ? 1 : 0, { fit: fit4 });
+    map.current = R3.topInto(c, set, { id: shot.id, camera: cam }, keyName3 === "end" ? 1 : 0, { fit: fit4 });
     return map.current;
   };
-  const frame = evaluate(set, { id: shot && shot.id, camera: cam }, keyName2 === "end" ? 1 : 0);
+  const frame = evaluate(set, { id: shot && shot.id, camera: cam }, keyName3 === "end" ? 1 : 0);
   const mk = (kind, id, x, z, label2) => {
     const m = map.current;
     if (!m) return null;
@@ -98457,7 +98457,7 @@ function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure,
   const [cx, cz] = k ? live2("camera", "cam", k.pos[0], k.pos[2]) : [0, 0];
   const [tx2, tz] = k ? live2("target", "cam", k.at[0], k.at[2]) : [0, 0];
   return jsxs85("div", { className: "fpv-top", ref: box, "data-testid": "previz-top", style: { "--fpv-plan-fs": `${(11.5 * 256 / shownW).toFixed(2)}px` }, onPointerMove: move2, onPointerUp: drop2, onPointerCancel: () => setDrag(null), children: [
-    jsx102(PvCanvas, { className: "fpv-top-c", width: TOP_PX.w, height: TOP_PX.h, deps: [JSON.stringify([set, cam, keyName2, fit4])], draw, onReady: () => setTick((t2) => t2 + 1) }, "c"),
+    jsx102(PvCanvas, { className: "fpv-top-c", width: TOP_PX.w, height: TOP_PX.h, deps: [JSON.stringify([set, cam, keyName3, fit4])], draw, onReady: () => setTick((t2) => t2 + 1) }, "c"),
     map.current ? jsxs85("svg", { className: "fpv-top-svg", viewBox: "0 0 256 176", "aria-hidden": "true", "data-floor": map.current.floorPx ? JSON.stringify(map.current.floorPx) : void 0, children: [
       // w21-pv item 4 (board 6a Plan): walls and boxes as outlines, every camera of the scene with its frustum and number
       // (the active one bright), each figure as its initial with a facing tick.
@@ -98507,10 +98507,10 @@ function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure,
       while (L > 12 / sc && !clear2(L)) L -= 1 / sc;
       return mk("target", "cam", cx + (k.at[0] - cx) / l * L, cz + (k.at[2] - cz) / l * L, "Camera aim · drag to turn");
     })() : null,
-    k ? mk("camera", "cam", cx, cz, `Camera ${keyName2 === "end" ? "End" : "Start"} · drag`) : null
+    k ? mk("camera", "cam", cx, cz, `Camera ${keyName3 === "end" ? "End" : "Start"} · drag`) : null
   ] });
 }
-function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyName: keyName2, setKeyName, playT, setPlayT, onPlanWrite, onBlockout = null }) {
+function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyName: keyName3, setKeyName, playT, setPlayT, onPlanWrite, onBlockout = null }) {
   const set = sceneSet(pv, data, scene);
   const cams = pv.doc && pv.doc.cameras || {};
   const shots = sceneShots(data, plan, scene, cams, set);
@@ -98534,7 +98534,7 @@ function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyN
   if (!set || !shot) return jsx102("div", { className: "fpv-ins", "data-testid": "previz-inspector" });
   const cam = shot.camera || { ...DEFAULT_CAMERA, lens_mm: shot.rec.details.lens || DEFAULT_CAMERA.lens_mm };
   const moving2 = MOVING.has(shot.rec.details.move);
-  const key = keyName2 === "end" && moving2 ? "end" : "start";
+  const key = keyName3 === "end" && moving2 ? "end" : "start";
   const k = key === "end" ? cam.end || cam.start : cam.start;
   const writeCam = async (next) => {
     const out = await pv.call("camera", { shot: shot.id, camera: next, expected_revision: Math.max(pv.doc && pv.doc.shot_plan_revision || 0, plan && plan.revision || 0) });
@@ -98952,7 +98952,7 @@ function usePrevizWire({ data, plan, live: live2, view, shotSel, setShotSel, car
   const scene = selected ? selected.scene : caretScene || shots[0] && shots[0].scene || null;
   const on = view === "previz";
   const pv = usePreviz(projectRef, scene, on);
-  const [keyName2, setKeyName] = useState("start");
+  const [keyName3, setKeyName] = useState("start");
   const [playT, setPlayT] = useState(0);
   const [busy2, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -99004,7 +99004,7 @@ function usePrevizWire({ data, plan, live: live2, view, shotSel, setShotSel, car
     liveChanged2();
   }, [on, scene]);
   const centre = (line2) => on ? jsx103(PrevizView, { data, plan, scene, pv, active, onActive: (id) => setShotSel(id), playT, setPlayT, line: line2, onKeep: (id) => live2.previzKeep(id) }, "previz") : null;
-  const inspector = () => jsx103(PrevizInspector, { data, plan, scene, pv, shot: active, ownerScope, keyName: keyName2, setKeyName, playT, setPlayT, onPlanWrite, onBlockout: (id) => live2.previzBlockout(id) }, "pvi");
+  const inspector = () => jsx103(PrevizInspector, { data, plan, scene, pv, shot: active, ownerScope, keyName: keyName3, setKeyName, playT, setPlayT, onPlanWrite, onBlockout: (id) => live2.previzBlockout(id) }, "pvi");
   const line = proposal ? jsx103(HermesLine, { proposal, busy: busy2, error, onUndo: () => void review2("undo"), onDismiss: () => void review2("dismiss") }, "pvh") : null;
   return { on, scene, active, centre, inspector, line, hasLine: Boolean(proposal) };
 }
@@ -108604,7 +108604,7 @@ function checkFrame(value, path, duration) {
   if (!isObj5(value)) return `${path}: must be an object`;
   const keys = Object.keys(value);
   if (has(value, "part") && !has(value, "move")) return `${path}.part: a part belongs to a move, and this clip has no move`;
-  if (!PARTS.every((k) => has(value, k)) || keys.some((k) => !["fit", "zoom", "x", "y", "move"].includes(k))) return `${path}: holds zoom, x, y and optionally fit and move`;
+  if (!PARTS.every((k) => has(value, k)) || keys.some((k) => !FRAME_KEYS.includes(k))) return `${path}: holds zoom, x, y and optionally fit, move, rotate, crop, opacity, shake and keys`;
   if (has(value, "fit") && (typeof value.fit !== "string" || !FITS.includes(value.fit))) return `${path}.fit: must be one of ${FITS.join("|")}`;
   const own2 = values(value, path);
   if (own2) return own2;
@@ -108616,9 +108616,10 @@ function checkFrame(value, path, duration) {
       const why = checkPart(m.part, path + ".move.part", duration);
       if (why) return why;
     }
-    return values(m, path + ".move");
+    const mv = values(m, path + ".move");
+    if (mv) return mv;
   }
-  return null;
+  return checkPart2(value, path);
 }
 function checkPart(part, path, duration) {
   if (!isObj5(part) || Object.keys(part).sort().join() !== "at,of") return `${path}: holds at and of`;
@@ -108675,8 +108676,152 @@ function rebaseFrame(frame, duration) {
 }
 function tidyFrame(frame) {
   if (frame.move && PARTS.every((k) => frame.move[k] === frame[k])) delete frame.move;
-  if (!has(frame, "fit") && !has(frame, "move") && PARTS.every((k) => frame[k] === NEUTRAL3[k])) return null;
+  if (frame.rotate === 0) delete frame.rotate;
+  if (frame.opacity === OPACITY_MAX) delete frame.opacity;
+  if (frame.crop && !Object.values(frame.crop).some(Boolean)) delete frame.crop;
+  if (has(frame, "keys") && (!frame.keys || !Object.keys(frame.keys).length)) delete frame.keys;
+  if (frame.shake && !frame.shake.amp && !(frame.keys && has(frame.keys, "shake_amp"))) delete frame.shake;
+  if (!["fit", "move", "rotate", "opacity", "crop", "shake", "keys"].some((k) => has(frame, k)) && PARTS.every((k) => frame[k] === NEUTRAL3[k])) return null;
   return frame;
+}
+var ROTATE_MAX = 36e3;
+var OPACITY_MAX = 1e3;
+var CROP_MAX = 8192;
+var SHAKE_AMP_MAX = 500;
+var SHAKE_FREQ_MIN = 1;
+var SHAKE_FREQ_MAX = 3e3;
+var SEED_MAX = 2147483647;
+var KEY_FRAME_MAX = 2 ** 40;
+var MAX_KEYS2 = 500;
+var KEY_EASES = ["linear", "smooth", "hold"];
+var CROP_EDGES = ["left", "top", "right", "bottom"];
+var KEYABLE = Object.freeze({
+  zoom: [ZOOM_MIN, ZOOM_MAX, "permille of the fitted size"],
+  x: [-SHIFT_MAX, SHIFT_MAX, "permille of the frame"],
+  y: [-SHIFT_MAX, SHIFT_MAX, "permille of the frame"],
+  rotate: [-ROTATE_MAX, ROTATE_MAX, "hundredths of a degree"],
+  opacity: [0, OPACITY_MAX, "permille"],
+  crop_left: [0, CROP_MAX, "pixels"],
+  crop_top: [0, CROP_MAX, "pixels"],
+  crop_right: [0, CROP_MAX, "pixels"],
+  crop_bottom: [0, CROP_MAX, "pixels"],
+  shake_amp: [0, SHAKE_AMP_MAX, "pixels"]
+});
+var FRAME_KEYS = ["fit", "zoom", "x", "y", "move", "rotate", "crop", "opacity", "shake", "keys"];
+var ranged = (v, path, low, high, unit3) => !isInt(v) || v < low || v > high ? `${path}: must be an integer in ${low}..${high} (${unit3})` : null;
+function checkPart2(value, path) {
+  let why;
+  if (has(value, "rotate") && (why = ranged(value.rotate, path + ".rotate", -ROTATE_MAX, ROTATE_MAX, "hundredths of a degree"))) return why;
+  if (has(value, "opacity") && (why = ranged(value.opacity, path + ".opacity", 0, OPACITY_MAX, "permille"))) return why;
+  if (has(value, "crop")) {
+    const c = value.crop;
+    if (!isObj5(c) || Object.keys(c).sort().join() !== "bottom,left,right,top") return `${path}.crop: holds left, top, right and bottom`;
+    for (const e of CROP_EDGES) if (why = ranged(c[e], `${path}.crop.${e}`, 0, CROP_MAX, "pixels")) return why;
+  }
+  if (has(value, "shake")) {
+    const sh = value.shake;
+    if (!isObj5(sh) || !["amp", "freq", "seed"].every((k) => has(sh, k)) || Object.keys(sh).some((k) => !["amp", "freq", "seed", "at"].includes(k))) return `${path}.shake: holds amp, freq, seed and optionally at`;
+    for (const [n, lo, hi, u] of [["amp", 0, SHAKE_AMP_MAX, "pixels"], ["freq", SHAKE_FREQ_MIN, SHAKE_FREQ_MAX, "hundredths of a hertz"], ["seed", 0, SEED_MAX, "a whole number"], ["at", -KEY_FRAME_MAX, KEY_FRAME_MAX, "frames"]])
+      if (has(sh, n) && (why = ranged(sh[n], `${path}.shake.${n}`, lo, hi, u))) return why;
+  }
+  if (has(value, "keys")) {
+    const keys = value.keys;
+    if (!isObj5(keys) || !Object.keys(keys).length) return `${path}.keys: holds one key list per value (${Object.keys(KEYABLE).join(", ")})`;
+    for (const [name2, track] of Object.entries(keys)) {
+      const where = `${path}.keys.${name2}`;
+      if (!has(KEYABLE, name2)) return `${where}: not a keyable value (${Object.keys(KEYABLE).join(", ")})`;
+      if (PARTS.includes(name2) && value.move !== void 0 && value.move !== null) return `${where}: a clip with a move has no keys on zoom, x or y`;
+      if (name2 === "shake_amp" && !has(value, "shake")) return `${where}: a shake amplitude key needs the clip's shake (freq and seed)`;
+      if (!Array.isArray(track) || track.length < 1 || track.length > MAX_KEYS2) return `${where}: holds 1..${MAX_KEYS2} keys`;
+      const [lo, hi, unit3] = KEYABLE[name2];
+      let last2 = null;
+      for (let i2 = 0; i2 < track.length; i2 += 1) {
+        const k = track[i2], at2 = `${where}[${i2}]`;
+        if (!isObj5(k) || Object.keys(k).sort().join() !== "ease,frame,value") return `${at2}: holds frame, value and ease`;
+        if (!isInt(k.frame) || Math.abs(k.frame) > KEY_FRAME_MAX) return `${at2}.frame: must be a whole record frame (0 = the clip's first)`;
+        if (last2 !== null && k.frame <= last2) return `${at2}.frame: keys rise strictly (frame ${k.frame} after frame ${last2})`;
+        last2 = k.frame;
+        if (why = ranged(k.value, at2 + ".value", lo, hi, unit3)) return why;
+        if (typeof k.ease !== "string" || !KEY_EASES.includes(k.ease)) return `${at2}.ease: must be one of ${KEY_EASES.join("|")}`;
+      }
+    }
+  }
+  return null;
+}
+var shapeOf2 = (ease2, t2) => ease2 === "hold" ? 0 : ease2 === "smooth" ? 3 * t2 * t2 - 2 * t2 * t2 * t2 : t2;
+function keyValue(track, k) {
+  if (k <= track[0].frame) return track[0].value;
+  for (let i2 = 0; i2 + 1 < track.length; i2 += 1) {
+    const a = track[i2], b = track[i2 + 1];
+    if (k < b.frame) return a.value + (b.value - a.value) * shapeOf2(a.ease, (k - a.frame) / (b.frame - a.frame));
+  }
+  return track[track.length - 1].value;
+}
+function phases(seed) {
+  const out = [];
+  let h = BigInt(seed);
+  for (let i2 = 0; i2 < 6; i2 += 1) {
+    h = (h * 1103515245n + 12345n) % 2147483648n;
+    out.push(2 * Math.PI * Number(h) / 2147483648);
+  }
+  return out;
+}
+var SHAKE_PARTS = [[0.5, 1], [0.3, 2.13], [0.2, 3.71]];
+function shakeOffset(amp, freq, seed, t2) {
+  if (!amp) return [0, 0];
+  const f2 = freq / 100, ph = phases(seed);
+  let dx = 0, dy = 0;
+  SHAKE_PARTS.forEach(([w, m], i2) => {
+    dx += w * Math.sin(2 * Math.PI * f2 * m * t2 + ph[i2]);
+  });
+  SHAKE_PARTS.forEach(([w, m], i2) => {
+    dy += w * Math.sin(2 * Math.PI * f2 * m * t2 + ph[3 + i2]);
+  });
+  return [amp * dx, amp * dy];
+}
+function transformAt(frame, k, duration, rate) {
+  const f2 = frame || {}, keys = f2.keys || {}, m = f2.move, out = {};
+  const p = m ? frameProgress(f2, k, duration) : 0;
+  for (const key of PARTS) {
+    const base2 = has(f2, key) ? f2[key] : NEUTRAL3[key];
+    out[key] = has(keys, key) ? keyValue(keys[key], k) : base2 + (m ? (m[key] - base2) * p : 0);
+  }
+  const crop = f2.crop || {};
+  const statics = {
+    rotate: has(f2, "rotate") ? f2.rotate : 0,
+    opacity: has(f2, "opacity") ? f2.opacity : OPACITY_MAX,
+    crop_left: crop.left || 0,
+    crop_top: crop.top || 0,
+    crop_right: crop.right || 0,
+    crop_bottom: crop.bottom || 0,
+    shake_amp: f2.shake ? f2.shake.amp : 0
+  };
+  for (const [key, v] of Object.entries(statics)) out[key] = has(keys, key) ? keyValue(keys[key], k) : v;
+  const r = typeof rate === "number" ? rate : rate.num / rate.den;
+  const [sx, sy] = f2.shake && out.shake_amp ? shakeOffset(out.shake_amp, f2.shake.freq, f2.shake.seed, (k + (f2.shake.at || 0)) / r) : [0, 0];
+  out.shake_x = sx;
+  out.shake_y = sy;
+  return out;
+}
+function migrateFrame(frame, duration) {
+  if (!frame || !frame.move) return frame;
+  const m = frame.move, [at2, of] = partSpan(m, 0, duration), out = {};
+  for (const key of Object.keys(frame)) if (key !== "move") out[key] = frame[key];
+  if (of <= 1) return out;
+  out.keys = { ...out.keys || {} };
+  for (const key of PARTS) out.keys[key] = [{ frame: -at2, value: frame[key], ease: m.ease }, { frame: of - 1 - at2, value: m[key], ease: m.ease }];
+  return out;
+}
+function shiftKeys(frame, frames) {
+  if (!frames || !frame || !frame.keys && !frame.shake) return frame;
+  const out = { ...frame };
+  if (out.keys) out.keys = Object.fromEntries(Object.entries(out.keys).map(([n, t2]) => [n, t2.map((k) => ({ ...k, frame: k.frame - frames }))]));
+  if (out.shake) {
+    const at2 = (out.shake.at || 0) + frames, sh = { amp: out.shake.amp, freq: out.shake.freq, seed: out.shake.seed };
+    if (at2) sh.at = at2;
+    out.shake = sh;
+  }
+  return out;
 }
 function put(item, frame) {
   if (frame === null) delete item.frame;
@@ -108684,14 +108829,19 @@ function put(item, frame) {
 }
 function splitFrame(left, right, whole2) {
   const frame = left.frame;
-  if (!frame || !frame.move) return;
-  const [at2, of] = partSpan(frame.move, 0, whole2);
-  left.frame = { ...frame, move: { ...frame.move, part: { at: at2, of } } };
-  right.frame = { ...frame, move: { ...frame.move, part: { at: at2 + left.duration_frames, of } } };
+  if (!frame) return;
+  if (frame.move) {
+    const [at2, of] = partSpan(frame.move, 0, whole2);
+    left.frame = { ...frame, move: { ...frame.move, part: { at: at2, of } } };
+    right.frame = { ...frame, move: { ...frame.move, part: { at: at2 + left.duration_frames, of } } };
+  }
+  right.frame = shiftKeys(right.frame, left.duration_frames);
 }
 function shiftPart(item, applied) {
-  const part = item.frame && item.frame.move && item.frame.move.part;
-  if (part && applied) part.at += applied;
+  if (!item.frame || !applied) return;
+  const part = item.frame.move && item.frame.move.part;
+  if (part) part.at += applied;
+  item.frame = shiftKeys(item.frame, applied);
 }
 function fixParts(timeline) {
   if (!timeline) return;
@@ -109966,7 +110116,8 @@ function frameLook(clip3, frame, cutFit) {
   if (!f2) return { fit: cutFit, zoom: 1e3, x: 0, y: 0 };
   const m = f2.move, p = m ? frameProgress(f2, frame - clip3.start, clip3.duration) : 0;
   const at2 = (key) => m ? f2[key] + (m[key] - f2[key]) * p : f2[key];
-  return { fit: f2.fit || cutFit, zoom: at2("zoom"), x: at2("x"), y: at2("y") };
+  if (!f2.keys && !f2.rotate && !f2.crop && f2.opacity === void 0 && !f2.shake) return { fit: f2.fit || cutFit, zoom: at2("zoom"), x: at2("x"), y: at2("y") };
+  return { ...transformAt(f2, frame - clip3.start, clip3.duration, clip3.rate || 24), fit: f2.fit || cutFit };
 }
 function applyLook(el, look) {
   el.style.objectFit = OBJECT_FIT[look.fit] || "contain";
@@ -112759,8 +112910,8 @@ var CUT_OPS = { lift_range: opLiftRange, extract_range: opExtractRange, slide: o
 // desktop/film-suite/src/timeline/ops/timeline-frame-op.js
 var shift2 = (value, name2) => int2(value, name2, -SHIFT_MAX, SHIFT_MAX);
 function opSetFrame(state, args) {
-  checkArgs2(args, ["clip"], ["fit", "zoom", "x", "y", "move"]);
-  if (!["fit", "zoom", "x", "y", "move"].some((k) => has3(args, k))) bad("set_frame takes fit, zoom, x, y and/or move");
+  checkArgs2(args, ["clip"], SETTABLE);
+  if (!SETTABLE.some((k) => has3(args, k))) bad("set_frame takes " + SETTABLE.slice(0, -1).join(", ") + " and/or " + SETTABLE[SETTABLE.length - 1]);
   const timeline = timelineOf2(state, args);
   const [track, , item] = pictureOf(timeline, args.clip);
   if (track.role !== "storyline") fail("not_framable", `${item.id} is on ${track.id}; framing is for picture clips on V1`);
@@ -112787,12 +112938,99 @@ function opSetFrame(state, args) {
       frame.move = { zoom: int2(pick("zoom"), "move.zoom", ZOOM_MIN, ZOOM_MAX), x: shift2(pick("x"), "move.x"), y: shift2(pick("y"), "move.y"), ease: ease2 };
     }
   }
+  frame = part2(frame, args, item);
   const ordered = {};
-  for (const key of ["fit", "zoom", "x", "y", "move"]) if (has3(frame, key)) ordered[key] = frame[key];
+  for (const key of FRAME_KEYS) if (has3(frame, key)) ordered[key] = frame[key];
   const tidy = tidyFrame(ordered);
+  if (tidy !== null) {
+    const why = checkFrame(tidy, `${item.id}.frame`, item.duration_frames);
+    if (why) bad(why);
+  }
   if (tidy === null) delete item.frame;
   else item.frame = tidy;
   return { op: "set_frame", clip: item.id, frame: tidy === null ? null : { ...tidy } };
+}
+var SETTABLE = ["fit", "zoom", "x", "y", "move", "rotate", "opacity", "crop", "shake", "keys", "key", "remove_key"];
+var KEY_NAMES = Object.keys(KEYABLE).join(" | ");
+var unit2 = (value, name2, low, high, u) => {
+  if (!Number.isInteger(value) || value < low || value > high) bad(`${name2} must be an integer in ${low}..${high} (${u})`);
+  return value;
+};
+var keyName2 = (name2, where) => {
+  if (typeof name2 !== "string" || !has3(KEYABLE, name2)) bad(`${where} must be one of ${KEY_NAMES}`);
+  return name2;
+};
+var isObj8 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+function part2(frame, args, item) {
+  const ident2 = item.id, keyed = frame.keys || {};
+  for (const name2 of ["zoom", "x", "y"]) if (has3(args, name2) && has3(keyed, name2)) bad(`${ident2} has keys on ${name2}; its value on each frame comes from them`);
+  if (has3(args, "move") && args.move !== null && ["zoom", "x", "y"].some((n) => has3(keyed, n))) bad(`${ident2} has keys on zoom, x or y, and a move cannot join them`);
+  if (has3(args, "rotate")) frame.rotate = unit2(args.rotate, "rotate", -ROTATE_MAX, ROTATE_MAX, "hundredths of a degree");
+  if (has3(args, "opacity")) frame.opacity = unit2(args.opacity, "opacity", 0, OPACITY_MAX, "permille");
+  if (has3(args, "crop")) {
+    const crop = args.crop;
+    if (crop === null) delete frame.crop;
+    else {
+      if (!isObj8(crop) || !Object.keys(crop).length || Object.keys(crop).some((k) => !CROP_EDGES.includes(k))) bad("crop holds left, top, right and/or bottom (pixels 0..8192) or null");
+      const old = frame.crop || { left: 0, top: 0, right: 0, bottom: 0 };
+      const next = {};
+      for (const e of CROP_EDGES) next[e] = unit2(has3(crop, e) ? crop[e] : old[e], `crop.${e}`, 0, CROP_MAX, "pixels");
+      frame.crop = next;
+    }
+  }
+  if (has3(args, "shake")) {
+    const shake = args.shake;
+    if (shake === null) delete frame.shake;
+    else {
+      const old = frame.shake || {};
+      const both = (k) => has3(shake, k) || has3(old, k);
+      if (!isObj8(shake) || Object.keys(shake).some((k) => !["amp", "freq", "seed"].includes(k)) || !["amp", "freq", "seed"].every(both)) bad("shake holds amp, freq, seed (pixels 0..500, hundredths of a hertz 1..3000, 0..2147483647) or null");
+      const pick = (k) => has3(shake, k) ? shake[k] : old[k];
+      const next = { amp: unit2(pick("amp"), "shake.amp", 0, SHAKE_AMP_MAX, "pixels"), freq: unit2(pick("freq"), "shake.freq", SHAKE_FREQ_MIN, SHAKE_FREQ_MAX, "hundredths of a hertz"), seed: unit2(pick("seed"), "shake.seed", 0, SEED_MAX, "a whole number") };
+      if (old.at) next.at = old.at;
+      frame.shake = next;
+    }
+  }
+  if (!["keys", "key", "remove_key"].some((k) => has3(args, k))) return frame;
+  const names = /* @__PURE__ */ new Set();
+  if (has3(args, "keys")) {
+    if (!isObj8(args.keys) || !Object.keys(args.keys).length) bad("keys holds one key list (or null) per value: " + KEY_NAMES);
+    for (const n of Object.keys(args.keys)) names.add(keyName2(n, "keys names"));
+  }
+  for (const name2 of ["key", "remove_key"]) {
+    if (!has3(args, name2)) continue;
+    const spec = args[name2], want = name2 === "key" ? ["name", "frame", "value"] : ["name", "frame"], extra = name2 === "key" ? ["ease"] : [];
+    if (!isObj8(spec) || !want.every((k) => has3(spec, k)) || Object.keys(spec).some((k) => !want.includes(k) && !extra.includes(k))) bad(`${name2} holds ` + (name2 === "key" ? "name, frame, value and optionally ease" : "name and frame"));
+    names.add(keyName2(spec.name, `${name2}.name`));
+  }
+  if (["zoom", "x", "y"].some((n) => names.has(n)) && frame.move) frame = { ...migrateFrame(frame, item.duration_frames) };
+  const keys = {};
+  for (const [n, t2] of Object.entries(frame.keys || {})) keys[n] = t2.map((k) => ({ ...k }));
+  if (has3(args, "keys")) for (const [n, t2] of Object.entries(args.keys)) {
+    if (t2 === null) delete keys[n];
+    else keys[n] = t2;
+  }
+  if (has3(args, "key")) {
+    const spec = args.key, [low, high, u] = KEYABLE[spec.name];
+    const at2 = unit2(spec.frame, "key.frame", -(2 ** 40), 2 ** 40, "record frames from the clip's first frame");
+    const value = unit2(spec.value, `key.value of ${spec.name}`, low, high, u);
+    const track = keys[spec.name] || (keys[spec.name] = []);
+    const same3 = track.find((k) => k.frame === at2);
+    const ease2 = has3(spec, "ease") ? spec.ease : same3 ? same3.ease : "smooth";
+    if (typeof ease2 !== "string" || !KEY_EASES.includes(ease2)) bad("key.ease must be " + KEY_EASES.join(" | "));
+    keys[spec.name] = [...track.filter((k) => k.frame !== at2), { frame: at2, value, ease: ease2 }].sort((a, b) => a.frame - b.frame);
+  }
+  if (has3(args, "remove_key")) {
+    const spec = args.remove_key, track = keys[spec.name] || [];
+    if (!track.some((k) => k.frame === spec.frame)) bad(`${ident2} has no ${spec.name} key on frame ${spec.frame}`);
+    const left = track.filter((k) => k.frame !== spec.frame);
+    if (left.length) keys[spec.name] = left;
+    else delete keys[spec.name];
+  }
+  const ordered = {};
+  for (const n of Object.keys(KEYABLE)) if (has3(keys, n)) ordered[n] = keys[n];
+  frame.keys = ordered;
+  return frame;
 }
 var FRAME_OPS = { set_frame: opSetFrame };
 
@@ -115792,8 +116030,8 @@ function CueSection({ subs, data, cue, model, playhead, open, setOpen, onSelect 
 function StyleSection2({ subs, data, open, setOpen }) {
   const st = data.track.style;
   const set = (patch, label2) => void subs.apply([{ op: "set_track", style: patch }], label2);
-  const num5 = (key, label2, min, max, step2, unit2, testid) => jsx143(PropRow, { label: unit2.trim() ? `${label2} (${unit2.trim()})` : label2, children: jsx143(FwNumber, { label: `${label2} (${unit2.trim() || "value"})`, testid, value: st[key], min, max, step: step2, format: (v) => String(Math.round(v * 100) / 100), onCommit: (v) => {
-    if (v !== st[key]) set({ [key]: v }, `Subtitles ${label2.toLowerCase()} ${v}${unit2}`);
+  const num5 = (key, label2, min, max, step2, unit3, testid) => jsx143(PropRow, { label: unit3.trim() ? `${label2} (${unit3.trim()})` : label2, children: jsx143(FwNumber, { label: `${label2} (${unit3.trim() || "value"})`, testid, value: st[key], min, max, step: step2, format: (v) => String(Math.round(v * 100) / 100), onCommit: (v) => {
+    if (v !== st[key]) set({ [key]: v }, `Subtitles ${label2.toLowerCase()} ${v}${unit3}`);
   } }) }, key);
   return jsx143(Sec2, { id: "style", icon: "type", title: "Style", value: `${st.preset === "social" ? "Social" : "Film"} · ${(FONTS.find((f2) => f2[0] === st.font) || FONTS[0])[1]} ${st.size} %`, valueTestid: "tl-subs-style-value", open, setOpen, children: [
     jsx143(PropRow, { label: "Preset", children: jsx143(FwSeg, {
@@ -115833,8 +116071,8 @@ function StyleSection2({ subs, data, open, setOpen }) {
 }
 function RulesSection({ subs, data, open, setOpen }) {
   const r = data.track.rules;
-  const n = (key, label2, min, max, step2, unit2, integer = false) => jsx143(PropRow, { label: unit2.trim() ? `${label2} (${unit2.trim()})` : label2, children: jsx143(FwNumber, {
-    label: `${label2}${unit2 ? ` (${unit2.trim()})` : ""}`,
+  const n = (key, label2, min, max, step2, unit3, integer = false) => jsx143(PropRow, { label: unit3.trim() ? `${label2} (${unit3.trim()})` : label2, children: jsx143(FwNumber, {
+    label: `${label2}${unit3 ? ` (${unit3.trim()})` : ""}`,
     testid: `tl-subs-rule-${key}`,
     value: r[key],
     min,
@@ -115842,7 +116080,7 @@ function RulesSection({ subs, data, open, setOpen }) {
     step: step2,
     integer,
     onCommit: (v) => {
-      if (v !== r[key]) void subs.apply([{ op: "set_track", rules: { [key]: v } }, { op: "resplit" }], `Subtitle rule ${label2.toLowerCase()} ${v}${unit2}`);
+      if (v !== r[key]) void subs.apply([{ op: "set_track", rules: { [key]: v } }, { op: "resplit" }], `Subtitle rule ${label2.toLowerCase()} ${v}${unit3}`);
     }
   }) }, key);
   return jsx143(Sec2, { id: "rules", icon: "sliders", title: "Rules", value: `${r.max_chars} chars · ${r.lines} ${r.lines === 1 ? "line" : "lines"} · ${r.cps} cps`, valueTestid: "tl-subs-rules-value", open, setOpen, start: false, children: [
@@ -119575,15 +119813,15 @@ var AUDIO_EFFECTS_CSS = CHAIN_BUILDER_CSS + `
 import { atom as atom37, cn as cn50, useValue as useValue36 } from "@hermes/plugin-sdk";
 
 // desktop/film-suite/src/audio/voice-api.js
-var isObj8 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var isObj9 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 function voiceProjectRef(project) {
   if (!project || typeof project.project_id !== "string" || !project.project_id.trim()) return null;
   const directory = typeof project.directory === "string" ? project.directory.trim() : "";
   return { project_id: project.project_id, ...directory ? { directory } : {} };
 }
 function voiceFailure(payload, fallback) {
-  if (isObj8(payload) && isObj8(payload.error) && typeof payload.error.message === "string") return payload.error.message;
-  if (isObj8(payload) && typeof payload.detail === "string") return payload.detail;
+  if (isObj9(payload) && isObj9(payload.error) && typeof payload.error.message === "string") return payload.error.message;
+  if (isObj9(payload) && typeof payload.detail === "string") return payload.detail;
   return fallback;
 }
 async function call2(path, body2, fallback, timeoutMs = 3e4) {
@@ -119595,9 +119833,9 @@ async function call2(path, body2, fallback, timeoutMs = 3e4) {
     out.code = "unreachable";
     throw out;
   }
-  if (!isObj8(payload) || payload.error || payload.detail) {
+  if (!isObj9(payload) || payload.error || payload.detail) {
     const out = new Error(voiceFailure(payload, fallback));
-    out.code = isObj8(payload) && isObj8(payload.error) && typeof payload.error.code === "string" ? payload.error.code : "failed";
+    out.code = isObj9(payload) && isObj9(payload.error) && typeof payload.error.code === "string" ? payload.error.code : "failed";
     throw out;
   }
   return payload;
@@ -119607,9 +119845,9 @@ function normalizeState(payload) {
   return {
     revision: Number(payload.revision) || 0,
     voices: Array.isArray(payload.voices) ? payload.voices : [],
-    characters: isObj8(payload.characters) ? payload.characters : {},
+    characters: isObj9(payload.characters) ? payload.characters : {},
     lines: Array.isArray(payload.lines) ? payload.lines : [],
-    takes: isObj8(payload.takes) ? payload.takes : {}
+    takes: isObj9(payload.takes) ? payload.takes : {}
   };
 }
 var readVoiceState = async (ref) => normalizeState(await call2("/voice/state/read", { project_ref: ref }, "The voices could not be read."));
@@ -119646,7 +119884,7 @@ async function takeSoundUrl(ref, studioJobId) {
 }
 async function takeToCut(ref, studioJobId) {
   const read2 = await rest("/projects/timeline/read", { method: "POST", body: { project_ref: ref, resolve: false }, timeoutMs: 3e4 }).catch(() => null);
-  const revision = isObj8(read2) && Number.isFinite(Number(read2.revision)) ? Number(read2.revision) : 0;
+  const revision = isObj9(read2) && Number.isFinite(Number(read2.revision)) ? Number(read2.revision) : 0;
   return call2("/voice/take/to-cut", { project_ref: ref, studio_job_id: studioJobId, expected_revision: revision, role: "dialogue", by: "artist" }, "The take could not be added to the cut.");
 }
 function splitDirection(value) {
@@ -120402,13 +120640,13 @@ function musicCueTime(markers, n) {
 function musicBarJump(time, direction, bars, analysis, duration) {
   if (!Number.isFinite(time) || !Number.isFinite(duration) || duration <= 0) return null;
   const list = (key) => (Array.isArray(analysis?.[key]) ? analysis[key] : []).map((v) => typeof v === "number" ? v : Number(v?.time)).filter(Number.isFinite).sort((a, b) => a - b);
-  const downs = list("downbeats"), unit2 = downs.length ? "bar" : "beat";
+  const downs = list("downbeats"), unit3 = downs.length ? "bar" : "beat";
   const marks2 = downs.length ? downs : list("beats");
   const count3 = Math.max(1, Math.round(Number(bars) || 1)), eps = 1e-4;
   if (!marks2.length) return { time, unit: "none", reason: "No beats in this song" };
   const ahead = direction > 0 ? marks2.filter((t2) => t2 > time + eps) : marks2.filter((t2) => t2 < time - eps).reverse();
   const target = ahead.length >= count3 ? ahead[count3 - 1] : direction > 0 ? duration : 0;
-  return { time: Math.min(duration, Math.max(0, target)), unit: unit2, reason: unit2 === "beat" ? "Meter unsure: jumps go by beats" : "" };
+  return { time: Math.min(duration, Math.max(0, target)), unit: unit3, reason: unit3 === "beat" ? "Meter unsure: jumps go by beats" : "" };
 }
 
 // desktop/film-suite/src/music/markers/music-marker-keys.js
@@ -121335,7 +121573,7 @@ function MusicTimeline({
 }
 
 // desktop/film-suite/src/music/markers/use-music-markers.js
-var isObj9 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+var isObj10 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 function useMusicMarkers({ projectId, sha: sha2 }) {
   const [doc2, setDoc] = useState({ revision: 0, state: null, error: "" });
   const docRef = useRef(doc2);
@@ -121345,8 +121583,8 @@ function useMusicMarkers({ projectId, sha: sha2 }) {
     if (!projectId || !rest) return null;
     try {
       const payload = await rest("/projects/timeline/read", { method: "POST", body: { project_ref: { project_id: projectId }, resolve: false }, timeoutMs: 3e4 });
-      if (!isObj9(payload) || payload.error) throw new Error("read");
-      const next = { revision: Number.isInteger(payload.revision) ? payload.revision : 0, state: payload.exists !== false && isObj9(payload.state) ? payload.state : null, error: "" };
+      if (!isObj10(payload) || payload.error) throw new Error("read");
+      const next = { revision: Number.isInteger(payload.revision) ? payload.revision : 0, state: payload.exists !== false && isObj10(payload.state) ? payload.state : null, error: "" };
       docRef.current = next;
       setDoc(next);
       return next;
@@ -121370,12 +121608,12 @@ function useMusicMarkers({ projectId, sha: sha2 }) {
       const op = makeOp(current2.state || defaultState());
       if (!op) return { ok: false, reason: "music_marker_invalid" };
       const result = await rest("/projects/timeline/apply", { method: "POST", body: { project_ref: { project_id: projectId }, expected_revision: current2.revision, ops: [op], label: op.op === "move_marker" ? "Music: move cue" : "Music: marker", by }, timeoutMs: 3e4 }).catch(() => null);
-      if (isObj9(result) && !result.error && Number.isInteger(result.revision)) {
+      if (isObj10(result) && !result.error && Number.isInteger(result.revision)) {
         const after = await read2();
         const marker2 = after ? musicMarkersOf(after.state, sha2).find((m) => m.id === op.id) || null : null;
         return { ok: true, op, marker: marker2 };
       }
-      if (!(isObj9(result) && isObj9(result.error) && result.error.code === "timeline_conflict")) return { ok: false, reason: "music_marker_failed" };
+      if (!(isObj10(result) && isObj10(result.error) && result.error.code === "timeline_conflict")) return { ok: false, reason: "music_marker_failed" };
     }
     return { ok: false, reason: "music_marker_conflict" };
   }, [projectId, read2, sha2]);
@@ -121531,11 +121769,11 @@ function abcNotes(abc) {
       } else if (!(m[1] in head2)) head2[m[1]] = m[2].trim();
     } else if (line.trim()) lines.push({ body: line });
   }
-  const unit2 = fraction(head2.L, 1 / 8);
+  const unit3 = fraction(head2.L, 1 / 8);
   const q = /(?:(\d+\s*\/\s*\d+)\s*=\s*)?(\d+(?:\.\d+)?)\s*$/.exec(head2.Q || "");
   const bpm = q ? Number(q[2]) : 120;
   const beat = q && q[1] ? fraction(q[1], 1 / 4) : 1 / 4;
-  const unitSec = unit2 / beat * 60 / bpm;
+  const unitSec = unit3 / beat * 60 / bpm;
   const meterFrac = fraction(head2.M === "C" ? "4/4" : head2.M, 1);
   const barSec = meterFrac / beat * 60 / bpm;
   const lead = voices[0] || "";
@@ -125901,12 +126139,12 @@ function KeyframeEditor({
     };
   }, [sourceKey]);
   const target = RATIO_VALUES[aspectRatio] || 0;
-  const shapeOf2 = (row2) => dims[row2.source.trim()] || null;
+  const shapeOf3 = (row2) => dims[row2.source.trim()] || null;
   const offFrame = (row2) => {
-    const shape = shapeOf2(row2);
+    const shape = shapeOf3(row2);
     return Boolean(target && shape && !sameRatio(shape.w / shape.h, target));
   };
-  const measured = rows.map(shapeOf2).filter(Boolean);
+  const measured = rows.map(shapeOf3).filter(Boolean);
   const sharedShape = measured.length && measured.every((shape) => sameRatio(shape.w / shape.h, measured[0].w / measured[0].h)) ? measured[0].w / measured[0].h : 0;
   const sharedName = sharedShape ? closestRatio(sharedShape) : "";
   const shared = sharedName && sameRatio(sharedShape, RATIO_VALUES[sharedName]) ? sharedName : "";
@@ -131766,7 +132004,7 @@ function FilmSuiteShootView({ wb, suite }) {
   ].filter(Boolean).join(" · ");
   const capFull = Boolean(stageActions.length);
   const caption = state !== "empty" ? jsx181("div", { className: "fsh-caption", "data-testid": "fsh-caption", children: [stageActions.length ? jsx181("div", { className: "fsh-actions", children: stageActions }, "a") : null] }, "cap") : null;
-  const numOr = (v, unit2) => v !== "" && v !== null && v !== void 0 && Number(v) > 0 ? `${Number(v)} ${unit2}` : "";
+  const numOr = (v, unit3) => v !== "" && v !== null && v !== void 0 && Number(v) > 0 ? `${Number(v)} ${unit3}` : "";
   const shotSpec = [wb.takeLength ? `${secondsText(wb.takeLength.seconds)} s` : numOr(isCat ? wb.catalogValue("duration_seconds") : wb.durationRaw ? wb.durationSeconds : "", "s"), String((isCat ? wb.catalogValue("aspect_ratio") || wb.catalogValue("ratio") : wb.aspectRatio !== "auto" && wb.aspectRatio) || "").replace(/\s*\(.*\)$/, ""), numOr(isCat ? wb.catalogValue("megapixels") : "", "MP")].filter(Boolean).join(" · ");
   const shotHead = state === "empty" ? jsxs159("span", { className: "fsh-vtitle", "data-testid": "fsh-vhead", "data-doc-title": "", children: [
     jsx181("span", { className: "fsh-showing", "data-testid": "fsh-vhead-shot", title: shotCtx && shotCtx.label || "Shot", children: shotCtx && shotCtx.label || "Shot" }, "s"),

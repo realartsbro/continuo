@@ -197,6 +197,11 @@ def _megapixels(target: Mapping[str, Any], megapixels: Any) -> Any:
     options = list(control.get("options") or ())
     if type(megapixels) in (int, float) and megapixels in options:
         return megapixels
+    # Lane l130-video (VID-005): a target with a free size range (control min/max) takes any size inside it.
+    low, high = control.get("min"), control.get("max")
+    if (type(megapixels) in (int, float) and type(low) in (int, float) and type(high) in (int, float)
+            and math.isfinite(megapixels) and low <= megapixels <= high):
+        return megapixels
     return control.get("default", options[0] if options else None)
 
 

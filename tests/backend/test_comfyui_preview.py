@@ -98,7 +98,10 @@ class PreviewHubTests(unittest.IsolatedAsyncioTestCase):
         adapter._load_package()
         mod = importlib.import_module(f"{adapter._PACKAGE_NAME}.krea2_create_adapter")
         self.assertEqual(mod.LIVE_PREVIEW_CLIENT_ID, self.m.PREVIEW_CLIENT_ID)
-        self.assertEqual(self.m.DEFAULT_URL, "ws://127.0.0.1:8188/ws?clientId=filmsuite-image-preview")
+        # BCK-249 (lane l130-relcmd): the id is this process's own, filmsuite-image-preview-<16 hex>, where it was
+        # the bare prefix for every process (a second Continuo on the same ComfyUI took the first one's frames).
+        self.assertRegex(self.m.PREVIEW_CLIENT_ID, r"^filmsuite-image-preview-[0-9a-f]{16}$")
+        self.assertEqual(self.m.DEFAULT_URL, "ws://127.0.0.1:8188/ws?clientId=" + self.m.PREVIEW_CLIENT_ID)
 
     def test_parse_binary_real_headers(self) -> None:
         jpeg = _jpeg(32, 32)
@@ -283,7 +286,9 @@ class PreviewRouteTests(unittest.TestCase):
 
     def test_submission_uses_the_preview_client_id_and_latent2rgb(self) -> None:
         self.submit()
-        self.assertEqual(self.calls[-1]["client_id"], "filmsuite-image-preview")
+        # BCK-249 (lane l130-relcmd): the process's own reader id, where it was the bare prefix for every process.
+        self.assertEqual(self.calls[-1]["client_id"], self.api._comfyui_preview_module.PREVIEW_CLIENT_ID)
+        self.assertRegex(self.calls[-1]["client_id"], r"^filmsuite-image-preview-[0-9a-f]{16}$")
         self.assertEqual(self.calls[-1]["extra_data"]["preview_method"], "latent2rgb")
         self.assertEqual(set(self.calls[-1]["extra_data"]), {"studio", "preview_method"})
 

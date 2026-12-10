@@ -125,6 +125,8 @@
     "qwen-image-2.1-edit-pe-v3": "Image › Edit (Qwen-Image 2.1, earlier pin)",
     "qwen-image-2.1-edit-pe-v3-v2": "Image › Edit (Qwen-Image 2.1)",
     "relayvsr-video-upscale-v1": "Video: upscale ×2 or ×4 (RelayVSR)",
+    "seedvr2-video-upscale-v1": "Video: upscale by a factor or to a size (SeedVR2)",
+    "lbh-video-upscale-v1": "Video: latent upscale to a size, optional refine pass (MiniMax H3)",
     "sa3-small-music-v1": "Audio: music from a prompt (Stable Audio 3 Small)",
     "yue2-song-v1": "Audio: a song with lyrics (in progress)"
   }

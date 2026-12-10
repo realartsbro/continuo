@@ -581,7 +581,9 @@ def public_take_facts(facts: Mapping[str, Any] | None) -> dict[str, Any] | None:
             # lane w2-h3ctl: the inspector controls that differ from the pinned graph, and Generate x N
             "controls", "batch",
             # lane w23-vsr: an upscaled take's link to its source and the settings it was made with
-            "upscale")
+            "upscale",
+            # lane l130-video: the model file per role a take rendered with (MOD-059)
+            "files")
     return {key: facts[key] for key in keys if key in facts}
 
 

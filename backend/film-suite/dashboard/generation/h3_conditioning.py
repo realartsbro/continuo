@@ -68,6 +68,44 @@ def _load_h3_megapixels():
 
 H3_MP = _load_h3_megapixels()
 
+
+def _load_h3_samplers():
+    """The stored sampler / scheduler lists (``h3_samplers.py`` next to this file; lane l130-video item 2)."""
+    import importlib.util as _importlib_util
+    import sys as _sys
+
+    path = Path(__file__).with_name("h3_samplers.py")
+    name = "film_suite_h3_samplers_" + hashlib.sha256(str(path).encode("utf-8")).hexdigest()[:12]
+    module = _sys.modules.get(name)
+    if module is None:
+        spec = _importlib_util.spec_from_file_location(name, path)
+        module = _importlib_util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _sys.modules[name] = module
+    return module
+
+
+H3_SAMPLING = _load_h3_samplers()
+
+
+def _load_h3_files():
+    """The files-per-role shape rule (``h3_files.py`` next to this file; lane l130-video item 5)."""
+    import importlib.util as _importlib_util
+    import sys as _sys
+
+    path = Path(__file__).with_name("h3_files.py")
+    name = "film_suite_h3_files_" + hashlib.sha256(str(path).encode("utf-8")).hexdigest()[:12]
+    module = _sys.modules.get(name)
+    if module is None:
+        spec = _importlib_util.spec_from_file_location(name, path)
+        module = _importlib_util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _sys.modules[name] = module
+    return module
+
+
+H3_FILES = _load_h3_files()
+
 FRAMES_TARGET_ID = "minimax-h3-frames-v1"
 REFERENCES_TARGET_ID = "minimax-h3-references-v1"
 TARGET_IDS = (FRAMES_TARGET_ID, REFERENCES_TARGET_ID)
@@ -95,6 +133,9 @@ ASPECT_RATIOS = {
     "1:1 (Square)": (1, 1),
     "3:4 (Portrait Standard)": (3, 4),
     "9:16 (Portrait Widescreen)": (9, 16),
+    # Lane l130-video (VID-007): the artist's RC2 size node offers these two too (his graph renders 2:3).
+    "3:2 (Photo)": (3, 2),
+    "2:3 (Portrait Photo)": (2, 3),
 }
 # Lane p12-vid (VID-005): the official H3 sizes [PL docs.comfy.org minimax-h3]: Draft ~0.4 MP, Native 0.98 MP
 # (1344x768 at 16:9), sizes in steps of 32. Native is the official node's adapt_canvas
@@ -110,8 +151,10 @@ MEGAPIXELS_ACCEPTED = (*MEGAPIXELS, *LEGACY_MEGAPIXELS)
 CANVAS_MULTIPLE = 32
 BASE_SHORT_EDGE = 768
 MAX_PIXELS = 768 * 1344
-SAMPLERS = ("er_sde", "res_multistep", "euler")
-SCHEDULERS = ("beta", "simple")
+# Lane l130-video item 2 (VID-005/VID-008): every sampler / scheduler of the installed engine (h3_samplers; a name
+# beyond the 1.2.6 three / two is checked against the live engine before the ledger).
+SAMPLERS = H3_SAMPLING.ordered(("er_sde", "res_multistep", "euler"))
+SCHEDULERS = H3_SAMPLING.ordered(("beta", "simple"), H3_SAMPLING.SCHEDULERS)
 SCALAR_KEYS = frozenset(
     {"prompt", "duration_seconds", "seed", "aspect_ratio", "megapixels", "steps", "sampler_name", "scheduler"}
 )
@@ -233,11 +276,20 @@ def size_tier(megapixels: Any) -> str:
 
 
 def canvas(aspect_ratio: str, megapixels: float, multiple: int = 32) -> tuple[int, int]:
-    """The official H3 canvas: Native = adapt_canvas (1344x768 at 16:9), Draft = the same rule at ~0.4 MP."""
+    """The official H3 canvas: Native = adapt_canvas (1344x768 at 16:9), Draft = the same rule at ~0.4 MP.
+
+    Lane l130-video (VID-005/VID-007): any other size inside h3_megapixels.FREE_RANGE gets the canvas of the
+    artist's size node (ResolutionSelector: 1 MP = 1024*1024 px, each side rounded to 32), so his values give the
+    width/height his graph sends. Outside the range: ``megapixels_not_offered`` naming the limit."""
     if aspect_ratio not in ASPECT_RATIOS:
         raise _fail("aspect ratio is not an approved preset")
     w_ratio, h_ratio = ASPECT_RATIOS[aspect_ratio]
-    tier = size_tier(megapixels)
+    try:
+        tier = size_tier(megapixels)
+    except H3SizeError:
+        if not H3_MP.in_free_range(megapixels):
+            raise H3SizeError(str(H3_MP.MegapixelsNotOffered(FRAMES_TARGET_ID, megapixels))) from None
+        return H3_MP.selector_canvas(w_ratio, h_ratio, float(megapixels), CANVAS_MULTIPLE)
     short = BASE_SHORT_EDGE if tier == "native" else BASE_SHORT_EDGE * math.sqrt(MEGAPIXELS[0] / MEGAPIXELS[1])
     return _adapt_canvas(w_ratio, h_ratio, short)
 
@@ -374,10 +426,16 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
                 error.diagnostic = exc.diagnostic
             raise error from exc
         args = h3k.split_args(args)[0]
-    allowed = SCALAR_KEYS | MEDIA_KEYS[target_id] | OPTIONAL_LENGTH_KEYS
+    allowed = SCALAR_KEYS | MEDIA_KEYS[target_id] | OPTIONAL_LENGTH_KEYS | {H3_FILES.KEY}
     names = set(args)
     if names - allowed:
         raise _fail("args contain an unknown field: " + ", ".join(sorted(map(str, names - allowed))))
+    files = None
+    if H3_FILES.KEY in args:  # lane l130-video item 5: a model file per role (checked and written by the submit route)
+        try:
+            files = H3_FILES.normalize(args[H3_FILES.KEY], turbo=controls["turbo"] if controls is not None else True)
+        except ValueError as exc:
+            raise _fail(str(exc)) from None
     if SCALAR_KEYS - names:
         raise _fail("args are missing: " + ", ".join(sorted(SCALAR_KEYS - names)))
     prompt = args["prompt"]
@@ -393,14 +451,16 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
     if type(aspect) is not str or aspect not in ASPECT_RATIOS:
         raise _fail("aspect_ratio is not an approved preset")
     megapixels = args["megapixels"]
-    size_tier(megapixels)  # official 0.4 / 0.98, or a saved 0.5 / 1.0 read as Draft / Native; else megapixels_not_offered
+    # official 0.4 / 0.98, a saved 0.5 / 1.0 read as Draft / Native, or (l130-video) any size in the free range
+    if type(megapixels) not in (int, float) or not (float(megapixels) in MEGAPIXELS_ACCEPTED or H3_MP.in_free_range(megapixels)):
+        raise H3SizeError(str(H3_MP.MegapixelsNotOffered(target_id, megapixels)))
     steps = args["steps"]
     if type(steps) is not int or not 1 <= steps <= 100:
         raise _fail("steps must be a whole number from 1 to 100")
     if type(args["sampler_name"]) is not str or args["sampler_name"] not in SAMPLERS:
-        raise _fail("sampler_name is not an approved preset")
+        raise _fail(f"sampler_name {str(args['sampler_name'])[:40]!r} is not a sampler of the engine's KSamplerSelect")
     if type(args["scheduler"]) is not str or args["scheduler"] not in SCHEDULERS:
-        raise _fail("scheduler is not an approved preset")
+        raise _fail(f"scheduler {str(args['scheduler'])[:40]!r} is not a scheduler of the engine's BasicScheduler")
 
     frames = _take_frames(args, duration)
     width, height = canvas(aspect, float(megapixels))
@@ -467,6 +527,8 @@ def validate_args(target_id: str, args: Mapping[str, Any]) -> dict[str, Any]:
         plan["camera"] = camera
     if controls is not None:
         plan["controls"] = controls
+    if files is not None:
+        plan["files"] = files
     if target_id == REFERENCES_TARGET_ID:
         plan["reference_images"] = media_list("reference_images", image)
         plan["reference_videos"] = media_list("reference_videos", video)

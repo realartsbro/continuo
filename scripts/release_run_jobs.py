@@ -237,7 +237,7 @@ async def _watch(ctx: Context) -> None:
         now, clients = await _engine_ids(ctx)
     except Exception:  # noqa: BLE001 - an unreadable engine is read again on the next poll
         return
-    new = sorted(pid for pid in now - ctx.before_ids if clients.get(pid) in lib.PRODUCT_CLIENT_IDS)
+    new = sorted(pid for pid in now - ctx.before_ids if lib.is_product_client(clients.get(pid)))
     known = list(ctx.ids.get("engine_prompt_ids") or [])
     added = [pid for pid in new if pid not in known]
     if added:

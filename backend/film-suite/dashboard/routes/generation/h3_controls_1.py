@@ -45,8 +45,57 @@ def _h3k_lora_family(name: str) -> str:
     return _h3k_module.lora_family(base, name, _lora_library_module.base_family)
 
 
+async def _h3k_admit_sampling(plan: Mapping[str, Any]) -> None:
+    """Lane l130-video item 2: a sampler / scheduler beyond the 1.2.6 three / two must be offered by the live engine
+    (h3_samplers.live_problem), else the submit is refused before the ledger with the fact (raises H3ControlError)."""
+    sampling = _h3c_module.H3_SAMPLING
+    sampler, scheduler = plan.get("sampler_name"), plan.get("scheduler")
+    if not sampling.needs_live_check(sampler, scheduler):
+        return
+    try:
+        info = await _h3k_object_info(_comfy_client_module.ComfyUIClient(), ["KSamplerSelect", "BasicScheduler"])
+    except Exception as exc:  # noqa: BLE001 - the engine is down: the name cannot be checked
+        raise _h3k_module.H3ControlError("The engine is unreachable; the sampler and scheduler cannot be checked", "unreachable") from exc
+    problem = sampling.live_problem(sampler, scheduler, info)
+    if problem is not None:
+        raise _h3k_module.H3ControlError(f"Unavailable: {problem}", "missing_node")
+
+
+async def _h3_files_admit(plan: Mapping[str, Any]) -> None:
+    """Lane l130-video item 5 (MOD-059, MOD-021): each chosen file must be a role of the target and fit it
+    (generation/model_choice.check: fits / unchecked go on; does_not_fit is refused with the reason), before the ledger."""
+    files = plan.get("files")
+    if not files:
+        return
+    mc = _model_choice_module
+    try:
+        table = await asyncio.to_thread(mc.roles, plan["target_id"])
+        for role_id, name in files.items():
+            role = mc.find_role(table, role_id)
+            if role_id == "control_patch" and not plan.get("control_video"):
+                raise _h3k_module.H3ControlError("Model files: the control patch is loaded only with a control_video; this request has none")
+            answer = await asyncio.to_thread(mc.check, role, name, table=table)
+            if answer["state"] == "does_not_fit":
+                raise _h3k_module.H3ControlError(f"Model files: the {role['label']} file {name} does not fit: {answer['reason']}")
+    except mc.ModelChoiceError as exc:
+        raise _h3k_module.H3ControlError(f"Model files: {exc}") from None
+
+
+def _h3_files_apply(compiled: dict[str, Any], plan: Mapping[str, Any]) -> dict[str, Any]:
+    """Write the chosen files at their roles' loaders in the compiled graph (model_choice.apply); the take records them."""
+    files = plan.get("files")
+    if not files:
+        return compiled
+    mc = _model_choice_module
+    compiled["graph"] = mc.apply(compiled["graph"], mc.roles(plan["target_id"]), files)
+    compiled["files"] = dict(files)
+    return compiled
+
+
 async def _h3k_admit(plan: Mapping[str, Any]) -> None:
     """Refuse controls the live engine cannot run, before the ledger (raises H3ControlError)."""
+    await _h3k_admit_sampling(plan)
+    await _h3_files_admit(plan)
     controls = plan.get("controls")
     if controls is None:
         return
@@ -54,15 +103,15 @@ async def _h3k_admit(plan: Mapping[str, Any]) -> None:
     client = _comfy_client_module.ComfyUIClient()
     try:
         info = await _h3k_object_info(client, [need[0] for need in needs])
-        live = await _image_live_loras() if controls["loras"] else None
+        live = await _image_live_loras() if _h3k_module.active_loras(controls["loras"]) else None
     except Exception as exc:  # noqa: BLE001 - the engine is down: nothing can be checked
         raise _h3k_module.H3ControlError("The engine is unreachable; the controls cannot be checked", "unreachable") from exc
     for need in needs:
         problem = _h3k_module.class_problem(need, info)
         if problem is not None:
             raise _h3k_module.H3ControlError(f"Unavailable: {problem}", "missing_node")
-    if controls["loras"]:
-        await asyncio.to_thread(_h3k_module.admit_loras, controls["loras"], live, _h3k_lora_family)
+    if _h3k_module.active_loras(controls["loras"]):  # l130-video: an off row is recorded, never loaded or checked
+        await asyncio.to_thread(_h3k_module.admit_loras, _h3k_module.active_loras(controls["loras"]), live, _h3k_lora_family)
 
 
 def _h3k_fans_out(request: SubmitRequest) -> bool:
@@ -280,6 +329,10 @@ async def h3_controls(request: H3ControlsRequest) -> dict[str, Any]:
     problems, loras, samplers = await _h3k_live_problems()
     answer = _h3k_module.descriptor(problems, lora_names=loras, samplers=samplers)
     answer["engine"] = "unchecked" if problems is None else "checked"
+    # Lane l130-video item 2: the sampler / scheduler names every H3 mode takes (stored list of the installed engine).
+    sampling = _h3c_module.H3_SAMPLING
+    answer["sampling_names"] = {"samplers": list(sampling.SAMPLERS), "schedulers": list(sampling.SCHEDULERS),
+                                "source": sampling.SOURCE, "live_samplers": samplers}
     if request.steps is not None:
         shift = request.sigma_shift_video if request.sigma_shift_video is not None else _h3k_module.DEFAULTS["sigma_shift_video"]
         answer["curve"] = {"steps": request.steps, "scheduler": request.scheduler, "sigma_shift_video": shift,

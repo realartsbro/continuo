@@ -101,14 +101,16 @@ class H3OfficialCanvasTest(unittest.TestCase):
             self.assertEqual((plan["width"], plan["height"]), self.h3c.canvas("16:9 (Widescreen)", mp))
 
     def test_off_catalog_megapixels_are_refused_with_a_named_reason(self) -> None:
-        for bad in (0.25, 1.5, 2.0, 0.0, True, "1.0"):
+        # Lane l130-video item 1 (VID-005, any size, not two presets): 0.25 / 1.5 / 2.0
+        # are sizes now (free range 0.1-16 MP, tests/backend/test_l130_video_size.py); outside it stays refused.
+        for bad in (0.05, 16.5, 100.0, 0.0, True, "1.0"):
             with self.subTest(megapixels=bad):
                 with self.assertRaises(self.h3c.H3ConditioningError) as caught:
                     self.h3c.validate_args("minimax-h3-frames-v1", _args(megapixels=bad))
                 self.assertEqual(caught.exception.reason_code, "megapixels_not_offered")
                 self.assertIn("megapixels_not_offered", str(caught.exception))
         with self.assertRaises(self.h3c.H3ConditioningError) as caught:
-            self.h3c.canvas("16:9 (Widescreen)", 0.25)
+            self.h3c.canvas("16:9 (Widescreen)", 0.05)
         self.assertEqual(caught.exception.reason_code, "megapixels_not_offered")
 
 

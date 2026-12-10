@@ -1,0 +1,456 @@
+{
+ "schema": "studio.comfy-workflow/1",
+ "id": "seedvr2-video-upscale-v1",
+ "version": 1,
+ "display_name": "SeedVR2 · Video upscale",
+ "provider_id": "comfyui-local",
+ "prompt_policy": "none",
+ "runtime_compatibility": {
+  "comfyui_versions": [
+   "0.45.0"
+  ],
+  "frontend_versions": [
+   "1.59.1"
+  ],
+  "workflow_templates_versions": [
+   "0.11.107"
+  ],
+  "policy": "schema_verified"
+ },
+ "workflow": {
+  "api_file": "workflow-api.json",
+  "api_sha256": "b321ef276dbf9a37a5fa10a17972dd4a1cc06526985f9208f0ccc9161d4a69dc",
+  "node_count": 15,
+  "source": "The artist's installed blueprint ComfyUI/blueprints/Upscale Video (SeedVR2 3B Int8).json, core nodes of ComfyUI 0.45.0 (comfy_extras/nodes_seedvr.py): GetVideoComponents -> ResizeImageMaskNode (scale by multiplier 2, lanczos) -> SeedVR2Preprocess -> VAEEncodeTiled 512/128/64/8 -> SeedVR2Conditioning -> KSampler 1 step cfg 1 euler/simple denoise 1 -> VAEDecodeTiled 512/128/64/8 -> SeedVR2PostProcessing (color none) -> CreateVideo (source fps) -> SaveVideo. The blueprint's Video Slice is ImageFromBatch / TrimAudioDuration (IN..OUT, as RelayVSR); its 3B file is not on disk, the 7B int8 file on disk is used; its temporal chunk switch is off (as the blueprint default). Lane l130-video (VID-226)."
+ },
+ "capabilities": {
+  "modalities": [
+   "video_upscale"
+  ],
+  "audio": "kept_from_source",
+  "fps": "source",
+  "scale": [
+   "multiplier",
+   "megapixels"
+  ],
+  "multiplier": {
+   "min": 1.0,
+   "max": 8.0,
+   "default": 2.0
+  },
+  "megapixels": {
+   "min": 0.1,
+   "max": 16.0
+  },
+  "color": [
+   "lab",
+   "wavelet",
+   "adain",
+   "none"
+  ]
+ },
+ "defaults": {
+  "scale": "multiplier",
+  "multiplier": 2.0,
+  "color": "none",
+  "seed": 0
+ },
+ "mutable_json_pointers": [
+  "/1/inputs/file",
+  "/3/inputs/batch_index",
+  "/3/inputs/length",
+  "/4/inputs/start_index",
+  "/4/inputs/duration",
+  "/5/inputs/resize_type",
+  "/5/inputs/resize_type.multiplier",
+  "/11/inputs/seed",
+  "/13/inputs/color_correction_method"
+ ],
+ "parameters": {
+  "seed": {
+   "pointer": "/11/inputs/seed",
+   "minimum": 0,
+   "maximum": 4294967295
+  },
+  "color": {
+   "pointer": "/13/inputs/color_correction_method",
+   "enum": [
+    "lab",
+    "wavelet",
+    "adain",
+    "none"
+   ]
+  },
+  "multiplier": {
+   "pointer": "/5/inputs/resize_type.multiplier",
+   "minimum": 1.0,
+   "maximum": 8.0
+  },
+  "length": {
+   "pointer": "/3/inputs/length",
+   "minimum": 1,
+   "maximum": 4096
+  }
+ },
+ "fixed_assertions": {
+  "/1/class_type": "LoadVideo",
+  "/5/class_type": "ResizeImageMaskNode",
+  "/5/inputs/scale_method": "lanczos",
+  "/6/class_type": "SeedVR2Preprocess",
+  "/8/inputs/tile_size": 512,
+  "/8/inputs/overlap": 128,
+  "/8/inputs/temporal_size": 64,
+  "/8/inputs/temporal_overlap": 8,
+  "/10/class_type": "SeedVR2Conditioning",
+  "/11/class_type": "KSampler",
+  "/11/inputs/steps": 1,
+  "/11/inputs/cfg": 1.0,
+  "/11/inputs/sampler_name": "euler",
+  "/11/inputs/scheduler": "simple",
+  "/11/inputs/denoise": 1.0,
+  "/11/inputs/positive": [
+   "10",
+   0
+  ],
+  "/11/inputs/negative": [
+   "10",
+   1
+  ],
+  "/12/inputs/tile_size": 512,
+  "/12/inputs/overlap": 128,
+  "/12/inputs/temporal_size": 64,
+  "/12/inputs/temporal_overlap": 8,
+  "/13/class_type": "SeedVR2PostProcessing",
+  "/13/inputs/original_resized_images": [
+   "5",
+   0
+  ],
+  "/14/inputs/fps": [
+   "2",
+   2
+  ],
+  "/15/class_type": "SaveVideo",
+  "/15/inputs/filename_prefix": "video/Studio_SeedVR2_upscale"
+ },
+ "models": {
+  "unet": {
+   "folder": "diffusion_models",
+   "filename": "seedvr2_7b_int8_convrot.safetensors",
+   "assertion_pointer": "/9/inputs/unet_name"
+  },
+  "vae": {
+   "folder": "vae",
+   "filename": "seedvr2_ema_vae_fp16.safetensors",
+   "assertion_pointer": "/7/inputs/vae_name"
+  }
+ },
+ "required_classes": [
+  "CreateVideo",
+  "GetVideoComponents",
+  "ImageFromBatch",
+  "KSampler",
+  "LoadVideo",
+  "ResizeImageMaskNode",
+  "SaveVideo",
+  "SeedVR2Conditioning",
+  "SeedVR2PostProcessing",
+  "SeedVR2Preprocess",
+  "TrimAudioDuration",
+  "UNETLoader",
+  "VAEDecodeTiled",
+  "VAEEncodeTiled",
+  "VAELoader"
+ ],
+ "live_schema": [],
+ "output": {
+  "node_id": "15",
+  "accepted_keys": [
+   "images",
+   "videos",
+   "video"
+  ],
+  "required_folder_type": "output",
+  "extension": ".mp4",
+  "mime": "video/mp4",
+  "retrieve_via": "/view"
+ },
+ "policy": {
+  "graph_mutation": "declared_pointers_and_structural_stage_removal",
+  "custom_node_install": "never",
+  "model_download": "never_automatic",
+  "submission_requires_explicit_user_intent": true,
+  "overwrite_comfy_output": false,
+  "media_delivery": "upload_take_to_temp",
+  "comfy_input_folder": "never",
+  "source_take": "read_only"
+ },
+ "schema_fingerprint": {
+  "nodes": {
+   "CreateVideo": {
+    "audio": {
+     "type": "AUDIO"
+    },
+    "fps": {
+     "type": "FLOAT"
+    },
+    "images": {
+     "type": "IMAGE"
+    }
+   },
+   "GetVideoComponents": {
+    "video": {
+     "type": "VIDEO"
+    }
+   },
+   "ImageFromBatch": {
+    "batch_index": {
+     "type": "INT"
+    },
+    "image": {
+     "type": "IMAGE"
+    },
+    "length": {
+     "type": "INT",
+     "covers": [
+      1,
+      4096
+     ]
+    }
+   },
+   "KSampler": {
+    "cfg": {
+     "type": "FLOAT",
+     "covers": [
+      1.0,
+      1.0
+     ]
+    },
+    "denoise": {
+     "type": "FLOAT",
+     "covers": [
+      1.0,
+      1.0
+     ]
+    },
+    "latent_image": {
+     "type": "LATENT"
+    },
+    "model": {
+     "type": "MODEL"
+    },
+    "negative": {
+     "type": "CONDITIONING"
+    },
+    "positive": {
+     "type": "CONDITIONING"
+    },
+    "sampler_name": {
+     "type": "COMBO",
+     "options": [
+      "euler"
+     ]
+    },
+    "scheduler": {
+     "type": "COMBO",
+     "options": [
+      "simple"
+     ]
+    },
+    "seed": {
+     "type": "INT",
+     "covers": [
+      0,
+      4294967295
+     ]
+    },
+    "steps": {
+     "type": "INT",
+     "covers": [
+      1,
+      1
+     ]
+    }
+   },
+   "LoadVideo": {
+    "file": {
+     "type": "COMBO"
+    }
+   },
+   "ResizeImageMaskNode": {
+    "input": {
+     "type": "COMFY_MATCHTYPE_V3"
+    },
+    "resize_type": {
+     "type": "COMFY_DYNAMICCOMBO_V3"
+    },
+    "resize_type.multiplier": {
+     "type": "FLOAT",
+     "within": [
+      "resize_type",
+      "scale by multiplier"
+     ],
+     "nested": "multiplier",
+     "covers": [
+      1.0,
+      8.0
+     ]
+    },
+    "scale_method": {
+     "type": "COMBO",
+     "options": [
+      "lanczos"
+     ]
+    }
+   },
+   "SaveVideo": {
+    "codec": {
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "options": [
+      "auto"
+     ]
+    },
+    "filename_prefix": {
+     "type": "STRING"
+    },
+    "format": {
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "options": [
+      "auto"
+     ]
+    },
+    "video": {
+     "type": "VIDEO"
+    }
+   },
+   "SeedVR2Conditioning": {
+    "model": {
+     "type": "MODEL"
+    },
+    "vae_conditioning": {
+     "type": "LATENT"
+    }
+   },
+   "SeedVR2PostProcessing": {
+    "color_correction_method": {
+     "type": "COMBO",
+     "options": [
+      "adain",
+      "lab",
+      "none",
+      "wavelet"
+     ]
+    },
+    "images": {
+     "type": "IMAGE"
+    },
+    "original_resized_images": {
+     "type": "IMAGE"
+    }
+   },
+   "SeedVR2Preprocess": {
+    "resized_images": {
+     "type": "IMAGE"
+    }
+   },
+   "TrimAudioDuration": {
+    "audio": {
+     "type": "AUDIO"
+    },
+    "duration": {
+     "type": "FLOAT"
+    },
+    "start_index": {
+     "type": "FLOAT"
+    }
+   },
+   "UNETLoader": {
+    "unet_name": {
+     "type": "COMBO"
+    },
+    "weight_dtype": {
+     "type": "COMBO",
+     "options": [
+      "default"
+     ]
+    }
+   },
+   "VAEDecodeTiled": {
+    "overlap": {
+     "type": "INT",
+     "covers": [
+      128,
+      128
+     ]
+    },
+    "samples": {
+     "type": "LATENT"
+    },
+    "temporal_overlap": {
+     "type": "INT",
+     "covers": [
+      8,
+      8
+     ]
+    },
+    "temporal_size": {
+     "type": "INT",
+     "covers": [
+      64,
+      64
+     ]
+    },
+    "tile_size": {
+     "type": "INT",
+     "covers": [
+      512,
+      512
+     ]
+    },
+    "vae": {
+     "type": "VAE"
+    }
+   },
+   "VAEEncodeTiled": {
+    "overlap": {
+     "type": "INT",
+     "covers": [
+      128,
+      128
+     ]
+    },
+    "pixels": {
+     "type": "IMAGE"
+    },
+    "temporal_overlap": {
+     "type": "INT",
+     "covers": [
+      8,
+      8
+     ]
+    },
+    "temporal_size": {
+     "type": "INT",
+     "covers": [
+      64,
+      64
+     ]
+    },
+    "tile_size": {
+     "type": "INT",
+     "covers": [
+      512,
+      512
+     ]
+    },
+    "vae": {
+     "type": "VAE"
+    }
+   },
+   "VAELoader": {
+    "vae_name": {
+     "type": "COMBO"
+    }
+   }
+  }
+ }
+}

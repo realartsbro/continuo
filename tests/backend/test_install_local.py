@@ -586,6 +586,93 @@ class InstallLocalTests(unittest.TestCase):
         records = list(backup_dir.glob("install-backup-*.json"))
         self.assertGreaterEqual(len(records), 2)
 
+    # -- BCK-247 / BCK-248: a bounded backup folder, and a rollback record that names what it restored --------
+
+    def _install(self, head: str, text: str, **kwargs):
+        # The first install into an empty home must match the baseline (the v1 bytes); later ones may differ.
+        first = not (self.hermes / "plugins" / "film-suite" / "install-manifest.json").exists()
+        self.desktop_src.write_text("desktop-surface-v1\n" if first else text, encoding="utf-8")
+        with mock.patch.object(self.installer, "_git_head", return_value=head):
+            return self.installer.install_local(repository_root=self.repo, hermes_home=self.hermes, **kwargs)
+
+    def _backups(self) -> tuple[list[str], list[str]]:
+        folder = self.hermes / "plugins" / "film-suite" / "backups"
+        records = sorted(p.name for p in folder.glob("install-backup-*.json"))
+        dirs = sorted(p.name for p in folder.iterdir() if p.is_dir())
+        return records, dirs
+
+    def test_bck247_the_backup_folder_keeps_only_the_newest_installs(self) -> None:
+        keep = self.installer.DEFAULT_KEEP_BACKUPS
+        self.assertGreaterEqual(keep, 2)
+        for n in range(keep + 2):
+            self._install(f"{n:040x}", f"desktop-surface-{n}\n")
+        records, dirs = self._backups()
+        self.assertEqual(len(records), keep, records)
+        self.assertEqual(len(dirs), keep, dirs)  # every blob folder belongs to a kept record, none is left behind
+        kept = [json.loads((self.hermes / "plugins" / "film-suite" / "backups" / r).read_text(encoding="utf-8")) for r in records]
+        self.assertEqual(sorted(record["blob_dir"].rsplit("/", 1)[-1] for record in kept), dirs)
+        # a dry run says what the next install would remove, and removes nothing
+        with mock.patch.object(self.installer, "_git_head", return_value="e" * 40):
+            plan = self.installer.install_local(repository_root=self.repo, hermes_home=self.hermes, dry_run=True)
+        self.assertEqual(plan["backups"], {"kept": keep, "would_remove": 1, "finished_transactions": 0}, plan["backups"])
+        self.assertEqual(self._backups(), (records, dirs))
+        # the newest one restores: back to the install before the last one
+        self.installer.rollback_local(repository_root=self.repo, hermes_home=self.hermes)
+        live = self.hermes / "desktop-plugins" / "film-suite" / "plugin.js"
+        self.assertEqual(live.read_text(encoding="utf-8"), f"desktop-surface-{keep}\n")
+
+    def test_bck247_the_number_kept_is_a_setting(self) -> None:
+        for n in range(4):
+            self._install(f"{n:040x}", f"desktop-surface-{n}\n", keep_backups=1)
+        records, dirs = self._backups()
+        self.assertEqual((len(records), len(dirs)), (1, 1), (records, dirs))
+        with self.assertRaisesRegex(self.installer.InstallError, "keep"):
+            self._install("f" * 40, "x\n", keep_backups=0)
+        with mock.patch.dict(os.environ, {self.installer.KEEP_BACKUPS_VARIABLE: "3"}):
+            self.assertEqual(self.installer.keep_backups_setting(), 3)
+            self.assertEqual(self.installer.keep_backups_setting(2), 2)  # the argument wins over the variable
+        with mock.patch.dict(os.environ, {self.installer.KEEP_BACKUPS_VARIABLE: "many"}):
+            with self.assertRaisesRegex(self.installer.InstallError, "1 to 1000"):
+                self.installer.keep_backups_setting()
+
+    def test_bck247_pruning_leaves_files_the_installer_did_not_write(self) -> None:
+        folder = self.hermes / "plugins" / "film-suite" / "backups"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "notes-of-the-artist.txt").write_text("mine\n", encoding="utf-8")
+        (folder / "own-folder").mkdir()
+        for n in range(self.installer.DEFAULT_KEEP_BACKUPS + 2):
+            self._install(f"{n:040x}", f"desktop-surface-{n}\n")
+        self.assertTrue((folder / "notes-of-the-artist.txt").is_file())
+        self.assertTrue((folder / "own-folder").is_dir())
+
+    def test_bck248_a_rollback_record_names_the_version_it_went_back_to(self) -> None:
+        old, new = "1" * 40, "2" * 40
+        self._install(old, "desktop-surface-old\n")
+        self._install(new, "desktop-surface-new\n")
+        result = self.installer.rollback_local(repository_root=self.repo, hermes_home=self.hermes)
+        manifest = json.loads((self.hermes / "plugins" / "film-suite" / "install-manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["source_commit"], old, manifest)
+        self.assertEqual(manifest["rolled_back_from_commit"], new, manifest)
+        self.assertEqual(result["source_commit"], old)
+        self.assertEqual(result["rolled_back_from_commit"], new)
+        # the same rollback again restores the same install and still names it
+        self.installer.rollback_local(repository_root=self.repo, hermes_home=self.hermes)
+        manifest = json.loads((self.hermes / "plugins" / "film-suite" / "install-manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual((manifest["source_commit"], manifest["rolled_back_from_commit"]), (old, old), manifest)
+
+    def test_bck248_a_record_without_the_commit_before_it_names_none_rather_than_the_newer_one(self) -> None:
+        self._install("1" * 40, "desktop-surface-old\n")
+        self._install("2" * 40, "desktop-surface-new\n")
+        folder = self.hermes / "plugins" / "film-suite" / "backups"
+        newest = sorted(folder.glob("install-backup-*.json"))[-1]
+        record = json.loads(newest.read_text(encoding="utf-8"))
+        record.pop("previous_source_commit", None)  # a record written by an installer before this change
+        newest.write_text(json.dumps(record), encoding="utf-8")
+        self.installer.rollback_local(repository_root=self.repo, hermes_home=self.hermes)
+        manifest = json.loads((self.hermes / "plugins" / "film-suite" / "install-manifest.json").read_text(encoding="utf-8"))
+        self.assertNotEqual(manifest["source_commit"], "2" * 40, manifest)
+        self.assertIsNone(manifest["source_commit"], manifest)
+
     def test_rollback_preserves_unrelated_dashboard_files(self) -> None:
         # The real backend dashboard holds files the installer never touches
         # (an old plugin_api .bak, a stray manifest.json, __pycache__).

@@ -180,8 +180,12 @@ def _chain_env(project_id: str, directory: str, manifest: dict[str, Any]) -> dic
         if _chain_step_manifest(target_id) is None:
             document.fail("step_unknown", f"{target_id!r} is not a video step a chain can use")
         wanted = set(_h3c_module.SCALAR_KEYS)
-        if set(args) != wanted:
-            document.fail("invalid_step_args", "step args are exactly " + ", ".join(sorted(wanted)))
+        # GEM-245 item 4 (lane l130-catalog): the H3 controls the step's graph already binds (turbo, recipe, LoRAs ...)
+        # are optional step args, exactly as /submit takes them; the batch keys are not (a chain shoots one take).
+        controls = set(_h3k_module.CONTROL_KEYS) if target_id in _h3k_module.TARGET_IDS else set()
+        if not wanted <= set(args) or set(args) - wanted - controls:
+            document.fail("invalid_step_args", "step args are exactly " + ", ".join(sorted(wanted))
+                          + (", plus optional " + ", ".join(sorted(controls)) if controls else ""))
         try:
             _h3c_module.validate_args(target_id, args)
         except ValueError as exc:

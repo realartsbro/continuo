@@ -265,7 +265,8 @@ class H3ControlsCompileTests(unittest.TestCase):
             {"recipe": "sandwich", "steps": 6}, {"recipe": "sandwich", "engine": "shark"}, {"sigma_shift_video": 0},
             {"loras": [{"file": "a.safetensors"}]}, {"loras": [{"file": "../x.safetensors", "strength": 1}]},
             {"loras": [{"file": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors", "strength": 1}]},
-            {"loras": [{"file": f"{i}.safetensors", "strength": 1} for i in range(9)]},
+            # l130-video item 4 (VID-009 "Liste ... Add LoRA"): any number up to 64 (was 8); 65 stays refused.
+            {"loras": [{"file": f"{i}.safetensors", "strength": 1} for i in range(65)]},
             {"attention": "flash"}, {"sparsity": 0.9}, {"sparse": "sla", "sparsity": 0.3}, {"sparse": "native", "attention": "sage"},
             {"cache": "both"}, {"engine": "turbo"}, {"count": 9}, {"count": 0}, {"count": True}, {"take_index": 1},
             {"count": 2, "take_index": 2},
@@ -313,7 +314,8 @@ class H3ControlsHealthTests(unittest.TestCase):
         self.assertEqual({c["section"] for c in d["controls"]}, {"sampling", "loras", "performance"})
         self.assertEqual({c["id"] for c in d["controls"]} | {"count"},
                          {"turbo", "turbo_strength", "recipe", "passes", "sigmas", "sigma_shift_video", "sigma_shift_audio", "engine", "loras",
-                          "attention", "sparse", "sparsity", "cache", "count"})  # w46-b: passes (custom recipe), sigmas (drawn curve)
+                          "attention", "sparse", "sparsity", "cache", "count",
+                          "turbo_split"})  # w46-b: passes (custom recipe), sigmas (drawn curve); l130-video: turbo_split (VID-008)
         for control in d["controls"]:
             self.assertIn(control["proof"], ("rendered", "untested"))
             for option in control.get("options", ()):
@@ -335,7 +337,8 @@ class H3ControlsHealthTests(unittest.TestCase):
         self.assertEqual(rendered, {("recipe", "sandwich"), ("attention", "sage"), ("attention", "comfy_kitchen"), ("cache", "t8")})
         self.assertEqual({cid for cid, c in by.items() if c["proof"] == "rendered"}, {"turbo", "recipe", "loras", "attention", "cache"})
         self.assertEqual({cid for cid, c in by.items() if c["proof"] == "untested"},
-                         {"turbo_strength", "passes", "sigmas", "sigma_shift_video", "sigma_shift_audio", "engine", "sparse", "sparsity"})  # w46-b: passes, sigmas
+                         {"turbo_strength", "passes", "sigmas", "sigma_shift_video", "sigma_shift_audio", "engine", "sparse", "sparsity",
+                          "turbo_split"})  # w46-b: passes, sigmas; l130-video: turbo_split (no render on record yet)
         self.assertEqual(d["count"]["proof"], "rendered")
         self.assertIn("0 of 8", self.h3k.EVIDENCE[("cache", "t8")]["note"])  # executed, no cache hit: said, not hidden
 

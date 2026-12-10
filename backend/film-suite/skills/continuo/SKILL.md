@@ -34,7 +34,7 @@ page open: say so, or use the route tools (they work on the project files withou
 | Deliver: check, export, show the package | `continuo_timeline_export*` |
 | Media: list, probe, marks, references, control layers, shot analysis | `continuo_media_*`, `continuo_references_read`, `continuo_reference_use`, `continuo_control_*`, `continuo_scene_*` |
 | Shots, elements and Previz: shot record (size, framing, lens, camera), characters/places/props with versions, a scene's previz set, shot cameras, figures, block a scene as an undoable proposal | `continuo_shot_plan_*`, `continuo_elements_*`, `continuo_previz_*` |
-| Model files: which files on this machine fit each role of a target (diffusion model, text encoder, VAE, LoRA), and why a file does not | `continuo_model_choices` |
+| Model files and values: which files fit each role of a target, and why not; each page's values per mode and target | `continuo_model_choices`, `continuo_controls` |
 | Jobs and the GPU line | `continuo_jobs_*`, `continuo_gpu_status` |
 | Where ComfyUI runs: read, test or set the address (this machine only) | `continuo_settings_*` |
 | Review notes and decisions | `continuo_review_*` |

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping
@@ -33,6 +34,14 @@ INTERRUPTED = "interrupted"  # a music or voice job of a stopped run (its take q
 NO_LIVE_CHECK = "no_live_check"  # the product answers readiness from a static file (phase A only; the job still runs)
 # The client id the product's music and voice runners send with every prompt (generation/comfyui_preview.py).
 PRODUCT_CLIENT_IDS = frozenset({"filmsuite-image-preview"})
+# BCK-249: since 1.3.0 every Continuo process sends its own id, the prefix plus 16 hex digits
+# (generation/comfy_endpoint.process_client_id); a 1.2.x process sent the bare prefix.
+_PRODUCT_CLIENT_RE = re.compile(r"^filmsuite-image-preview(?:-[0-9a-f]{16})?$")
+
+
+def is_product_client(client: Any) -> bool:
+    """Whether a queue entry's client id is one Continuo sends (any process, any version since the preview reader)."""
+    return isinstance(client, str) and (client in PRODUCT_CLIENT_IDS or _PRODUCT_CLIENT_RE.match(client) is not None)
 
 # Keys whose presence in a refusal names what is missing or wrong (lesson 4). A bare code + fixed sentence does not.
 _CAUSE_LIST_KEYS = ("schema_mismatches", "missing_files", "missing_classes", "missing_nodes", "reasons", "problems")
@@ -192,7 +201,7 @@ def engine_job_state(prompt_ids: Iterable[str], queue: Mapping[str, Any] | None,
     saw one), when the queue is unreadable, malformed or partial, when a history could not be read (``None``), when a
     history has no terminal status, or when only some of the recorded stages are terminal."""
     ids = [pid for pid in prompt_ids if isinstance(pid, str)]
-    product = sorted(pid for pid, client in queue_clients(queue).items() if client in PRODUCT_CLIENT_IDS)
+    product = sorted(pid for pid, client in queue_clients(queue).items() if is_product_client(client))
     if not ids:
         return {"state": "unknown", "prompt_ids": [], "product_jobs_queued": product, "why": "no prompt id recorded"}
     read = _queue_ids(queue)
