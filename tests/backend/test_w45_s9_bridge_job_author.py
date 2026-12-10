@@ -45,7 +45,11 @@ class BridgeJobAuthorTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self) -> None:
         records = tempfile.TemporaryDirectory()
         self.addCleanup(records.cleanup)
-        env = mock.patch.dict(os.environ, {"LOCALAPPDATA": records.name})
+        # Its own Hermes home too: the Image bridge store lives there, and a pane snapshot left in the session's
+        # home made every later bridge test in the same process see two Image panes (image_window_ambiguous).
+        home = tempfile.TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        env = mock.patch.dict(os.environ, {"LOCALAPPDATA": records.name, "HERMES_HOME": home.name})
         env.start()
         self.addCleanup(env.stop)
         self.scene = support.RouteTests()  # /image/edit on a real composition root with a fake engine
