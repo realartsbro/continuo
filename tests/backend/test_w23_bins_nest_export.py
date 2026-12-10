@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 from tests.backend.fixtures.timeline_export import support
-from tests.backend.helpers import ffmpeg_path
+from tests.backend.helpers import ffmpeg_path, pinned_fcpxml_dtd
 
 FFMPEG = ffmpeg_path()
 FFPROBE = FFMPEG.with_name("ffprobe.exe" if FFMPEG.suffix.lower() == ".exe" else "ffprobe")
@@ -183,7 +183,6 @@ def test_fcp7_keeps_the_nested_cut_as_a_nested_sequence(env, tmp_path):
 
 def test_fcpxml_keeps_the_nested_cut_as_a_compound_clip(env, tmp_path):
     """Final Cut's compound clip: a <media> resource with the cut's own sequence, placed on the spine by <ref-clip>."""
-    import os
     import xml.etree.ElementTree as ET
     exporter = support.submodule("export_package")
     plan = env["pkg"].build_plan(_x_film_with_lead(env), env["resolver"])
@@ -200,12 +199,10 @@ def test_fcpxml_keeps_the_nested_cut_as_a_compound_clip(env, tmp_path):
     assert [("gap" if c.kind == "gap" else "asset-clip") for c in env["films"]["inner"][0].storyline] == [n.tag for n in inner]
     assert "compound clip" in (result.folder / "README.txt").read_text(encoding="utf-8")
     # The pinned FCPXML 1.9 DTD (fail closed, as test_w14_dlv_timecode): the compound clip is valid FCPXML.
-    import hashlib as _h
     import importlib.util
     import sys
-    raw = os.environ.get("FCPXML_DTD") or str(Path(os.environ.get("LOCALAPPDATA", "")) / "hermes" / "cache" / "reference" / "FCPXMLv1_9.dtd")
-    assert Path(raw).is_file(), f"the pinned FCPXML 1.9 DTD is missing at {raw} (set FCPXML_DTD; fail closed)"
-    assert _h.sha256(Path(raw).read_bytes()).hexdigest() == "a93b8974035de3b7da4956800db64078c5dee0dab5e5d985f4b21be9ea912db2"
+    dtd = pinned_fcpxml_dtd()
+    assert dtd is not None, "the pinned FCPXML 1.9 DTD is missing (set FCPXML_DTD or run ci/fetch-fcpxml-dtd.py; fail closed)"
     spec = importlib.util.spec_from_file_location("dtd_validate_w23", Path(__file__).resolve().parents[2] / "checks" / "lib" / "dtd_validate.py")
     validator = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = validator
@@ -213,4 +210,4 @@ def test_fcpxml_keeps_the_nested_cut_as_a_compound_clip(env, tmp_path):
         spec.loader.exec_module(validator)
     finally:
         sys.modules.pop(spec.name, None)
-    assert validator.validate(validator.parse_dtd(Path(raw).read_text(encoding="utf-8")), path) == []
+    assert validator.validate(validator.parse_dtd(dtd.read_text(encoding="utf-8")), path) == []

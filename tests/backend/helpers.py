@@ -115,6 +115,31 @@ PRIVATE_OVERLAY_ENV = "CONTINUO_PRIVATE_OVERLAY"
 BUILDER_CATALOG_NAME = "krea2-builder-catalog.v1.json"
 
 
+FCPXML_DTD_SHA256 = "a93b8974035de3b7da4956800db64078c5dee0dab5e5d985f4b21be9ea912db2"
+
+
+def pinned_fcpxml_dtd() -> Path | None:
+    """The FCPXML 1.9 DTD the export tests validate against, or None when this machine has no pinned copy.
+
+    One lookup for every FCPXML test: ``FCPXML_DTD``, then the sha-pinned cache ``<temp>/fcpxml-dtd-cache/<sha256>.dtd``
+    that ``ci/fetch-fcpxml-dtd.py`` and ``checks/fcpxml-dtd.cjs`` fill. ``<temp>`` is the temp folder pytest was started
+    with: tests/conftest.py points TMPDIR at the session's own folder, where no cache can be. The DTD text is Apple's
+    and is never committed. Only a file with the pinned sha256 is used; ``FCPXML_DTD`` naming anything else is a
+    broken bench and fails (fail closed), it is never a reason to skip.
+    """
+    named = os.environ.get("FCPXML_DTD", "").strip()
+    if named:
+        assert Path(named).is_file(), f"the pinned FCPXML 1.9 DTD is missing at {named} (FCPXML_DTD; fail closed)"
+        assert sha256(Path(named)) == FCPXML_DTD_SHA256, f"FCPXML_DTD={named} is not the pinned FCPXML 1.9 DTD"
+        return Path(named)
+    from tests.conftest import DROPPED
+    for temp in dict.fromkeys(t for t in (DROPPED.get("TMPDIR"), DROPPED.get("TEMP"), DROPPED.get("TMP")) if t):
+        cached = Path(temp) / "fcpxml-dtd-cache" / f"{FCPXML_DTD_SHA256}.dtd"
+        if cached.is_file() and sha256(cached) == FCPXML_DTD_SHA256:
+            return cached
+    return None
+
+
 def private_builder_dir() -> Path | None:
     """The private overlay's Image Builder folder (full preset catalog + thumbnails), or None.
 

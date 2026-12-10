@@ -15,28 +15,24 @@ source frame 12 at record 0..80, track gain -4 dB) with volume keys on s1 at sou
 """
 from __future__ import annotations
 
-import hashlib
 import importlib.util
 import json
 import math
-import os
 import sys
 import xml.etree.ElementTree as ET
 from fractions import Fraction
-from pathlib import Path
 
 import numpy as np
 import pytest
 
 from tests.backend.fixtures.timeline_export import support
-from tests.backend.helpers import repository_root
+from tests.backend.helpers import pinned_fcpxml_dtd, repository_root
 from tests.backend.test_timeline_export_sound import FFMPEG, FFPROBE, SAMPLES, _ebur128, _wav, _with_sound, env  # noqa: F401
 
 pytestmark = pytest.mark.skipif(not FFMPEG.is_file() or not FFPROBE.is_file(), reason="ffmpeg is required")
 
 KEYS = [(20, 0), (26, -12), (50, -12), (64, 0), (80, -3)]
 SOURCE_IN = 12
-DTD_SHA256 = "a93b8974035de3b7da4956800db64078c5dee0dab5e5d985f4b21be9ea912db2"
 
 
 def _keyed(document, keys=KEYS, **overrides):
@@ -138,21 +134,12 @@ def test_fcpxml_carries_the_keys_as_adjust_volume_keyframes(env, tmp_path):
     assert unkeyed.find("adjust-volume/param/keyframeAnimation") is None  # only keyed clips change
 
 
-def _pinned_dtd() -> Path | None:
-    candidates = [os.environ.get("FCPXML_DTD")] + [str(p) for p in Path(os.environ.get("TMPDIR", ".")).glob(f"fcpxml-dtd-cache/{DTD_SHA256}.dtd")]
-    for raw in candidates:
-        if raw and Path(raw).is_file() and hashlib.sha256(Path(raw).read_bytes()).hexdigest() == DTD_SHA256:
-            return Path(raw)
-    return None
-
-
 def test_the_keyed_fcpxml_is_valid_against_apples_dtd(env, tmp_path):
-    dtd = _pinned_dtd()
+    # Fail closed where the DTD is promised (CI, the gate and the owner's verify set FCPXML_DTD): the shared lookup
+    # fails on a set path that is missing or carries another sha; only a machine without any pinned copy skips.
+    dtd = pinned_fcpxml_dtd()
     if dtd is None:
-        # Fail closed where the DTD is promised (the gate and the owner's verify set FCPXML_DTD): a set path
-        # that is missing or carries another sha is a broken bench, not a reason to skip.
-        assert not os.environ.get("FCPXML_DTD"), f"FCPXML_DTD={os.environ.get('FCPXML_DTD')} is not the pinned FCPXML 1.9 DTD"
-        pytest.skip("the pinned FCPXML 1.9 DTD is not cached (checks/fcpxml-dtd.cjs fetches it)")
+        pytest.skip("the pinned FCPXML 1.9 DTD is not cached (ci/fetch-fcpxml-dtd.py fetches it)")
     spec = importlib.util.spec_from_file_location("dtd_validate_under_test", repository_root() / "checks" / "lib" / "dtd_validate.py")
     validator = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = validator  # its dataclasses look their module up
