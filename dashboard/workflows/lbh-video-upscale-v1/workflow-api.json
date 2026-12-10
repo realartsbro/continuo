@@ -1,0 +1,281 @@
+{
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "15": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "72",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "40",
+    2
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "18": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "44",
+    0
+   ],
+   "audio": [
+    "45",
+    0
+   ],
+   "fps": 24.0,
+   "bit_depth": 8
+  }
+ },
+ "19": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "18",
+    0
+   ],
+   "filename_prefix": "video/Studio_MiniMax_H3_upscale",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "40": {
+  "class_type": "H3LoadMCtx",
+  "inputs": {
+   "clip": "__STUDIO_SOURCE__",
+   "create_pins": "none",
+   "pin_window": "39"
+  }
+ },
+ "41": {
+  "class_type": "LTXVSeparateAVLatent",
+  "inputs": {
+   "av_latent": [
+    "40",
+    2
+   ]
+  }
+ },
+ "42": {
+  "class_type": "MinimaxH3LatentUpscaler3D",
+  "inputs": {
+   "latent": [
+    "41",
+    0
+   ],
+   "model_name": "minimax_h3_latent_upscaler_3d_fp16.safetensors",
+   "mode": "megapixels",
+   "mode.megapixels": 1.5,
+   "align": 32,
+   "enable_temporal_chunking": true,
+   "force_unload": false,
+   "device": "cuda",
+   "precision": "fp16"
+  }
+ },
+ "43": {
+  "class_type": "LTXVConcatAVLatent",
+  "inputs": {
+   "video_latent": [
+    "42",
+    0
+   ],
+   "audio_latent": [
+    "41",
+    1
+   ]
+  }
+ },
+ "44": {
+  "class_type": "ImageFromBatch",
+  "inputs": {
+   "image": [
+    "15",
+    0
+   ],
+   "batch_index": 0,
+   "length": 124
+  }
+ },
+ "45": {
+  "class_type": "TrimAudioDuration",
+  "inputs": {
+   "audio": [
+    "16",
+    0
+   ],
+   "start_index": 0.0,
+   "duration": 5.1667
+  }
+ },
+ "60": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "61": {
+  "class_type": "MiniMaxH3SigmaShift",
+  "inputs": {
+   "model": [
+    "60",
+    0
+   ],
+   "shift_video": 12.0,
+   "shift_audio": 3.0
+  }
+ },
+ "62": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "61",
+    0
+   ],
+   "lora_name": "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+   "strength_model": 0.8
+  }
+ },
+ "63": {
+  "class_type": "H3AdaLNLoRAFix",
+  "inputs": {
+   "model": [
+    "62",
+    0
+   ],
+   "mode": "port"
+  }
+ },
+ "64": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "65": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "clip": [
+    "64",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ],
+   "prompt": "__STUDIO_PROMPT__",
+   "width": 1312,
+   "height": 736,
+   "length": 107
+  }
+ },
+ "66": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "63",
+    0
+   ],
+   "conditioning": [
+    "65",
+    0
+   ]
+  }
+ },
+ "67": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "62",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 8,
+   "denoise": 1.0
+  }
+ },
+ "68": {
+  "class_type": "SplitSigmas",
+  "inputs": {
+   "sigmas": [
+    "67",
+    0
+   ],
+   "step": 4
+  }
+ },
+ "69": {
+  "class_type": "H3V2VInit",
+  "inputs": {
+   "samples": [
+    "43",
+    0
+   ]
+  }
+ },
+ "70": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 0
+  }
+ },
+ "71": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "er_sde"
+  }
+ },
+ "72": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "70",
+    0
+   ],
+   "guider": [
+    "66",
+    0
+   ],
+   "sampler": [
+    "71",
+    0
+   ],
+   "sigmas": [
+    "68",
+    1
+   ],
+   "latent_image": [
+    "69",
+    0
+   ]
+  }
+ }
+}

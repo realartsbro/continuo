@@ -22127,10 +22127,10 @@ function setValueV4ui(gl, v) {
 }
 function setValueT1(gl, v, textures) {
   const cache2 = this.cache;
-  const unit2 = textures.allocateTextureUnit();
-  if (cache2[0] !== unit2) {
-    gl.uniform1i(this.addr, unit2);
-    cache2[0] = unit2;
+  const unit3 = textures.allocateTextureUnit();
+  if (cache2[0] !== unit3) {
+    gl.uniform1i(this.addr, unit3);
+    cache2[0] = unit3;
   }
   let emptyTexture2D;
   if (this.type === gl.SAMPLER_2D_SHADOW) {
@@ -22139,34 +22139,34 @@ function setValueT1(gl, v, textures) {
   } else {
     emptyTexture2D = emptyTexture;
   }
-  textures.setTexture2D(v || emptyTexture2D, unit2);
+  textures.setTexture2D(v || emptyTexture2D, unit3);
 }
 function setValueT3D1(gl, v, textures) {
   const cache2 = this.cache;
-  const unit2 = textures.allocateTextureUnit();
-  if (cache2[0] !== unit2) {
-    gl.uniform1i(this.addr, unit2);
-    cache2[0] = unit2;
+  const unit3 = textures.allocateTextureUnit();
+  if (cache2[0] !== unit3) {
+    gl.uniform1i(this.addr, unit3);
+    cache2[0] = unit3;
   }
-  textures.setTexture3D(v || empty3dTexture, unit2);
+  textures.setTexture3D(v || empty3dTexture, unit3);
 }
 function setValueT6(gl, v, textures) {
   const cache2 = this.cache;
-  const unit2 = textures.allocateTextureUnit();
-  if (cache2[0] !== unit2) {
-    gl.uniform1i(this.addr, unit2);
-    cache2[0] = unit2;
+  const unit3 = textures.allocateTextureUnit();
+  if (cache2[0] !== unit3) {
+    gl.uniform1i(this.addr, unit3);
+    cache2[0] = unit3;
   }
-  textures.setTextureCube(v || emptyCubeTexture, unit2);
+  textures.setTextureCube(v || emptyCubeTexture, unit3);
 }
 function setValueT2DArray1(gl, v, textures) {
   const cache2 = this.cache;
-  const unit2 = textures.allocateTextureUnit();
-  if (cache2[0] !== unit2) {
-    gl.uniform1i(this.addr, unit2);
-    cache2[0] = unit2;
+  const unit3 = textures.allocateTextureUnit();
+  if (cache2[0] !== unit3) {
+    gl.uniform1i(this.addr, unit3);
+    cache2[0] = unit3;
   }
-  textures.setTexture2DArray(v || emptyArrayTexture, unit2);
+  textures.setTexture2DArray(v || emptyArrayTexture, unit3);
 }
 function getSingularSetter(type) {
   switch (type) {
@@ -46374,8 +46374,8 @@ function cutFragments(fragments, from, to) {
   return TreeFragment.applyChanges(fragments, [{ fromA: from, toA: to, fromB: from, toB: to }]);
 }
 function getIndentUnit(state) {
-  let unit2 = state.facet(indentUnit);
-  return unit2.charCodeAt(0) == 9 ? state.tabSize * unit2.length : unit2.length;
+  let unit3 = state.facet(indentUnit);
+  return unit3.charCodeAt(0) == 9 ? state.tabSize * unit3.length : unit3.length;
 }
 function indentString(state, cols) {
   let result = "", ts = state.tabSize, ch = state.facet(indentUnit)[0];
@@ -47089,10 +47089,10 @@ var init_dist5 = __esm({
       combine: (values2) => {
         if (!values2.length)
           return "  ";
-        let unit2 = values2[0];
-        if (!unit2 || /\S/.test(unit2) || Array.from(unit2).some((e) => e != unit2[0]))
+        let unit3 = values2[0];
+        if (!unit3 || /\S/.test(unit3) || Array.from(unit3).some((e) => e != unit3[0]))
           throw new Error("Invalid indent unit: " + JSON.stringify(values2[0]));
-        return unit2;
+        return unit3;
       }
     });
     IndentContext = class {
@@ -48576,8 +48576,8 @@ function printed2(state) {
   return scenesOf(state).map((scene) => {
     const elements = read(write(scene.elements));
     const lines = [];
-    for (const element of scene.elements) element.text.split("\n").forEach((unit2, k) => {
-      if (unit2.trim() || element.type === "page_break") lines.push(element.lines[k]);
+    for (const element of scene.elements) element.text.split("\n").forEach((unit3, k) => {
+      if (unit3.trim() || element.type === "page_break") lines.push(element.lines[k]);
     });
     const units = [];
     elements.forEach((element, e) => element.text.split("\n").forEach((_, u) => units.push([e, u])));
@@ -48591,8 +48591,8 @@ function linesOf(elements, sid = null, shots = null) {
   elements.forEach((element, k) => {
     const text2 = element.type === "page_break" ? "===" : element.text;
     const h = element.type === "shot" && Array.isArray(shots) ? shots[shot++] || null : null;
-    text2.split("\n").forEach((unit2, u) => {
-      lines.push(unit2);
+    text2.split("\n").forEach((unit3, u) => {
+      lines.push(unit3);
       metas.push(meta2(element.type, { c: u > 0, d: !!element.dual, s: k === 0 && u === 0 ? sid : null, h: u === 0 ? h : null }));
     });
   });
@@ -49080,7 +49080,7 @@ function autoContd(scenes) {
 }
 function rowsOf(element, s, e, m, contd = false) {
   const cpl = m.cpl[element.type] ?? 60;
-  return unitsOf(cueText(element, contd)).map(([u, unit2]) => ({ n: count2(unit2, cpl), at: [s, e, u], kind: element.type }));
+  return unitsOf(cueText(element, contd)).map(([u, unit3]) => ({ n: count2(unit3, cpl), at: [s, e, u], kind: element.type }));
 }
 function groups(scenes, m) {
   const flat2 = [];
@@ -49259,7 +49259,7 @@ var init_pages = __esm({
       return metrics({ lines: spec.lines, cpl: spec.cpl });
     };
     SPEECH2 = /* @__PURE__ */ new Set(["parenthetical", "dialogue"]);
-    unitsOf = (text2) => String(text2).split("\n").map((unit2, u) => [u, printed(unit2), unit2]).filter(([, p, unit2]) => !(unit2.trim() && !p.trim()));
+    unitsOf = (text2) => String(text2).split("\n").map((unit3, u) => [u, printed(unit3), unit3]).filter(([, p, unit3]) => !(unit3.trim() && !p.trim()));
     EM_DASH = "—";
     isAlnum = (ch) => /^[\p{L}\p{N}]$/u.test(ch);
     count2 = (text2, cpl) => wrap(text2, cpl).length;
@@ -49743,33 +49743,33 @@ function diffChanges(base2, cur) {
   }
   let ai = a.slice(0, p).join("").length, bi = b.slice(0, p).join("").length;
   const segs = [];
-  let seg = null;
+  let seg2 = null;
   for (const [op, x, y] of ops) {
     if (op === "=") {
-      if (seg && /^[ \t]+$/.test(x)) {
-        seg.pend = (seg.pend || "") + x;
-      } else if (seg) {
-        segs.push(seg);
-        seg = null;
+      if (seg2 && /^[ \t]+$/.test(x)) {
+        seg2.pend = (seg2.pend || "") + x;
+      } else if (seg2) {
+        segs.push(seg2);
+        seg2 = null;
       }
       ai += x.length;
       bi += y.length;
       continue;
     }
-    if (!seg) seg = { from: bi, to: bi, bFrom: ai, bTo: ai, old: "" };
-    if (seg.pend) {
-      seg.old += seg.pend;
-      seg.to = bi;
-      seg.bTo = ai;
-      seg.pend = "";
+    if (!seg2) seg2 = { from: bi, to: bi, bFrom: ai, bTo: ai, old: "" };
+    if (seg2.pend) {
+      seg2.old += seg2.pend;
+      seg2.to = bi;
+      seg2.bTo = ai;
+      seg2.pend = "";
     }
-    seg.old += x;
+    seg2.old += x;
     ai += x.length;
     bi += y.length;
-    seg.to = bi;
-    seg.bTo = ai;
+    seg2.to = bi;
+    seg2.bTo = ai;
   }
-  if (seg) segs.push(seg);
+  if (seg2) segs.push(seg2);
   const out = [];
   for (const g of segs) {
     delete g.pend;
@@ -55278,7 +55278,7 @@ function inoutGeometry({ start, end: end2, duration, viewStart = 0, viewEnd = du
 function InoutRange({ start, end: end2, duration, viewStart = 0, viewEnd = duration, onEdge = null, snap = null, nudge = null, disabled = false, testid = "io", ids = {}, labels = {}, className = "", z = 3, shortcuts = { in: "I", out: "O" }, aria = null, persistent = false }) {
   const rootRef = useRef(null);
   const drag = useRef(null);
-  const [tip, setTip] = useState(null);
+  const [tip3, setTip] = useState(null);
   const g = inoutGeometry({ start, end: end2, duration, viewStart, viewEnd, persistent });
   const span2 = Math.max(EPS, viewEnd - viewStart);
   const id = { band: `${testid}-band`, dimL: `${testid}-dim-l`, dimR: `${testid}-dim-r`, in: `${testid}-in`, out: `${testid}-out`, tip: `${testid}-tip`, ...ids };
@@ -55364,7 +55364,7 @@ function InoutRange({ start, end: end2, duration, viewStart = 0, viewEnd = durat
     jsx11("i", { className: "io-dim", "data-testid": id.dimR, style: { left: `${g.dimR.left}%`, width: `${g.dimR.width}%` } }, "dr"),
     edge("in"),
     edge("out"),
-    tip ? jsx11("span", { className: "io-tip", role: "status", "data-testid": id.tip, "data-edge": tip.handle, style: { left: `${Math.max(0, Math.min(100, tip.pct))}%` }, children: tip.text }, "tip") : null
+    tip3 ? jsx11("span", { className: "io-tip", role: "status", "data-testid": id.tip, "data-edge": tip3.handle, style: { left: `${Math.max(0, Math.min(100, tip3.pct))}%` }, children: tip3.text }, "tip") : null
   ] });
 }
 var INOUT_CSS = `
@@ -57251,6 +57251,11 @@ var FW_CSS = FW_SPIN_CSS + FW_FORMAT_CSS + HERMES_MARK_CSS + `
 .fw .fw-input:focus,.fw .fw-input:focus-visible{outline:none;border-color:color-mix(in srgb,var(--ui-base) 46%,transparent)}
 .fw-select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b5b5ba' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
 .fw-select option{background:var(--fw-s3);color:var(--fw-t1)}
+/* The host keeps color-scheme: light on :root in dark mode too, and its surface colors can be see-through (glass), so the
+   native option list drew white text on white. In dark mode the list takes the opaque system colors of the dark scheme. */
+:root.dark select,:root.dark option,:root.dark optgroup{color-scheme:dark}
+:root.dark select option,:root.dark select optgroup{background-color:Canvas!important;color:CanvasText!important}
+:root.dark select option:checked{background-color:SelectedItem!important;color:SelectedItemText!important}
 .fw-num{display:inline-flex;align-items:stretch;flex:none;width:96px;height:var(--fw-ctl-h);border-radius:var(--fw-r1);border:1px solid var(--fw-line-2);background:var(--fw-s0);overflow:hidden;box-shadow:var(--dt-input-inset,none)}
 .fw-num:focus-within{outline:2px solid var(--fw-accent-ring);outline-offset:0}
 .fw-num input{flex:1 1 auto;width:100%;min-width:0;height:auto;margin:0;border:0;border-radius:0;background:transparent;color:var(--fw-t1);padding:0 6px;font:inherit;font-size:var(--fw-fs,.75rem);text-align:right;font-variant-numeric:tabular-nums;outline:none;box-shadow:none}
@@ -58559,7 +58564,7 @@ function TrackFoot({ count: count3, onShowAll }) {
 function SongMapRow({ track, initial, viewStart, viewEnd, width, bars, onHide, rowH = SMAP_ROW_H, audio = false, wordsJob = null, beat = 0.5, songEnd = 0 }) {
   const span2 = Math.max(1e-3, viewEnd - viewStart);
   const xAt = (t2) => (t2 - viewStart) / span2 * width;
-  const [tip, setTip] = useState(null);
+  const [tip3, setTip] = useState(null);
   const H3 = rowH - 1;
   const d = track.data;
   let body2 = null;
@@ -58648,13 +58653,13 @@ function SongMapRow({ track, initial, viewStart, viewEnd, width, bars, onHide, r
     "aria-label": track.name,
     children: [
       jsx17(TrackHead, { id: track.id, name: track.name, count: track.id === "words" && audio ? wordsHeadName(track, whole2) : null, initial, onHide, nameTestid: "smap-name", hideTestid: "smap-hide" }, "hd"),
-      jsxs13("div", { className: "smap-lane", "data-testid": "smap-lane", title: tip && tip.text ? `${track.name} · ${tip.text}` : track.name, onPointerMove: onMove, onPointerLeave: () => setTip(null), children: [
+      jsxs13("div", { className: "smap-lane", "data-testid": "smap-lane", title: tip3 && tip3.text ? `${track.name} · ${tip3.text}` : track.name, onPointerMove: onMove, onPointerLeave: () => setTip(null), children: [
         jsx17(TrackBarLines, { bars, viewStart, viewEnd, width }, "g"),
         jsx17("div", { className: "smap-data", children: body2 }, "d"),
         // Narrow: the head shows an initial, so the hovered row names itself beside the value.
-        tip ? jsxs13("span", { className: "smap-tipbox", style: { left: `${Math.min(Math.max(0, tip.x + 8), Math.max(0, width - 200))}px` }, children: [
+        tip3 ? jsxs13("span", { className: "smap-tipbox", style: { left: `${Math.min(Math.max(0, tip3.x + 8), Math.max(0, width - 200))}px` }, children: [
           jsx17("span", { className: "smap-tip-name", "data-testid": "smap-tip-name", children: track.name }, "n"),
-          tip.text ? jsx17("span", { className: "smap-tip", "data-testid": "smap-tip", role: "status", children: tip.text }, "t") : null
+          tip3.text ? jsx17("span", { className: "smap-tip", "data-testid": "smap-tip", role: "status", children: tip3.text }, "t") : null
         ] }, "t") : null
       ] }, "l")
     ]
@@ -59512,7 +59517,7 @@ function MusicProPanel({
     const ratio = width ? (clientX - left) / width : 0;
     return Math.min(viewEnd, Math.max(viewStart, viewStart + ratio * span2));
   };
-  const snapTime = (time, off) => {
+  const snapTime2 = (time, off) => {
     if (off === snapOn || !width) return time;
     const threshold = Math.min(MUSIC_SNAP_PX / width * span2, Math.max(1e-3, selectionWidth / 2 - 1e-3));
     const snapped = nearestMusicSnap(time, snapEvents, threshold);
@@ -59535,13 +59540,13 @@ function MusicProPanel({
     if (state.mode === "seek") {
       onSeek(time);
     } else if (state.mode === "in") {
-      mutate("snap-in", snapTime(time, state.snapOff));
+      mutate("snap-in", snapTime2(time, state.snapOff));
     } else if (state.mode === "out") {
-      mutate("snap-out", snapTime(time, state.snapOff));
+      mutate("snap-out", snapTime2(time, state.snapOff));
     } else if (state.mode === "mark") {
       if (!state.moved && Math.abs(event.clientX - state.startX) < 3) return;
       state.moved = true;
-      const a = snapTime(state.at, state.snapOff), b = snapTime(time, state.snapOff);
+      const a = snapTime2(state.at, state.snapOff), b = snapTime2(time, state.snapOff);
       mutate("range-pointer", { start: Math.min(a, b), end: Math.max(a, b) });
     } else if (state.mode === "slide") {
       if (!state.moved && Math.abs(event.clientX - state.startX) < 3) return;
@@ -59581,7 +59586,7 @@ function MusicProPanel({
     event.preventDefault();
     const time = handle === "in" ? selection.start : selection.end;
     const delta = (event.shiftKey ? 0.1 : 0.01) * (event.key === "ArrowRight" ? 1 : -1);
-    mutate(handle === "in" ? "snap-in" : "snap-out", snapTime(time + delta, event.altKey));
+    mutate(handle === "in" ? "snap-in" : "snap-out", snapTime2(time + delta, event.altKey));
   };
   const ruler = useMemo(() => {
     if (!width) return { ticks: [], labels: [], bars: [] };
@@ -59920,7 +59925,9 @@ function MusicProPanel({
                 markers.dots.length ? jsx22("span", { className: "mpro-beatrow", "data-testid": "mpro-beatrow", "data-beats": markers.dots.length, children: markers.dots.map((time) => jsx22("i", { className: "mpro-bdot", "data-t": time, style: { left: `${Math.round(xAt(time))}px` } }, `d${time}`)) }, "row") : null,
                 markers.downbeats.map((time) => jsx22("i", { className: `mpro-mk is-down${gridUnsure ? " is-unsure" : ""}`, "data-kind": "downbeat", "data-t": time, title: gridUnsure ? "Bar · unsure" : void 0, style: { left: `${xAt(time)}px` } }, `d${time}`))
               ] }, "mk"),
-              markers.beatMode === "hidden" && !audioRow ? jsx22("span", { className: "mpro-beatchip", "data-testid": "mpro-beats-hidden", title: "Zoom in to see each beat", children: "Beats hidden · zoom in" }, "bh") : null
+              markers.beatMode === "hidden" && !audioRow ? jsx22("span", { className: "mpro-beatchip", "data-testid": "mpro-beats-hidden", title: "Zoom in to see each beat", children: "Beats hidden · zoom in" }, "bh") : null,
+              typeof timing?.overWave === "function" ? timing.overWave({ viewStart, viewEnd, duration }) : null
+              // drawn over the sound (Effects automation)
             ]
           })
         ] }),
@@ -59941,7 +59948,7 @@ function MusicProPanel({
           viewEnd,
           disabled,
           onEdge,
-          snap: (time, event) => snapTime(time, event.altKey),
+          snap: (time, event) => snapTime2(time, event.altKey),
           nudge: nudgeHandle,
           testid: "mpro-io",
           ids: { band: "mpro-sel", dimL: "mpro-shade-l", dimR: "mpro-shade-r", in: "mpro-h-in", out: "mpro-h-out", tip: "mpro-io-tip" }
@@ -62182,8 +62189,8 @@ async function stageDroppedPictures(files2, ownerScope = imageOwnerScope(context
       }
       paths.push(staged.path);
       labels[staged.path] = (picked ? String(file).split(/[\/]/).pop() : file.name) || picture.label || "";
-    } catch (failure4) {
-      error = String(failure4 && failure4.message || failure4);
+    } catch (failure6) {
+      error = String(failure6 && failure6.message || failure6);
     }
   }
   if (paths.length) $mediaFeedStale.set($mediaFeedStale.get() + 1);
@@ -62543,18 +62550,18 @@ function FshMediaSlots({ wb, target, providerLabel, ownerScope, takeOf = null })
       const max = catalogMediaMax(control);
       const full = items.length >= max;
       const label2 = fsmLabel(target, control);
-      const unit2 = FSM_UNITS[control.kind] || "files";
+      const unit3 = FSM_UNITS[control.kind] || "files";
       return jsxs20("div", { className: "fsm-group", ...slotAttrs(control, items), children: [
         jsx25("span", { className: "fsh-slot-name", hidden: true, children: label2 }, "n"),
-        jsx25("span", { className: "fsm-count", "data-testid": "fsh-slot-count", title: label2, children: `${items.length} of ${max} ${unit2}` }, "c"),
+        jsx25("span", { className: "fsm-count", "data-testid": "fsh-slot-count", title: label2, children: `${items.length} of ${max} ${unit3}` }, "c"),
         ...items.map((path, index) => jsx25(FshMediaItem, { ...itemProps, control, path, index, items, variant: "tile", number: control.kind === "image" ? ++number2 : 0 }, path + "|" + index)),
         jsxs20(MediaSlotTile, {
           type: "button",
           className: "fsm-addt",
           "data-testid": "fsh-slot-add",
           disabled: full,
-          title: full ? `${label2} hold at most ${max}` : `Add ${unit2} (${CATALOG_KIND_HINTS[control.kind] || ""})`,
-          "aria-label": `Add ${unit2} to ${label2}`,
+          title: full ? `${label2} hold at most ${max}` : `Add ${unit3} (${CATALOG_KIND_HINTS[control.kind] || ""})`,
+          "aria-label": `Add ${unit3} to ${label2}`,
           onClick: () => void wb.pickCatalogMedia(control.id),
           children: [
             jsx25(FwIcon, { name: "plus" }, "p"),
@@ -62708,9 +62715,9 @@ function FshCatalogChips({ wb, target }) {
         seed = jsx26(FshSeedRow, { input, value: text2, always: catalogHasDefault(control), min, max, invalid: invalid2, onChange: set }, "seed");
         continue;
       }
-      const unit2 = /\(s\)$/.test(label2) ? "s" : "";
-      const why = invalid2 && range ? jsx26("span", { className: "fsh-ctl-why", id: testid + "-why", "data-testid": testid + "-why", role: "status", children: `${min}–${max}${unit2 ? " " + unit2 : ""}` }, "w") : null;
-      rows.push(fshRow(id, shown, [input, unit2 ? jsx26("span", { className: "fw-unit", "aria-hidden": "true", children: unit2 }, "u") : null, why], { className: cn8("fw-prow", invalid2 && "is-invalid") }));
+      const unit3 = /\(s\)$/.test(label2) ? "s" : "";
+      const why = invalid2 && range ? jsx26("span", { className: "fsh-ctl-why", id: testid + "-why", "data-testid": testid + "-why", role: "status", children: `${min}–${max}${unit3 ? " " + unit3 : ""}` }, "w") : null;
+      rows.push(fshRow(id, shown, [input, unit3 ? jsx26("span", { className: "fw-unit", "aria-hidden": "true", children: unit3 }, "u") : null, why], { className: cn8("fw-prow", invalid2 && "is-invalid") }));
     } else if (control.kind === "select") {
       const options = (Array.isArray(control.options) ? control.options : []).map((option) => ({ id: String(option), label: sizeTierText(control, option, catalogOptionText(control, option)) }));
       if (options.length === 1) {
@@ -63161,11 +63168,11 @@ function useShotChain(wb, project) {
       current2 = { ...synced.chain, status: synced.status };
     }
     if (!(current2.status && current2.status.ready)) return null;
-    const press = chainRequestId("shoot");
-    pressRef.current = press;
+    const press2 = chainRequestId("shoot");
+    pressRef.current = press2;
     setBusy("shoot");
     try {
-      const out = await chainShoot(project, current2.chain_id, current2.revision, press);
+      const out = await chainShoot(project, current2.chain_id, current2.revision, press2);
       if (!out || out.error || !out.studio_job_id) {
         wb.note(errorText(out) || "The shot could not start", "warn");
         return null;
@@ -64123,7 +64130,7 @@ function FshSigmaCurve({ control, value, extension, steps, scheduler, shift: shi
   const n = drawn ? drawn.length : ghost ? ghost.length : 0;
   const fits = drawn && ghost && drawn.length === ghost.length;
   const set = (next) => setValue("sigmas", next);
-  const valueAt3 = (event) => {
+  const valueAt4 = (event) => {
     const r = svgRef.current.getBoundingClientRect();
     const y = (event.clientY - r.top) / r.height * H;
     return 1 - (y - PAD) / (H - 2 * PAD);
@@ -64149,10 +64156,10 @@ function FshSigmaCurve({ control, value, extension, steps, scheduler, shift: shi
     setSel2(i2);
     svgRef.current.focus();
     event.currentTarget.setPointerCapture && event.currentTarget.setPointerCapture(event.pointerId);
-    set(placeSigma(drawn, i2, valueAt3(event)));
+    set(placeSigma(drawn, i2, valueAt4(event)));
   };
   const move2 = (event) => {
-    if (dragRef.current >= 0 && drawn) set(placeSigma(drawn, dragRef.current, valueAt3(event)));
+    if (dragRef.current >= 0 && drawn) set(placeSigma(drawn, dragRef.current, valueAt4(event)));
   };
   const up = () => {
     dragRef.current = -1;
@@ -67844,9 +67851,9 @@ function MusicTimingInspector({
   const showDetectedMeter = meter.mode === "inherit" && !numeratorText && !denominatorText && detectedBeats !== null && detectedBeats <= MUSIC_TIMING_METER_NUMERATOR_MAX;
   const numeratorValue = meter.mode === "fixed" && Number.isInteger(meter.numerator) ? meter.numerator : Number(numeratorText) || (showDetectedMeter ? detectedBeats : "");
   const denominatorValue = meter.mode === "fixed" && Number.isInteger(meter.denominator) ? meter.denominator : Number(denominatorText) || "";
-  const setMeterPart = (part2, value) => {
-    const numerator = part2 === "numerator" ? value : Number(numeratorValue) || 4;
-    const denominator = part2 === "denominator" ? value : Number(denominatorValue) || 4;
+  const setMeterPart = (part3, value) => {
+    const numerator = part3 === "numerator" ? value : Number(numeratorValue) || 4;
+    const denominator = part3 === "denominator" ? value : Number(denominatorValue) || 4;
     setNumeratorText(String(numerator));
     setDenominatorText(String(denominator));
     setMeterError("");
@@ -67857,9 +67864,9 @@ function MusicTimingInspector({
   const ghost = (key, icon, label2, title, onClick, extra = {}) => jsx32("button", { type: "button", className: "fw-btn fw-btn-ghost fw-btn-icon", "aria-label": label2, title, onClick, ...extra, children: jsx32(FwIcon, { name: icon }) }, key);
   const textBtn = (key, text2, label2, title, onClick, extra = {}) => jsx32("button", { type: "button", className: "fw-btn fw-btn-ghost mti-t", "aria-label": label2, title, onClick, ...extra, children: text2 }, key);
   const segOf = (key, label2, items) => jsx32("div", { className: "fw-seg is-fill", role: "group", "aria-label": label2, children: items.map((it) => jsx32("button", { type: "button", className: "fw-seg-b", "aria-pressed": it.on, "aria-label": it.aria, title: it.title || it.text, onClick: it.onClick, children: it.text }, it.id)) }, key);
-  const num5 = ({ id, value, label: label2, unit: unit2, onText, down, up, placeholder, key, testid }) => jsxs27("span", { className: "fw-num mti-num", "data-testid": testid, children: [
+  const num5 = ({ id, value, label: label2, unit: unit3, onText, down, up, placeholder, key, testid }) => jsxs27("span", { className: "fw-num mti-num", "data-testid": testid, children: [
     jsx32("input", { id, value, inputMode: "decimal", "aria-label": label2, placeholder, onChange: (event) => onText(String(event.target.value)) }, "i"),
-    unit2 ? jsx32("span", { className: "fw-num-u", "aria-hidden": "true", children: unit2 }, "u") : null,
+    unit3 ? jsx32("span", { className: "fw-num-u", "aria-hidden": "true", children: unit3 }, "u") : null,
     down ? jsx32("button", { type: "button", className: "fw-num-b", "aria-label": down.label, title: down.label, disabled: down.disabled, onClick: down.onClick, children: jsx32(FwIcon, { name: "minus" }) }, "d") : null,
     up ? jsx32("button", { type: "button", className: "fw-num-b", "aria-label": up.label, title: up.label, disabled: up.disabled, onClick: up.onClick, children: jsx32(FwIcon, { name: "plus" }) }, "p") : null
   ] }, key);
@@ -67929,7 +67936,7 @@ function MusicTimingInspector({
         if (currentBpm !== null) setFixedBpm(currentBpm);
       }, { disabled: currentBpm === null, "data-testid": "mti-my-tempo", "data-mine": "false" })
     ], "fix") : null,
-    row2("Beat", jsx32("select", { className: "fw-select", "aria-label": "Beat unit", title: "Beat unit", value: tempo.beat_unit || "quarter", onChange: (event) => commitTempo({ beat_unit: event.target.value, ...mine }), children: musicTimingBeatUnitChoices().primary.map((unit2) => jsx32("option", { value: unit2, children: MUSIC_TIMING_BEAT_UNIT_LABELS[unit2] || unit2 }, unit2)) }), "beat"),
+    row2("Beat", jsx32("select", { className: "fw-select", "aria-label": "Beat unit", title: "Beat unit", value: tempo.beat_unit || "quarter", onChange: (event) => commitTempo({ beat_unit: event.target.value, ...mine }), children: musicTimingBeatUnitChoices().primary.map((unit3) => jsx32("option", { value: unit3, children: MUSIC_TIMING_BEAT_UNIT_LABELS[unit3] || unit3 }, unit3)) }), "beat"),
     typeof onGridCorrect === "function" ? row2("Grid", [
       num5({
         id: "timing-grid",
@@ -75266,8 +75273,8 @@ function maskBrushPlane(strokes, w, h) {
   gl.disable(gl.BLEND);
   return readPlane(g, w, h);
 }
-var upload = (gl, t2, unit2, internal, format, w, h, data) => {
-  gl.activeTexture(gl.TEXTURE0 + unit2);
+var upload = (gl, t2, unit3, internal, format, w, h, data) => {
+  gl.activeTexture(gl.TEXTURE0 + unit3);
   gl.bindTexture(gl.TEXTURE_2D, t2);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, gl.UNSIGNED_BYTE, data);
@@ -77085,13 +77092,13 @@ function useImageCutout({ doc: doc2, layers, latest, write: write2, scope, pictu
   const button2 = jsx46(FwButton, { variant: "secondary", className: "fw-gen-cutout-run", "data-testid": "fw-gen-cutout", icon: "object", disabled: Boolean(why), title: why || "Remove background", onClick: () => {
     void run();
   }, children: "Remove background" }, "cutout");
-  const slider = (l, key, label2, r, unit2) => {
+  const slider = (l, key, label2, r, unit3) => {
     const reset = () => setMask(l.id, { [key]: r.def });
     return jsxs39("div", { className: "fw-prow fw-gen-mrow", "data-testid": `fw-gen-mask-${key}`, children: [
       jsx46("span", { className: "fw-lbl", title: `${label2} · double-click resets`, onDoubleClick: reset, children: label2 }, "l"),
       jsxs39("div", { className: "fw-pctl fw-gen-mctl", children: [
         jsx46(FwSlider, { label: `${label2} slider`, value: l[key], min: r.min, max: r.max, step: 1, onChange: (v) => setMask(l.id, { [key]: v }, true) }, "s"),
-        jsx46(FwNumber, { label: label2, testid: `fw-gen-mask-${key}-n`, value: l[key], min: r.min, max: r.max, integer: true, steppers: false, format: (v) => `${Math.round(v)} ${unit2}`, onCommit: (v) => setMask(l.id, { [key]: v }) }, "n")
+        jsx46(FwNumber, { label: label2, testid: `fw-gen-mask-${key}-n`, value: l[key], min: r.min, max: r.max, integer: true, steppers: false, format: (v) => `${Math.round(v)} ${unit3}`, onCommit: (v) => setMask(l.id, { [key]: v }) }, "n")
       ] }, "c")
     ] }, key);
   };
@@ -77713,17 +77720,17 @@ function createRelightEngine(canvas2) {
   gl.enableVertexAttribArray(aPos);
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
   const U = (name2) => gl.getUniformLocation(prog, name2);
-  const tex = (unit2, name2) => {
+  const tex = (unit3, name2) => {
     const t2 = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + unit2);
+    gl.activeTexture(gl.TEXTURE0 + unit3);
     gl.bindTexture(gl.TEXTURE_2D, t2);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    gl.uniform1i(U(name2), unit2);
+    gl.uniform1i(U(name2), unit3);
     return t2;
   };
   const tSrc = tex(0, "uSrc"), tNrm = tex(1, "uNrm"), tSub = tex(2, "uSub"), tDep = tex(3, "uDep");
-  for (const [t2, unit2] of [[tNrm, 1], [tSub, 2], [tDep, 3]]) {
-    gl.activeTexture(gl.TEXTURE0 + unit2);
+  for (const [t2, unit3] of [[tNrm, 1], [tSub, 2], [tDep, 3]]) {
+    gl.activeTexture(gl.TEXTURE0 + unit3);
     gl.bindTexture(gl.TEXTURE_2D, t2);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -78434,14 +78441,14 @@ import { GlyphSpinner as GlyphSpinner5 } from "@hermes/plugin-sdk";
 import { jsx as jsx50, jsxs as jsxs43 } from "react/jsx-runtime";
 var opMeasure = null;
 function opNamesOverflow(wrap2) {
-  const seg = wrap2.querySelector('[data-testid="fw-gen-op"]'), bs = seg ? [...seg.querySelectorAll("button")] : [];
+  const seg2 = wrap2.querySelector('[data-testid="fw-gen-op"]'), bs = seg2 ? [...seg2.querySelectorAll("button")] : [];
   if (!bs.length) return false;
-  const px2 = (v) => parseFloat(v) || 0, cs = getComputedStyle(bs[0]), ss = getComputedStyle(seg);
+  const px2 = (v) => parseFloat(v) || 0, cs = getComputedStyle(bs[0]), ss = getComputedStyle(seg2);
   const pad = 12 + px2(cs.borderLeftWidth) + px2(cs.borderRightWidth);
   if (!opMeasure) opMeasure = document.createElement("canvas").getContext("2d");
   opMeasure.font = `600 ${cs.fontSize} ${cs.fontFamily}`;
   const need = bs.reduce((n, b) => n + Math.ceil(opMeasure.measureText(b.textContent).width) + pad, 0) + (bs.length - 1) * px2(ss.columnGap) + px2(ss.paddingLeft) + px2(ss.paddingRight) + px2(ss.borderLeftWidth) + px2(ss.borderRightWidth);
-  seg.dataset.need = String(Math.ceil(need));
+  seg2.dataset.need = String(Math.ceil(need));
   return wrap2.clientWidth < need;
 }
 function useOpRows() {
@@ -80381,23 +80388,23 @@ function createDevelopEngine(canvas2, { gpu: useGpu2 = true } = {}) {
   gl.enableVertexAttribArray(aPos);
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
   const U = (name2) => gl.getUniformLocation(prog, name2);
-  const tex = (unit2, name2) => {
+  const tex = (unit3, name2) => {
     const t2 = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + unit2);
+    gl.activeTexture(gl.TEXTURE0 + unit3);
     gl.bindTexture(gl.TEXTURE_2D, t2);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    gl.uniform1i(U(name2), unit2);
+    gl.uniform1i(U(name2), unit3);
     return t2;
   };
   const tSrc = tex(0, "uSrc"), tBase = tex(1, "uBase"), tTone = tex(2, "uTone");
   const tClar = tex(3, "uClarity"), tTexr = tex(4, "uTexture"), tDark = tex(5, "uDark"), tCurve = tex(6, "uCurve"), tLin = tex(7, "uLin");
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  const upR32 = (t2, unit2, data, w, h) => {
-    gl.activeTexture(gl.TEXTURE0 + unit2);
+  const upR32 = (t2, unit3, data, w, h) => {
+    gl.activeTexture(gl.TEXTURE0 + unit3);
     gl.bindTexture(gl.TEXTURE_2D, t2);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, w, h, 0, gl.RED, gl.FLOAT, data);
   };
-  for (const [t2, unit2] of [[tBase, 1], [tClar, 3], [tTexr, 4], [tDark, 5], [tCurve, 6]]) upR32(t2, unit2, new Float32Array(1), 1, 1);
+  for (const [t2, unit3] of [[tBase, 1], [tClar, 3], [tTexr, 4], [tDark, 5], [tCurve, 6]]) upR32(t2, unit3, new Float32Array(1), 1, 1);
   const upRgb32 = (data, w, h) => {
     gl.activeTexture(gl.TEXTURE7);
     gl.bindTexture(gl.TEXTURE_2D, tLin);
@@ -80466,7 +80473,7 @@ function createDevelopEngine(canvas2, { gpu: useGpu2 = true } = {}) {
       gl.uniform1i(U("uBaseOn"), baseOn ? 1 : 0);
       const linTex = linOn ? pic.linTex || tLin : null;
       const gL = () => pic.gL || (pic.gL = gpu2.plane("logL", w, h, wb, linTex));
-      const plane = (key2, t2, unit2, onGpu, onCpu) => {
+      const plane = (key2, t2, unit3, onGpu, onCpu) => {
         if (pic[key2]) return;
         const g = gpu2.ok ? onGpu() : null;
         if (g) {
@@ -80476,7 +80483,7 @@ function createDevelopEngine(canvas2, { gpu: useGpu2 = true } = {}) {
         }
         pic[key2] = t2;
         pic.planePath = "cpu";
-        upR32(t2, unit2, onCpu(), w, h);
+        upR32(t2, unit3, onCpu(), w, h);
       };
       if (baseOn) plane("base", tBase, 1, () => gL() && gpu2.plane("base", gL(), w, h), () => lightBase(logL(), w, h));
       if (need.clarity) plane("clarity", tClar, 3, () => gL() && gpu2.plane("clarity", gL(), w, h), () => clarityPlane(logL(), w, h));
@@ -80490,8 +80497,8 @@ function createDevelopEngine(canvas2, { gpu: useGpu2 = true } = {}) {
         pic.air = airlight(d);
         return d;
       });
-      for (const [key2, t2, unit2] of [["base", tBase, 1], ["clarity", tClar, 3], ["texture", tTexr, 4], ["dark", tDark, 5]]) {
-        gl.activeTexture(gl.TEXTURE0 + unit2);
+      for (const [key2, t2, unit3] of [["base", tBase, 1], ["clarity", tClar, 3], ["texture", tTexr, 4], ["dark", tDark, 5]]) {
+        gl.activeTexture(gl.TEXTURE0 + unit3);
         gl.bindTexture(gl.TEXTURE_2D, pic[key2] || t2);
       }
       for (const [k, v] of Object.entries(effectsUniforms(fx, pic.air, light.exposure, Math.max(w, h)))) gl.uniform1f(U(k), v);
@@ -80804,13 +80811,13 @@ function useMaskRange({ doc: doc2, sel, comp, kAt, patchK, gestureRef, on, sourc
     const band2 = info.box ? [v[0], v[1]] : [Math.max(0, v[0] - 0.1), Math.min(1, v[1] + 0.1)];
     setBand(band2.map((x) => Math.round(x * 1e4) / 1e4), "click");
   };
-  const valueAt3 = (event) => {
+  const valueAt4 = (event) => {
     const r = barRef.current.getBoundingClientRect();
     return Math.min(1, Math.max(0, (event.clientX - r.left) / Math.max(1, r.width)));
   };
   const onDown = (event) => {
     if (!barRef.current || event.button !== 0) return;
-    const v = valueAt3(event), [lo, hi] = comp.range;
+    const v = valueAt4(event), [lo, hi] = comp.range;
     const r = barRef.current.getBoundingClientRect(), px2 = Math.abs(v - lo) * r.width, qx = Math.abs(v - hi) * r.width;
     const id = Math.min(px2, qx) <= 12 ? px2 <= qx ? "lo" : "hi" : v > lo && v < hi ? "band" : v <= lo ? "lo" : "hi";
     const jump = Math.min(px2, qx) > 12 && id !== "band";
@@ -80824,7 +80831,7 @@ function useMaskRange({ doc: doc2, sel, comp, kAt, patchK, gestureRef, on, sourc
   const onMove = (event) => {
     const d = dragRef.current;
     if (!d) return;
-    const v = valueAt3(event);
+    const v = valueAt4(event);
     let band2;
     const dv = v - d.v0;
     if (d.id === "lo") band2 = [Math.min(Math.max(0, d.lo + dv), d.hi), d.hi];
@@ -80937,10 +80944,10 @@ var decode2 = (b643, w, h) => new Promise((resolve, reject) => {
   img.onerror = () => reject(new Error("The depth could not be read"));
   img.src = `data:image/png;base64,${b643}`;
 });
-function depthFailText(failure4) {
-  const code2 = failure4 && failure4.code;
+function depthFailText(failure6) {
+  const code2 = failure6 && failure6.code;
   if (code2 === "comfyui_unreachable") return "Image engine off";
-  if (code2 === "geometry_node_missing" || code2 === "geometry_model_missing") return `Depth needs a part the image engine is missing: ${String(failure4 && failure4.message || "").replace(/^ComfyUI has no /, "")}`;
+  if (code2 === "geometry_node_missing" || code2 === "geometry_model_missing") return `Depth needs a part the image engine is missing: ${String(failure6 && failure6.message || "").replace(/^ComfyUI has no /, "")}`;
   return "The depth of the picture could not be read";
 }
 function useMaskDepth({ doc: doc2, masks, scope, pictureJob, bump: bump2, redraw }) {
@@ -83940,7 +83947,7 @@ function GradingWheels({ vals, zone, onZone, onWheel, onPointer, onReset, number
   if (zone !== "global") lastRef.current = zone;
   const three = wide && zone !== "global";
   const tabs = wide ? [{ id: "3way", label: "3-Way", on: RANGE_ZONES.some(([id]) => zoneOn(vals, id)) }, { id: "global", label: "Global", on: zoneOn(vals, "global") }] : GRADE_ZONES.map(([id, l]) => ({ id, label: l, on: zoneOn(vals, id) }));
-  const seg = jsx62(FwSeg, {
+  const seg2 = jsx62(FwSeg, {
     label: "Grading region",
     fill: true,
     testid: "fw-dev-grade-tabs",
@@ -83956,7 +83963,7 @@ function GradingWheels({ vals, zone, onZone, onWheel, onPointer, onReset, number
   const resetBtn = (id, label3, changed2, cls = "") => jsx62(FwButton, { variant: "ghost", icon: "restore", className: cls + (changed2 ? "" : " is-off"), "data-testid": "fw-dev-wheel-reset", "aria-label": `Reset ${label3}`, title: `Reset ${label3}`, tabIndex: changed2 ? 0 : -1, "aria-hidden": changed2 ? void 0 : "true", onClick: () => onReset(id) }, "r");
   if (three) {
     return jsxs53("div", { ref: measureRef, className: "fw-grade is-3way", "data-testid": "fw-dev-grade", "data-view": "3way", children: [
-      seg,
+      seg2,
       jsx62("div", { className: "fw-grade3", "data-testid": "fw-dev-grade-3way", children: RANGE_ZONES.map(([id, label3]) => {
         const lum = vals[`${id}Lum`], changed2 = zoneOn(vals, id), reset = () => onLum && onLum(id, 0, "reset");
         return jsxs53("div", { className: "fw-grade3-col" + (changed2 ? " is-changed" : ""), "data-zone": id, children: [
@@ -83982,7 +83989,7 @@ function GradingWheels({ vals, zone, onZone, onWheel, onPointer, onReset, number
   }
   const label2 = (GRADE_ZONES.find((z) => z[0] === zone) || ["", ""])[1];
   return jsxs53("div", { ref: measureRef, className: "fw-grade", "data-testid": "fw-dev-grade", "data-view": "single", children: [
-    seg,
+    seg2,
     jsx62(GradeWheel, { zone, vals, onWheel, onPointer, testid: "fw-dev-wheel" }, "wheel"),
     jsxs53("div", { className: "fw-dev-wheel-read", children: [
       jsx62("span", { className: "fw-lbl", title: `${label2} Hue`, children: "H" }, "hl"),
@@ -86041,7 +86048,7 @@ function useImageEditWorkspace(ctx) {
     }, children: "Reset" }, "r"), jsx66(FwButton, { variant: "primary", "data-testid": "fw-qm-done", onClick: () => ctx.setQmOptsOpen(false), children: "Done" }, "d")] }, "f")
   ] }, "qm") : null;
   const canvasOverlays = [modifyEl, qmEl, editMode === "crop" ? develop.outpaintStage : null, box.overlay];
-  const smRow = (label2, title, testid, value, min, max, step2, key, unit2) => jsxs57(FieldRow, { className: "fw-prow", children: [selLbl(`${label2} · ${unit2}`, () => ctx.smSet({ [key]: SEL_SM_DEFAULT[key] }), testid + "-lbl"), jsxs57("div", { className: "fw-pctl", children: [jsx66(FwSlider, { label: `${label2} slider`, min, max, step: step2, value, onChange: (n) => ctx.smSet({ [key]: n }) }, "s"), jsx66(FwNumber, { label: label2, testid, value, min, max, step: step2, integer: step2 >= 1, onCommit: (n) => ctx.smSet({ [key]: n }) }, "n")] }, "c")] }, key);
+  const smRow = (label2, title, testid, value, min, max, step2, key, unit3) => jsxs57(FieldRow, { className: "fw-prow", children: [selLbl(`${label2} · ${unit3}`, () => ctx.smSet({ [key]: SEL_SM_DEFAULT[key] }), testid + "-lbl"), jsxs57("div", { className: "fw-pctl", children: [jsx66(FwSlider, { label: `${label2} slider`, min, max, step: step2, value, onChange: (n) => ctx.smSet({ [key]: n }) }, "s"), jsx66(FwNumber, { label: label2, testid, value, min, max, step: step2, integer: step2 >= 1, onCommit: (n) => ctx.smSet({ [key]: n }) }, "n")] }, "c")] }, key);
   const smOpacity = ctx.sm && ctx.smView ? ctx.sm.opacity && ctx.sm.opacity[ctx.smView.id] != null ? ctx.sm.opacity[ctx.smView.id] : ctx.smView.opacity : 0;
   const smPanel = ctx.sm ? [
     jsxs57(FwSection, { id: "sm-view", testid: "fw-sm-view", title: "View", icon: "eye", fixed: true, children: [
@@ -86291,13 +86298,13 @@ function imageStageState({ job, issue, picture, live: live2, elapsed }) {
   if (!state) return { kind: "idle", text: "", reason: "", retry: "" };
   if (picture) return { kind: "shown", text: "", reason: "", retry: "" };
   const reason = String(issue || "");
-  const clock6 = elapsed ? ` · ${elapsed}` : "";
+  const clock7 = elapsed ? ` · ${elapsed}` : "";
   if (!IMAGE_TERMINAL_STATES.has(state)) {
     if (reason) return { kind: "failed", text: reason, reason, retry: "follow" };
     const steps = live2 && Number.isInteger(live2.step) && Number.isInteger(live2.total) && live2.total > 0;
     if (steps) return { kind: "running", text: liveOverlayLine(live2), reason: "", retry: "", step: live2.step, total: live2.total };
-    if (state === "queued") return { kind: "queued", text: `Waiting${clock6}`, reason: "", retry: "" };
-    return { kind: "running", text: `Running${clock6}`, reason: "", retry: "" };
+    if (state === "queued") return { kind: "queued", text: `Waiting${clock7}`, reason: "", retry: "" };
+    return { kind: "running", text: `Running${clock7}`, reason: "", retry: "" };
   }
   if (imageRunDone(state)) {
     if (reason) return { kind: "failed", text: reason, reason, retry: "picture" };
@@ -86582,11 +86589,11 @@ var hhmm = (at2) => {
   if (!d || Number.isNaN(d.getTime())) return "";
   return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
-function HistoryRow({ by, what, at: at2, tip, testid, revision, open = false, action = null, now = false, whatClass = "", className = "", attrs = null, whoWord = "" }) {
+function HistoryRow({ by, what, at: at2, tip: tip3, testid, revision, open = false, action = null, now = false, whatClass = "", className = "", attrs = null, whoWord = "" }) {
   const hermes = by === "hermes";
   const who = hermes ? "Hermes" : whoWord || "You";
   const time = /^\d\d:\d\d$/.test(String(at2 || "")) ? at2 : hhmm(at2);
-  const title = [tip || what, time ? `${who} · ${time}` : who].filter(Boolean).join("\n");
+  const title = [tip3 || what, time ? `${who} · ${time}` : who].filter(Boolean).join("\n");
   return jsxs59("li", { ...attrs || {}, className: "fw-hrow" + (now ? " is-now" : "") + (className ? " " + className : ""), "data-testid": testid, "data-revision": revision === void 0 ? void 0 : String(revision), "data-by": hermes ? "hermes" : "artist", title, children: [
     jsx68("span", { className: "fw-hrow-who", children: hermes ? jsx68(HermesMark, { label: "Hermes" }) : jsx68("svg", { className: "fw-hrow-user", viewBox: "0 0 24 24", role: "img", "aria-label": who, dangerouslySetInnerHTML: { __html: USER_ROUND } }) }, "w"),
     // The dot sits right after the text (board H1), not at the row's far edge.
@@ -92894,8 +92901,8 @@ function CompareView({ cmp }) {
       event.stopPropagation();
       const c = liveRef.current, hit2 = c.hit(event.clientX, event.clientY, node);
       if (!hit2) return;
-      const unit2 = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? c.box.h || 800 : 1;
-      const dx = event.deltaX * unit2, dy = event.deltaY * unit2;
+      const unit3 = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? c.box.h || 800 : 1;
+      const dx = event.deltaX * unit3, dy = event.deltaY * unit3;
       if (event.altKey || event.ctrlKey || event.metaKey) c.zoomBy(hit2.side, navWheelFactor(dy || dx), hit2);
       else c.pan(hit2.side, event.shiftKey ? -(dx || dy) : -dx, event.shiftKey ? 0 : -dy);
     };
@@ -94649,8 +94656,8 @@ function FilmSuiteImageModule({ visible, onOpenLarge, onOpenMedia, onOpenJobs, o
         return;
       }
       event.preventDefault();
-      const unit2 = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? ctx.box.h || 800 : 1;
-      const dx = event.deltaX * unit2, dy = event.deltaY * unit2;
+      const unit3 = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? ctx.box.h || 800 : 1;
+      const dx = event.deltaX * unit3, dy = event.deltaY * unit3;
       if (zoomKey) {
         const r = node.getBoundingClientRect();
         ctx.zoomBy(navWheelFactor(dy || dx), { x: event.clientX - r.left - node.clientLeft, y: event.clientY - r.top - node.clientTop });
@@ -96918,7 +96925,7 @@ function useMediaColumn({ ownerScope, feed, page, project, jobs = [], narrow, on
   };
   const enlarge = () => onEnlarge && onEnlarge({ selected, types: types2, query: view.query, bin, sort: view.sort, minRating: view.minRating });
   const count3 = sorted.length;
-  const unit2 = sounds ? "sounds" : withFiles ? "items" : "results";
+  const unit3 = sounds ? "sounds" : withFiles ? "items" : "results";
   const soundPath = (item) => item.source === "file" ? item.path : item.kind === "audio" ? takeSoundPath(item.id) : "";
   const picked = sounds && openSong && selected ? byId2(selected) : null;
   const current2 = !sounds || !openSong ? "" : picked && soundPath(picked) === openSong ? picked.id : (base2.find((item) => soundPath(item) === openSong) || {}).id || "";
@@ -96934,7 +96941,7 @@ function useMediaColumn({ ownerScope, feed, page, project, jobs = [], narrow, on
     page,
     view: { ...view, bin },
     types: types2,
-    unit: unit2,
+    unit: unit3,
     libTypes,
     setLibTypes,
     server,
@@ -98515,7 +98522,7 @@ function PrevizView({ data, plan, scene, pv, active, onActive, playT, setPlayT, 
     }) }, "strip")
   ] });
 }
-function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure, onBox }) {
+function TopView({ set, shot, shots = [], keyName: keyName3, onCamera, onFigure, onBox }) {
   const box = useRef(null);
   const map = useRef(null);
   const [drag, setDrag] = useState(null);
@@ -98532,13 +98539,13 @@ function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure,
     return () => ro.disconnect();
   }, []);
   const cam = shot && shot.camera;
-  const k = cam ? keyName2 === "end" && cam.end ? cam.end : cam.start : null;
+  const k = cam ? keyName3 === "end" && cam.end ? cam.end : cam.start : null;
   const fit4 = [...(set && set.boxes || []).filter((b) => /wall/i.test(b.name)).map((b) => [b.pos[0], b.pos[2]]), ...shots.filter((o) => o.camera).flatMap((o) => [o.camera.start, o.camera.end].filter(Boolean).flatMap((q) => [[q.pos[0], q.pos[2]], [q.at[0], q.at[2]]]))];
   const draw = (R3, c) => {
-    map.current = R3.topInto(c, set, { id: shot.id, camera: cam }, keyName2 === "end" ? 1 : 0, { fit: fit4 });
+    map.current = R3.topInto(c, set, { id: shot.id, camera: cam }, keyName3 === "end" ? 1 : 0, { fit: fit4 });
     return map.current;
   };
-  const frame = evaluate(set, { id: shot && shot.id, camera: cam }, keyName2 === "end" ? 1 : 0);
+  const frame = evaluate(set, { id: shot && shot.id, camera: cam }, keyName3 === "end" ? 1 : 0);
   const mk = (kind, id, x, z, label2) => {
     const m = map.current;
     if (!m) return null;
@@ -98578,7 +98585,7 @@ function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure,
   const [cx, cz] = k ? live2("camera", "cam", k.pos[0], k.pos[2]) : [0, 0];
   const [tx2, tz] = k ? live2("target", "cam", k.at[0], k.at[2]) : [0, 0];
   return jsxs86("div", { className: "fpv-top", ref: box, "data-testid": "previz-top", style: { "--fpv-plan-fs": `${(11.5 * 256 / shownW).toFixed(2)}px` }, onPointerMove: move2, onPointerUp: drop2, onPointerCancel: () => setDrag(null), children: [
-    jsx103(PvCanvas, { className: "fpv-top-c", width: TOP_PX.w, height: TOP_PX.h, deps: [JSON.stringify([set, cam, keyName2, fit4])], draw, onReady: () => setTick((t2) => t2 + 1) }, "c"),
+    jsx103(PvCanvas, { className: "fpv-top-c", width: TOP_PX.w, height: TOP_PX.h, deps: [JSON.stringify([set, cam, keyName3, fit4])], draw, onReady: () => setTick((t2) => t2 + 1) }, "c"),
     map.current ? jsxs86("svg", { className: "fpv-top-svg", viewBox: "0 0 256 176", "aria-hidden": "true", "data-floor": map.current.floorPx ? JSON.stringify(map.current.floorPx) : void 0, children: [
       // w21-pv item 4 (board 6a Plan): walls and boxes as outlines, every camera of the scene with its frustum and number
       // (the active one bright), each figure as its initial with a facing tick.
@@ -98628,10 +98635,10 @@ function TopView({ set, shot, shots = [], keyName: keyName2, onCamera, onFigure,
       while (L > 12 / sc && !clear2(L)) L -= 1 / sc;
       return mk("target", "cam", cx + (k.at[0] - cx) / l * L, cz + (k.at[2] - cz) / l * L, "Camera aim · drag to turn");
     })() : null,
-    k ? mk("camera", "cam", cx, cz, `Camera ${keyName2 === "end" ? "End" : "Start"} · drag`) : null
+    k ? mk("camera", "cam", cx, cz, `Camera ${keyName3 === "end" ? "End" : "Start"} · drag`) : null
   ] });
 }
-function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyName: keyName2, setKeyName, playT, setPlayT, onPlanWrite, onBlockout = null }) {
+function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyName: keyName3, setKeyName, playT, setPlayT, onPlanWrite, onBlockout = null }) {
   const set = sceneSet(pv, data, scene);
   const cams = pv.doc && pv.doc.cameras || {};
   const shots = sceneShots(data, plan, scene, cams, set);
@@ -98655,7 +98662,7 @@ function PrevizInspector({ data, plan, scene, pv, shot: shotId, ownerScope, keyN
   if (!set || !shot) return jsx103("div", { className: "fpv-ins", "data-testid": "previz-inspector" });
   const cam = shot.camera || { ...DEFAULT_CAMERA, lens_mm: shot.rec.details.lens || DEFAULT_CAMERA.lens_mm };
   const moving2 = MOVING.has(shot.rec.details.move);
-  const key = keyName2 === "end" && moving2 ? "end" : "start";
+  const key = keyName3 === "end" && moving2 ? "end" : "start";
   const k = key === "end" ? cam.end || cam.start : cam.start;
   const writeCam = async (next) => {
     const out = await pv.call("camera", { shot: shot.id, camera: next, expected_revision: Math.max(pv.doc && pv.doc.shot_plan_revision || 0, plan && plan.revision || 0) });
@@ -99073,7 +99080,7 @@ function usePrevizWire({ data, plan, live: live2, view, shotSel, setShotSel, car
   const scene = selected ? selected.scene : caretScene || shots[0] && shots[0].scene || null;
   const on = view === "previz";
   const pv = usePreviz(projectRef, scene, on);
-  const [keyName2, setKeyName] = useState("start");
+  const [keyName3, setKeyName] = useState("start");
   const [playT, setPlayT] = useState(0);
   const [busy2, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -99125,7 +99132,7 @@ function usePrevizWire({ data, plan, live: live2, view, shotSel, setShotSel, car
     liveChanged2();
   }, [on, scene]);
   const centre = (line2) => on ? jsx104(PrevizView, { data, plan, scene, pv, active, onActive: (id) => setShotSel(id), playT, setPlayT, line: line2, onKeep: (id) => live2.previzKeep(id) }, "previz") : null;
-  const inspector = () => jsx104(PrevizInspector, { data, plan, scene, pv, shot: active, ownerScope, keyName: keyName2, setKeyName, playT, setPlayT, onPlanWrite, onBlockout: (id) => live2.previzBlockout(id) }, "pvi");
+  const inspector = () => jsx104(PrevizInspector, { data, plan, scene, pv, shot: active, ownerScope, keyName: keyName3, setKeyName, playT, setPlayT, onPlanWrite, onBlockout: (id) => live2.previzBlockout(id) }, "pvi");
   const line = proposal ? jsx104(HermesLine, { proposal, busy: busy2, error, onUndo: () => void review2("undo"), onDismiss: () => void review2("dismiss") }, "pvh") : null;
   return { on, scene, active, centre, inspector, line, hasLine: Boolean(proposal) };
 }
@@ -100047,9 +100054,9 @@ function SceneTab({ data, sid, ownerScope, items, onSynopsis, onJumpShot, onName
       testid: "script-insp-lines-head",
       value: lines.length ? String(lines.length) : "none",
       children: lines.length ? jsx107("ul", { className: "fw-ins-list fss2-ilines", "aria-label": "Lines", "data-testid": "script-insp-lines", children: lines.map((line) => {
-        const tip = `${line.character}${line.direction ? " " + line.direction : ""}`;
-        return jsxs88("li", { className: "fw-ins-li fss2-iline", "data-testid": "script-insp-line", "data-line": line.id, title: tip, children: [
-          jsx107("span", { className: "fw-ins-li-n fss2-line-who", "data-user-text": "1", title: tip, children: line.character }, "w"),
+        const tip3 = `${line.character}${line.direction ? " " + line.direction : ""}`;
+        return jsxs88("li", { className: "fw-ins-li fss2-iline", "data-testid": "script-insp-line", "data-line": line.id, title: tip3, children: [
+          jsx107("span", { className: "fw-ins-li-n fss2-line-who", "data-user-text": "1", title: tip3, children: line.character }, "w"),
           jsx107(TwoLines, { className: "fw-ins-li-t fss2-line-text", text: line.text }, "t")
         ] }, line.id);
       }) }) : null
@@ -102723,18 +102730,18 @@ function fshTileLine(take, wb) {
 function fshTakeLine(take, now, wb, ahead) {
   const state = fshTakeState(take);
   const since = fshSubmittedAt(take);
-  const clock6 = since ? elapsedClock(now - since) : "–";
+  const clock7 = since ? elapsedClock(now - since) : "–";
   if ((state === "queued" || state === "running") && fshCancelPending(take)) return WILL_BE_CANCELLED;
   if (state === "queued") {
     if (take.kind === "job") return waitingLine(take.job.position, take.job.lineTotal);
     const after = ahead ? `starts after ${ahead.label}` : wb.heldByRun || wb.outgoing ? "starts after the current take" : `starts in ${elapsedClock(wb.nextSlotMs)}`;
-    return `Waiting · ${fshOrdinal(take.position)} · ${after} · ${clock6}`;
+    return `Waiting · ${fshOrdinal(take.position)} · ${after} · ${clock7}`;
   }
-  if (state === "sending") return `Sending… · ${clock6}`;
+  if (state === "sending") return `Sending… · ${clock7}`;
   const job = take.job;
   if (state === "running") {
     const hint = (wb.catalog || []).find((target) => target.provider_id === job.providerId && target.id === job.targetId)?.eta_label || "";
-    return `${fshStateWord(take)} · ${clock6}${hint ? ` · usually ${hint}` : ""}`;
+    return `${fshStateWord(take)} · ${clock7}${hint ? ` · usually ${hint}` : ""}`;
   }
   if (state === "failed") return REASON_LABELS[job.outcome] || "Generation failed";
   const args = fshArgs(take);
@@ -104207,14 +104214,14 @@ function ControlViewer({ ownerScope, layer: layer2, source, onClose, marks: mark
       if (el && typeof el.focus === "function" && document.contains(el)) el.focus();
     };
   }, []);
-  const clock6 = () => srcVideo.current || layVideo.current;
+  const clock7 = () => srcVideo.current || layVideo.current;
   const follower = () => srcVideo.current ? layVideo.current : null;
   const seek = (t2) => {
     for (const v of [srcVideo.current, layVideo.current]) if (v) v.currentTime = t2;
     setTime(t2);
   };
   const toggle = () => {
-    const c = clock6();
+    const c = clock7();
     if (!c) return;
     if (c.paused) {
       void c.play();
@@ -104227,7 +104234,7 @@ function ControlViewer({ ownerScope, layer: layer2, source, onClose, marks: mark
     }
   };
   const step2 = (dir) => {
-    const c = clock6();
+    const c = clock7();
     if (!c) return;
     c.pause();
     const f2 = follower();
@@ -104235,7 +104242,7 @@ function ControlViewer({ ownerScope, layer: layer2, source, onClose, marks: mark
     seek(Math.max(0, Math.min(length || Infinity, c.currentTime + dir / (layer2.fps || 24))));
   };
   const onTime = () => {
-    const c = clock6(), f2 = follower();
+    const c = clock7(), f2 = follower();
     if (!c) return;
     setTime(c.currentTime);
     if (f2 && Math.abs(f2.currentTime - c.currentTime) > 0.06) f2.currentTime = c.currentTime;
@@ -104664,7 +104671,7 @@ function FilmSuiteMedia({ col, ownerScope, feed, jobs = [], focus, backLabel, sc
   };
   const visible = (library.library ? items.filter(matches2) : sortItems(items.filter(matches2), sort)).filter((item) => hasLayer(control, item, layerFilter));
   const shownJobs = (bin === "all" || JOB_BINS.includes(bin) ? jobTiles : []).filter((entry2) => (bin === "running" ? entry2.active : bin === "failed" ? !entry2.active && !entry2.job.resentBy : true) && types2.includes(jobType(entry2.job)) && (!terms2.length || terms2.every((t2) => String(entry2.job.label || "").toLowerCase().includes(t2))));
-  const clock6 = useNow(jobTiles.some((entry2) => entry2.active), 1e3);
+  const clock7 = useNow(jobTiles.some((entry2) => entry2.active), 1e3);
   const byId2 = (id) => items.find((item) => item.id === id) || null;
   const selected = byId2(selectedId) || (picked.length === 1 ? byId2(picked[0]) : null);
   const pickedItems = picked.map(byId2).filter(Boolean);
@@ -104961,10 +104968,10 @@ modified ${humanWhen(Number(file.modified) * 1e3, now)}${sound2 ? "\n" + (file.p
     if (!failed2) {
       let since = job.state === "running" ? job.startedAt : job.createdAt;
       if (!since) {
-        if (!filmSuiteFirstSeen.has(job.jobId)) filmSuiteFirstSeen.set(job.jobId, clock6);
+        if (!filmSuiteFirstSeen.has(job.jobId)) filmSuiteFirstSeen.set(job.jobId, clock7);
         since = filmSuiteFirstSeen.get(job.jobId);
       }
-      status = `${jobState(job).word} ${elapsedClock(Math.max(0, clock6 - since))}`;
+      status = `${jobState(job).word} ${elapsedClock(Math.max(0, clock7 - since))}`;
     } else if (job.resentBy) {
       status = `${jobState(job).word} · retried`;
     } else {
@@ -105455,12 +105462,12 @@ import { jsx as jsx126, jsxs as jsxs106 } from "react/jsx-runtime";
 var UNDO_KEY = IS_MAC ? "⌘Z" : "Ctrl+Z";
 var REDO_KEY = IS_MAC ? "⇧⌘Z" : "Ctrl+Shift+Z";
 function UndoRedoPair({ undo: undo2 = {}, redo: redo2 = {}, className = "", testid }) {
-  const tip = (word, side, key) => side.can ? `${word}${side.what ? " " + side.what : ""} (${key})` : `${word} (${key}) · Nothing to ${word.toLowerCase()}`;
+  const tip3 = (word, side, key) => side.can ? `${word}${side.what ? " " + side.what : ""} (${key})` : `${word} (${key}) · Nothing to ${word.toLowerCase()}`;
   return jsxs106("span", { className: "fw-undoredo" + (className ? " " + className : ""), role: "group", "aria-label": "History", "data-testid": testid, children: [
-    jsx126(FwButton, { variant: "ghost", icon: "undo", className: "fw-btn-icon", "aria-label": "Undo", "data-testid": undo2.testid || "fw-undo", title: undo2.title || tip("Undo", undo2, UNDO_KEY), "aria-disabled": undo2.can ? void 0 : "true", onClick: () => {
+    jsx126(FwButton, { variant: "ghost", icon: "undo", className: "fw-btn-icon", "aria-label": "Undo", "data-testid": undo2.testid || "fw-undo", title: undo2.title || tip3("Undo", undo2, UNDO_KEY), "aria-disabled": undo2.can ? void 0 : "true", onClick: () => {
       if (undo2.can && undo2.run) undo2.run();
     } }, "u"),
-    jsx126(FwButton, { variant: "ghost", icon: "redo", className: "fw-btn-icon", "aria-label": "Redo", "data-testid": redo2.testid || "fw-redo", title: redo2.title || tip("Redo", redo2, REDO_KEY), "aria-disabled": redo2.can ? void 0 : "true", onClick: () => {
+    jsx126(FwButton, { variant: "ghost", icon: "redo", className: "fw-btn-icon", "aria-label": "Redo", "data-testid": redo2.testid || "fw-redo", title: redo2.title || tip3("Redo", redo2, REDO_KEY), "aria-disabled": redo2.can ? void 0 : "true", onClick: () => {
       if (redo2.can && redo2.run) redo2.run();
     } }, "r")
   ] });
@@ -105796,7 +105803,7 @@ function MusicWaveform({
     clearTimeout(snapTimer.current);
     snapTimer.current = setTimeout(() => setSnapNotice(""), 1800);
   };
-  const snapTime = (time, disabled2) => {
+  const snapTime2 = (time, disabled2) => {
     if (disabled2 || !size.width) return time;
     const threshold = Math.min(MUSIC_SNAP_PX / size.width * span2, Math.max(1e-3, selectionWidth / 2 - 1e-3));
     const snapped = nearestMusicSnap(time, snapEvents, threshold);
@@ -105811,7 +105818,7 @@ function MusicWaveform({
       return;
     }
     if (drag.current.mode === "start") {
-      const nextTime = snapTime(time, drag.current.snapDisabled);
+      const nextTime = snapTime2(time, drag.current.snapDisabled);
       onSelectionChange(
         musicSelectionMutation(selection, "snap-in", nextTime, duration, maxGenerationSeconds, {
           normalizeSelection: musicNormalizeSelection
@@ -105820,7 +105827,7 @@ function MusicWaveform({
       return;
     }
     if (drag.current.mode === "end") {
-      const nextTime = snapTime(time, drag.current.snapDisabled);
+      const nextTime = snapTime2(time, drag.current.snapDisabled);
       onSelectionChange(
         musicSelectionMutation(selection, "snap-out", nextTime, duration, maxGenerationSeconds, {
           normalizeSelection: musicNormalizeSelection
@@ -105973,7 +105980,7 @@ function MusicWaveform({
                   const delta = event.shiftKey ? 0.1 : 0.01;
                   const direction = event.key === "ArrowRight" ? 1 : -1;
                   const next = time + direction * delta;
-                  const snapped = snapTime(next, event.altKey);
+                  const snapped = snapTime2(next, event.altKey);
                   onSelectionChange(
                     musicSelectionMutation(selection, handle === "in" ? "snap-in" : "snap-out", snapped, duration, maxGenerationSeconds, {
                       normalizeSelection: musicNormalizeSelection
@@ -108724,7 +108731,7 @@ function checkFrame(value, path, duration) {
   if (!isObj5(value)) return `${path}: must be an object`;
   const keys = Object.keys(value);
   if (has(value, "part") && !has(value, "move")) return `${path}.part: a part belongs to a move, and this clip has no move`;
-  if (!PARTS.every((k) => has(value, k)) || keys.some((k) => !["fit", "zoom", "x", "y", "move"].includes(k))) return `${path}: holds zoom, x, y and optionally fit and move`;
+  if (!PARTS.every((k) => has(value, k)) || keys.some((k) => !FRAME_KEYS.includes(k))) return `${path}: holds zoom, x, y and optionally fit, move, rotate, crop, opacity, shake and keys`;
   if (has(value, "fit") && (typeof value.fit !== "string" || !FITS.includes(value.fit))) return `${path}.fit: must be one of ${FITS.join("|")}`;
   const own2 = values(value, path);
   if (own2) return own2;
@@ -108736,9 +108743,10 @@ function checkFrame(value, path, duration) {
       const why = checkPart(m.part, path + ".move.part", duration);
       if (why) return why;
     }
-    return values(m, path + ".move");
+    const mv = values(m, path + ".move");
+    if (mv) return mv;
   }
-  return null;
+  return checkPart2(value, path);
 }
 function checkPart(part, path, duration) {
   if (!isObj5(part) || Object.keys(part).sort().join() !== "at,of") return `${path}: holds at and of`;
@@ -108795,8 +108803,152 @@ function rebaseFrame(frame, duration) {
 }
 function tidyFrame(frame) {
   if (frame.move && PARTS.every((k) => frame.move[k] === frame[k])) delete frame.move;
-  if (!has(frame, "fit") && !has(frame, "move") && PARTS.every((k) => frame[k] === NEUTRAL3[k])) return null;
+  if (frame.rotate === 0) delete frame.rotate;
+  if (frame.opacity === OPACITY_MAX) delete frame.opacity;
+  if (frame.crop && !Object.values(frame.crop).some(Boolean)) delete frame.crop;
+  if (has(frame, "keys") && (!frame.keys || !Object.keys(frame.keys).length)) delete frame.keys;
+  if (frame.shake && !frame.shake.amp && !(frame.keys && has(frame.keys, "shake_amp"))) delete frame.shake;
+  if (!["fit", "move", "rotate", "opacity", "crop", "shake", "keys"].some((k) => has(frame, k)) && PARTS.every((k) => frame[k] === NEUTRAL3[k])) return null;
   return frame;
+}
+var ROTATE_MAX = 36e3;
+var OPACITY_MAX = 1e3;
+var CROP_MAX = 8192;
+var SHAKE_AMP_MAX = 500;
+var SHAKE_FREQ_MIN = 1;
+var SHAKE_FREQ_MAX = 3e3;
+var SEED_MAX = 2147483647;
+var KEY_FRAME_MAX = 2 ** 40;
+var MAX_KEYS2 = 500;
+var KEY_EASES = ["linear", "smooth", "hold"];
+var CROP_EDGES = ["left", "top", "right", "bottom"];
+var KEYABLE = Object.freeze({
+  zoom: [ZOOM_MIN, ZOOM_MAX, "permille of the fitted size"],
+  x: [-SHIFT_MAX, SHIFT_MAX, "permille of the frame"],
+  y: [-SHIFT_MAX, SHIFT_MAX, "permille of the frame"],
+  rotate: [-ROTATE_MAX, ROTATE_MAX, "hundredths of a degree"],
+  opacity: [0, OPACITY_MAX, "permille"],
+  crop_left: [0, CROP_MAX, "pixels"],
+  crop_top: [0, CROP_MAX, "pixels"],
+  crop_right: [0, CROP_MAX, "pixels"],
+  crop_bottom: [0, CROP_MAX, "pixels"],
+  shake_amp: [0, SHAKE_AMP_MAX, "pixels"]
+});
+var FRAME_KEYS = ["fit", "zoom", "x", "y", "move", "rotate", "crop", "opacity", "shake", "keys"];
+var ranged = (v, path, low, high, unit3) => !isInt(v) || v < low || v > high ? `${path}: must be an integer in ${low}..${high} (${unit3})` : null;
+function checkPart2(value, path) {
+  let why;
+  if (has(value, "rotate") && (why = ranged(value.rotate, path + ".rotate", -ROTATE_MAX, ROTATE_MAX, "hundredths of a degree"))) return why;
+  if (has(value, "opacity") && (why = ranged(value.opacity, path + ".opacity", 0, OPACITY_MAX, "permille"))) return why;
+  if (has(value, "crop")) {
+    const c = value.crop;
+    if (!isObj5(c) || Object.keys(c).sort().join() !== "bottom,left,right,top") return `${path}.crop: holds left, top, right and bottom`;
+    for (const e of CROP_EDGES) if (why = ranged(c[e], `${path}.crop.${e}`, 0, CROP_MAX, "pixels")) return why;
+  }
+  if (has(value, "shake")) {
+    const sh = value.shake;
+    if (!isObj5(sh) || !["amp", "freq", "seed"].every((k) => has(sh, k)) || Object.keys(sh).some((k) => !["amp", "freq", "seed", "at"].includes(k))) return `${path}.shake: holds amp, freq, seed and optionally at`;
+    for (const [n, lo, hi, u] of [["amp", 0, SHAKE_AMP_MAX, "pixels"], ["freq", SHAKE_FREQ_MIN, SHAKE_FREQ_MAX, "hundredths of a hertz"], ["seed", 0, SEED_MAX, "a whole number"], ["at", -KEY_FRAME_MAX, KEY_FRAME_MAX, "frames"]])
+      if (has(sh, n) && (why = ranged(sh[n], `${path}.shake.${n}`, lo, hi, u))) return why;
+  }
+  if (has(value, "keys")) {
+    const keys = value.keys;
+    if (!isObj5(keys) || !Object.keys(keys).length) return `${path}.keys: holds one key list per value (${Object.keys(KEYABLE).join(", ")})`;
+    for (const [name2, track] of Object.entries(keys)) {
+      const where = `${path}.keys.${name2}`;
+      if (!has(KEYABLE, name2)) return `${where}: not a keyable value (${Object.keys(KEYABLE).join(", ")})`;
+      if (PARTS.includes(name2) && value.move !== void 0 && value.move !== null) return `${where}: a clip with a move has no keys on zoom, x or y`;
+      if (name2 === "shake_amp" && !has(value, "shake")) return `${where}: a shake amplitude key needs the clip's shake (freq and seed)`;
+      if (!Array.isArray(track) || track.length < 1 || track.length > MAX_KEYS2) return `${where}: holds 1..${MAX_KEYS2} keys`;
+      const [lo, hi, unit3] = KEYABLE[name2];
+      let last2 = null;
+      for (let i2 = 0; i2 < track.length; i2 += 1) {
+        const k = track[i2], at2 = `${where}[${i2}]`;
+        if (!isObj5(k) || Object.keys(k).sort().join() !== "ease,frame,value") return `${at2}: holds frame, value and ease`;
+        if (!isInt(k.frame) || Math.abs(k.frame) > KEY_FRAME_MAX) return `${at2}.frame: must be a whole record frame (0 = the clip's first)`;
+        if (last2 !== null && k.frame <= last2) return `${at2}.frame: keys rise strictly (frame ${k.frame} after frame ${last2})`;
+        last2 = k.frame;
+        if (why = ranged(k.value, at2 + ".value", lo, hi, unit3)) return why;
+        if (typeof k.ease !== "string" || !KEY_EASES.includes(k.ease)) return `${at2}.ease: must be one of ${KEY_EASES.join("|")}`;
+      }
+    }
+  }
+  return null;
+}
+var shapeOf2 = (ease2, t2) => ease2 === "hold" ? 0 : ease2 === "smooth" ? 3 * t2 * t2 - 2 * t2 * t2 * t2 : t2;
+function keyValue(track, k) {
+  if (k <= track[0].frame) return track[0].value;
+  for (let i2 = 0; i2 + 1 < track.length; i2 += 1) {
+    const a = track[i2], b = track[i2 + 1];
+    if (k < b.frame) return a.value + (b.value - a.value) * shapeOf2(a.ease, (k - a.frame) / (b.frame - a.frame));
+  }
+  return track[track.length - 1].value;
+}
+function phases(seed) {
+  const out = [];
+  let h = BigInt(seed);
+  for (let i2 = 0; i2 < 6; i2 += 1) {
+    h = (h * 1103515245n + 12345n) % 2147483648n;
+    out.push(2 * Math.PI * Number(h) / 2147483648);
+  }
+  return out;
+}
+var SHAKE_PARTS = [[0.5, 1], [0.3, 2.13], [0.2, 3.71]];
+function shakeOffset(amp, freq, seed, t2) {
+  if (!amp) return [0, 0];
+  const f2 = freq / 100, ph = phases(seed);
+  let dx = 0, dy = 0;
+  SHAKE_PARTS.forEach(([w, m], i2) => {
+    dx += w * Math.sin(2 * Math.PI * f2 * m * t2 + ph[i2]);
+  });
+  SHAKE_PARTS.forEach(([w, m], i2) => {
+    dy += w * Math.sin(2 * Math.PI * f2 * m * t2 + ph[3 + i2]);
+  });
+  return [amp * dx, amp * dy];
+}
+function transformAt(frame, k, duration, rate) {
+  const f2 = frame || {}, keys = f2.keys || {}, m = f2.move, out = {};
+  const p = m ? frameProgress(f2, k, duration) : 0;
+  for (const key of PARTS) {
+    const base2 = has(f2, key) ? f2[key] : NEUTRAL3[key];
+    out[key] = has(keys, key) ? keyValue(keys[key], k) : base2 + (m ? (m[key] - base2) * p : 0);
+  }
+  const crop = f2.crop || {};
+  const statics = {
+    rotate: has(f2, "rotate") ? f2.rotate : 0,
+    opacity: has(f2, "opacity") ? f2.opacity : OPACITY_MAX,
+    crop_left: crop.left || 0,
+    crop_top: crop.top || 0,
+    crop_right: crop.right || 0,
+    crop_bottom: crop.bottom || 0,
+    shake_amp: f2.shake ? f2.shake.amp : 0
+  };
+  for (const [key, v] of Object.entries(statics)) out[key] = has(keys, key) ? keyValue(keys[key], k) : v;
+  const r = typeof rate === "number" ? rate : rate.num / rate.den;
+  const [sx, sy] = f2.shake && out.shake_amp ? shakeOffset(out.shake_amp, f2.shake.freq, f2.shake.seed, (k + (f2.shake.at || 0)) / r) : [0, 0];
+  out.shake_x = sx;
+  out.shake_y = sy;
+  return out;
+}
+function migrateFrame(frame, duration) {
+  if (!frame || !frame.move) return frame;
+  const m = frame.move, [at2, of] = partSpan(m, 0, duration), out = {};
+  for (const key of Object.keys(frame)) if (key !== "move") out[key] = frame[key];
+  if (of <= 1) return out;
+  out.keys = { ...out.keys || {} };
+  for (const key of PARTS) out.keys[key] = [{ frame: -at2, value: frame[key], ease: m.ease }, { frame: of - 1 - at2, value: m[key], ease: m.ease }];
+  return out;
+}
+function shiftKeys(frame, frames) {
+  if (!frames || !frame || !frame.keys && !frame.shake) return frame;
+  const out = { ...frame };
+  if (out.keys) out.keys = Object.fromEntries(Object.entries(out.keys).map(([n, t2]) => [n, t2.map((k) => ({ ...k, frame: k.frame - frames }))]));
+  if (out.shake) {
+    const at2 = (out.shake.at || 0) + frames, sh = { amp: out.shake.amp, freq: out.shake.freq, seed: out.shake.seed };
+    if (at2) sh.at = at2;
+    out.shake = sh;
+  }
+  return out;
 }
 function put(item, frame) {
   if (frame === null) delete item.frame;
@@ -108804,14 +108956,19 @@ function put(item, frame) {
 }
 function splitFrame(left, right, whole2) {
   const frame = left.frame;
-  if (!frame || !frame.move) return;
-  const [at2, of] = partSpan(frame.move, 0, whole2);
-  left.frame = { ...frame, move: { ...frame.move, part: { at: at2, of } } };
-  right.frame = { ...frame, move: { ...frame.move, part: { at: at2 + left.duration_frames, of } } };
+  if (!frame) return;
+  if (frame.move) {
+    const [at2, of] = partSpan(frame.move, 0, whole2);
+    left.frame = { ...frame, move: { ...frame.move, part: { at: at2, of } } };
+    right.frame = { ...frame, move: { ...frame.move, part: { at: at2 + left.duration_frames, of } } };
+  }
+  right.frame = shiftKeys(right.frame, left.duration_frames);
 }
 function shiftPart(item, applied) {
-  const part = item.frame && item.frame.move && item.frame.move.part;
-  if (part && applied) part.at += applied;
+  if (!item.frame || !applied) return;
+  const part = item.frame.move && item.frame.move.part;
+  if (part) part.at += applied;
+  item.frame = shiftKeys(item.frame, applied);
 }
 function fixParts(timeline) {
   if (!timeline) return;
@@ -110086,7 +110243,8 @@ function frameLook(clip3, frame, cutFit) {
   if (!f2) return { fit: cutFit, zoom: 1e3, x: 0, y: 0 };
   const m = f2.move, p = m ? frameProgress(f2, frame - clip3.start, clip3.duration) : 0;
   const at2 = (key) => m ? f2[key] + (m[key] - f2[key]) * p : f2[key];
-  return { fit: f2.fit || cutFit, zoom: at2("zoom"), x: at2("x"), y: at2("y") };
+  if (!f2.keys && !f2.rotate && !f2.crop && f2.opacity === void 0 && !f2.shake) return { fit: f2.fit || cutFit, zoom: at2("zoom"), x: at2("x"), y: at2("y") };
+  return { ...transformAt(f2, frame - clip3.start, clip3.duration, clip3.rate || 24), fit: f2.fit || cutFit };
 }
 function applyLook(el, look) {
   el.style.objectFit = OBJECT_FIT[look.fit] || "contain";
@@ -112879,8 +113037,8 @@ var CUT_OPS = { lift_range: opLiftRange, extract_range: opExtractRange, slide: o
 // desktop/film-suite/src/timeline/ops/timeline-frame-op.js
 var shift2 = (value, name2) => int2(value, name2, -SHIFT_MAX, SHIFT_MAX);
 function opSetFrame(state, args) {
-  checkArgs2(args, ["clip"], ["fit", "zoom", "x", "y", "move"]);
-  if (!["fit", "zoom", "x", "y", "move"].some((k) => has3(args, k))) bad("set_frame takes fit, zoom, x, y and/or move");
+  checkArgs2(args, ["clip"], SETTABLE);
+  if (!SETTABLE.some((k) => has3(args, k))) bad("set_frame takes " + SETTABLE.slice(0, -1).join(", ") + " and/or " + SETTABLE[SETTABLE.length - 1]);
   const timeline = timelineOf2(state, args);
   const [track, , item] = pictureOf(timeline, args.clip);
   if (track.role !== "storyline") fail("not_framable", `${item.id} is on ${track.id}; framing is for picture clips on V1`);
@@ -112907,12 +113065,99 @@ function opSetFrame(state, args) {
       frame.move = { zoom: int2(pick("zoom"), "move.zoom", ZOOM_MIN, ZOOM_MAX), x: shift2(pick("x"), "move.x"), y: shift2(pick("y"), "move.y"), ease: ease2 };
     }
   }
+  frame = part2(frame, args, item);
   const ordered = {};
-  for (const key of ["fit", "zoom", "x", "y", "move"]) if (has3(frame, key)) ordered[key] = frame[key];
+  for (const key of FRAME_KEYS) if (has3(frame, key)) ordered[key] = frame[key];
   const tidy = tidyFrame(ordered);
+  if (tidy !== null) {
+    const why = checkFrame(tidy, `${item.id}.frame`, item.duration_frames);
+    if (why) bad(why);
+  }
   if (tidy === null) delete item.frame;
   else item.frame = tidy;
   return { op: "set_frame", clip: item.id, frame: tidy === null ? null : { ...tidy } };
+}
+var SETTABLE = ["fit", "zoom", "x", "y", "move", "rotate", "opacity", "crop", "shake", "keys", "key", "remove_key"];
+var KEY_NAMES = Object.keys(KEYABLE).join(" | ");
+var unit2 = (value, name2, low, high, u) => {
+  if (!Number.isInteger(value) || value < low || value > high) bad(`${name2} must be an integer in ${low}..${high} (${u})`);
+  return value;
+};
+var keyName2 = (name2, where) => {
+  if (typeof name2 !== "string" || !has3(KEYABLE, name2)) bad(`${where} must be one of ${KEY_NAMES}`);
+  return name2;
+};
+var isObj8 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+function part2(frame, args, item) {
+  const ident2 = item.id, keyed = frame.keys || {};
+  for (const name2 of ["zoom", "x", "y"]) if (has3(args, name2) && has3(keyed, name2)) bad(`${ident2} has keys on ${name2}; its value on each frame comes from them`);
+  if (has3(args, "move") && args.move !== null && ["zoom", "x", "y"].some((n) => has3(keyed, n))) bad(`${ident2} has keys on zoom, x or y, and a move cannot join them`);
+  if (has3(args, "rotate")) frame.rotate = unit2(args.rotate, "rotate", -ROTATE_MAX, ROTATE_MAX, "hundredths of a degree");
+  if (has3(args, "opacity")) frame.opacity = unit2(args.opacity, "opacity", 0, OPACITY_MAX, "permille");
+  if (has3(args, "crop")) {
+    const crop = args.crop;
+    if (crop === null) delete frame.crop;
+    else {
+      if (!isObj8(crop) || !Object.keys(crop).length || Object.keys(crop).some((k) => !CROP_EDGES.includes(k))) bad("crop holds left, top, right and/or bottom (pixels 0..8192) or null");
+      const old = frame.crop || { left: 0, top: 0, right: 0, bottom: 0 };
+      const next = {};
+      for (const e of CROP_EDGES) next[e] = unit2(has3(crop, e) ? crop[e] : old[e], `crop.${e}`, 0, CROP_MAX, "pixels");
+      frame.crop = next;
+    }
+  }
+  if (has3(args, "shake")) {
+    const shake = args.shake;
+    if (shake === null) delete frame.shake;
+    else {
+      const old = frame.shake || {};
+      const both = (k) => has3(shake, k) || has3(old, k);
+      if (!isObj8(shake) || Object.keys(shake).some((k) => !["amp", "freq", "seed"].includes(k)) || !["amp", "freq", "seed"].every(both)) bad("shake holds amp, freq, seed (pixels 0..500, hundredths of a hertz 1..3000, 0..2147483647) or null");
+      const pick = (k) => has3(shake, k) ? shake[k] : old[k];
+      const next = { amp: unit2(pick("amp"), "shake.amp", 0, SHAKE_AMP_MAX, "pixels"), freq: unit2(pick("freq"), "shake.freq", SHAKE_FREQ_MIN, SHAKE_FREQ_MAX, "hundredths of a hertz"), seed: unit2(pick("seed"), "shake.seed", 0, SEED_MAX, "a whole number") };
+      if (old.at) next.at = old.at;
+      frame.shake = next;
+    }
+  }
+  if (!["keys", "key", "remove_key"].some((k) => has3(args, k))) return frame;
+  const names = /* @__PURE__ */ new Set();
+  if (has3(args, "keys")) {
+    if (!isObj8(args.keys) || !Object.keys(args.keys).length) bad("keys holds one key list (or null) per value: " + KEY_NAMES);
+    for (const n of Object.keys(args.keys)) names.add(keyName2(n, "keys names"));
+  }
+  for (const name2 of ["key", "remove_key"]) {
+    if (!has3(args, name2)) continue;
+    const spec = args[name2], want = name2 === "key" ? ["name", "frame", "value"] : ["name", "frame"], extra = name2 === "key" ? ["ease"] : [];
+    if (!isObj8(spec) || !want.every((k) => has3(spec, k)) || Object.keys(spec).some((k) => !want.includes(k) && !extra.includes(k))) bad(`${name2} holds ` + (name2 === "key" ? "name, frame, value and optionally ease" : "name and frame"));
+    names.add(keyName2(spec.name, `${name2}.name`));
+  }
+  if (["zoom", "x", "y"].some((n) => names.has(n)) && frame.move) frame = { ...migrateFrame(frame, item.duration_frames) };
+  const keys = {};
+  for (const [n, t2] of Object.entries(frame.keys || {})) keys[n] = t2.map((k) => ({ ...k }));
+  if (has3(args, "keys")) for (const [n, t2] of Object.entries(args.keys)) {
+    if (t2 === null) delete keys[n];
+    else keys[n] = t2;
+  }
+  if (has3(args, "key")) {
+    const spec = args.key, [low, high, u] = KEYABLE[spec.name];
+    const at2 = unit2(spec.frame, "key.frame", -(2 ** 40), 2 ** 40, "record frames from the clip's first frame");
+    const value = unit2(spec.value, `key.value of ${spec.name}`, low, high, u);
+    const track = keys[spec.name] || (keys[spec.name] = []);
+    const same3 = track.find((k) => k.frame === at2);
+    const ease2 = has3(spec, "ease") ? spec.ease : same3 ? same3.ease : "smooth";
+    if (typeof ease2 !== "string" || !KEY_EASES.includes(ease2)) bad("key.ease must be " + KEY_EASES.join(" | "));
+    keys[spec.name] = [...track.filter((k) => k.frame !== at2), { frame: at2, value, ease: ease2 }].sort((a, b) => a.frame - b.frame);
+  }
+  if (has3(args, "remove_key")) {
+    const spec = args.remove_key, track = keys[spec.name] || [];
+    if (!track.some((k) => k.frame === spec.frame)) bad(`${ident2} has no ${spec.name} key on frame ${spec.frame}`);
+    const left = track.filter((k) => k.frame !== spec.frame);
+    if (left.length) keys[spec.name] = left;
+    else delete keys[spec.name];
+  }
+  const ordered = {};
+  for (const n of Object.keys(KEYABLE)) if (has3(keys, n)) ordered[n] = keys[n];
+  frame.keys = ordered;
+  return frame;
 }
 var FRAME_OPS = { set_frame: opSetFrame };
 
@@ -113965,8 +114210,8 @@ function DeliverQc({ project, row: row2, rangeIn = 0, compact = false, tcOf: tcO
   if (compact) {
     const n2 = qc.state === "done" ? qc.qc.findings.filter((f2) => f2.severity !== "info").length : 0;
     const text2 = qc.state === "running" ? "Checking…" : qc.state === "error" ? "Not checked" : n2 ? `${n2} to check` : "Checked";
-    const tip = qc.state === "done" && n2 ? qc.qc.findings.map((f2) => `${at2(f2)} ${f2.message}`).join("\n") : "File check of the written movie";
-    return jsx137("span", { className: `tldq-val tlqc-chip ${qc.state === "done" && !n2 ? "tlqc-ok" : qc.state === "running" ? "tlqc-run" : "tldq-warn"}`, "data-testid": "tl-deliver-qc", "data-state": qc.state === "done" ? n2 ? "findings" : "ok" : qc.state, title: tip, children: text2 });
+    const tip3 = qc.state === "done" && n2 ? qc.qc.findings.map((f2) => `${at2(f2)} ${f2.message}`).join("\n") : "File check of the written movie";
+    return jsx137("span", { className: `tldq-val tlqc-chip ${qc.state === "done" && !n2 ? "tlqc-ok" : qc.state === "running" ? "tlqc-run" : "tldq-warn"}`, "data-testid": "tl-deliver-qc", "data-state": qc.state === "done" ? n2 ? "findings" : "ok" : qc.state, title: tip3, children: text2 });
   }
   if (qc.state === "running") return jsx137("span", { className: "tldq-val tlqc-run", "data-testid": "tl-deliver-qc", "data-state": "running", title: "Measuring the written movie", children: "Checking the file…" });
   if (qc.state === "error") return jsxs117("span", { className: "tldq-val tlqc-err", "data-testid": "tl-deliver-qc", "data-state": "error", children: [
@@ -114985,8 +115230,8 @@ var TOOLROW_CSS = `
 .tlv-tmenu .tlv-tmc{width:16px;height:var(--tlv-tool-ic,1rem);flex:none;display:inline-grid;place-items:center}
 `;
 function ToolButton({ id, label: label2, icon, title, pressed, onClick, disabled = false, testid, off = false, kind }) {
-  const tip = disabled && title && !title.startsWith(label2 + " · ") ? `${label2} · ${title}` : title;
-  return jsx140("button", { type: "button", className: "fw-tlbtn tlv-tool", "data-testid": testid || `tl-tool-${id}`, "data-tool": id, "data-kind": kind || void 0, "data-off": off ? "" : void 0, "aria-hidden": off ? "true" : void 0, tabIndex: off ? -1 : void 0, "aria-pressed": pressed === void 0 ? void 0 : pressed, "aria-label": label2, title: tip, "aria-disabled": disabled ? "true" : void 0, onClick: (event) => {
+  const tip3 = disabled && title && !title.startsWith(label2 + " · ") ? `${label2} · ${title}` : title;
+  return jsx140("button", { type: "button", className: "fw-tlbtn tlv-tool", "data-testid": testid || `tl-tool-${id}`, "data-tool": id, "data-kind": kind || void 0, "data-off": off ? "" : void 0, "aria-hidden": off ? "true" : void 0, tabIndex: off ? -1 : void 0, "aria-pressed": pressed === void 0 ? void 0 : pressed, "aria-label": label2, title: tip3, "aria-disabled": disabled ? "true" : void 0, onClick: (event) => {
     if (disabled) {
       event.preventDefault();
       return;
@@ -115912,8 +116157,8 @@ function CueSection({ subs, data, cue, model, playhead, open, setOpen, onSelect 
 function StyleSection2({ subs, data, open, setOpen }) {
   const st = data.track.style;
   const set = (patch, label2) => void subs.apply([{ op: "set_track", style: patch }], label2);
-  const num5 = (key, label2, min, max, step2, unit2, testid) => jsx144(PropRow, { label: unit2.trim() ? `${label2} (${unit2.trim()})` : label2, children: jsx144(FwNumber, { label: `${label2} (${unit2.trim() || "value"})`, testid, value: st[key], min, max, step: step2, format: (v) => String(Math.round(v * 100) / 100), onCommit: (v) => {
-    if (v !== st[key]) set({ [key]: v }, `Subtitles ${label2.toLowerCase()} ${v}${unit2}`);
+  const num5 = (key, label2, min, max, step2, unit3, testid) => jsx144(PropRow, { label: unit3.trim() ? `${label2} (${unit3.trim()})` : label2, children: jsx144(FwNumber, { label: `${label2} (${unit3.trim() || "value"})`, testid, value: st[key], min, max, step: step2, format: (v) => String(Math.round(v * 100) / 100), onCommit: (v) => {
+    if (v !== st[key]) set({ [key]: v }, `Subtitles ${label2.toLowerCase()} ${v}${unit3}`);
   } }) }, key);
   return jsx144(Sec2, { id: "style", icon: "type", title: "Style", value: `${st.preset === "social" ? "Social" : "Film"} · ${(FONTS.find((f2) => f2[0] === st.font) || FONTS[0])[1]} ${st.size} %`, valueTestid: "tl-subs-style-value", open, setOpen, children: [
     jsx144(PropRow, { label: "Preset", children: jsx144(FwSeg, {
@@ -115953,8 +116198,8 @@ function StyleSection2({ subs, data, open, setOpen }) {
 }
 function RulesSection({ subs, data, open, setOpen }) {
   const r = data.track.rules;
-  const n = (key, label2, min, max, step2, unit2, integer = false) => jsx144(PropRow, { label: unit2.trim() ? `${label2} (${unit2.trim()})` : label2, children: jsx144(FwNumber, {
-    label: `${label2}${unit2 ? ` (${unit2.trim()})` : ""}`,
+  const n = (key, label2, min, max, step2, unit3, integer = false) => jsx144(PropRow, { label: unit3.trim() ? `${label2} (${unit3.trim()})` : label2, children: jsx144(FwNumber, {
+    label: `${label2}${unit3 ? ` (${unit3.trim()})` : ""}`,
     testid: `tl-subs-rule-${key}`,
     value: r[key],
     min,
@@ -115962,7 +116207,7 @@ function RulesSection({ subs, data, open, setOpen }) {
     step: step2,
     integer,
     onCommit: (v) => {
-      if (v !== r[key]) void subs.apply([{ op: "set_track", rules: { [key]: v } }, { op: "resplit" }], `Subtitle rule ${label2.toLowerCase()} ${v}${unit2}`);
+      if (v !== r[key]) void subs.apply([{ op: "set_track", rules: { [key]: v } }, { op: "resplit" }], `Subtitle rule ${label2.toLowerCase()} ${v}${unit3}`);
     }
   }) }, key);
   return jsx144(Sec2, { id: "rules", icon: "sliders", title: "Rules", value: `${r.max_chars} chars · ${r.lines} ${r.lines === 1 ? "line" : "lines"} · ${r.cps} cps`, valueTestid: "tl-subs-rules-value", open, setOpen, start: false, children: [
@@ -116221,7 +116466,7 @@ function FilmSuiteTimelineModule({ visible = true, project = null, ownerScope = 
         return true;
       }
       if (intent.type === "paste") {
-        pasteAt(transport.frame);
+        pasteAt2(transport.frame);
         return true;
       }
       if (intent.type === "match") {
@@ -116325,7 +116570,7 @@ function FilmSuiteTimelineModule({ visible = true, project = null, ownerScope = 
       }
     });
   };
-  const pasteAt = (frame) => {
+  const pasteAt2 = (frame) => {
     const plan = pasteOps(model, frame);
     if (plan.refuse) {
       edit.say(plan.refuse);
@@ -116481,7 +116726,7 @@ function FilmSuiteTimelineModule({ visible = true, project = null, ownerScope = 
       return;
     }
     if (it.run === "paste") {
-      pasteAt(transport.frame);
+      pasteAt2(transport.frame);
       return;
     }
     if (it.run === "match") {
@@ -118167,11 +118412,1055 @@ function useMusicTransportActions(ctx) {
 }
 
 // desktop/film-suite/src/audio/audio-effects.js
-import { atom as atom32, useValue as useValue32 } from "@hermes/plugin-sdk";
+import { Tip as Tip6, atom as atom36, useValue as useValue35 } from "@hermes/plugin-sdk";
+import { jsx as jsx151, jsxs as jsxs129 } from "react/jsx-runtime";
+
+// desktop/film-suite/src/audio/audio-chain-builder.js
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, Input as Input4, atom as atom32, useValue as useValue32 } from "@hermes/plugin-sdk";
+
+// desktop/film-suite/src/audio/audio-chain-knobs.js
+import { Input as Input3 } from "@hermes/plugin-sdk";
 import { jsx as jsx147, jsxs as jsxs126 } from "react/jsx-runtime";
-var $audioEffectsView = atom32(null);
+var SHOWN2 = 160;
+var knobCache = /* @__PURE__ */ new Map();
+async function readKnobs(spec) {
+  const key = JSON.stringify(spec);
+  if (knobCache.has(key)) return knobCache.get(key);
+  const out = await rest("/audio/effects/stage/knobs", { method: "POST", body: spec, timeoutMs: 24e4 }).catch(() => null);
+  if (out && out.ok) {
+    knobCache.set(key, out);
+    return out;
+  }
+  return { ok: false, error: out && out.error && (out.error.message || out.error) || "The engine did not answer." };
+}
+function knobSpec(stage, baseName) {
+  if (stage.keep != null && baseName) return { chain: baseName, stage: stage.keep };
+  return stage.kind === "builtin" ? { builtin: stage.name } : { plugin: stage.name };
+}
+function forgetKnobs(chain) {
+  for (const key of [...knobCache.keys()]) {
+    try {
+      if (JSON.parse(key).chain === chain) knobCache.delete(key);
+    } catch {
+    }
+  }
+}
+function trimNumber(value) {
+  const abs = Math.abs(value);
+  return abs >= 1e3 ? value.toFixed(0) : abs >= 100 ? value.toFixed(1) : abs >= 10 ? value.toFixed(2) : value.toFixed(3);
+}
+function knobText(knob, pos2) {
+  const p = Math.max(0, Math.min(1, Number(pos2) || 0));
+  if (knob.table && knob.table.length) {
+    const last2 = knob.table.length - 1;
+    return knob.table[Math.round(p * last2)];
+  }
+  if (knob.range && knob.scale) {
+    const [lo, hi] = knob.range;
+    if (knob.param === "stage_mix") return `${Math.round(p * 100)}%`;
+    const value = knob.scale === "log" && lo > 0 ? lo * Math.pow(hi / lo, p) : lo + (hi - lo) * p;
+    return knob.scale === "int" ? String(Math.round(value)) : trimNumber(value);
+  }
+  return `${Math.round(p * 100)}%`;
+}
+function matchKnobs(knobs, query) {
+  const q = String(query || "").trim().toLowerCase();
+  return q ? knobs.filter((k) => k.label.toLowerCase().includes(q) || k.param.toLowerCase().includes(q)) : knobs;
+}
+function StageKnobs({ stage, baseName, edits, onEdit }) {
+  const spec = knobSpec(stage, baseName);
+  const key = JSON.stringify(spec);
+  const [answer, setAnswer] = useState(knobCache.get(key) || null);
+  const [note, setNote] = useState("");
+  const [query, setQuery2] = useState("");
+  useEffect(() => {
+    let live2 = true;
+    setQuery2("");
+    setNote("");
+    const kept = knobCache.get(key);
+    setAnswer(kept || null);
+    if (!kept) {
+      void rest("/audio/effects/stage/knobs", { method: "POST", body: spec, timeoutMs: 24e4 }).catch(() => null).then((out) => {
+        if (!live2) return;
+        if (out && out.ok) {
+          knobCache.set(key, out);
+          setAnswer(out);
+        } else setNote(out && out.error && (out.error.message || out.error) || "The engine did not answer.");
+      });
+    }
+    return () => {
+      live2 = false;
+    };
+  }, [key]);
+  const knobs = answer ? matchKnobs(answer.knobs, query) : [];
+  const moved = Object.keys(edits || {}).length;
+  return jsxs126("div", { className: "aei-cb-col aei-cb-knobs", "data-testid": "aud-cb-knobs", "data-stage": stage.name, children: [
+    jsxs126("div", { className: "aei-cb-khead", children: [
+      jsx147("span", { className: "aei-cb-pname", children: stage.name }, "n"),
+      jsx147("span", { className: "aei-cb-meta", "data-testid": "aud-cb-kcount", children: answer ? [`${answer.knobs.length} knobs`, moved ? `${moved} moved` : null].filter(Boolean).join(" · ") : "Reading the plugin" }, "c")
+    ] }, "h"),
+    jsx147(Input3, { "data-testid": "aud-cb-ksearch", "aria-label": "Search knobs", placeholder: "Search knobs", value: query, spellCheck: false, onChange: (event) => setQuery2(event.target.value) }, "q"),
+    note ? jsx147("p", { className: "aei-note", role: "status", "data-testid": "aud-cb-knote", children: note }, "note") : null,
+    jsx147("ul", { className: "aei-cb-klist", "data-testid": "aud-cb-klist", children: knobs.slice(0, SHOWN2).map((knob) => {
+      const edited = edits && Object.prototype.hasOwnProperty.call(edits, knob.param);
+      const pos2 = edited ? edits[knob.param] : knob.position;
+      const step2 = knob.steps ? 1 / (knob.steps - 1) : 1e-3;
+      return jsxs126("li", { className: "aei-cb-knob", "data-testid": "aud-cb-knob", "data-param": knob.param, "data-edited": edited ? "true" : "false", children: [
+        jsx147("span", { className: "aei-cb-klabel", title: knob.label, children: knob.label }, "l"),
+        knob.locked ? jsx147("span", { className: "aei-cb-meta", children: knob.locked }, "s") : jsx147(FwSlider, { label: knob.label, value: pos2, min: 0, max: 1, step: step2, onChange: (v) => onEdit(knob.param, v) }, "s"),
+        jsx147("span", { className: "aei-cb-ktext", "data-testid": "aud-cb-ktext", children: knobText(knob, pos2) }, "t"),
+        jsx147(FwButton, {
+          icon: "restore",
+          "aria-label": `Reset ${knob.label}`,
+          title: "Back to the stage's own",
+          disabled: !edited,
+          disabledReason: edited ? "" : "Reset · not moved",
+          onClick: () => onEdit(knob.param, null),
+          "data-testid": "aud-cb-kreset"
+        }, "r")
+      ] }, knob.param);
+    }) }, "l"),
+    answer && knobs.length > SHOWN2 ? jsx147("div", { className: "aei-cb-meta", children: `${SHOWN2} of ${knobs.length} · search to narrow` }, "more") : null
+  ] });
+}
+var CHAIN_KNOBS_CSS = `
+.aei-cb-khead{display:flex;align-items:baseline;gap:8px;min-width:0}
+.aei-cb-klist{list-style:none;margin:0;padding:0;overflow:auto;max-height:min(420px,52vh);display:flex;flex-direction:column;gap:2px}
+.aei-cb-knob{display:grid;grid-template-columns:minmax(0,9em) minmax(60px,1fr) 6.5em auto;align-items:center;gap:6px;min-height:var(--fw-ctl-h);padding:0 4px;border-radius:var(--fw-r1,4px)}
+.aei-cb-knob[data-edited=true]{background:var(--fw-s2,transparent)}
+.aei-cb-knob[data-edited=true] .aei-cb-klabel{font-weight:600}
+.aei-cb-klabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aei-cb-ktext{font-variant-numeric:tabular-nums;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fw-t2,inherit)}
+`;
+
+// desktop/film-suite/src/audio/audio-chain-builder.js
+import { jsx as jsx148, jsxs as jsxs127 } from "react/jsx-runtime";
+var $chainBuilder = atom32(null);
+var CHAIN_NAME = /^[A-Za-z0-9][\w.-]{0,79}$/;
+var SHOWN3 = 200;
+var failure2 = (out) => out && out.error && (out.error.message || out.error) || out && out.message || "The engine did not answer.";
+var openChainBuilder = (open) => $chainBuilder.set(open);
+var closeChainBuilder = () => $chainBuilder.set(null);
+var pluginCache = null;
+var addedCount = 0;
+function matchPlugins(list, query, filter) {
+  const q = String(query || "").trim().toLowerCase();
+  const has4 = (text2) => !q || String(text2 || "").toLowerCase().includes(q);
+  if (filter === "builtin") return (list.builtins || []).filter((name2) => has4(name2)).map((name2) => ({ name: name2, kind: "builtin", vendor: "Built-in" }));
+  return (list.plugins || []).filter((p) => (filter === "all" || p.kind !== "instrument") && (has4(p.name) || has4(p.vendor)));
+}
+function stageBody(stage) {
+  const body2 = stage.keep != null ? { keep: stage.keep } : stage.kind === "builtin" ? { builtin: stage.name } : { plugin: stage.name };
+  if (stage.bypass) body2.bypass = true;
+  else if (stage.keep != null && stage.wasBypassed) body2.bypass = false;
+  if (stage.knobs && Object.keys(stage.knobs).length) body2.knobs = { ...stage.knobs };
+  return body2;
+}
+var movedText = (knobs) => {
+  const n = Object.keys(knobs || {}).length;
+  return n ? `${n} knob${n === 1 ? "" : "s"} moved` : null;
+};
+var chainName = (text2) => String(text2 || "").replace(/\s+/g, "-").replace(/[^\w.-]/g, "").replace(/^[^A-Za-z0-9]+/, "").slice(0, 80);
+function saveReason({ name: name2, stages, base: base2, busy: busy2 }) {
+  if (busy2) return "Save · Saving";
+  if (base2 && base2.reading) return "Save · Reading the chain";
+  if (base2 && !base2.editable) return "Save · This chain names files by path; edit it on the engine";
+  if (!stages.length) return "Save · Add a plugin";
+  if (!name2) return "Save · Name the chain";
+  if (!CHAIN_NAME.test(name2)) return "Save · Name: letters, digits, . _ -";
+  if (stages.length > 32) return "Save · At most 32 stages";
+  return null;
+}
+function ChainBuilder({ onSaved }) {
+  const open = useValue32($chainBuilder);
+  const [list, setList] = useState(pluginCache);
+  const [base2, setBase] = useState(null);
+  const [stages, setStages] = useState([]);
+  const [name2, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [query, setQuery2] = useState("");
+  const [filter, setFilter] = useState("effect");
+  const [note, setNote] = useState("");
+  const [busy2, setBusy] = useState(false);
+  const [picked, setPicked] = useState(null);
+  useEffect(() => {
+    if (!open) return void 0;
+    let live2 = true;
+    setNote("");
+    setQuery2("");
+    setBusy(false);
+    setBase(null);
+    setStages([]);
+    setDescription("");
+    setPicked(null);
+    setName(open.mode === "edit" ? open.name : "");
+    if (!pluginCache) {
+      void rest("/audio/effects/plugins", { method: "POST", body: {}, timeoutMs: 18e4 }).catch(() => null).then((out) => {
+        if (!live2) return;
+        if (out && out.ok) {
+          pluginCache = { plugins: out.plugins || [], builtins: out.builtins || [] };
+          setList(pluginCache);
+        } else setNote(failure2(out));
+      });
+    }
+    if (open.mode === "edit" && open.name) {
+      void rest("/audio/effects/chain", { method: "POST", body: { name: open.name }, timeoutMs: 3e4 }).catch(() => null).then((out) => {
+        if (!live2) return;
+        if (!out || !out.ok) {
+          setNote(failure2(out));
+          return;
+        }
+        const chain2 = out.chain;
+        setBase(chain2);
+        setDescription(chain2.description || "");
+        if (chain2.example) setName(`${chain2.name}-mine`.slice(0, 80));
+        setStages(chain2.stages.map((s) => ({ key: `k${s.index}`, keep: s.index, kind: s.kind, name: s.name, bypass: s.bypass, wasBypassed: s.bypass, settings: s.settings, knobs: {} })));
+      });
+    }
+    return () => {
+      live2 = false;
+    };
+  }, [open && open.mode, open && open.name]);
+  if (!open) return null;
+  const add = (item) => {
+    addedCount += 1;
+    const key = `n${addedCount}`;
+    setStages((list_) => [...list_, { key, keep: null, kind: item.kind === "builtin" ? "builtin" : "plugin", name: item.name, bypass: false, settings: "", knobs: {} }]);
+    setPicked(key);
+  };
+  const editKnob = (param, pos2) => setStages((list_) => list_.map((s) => {
+    if (s.key !== picked) return s;
+    const knobs = { ...s.knobs };
+    if (pos2 == null) delete knobs[param];
+    else knobs[param] = pos2;
+    return { ...s, knobs };
+  }));
+  const pickedStage = stages.find((s) => s.key === picked) || null;
+  const move2 = (i2, by) => setStages((list_) => {
+    const j = i2 + by;
+    if (j < 0 || j >= list_.length) return list_;
+    const next = [...list_];
+    [next[i2], next[j]] = [next[j], next[i2]];
+    return next;
+  });
+  const toggle = (i2) => setStages((list_) => list_.map((s, k) => k === i2 ? { ...s, bypass: !s.bypass } : s));
+  const remove2 = (i2) => {
+    if (stages[i2] && stages[i2].key === picked) setPicked(null);
+    setStages((list_) => list_.filter((_s, k) => k !== i2));
+  };
+  const why = saveReason({ name: name2, stages, base: open.mode === "edit" ? base2 || (note ? { editable: false } : { reading: true }) : null, busy: busy2 });
+  const save = async () => {
+    if (why) return;
+    setBusy(true);
+    setNote("");
+    const editing = open.mode === "edit" && base2;
+    const body2 = {
+      name: name2,
+      stages: stages.map(stageBody),
+      ...description ? { description } : {},
+      ...editing ? { base: { name: base2.name, revision: base2.revision }, replace: name2 === base2.name } : {}
+    };
+    const out = await rest("/audio/effects/chain/save", { method: "POST", body: body2, timeoutMs: 6e4 }).catch(() => null);
+    setBusy(false);
+    if (!out || !out.ok) {
+      setNote(failure2(out));
+      return;
+    }
+    closeChainBuilder();
+    if (onSaved) onSaved(out.saved);
+  };
+  const found = list ? matchPlugins(list, query, filter) : [];
+  const browse = jsxs127("div", { className: "aei-cb-col", "data-testid": "aud-cb-browse", children: [
+    jsx148(Input4, {
+      "data-testid": "aud-cb-search",
+      "aria-label": "Search plugins",
+      placeholder: "Search plugins or vendors",
+      value: query,
+      spellCheck: false,
+      onChange: (event) => setQuery2(event.target.value)
+    }, "q"),
+    jsx148("div", { className: "aei-cb-filter", children: jsx148(FwSeg, {
+      label: "Show",
+      testid: "aud-cb-filter",
+      value: filter,
+      onChange: setFilter,
+      fill: true,
+      options: [{ id: "effect", label: "Effects" }, { id: "all", label: "All" }, { id: "builtin", label: "Built-in" }]
+    }) }, "f"),
+    jsx148("div", { className: "aei-cb-count", "data-testid": "aud-cb-count", children: list ? `${found.length}` : "Reading the engine" }, "n"),
+    jsx148("ul", { className: "aei-cb-list", "data-testid": "aud-cb-plugins", children: found.slice(0, SHOWN3).map((p) => jsx148("li", { children: jsxs127("button", { type: "button", className: "aei-cb-plugin", "data-testid": "aud-cb-plugin", "data-name": p.name, "data-kind": p.kind, onClick: () => add(p), children: [
+      jsx148("span", { className: "aei-cb-pname", children: p.name }, "n"),
+      jsx148("span", { className: "aei-cb-meta", children: [p.vendor, p.kind === "instrument" ? "Instrument" : null].filter(Boolean).join(" · ") }, "v")
+    ] }) }, p.name)) }, "l")
+  ] });
+  const chain = jsxs127("div", { className: "aei-cb-col", "data-testid": "aud-cb-chain", children: [
+    jsxs127("div", { className: "fw-dlg-row", children: [
+      jsx148("span", { className: "fw-lbl", children: "Name" }, "l"),
+      jsx148(Input4, { "data-testid": "aud-cb-name", "aria-label": "Chain name", value: name2, placeholder: "warm-vocal", spellCheck: false, maxLength: 80, onChange: (event) => setName(chainName(event.target.value)) }, "i")
+    ] }, "name"),
+    jsxs127("div", { className: "fw-dlg-row", children: [
+      jsx148("span", { className: "fw-lbl", children: "About" }, "l"),
+      jsx148(Input4, { "data-testid": "aud-cb-about", "aria-label": "What the chain does", value: description, maxLength: 300, onChange: (event) => setDescription(event.target.value) }, "i")
+    ] }, "about"),
+    stages.length ? jsx148("ol", { className: "aei-cb-stages", "data-testid": "aud-cb-stages", children: stages.map((s, i2) => jsxs127("li", {
+      className: "aei-cb-stage",
+      "data-testid": "aud-cb-stage",
+      "data-name": s.name,
+      "data-bypass": s.bypass ? "true" : "false",
+      "data-picked": s.key === picked ? "true" : "false",
+      children: [
+        jsx148("span", { className: "aei-cb-idx", children: String(i2 + 1) }, "i"),
+        jsxs127("span", { className: "aei-cb-sname", children: [
+          jsx148("span", { className: "aei-cb-pname", children: s.name }, "n"),
+          jsx148("span", { className: "aei-cb-meta", children: [
+            s.kind === "builtin" ? "Built-in" : null,
+            s.settings || (s.keep == null ? "Default settings" : null),
+            movedText(s.knobs)
+          ].filter(Boolean).join(" · ") }, "m")
+        ] }, "n"),
+        jsx148(FwButton, { icon: "sliders", "aria-label": "Knobs", title: "Knobs", "aria-pressed": s.key === picked, onClick: () => setPicked(s.key === picked ? null : s.key), "data-testid": "aud-cb-knobs-open" }, "k"),
+        jsx148(FwButton, { icon: "chev-up", "aria-label": "Move up", title: "Move up", disabledReason: i2 === 0 ? "Move up · first" : "", disabled: i2 === 0, onClick: () => move2(i2, -1), "data-testid": "aud-cb-up" }, "u"),
+        jsx148(FwButton, { icon: "chev", "aria-label": "Move down", title: "Move down", disabledReason: i2 === stages.length - 1 ? "Move down · last" : "", disabled: i2 === stages.length - 1, onClick: () => move2(i2, 1), "data-testid": "aud-cb-down" }, "d"),
+        jsx148(FwButton, { icon: "eye", "aria-label": "Bypass", title: s.bypass ? "Turn on" : "Bypass", "aria-pressed": s.bypass, onClick: () => toggle(i2), "data-testid": "aud-cb-bypass" }, "b"),
+        jsx148(FwButton, { icon: "x", "aria-label": "Remove", title: "Remove", onClick: () => remove2(i2), "data-testid": "aud-cb-remove" }, "x")
+      ]
+    }, s.key)) }, "stages") : jsx148("div", { className: "aei-cb-empty", "data-testid": "aud-cb-empty", children: "No plugins" }, "empty")
+  ] });
+  return jsx148(Dialog, { open: true, onOpenChange: (next) => {
+    if (!next) closeChainBuilder();
+  }, children: jsxs127(DialogContent, { className: "aei-cb", "data-testid": "aud-cb", fitContent: true, children: [
+    jsx148(DialogHeader, { children: jsx148(DialogTitle, { children: open.mode === "edit" ? `Edit chain · ${open.name}` : "New chain" }) }, "h"),
+    jsxs127("div", { className: "aei-cb-body", children: [
+      browse,
+      chain,
+      pickedStage ? jsx148(StageKnobs, { stage: pickedStage, baseName: base2 && base2.name, edits: pickedStage.knobs, onEdit: editKnob }, pickedStage.key) : jsx148("div", { className: "aei-cb-col aei-cb-empty", "data-testid": "aud-cb-noknobs", children: "No stage chosen" }, "k")
+    ] }, "b"),
+    note ? jsx148("p", { className: "aei-note", role: "status", "data-testid": "aud-cb-note", children: note }, "note") : null,
+    jsxs127(DialogFooter, { children: [
+      why ? jsx148("span", { className: "aei-cb-why", "data-testid": "aud-cb-why", children: why.replace(/^Save · /, "") }, "w") : null,
+      jsx148(FwButton, { variant: "secondary", onClick: closeChainBuilder, "data-testid": "aud-cb-cancel", children: "Cancel" }, "c"),
+      jsx148(FwButton, { variant: "primary", disabled: Boolean(why), disabledReason: why || "", onClick: () => void save(), "data-testid": "aud-cb-save", children: "Save chain" }, "s")
+    ] }, "f")
+  ] }) });
+}
+var CHAIN_BUILDER_CSS = CHAIN_KNOBS_CSS + `
+[data-slot="dialog-content"].aei-cb{width:min(1240px,95vw);max-width:95vw}
+.aei-cb{${FW_TOKENS};--aei-cb-body-h:min(460px,60vh);--aei-cb-stage-h:32px}
+.aei-cb-filter{display:flex;flex:none}
+.aei-cb-why{margin-right:auto;align-self:center;color:var(--fw-t3,var(--ui-text-secondary))}
+.aei-cb-body{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;min-height:var(--aei-cb-body-h)}
+.aei-cb-stage[data-picked=true]{outline:1px solid var(--fw-accent,var(--ui-accent,currentColor))}
+.aei-cb-col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.aei-cb-count{color:var(--fw-t3,var(--ui-text-secondary));font-size:var(--fw-fs-meta,.6875rem)}
+.aei-cb-list,.aei-cb-stages{list-style:none;margin:0;padding:0;overflow:auto;max-height:min(380px,50vh);display:flex;flex-direction:column;gap:2px}
+.aei-cb-plugin{display:flex;align-items:baseline;gap:8px;width:100%;min-height:var(--fw-ctl-h);padding:4px 8px;border:0;border-radius:var(--fw-r1,4px);background:transparent;color:inherit;text-align:left;cursor:pointer}
+.aei-cb-plugin:hover,.aei-cb-plugin:focus-visible{background:var(--fw-s2,var(--chrome-action-hover))}
+.aei-cb-pname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aei-cb-meta{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fw-t3,var(--ui-text-secondary));font-size:var(--fw-fs-meta,.6875rem)}
+.aei-cb-stage{display:flex;align-items:center;gap:4px;min-height:var(--aei-cb-stage-h);padding:2px 4px;border-radius:var(--fw-r1,4px);background:var(--fw-s2,transparent)}
+.aei-cb-stage[data-bypass=true] .aei-cb-sname{opacity:.5}
+.aei-cb-idx{flex:none;width:18px;text-align:right;color:var(--fw-t3,var(--ui-text-secondary));font-size:var(--fw-fs-meta,.6875rem)}
+.aei-cb-sname{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.aei-cb-sname .aei-cb-meta{max-width:100%}
+.aei-cb-empty{color:var(--fw-t3,var(--ui-text-secondary));padding:8px}
+`;
+
+// desktop/film-suite/src/audio/audio-automation.js
+import { atom as atom34, useValue as useValue34 } from "@hermes/plugin-sdk";
+
+// desktop/film-suite/src/audio/audio-undo.js
+import { atom as atom33, useValue as useValue33 } from "@hermes/plugin-sdk";
+import { jsx as jsx149 } from "react/jsx-runtime";
+var UNDO_MAX = 60;
+var $audioUndo = atom33({ past: [], future: [] });
+var busy = false;
+function pushAudioUndo(entry2) {
+  if (!entry2 || typeof entry2.undo !== "function" || typeof entry2.redo !== "function") return;
+  const { past } = $audioUndo.get();
+  $audioUndo.set({ past: [...past, { label: String(entry2.label || "Change"), undo: entry2.undo, redo: entry2.redo, at: Date.now(), key: entry2.key || "" }].slice(-UNDO_MAX), future: [] });
+}
+function mergeAudioUndo(key, ms, makeEntry) {
+  const { past, future } = $audioUndo.get();
+  const top2 = past[past.length - 1];
+  if (top2 && top2.key === key && Date.now() - top2.at < ms) {
+    const next = makeEntry(top2);
+    $audioUndo.set({ past: [...past.slice(0, -1), { ...top2, ...next, at: Date.now(), key }], future });
+    return true;
+  }
+  pushAudioUndo({ ...makeEntry(null), key });
+  return false;
+}
+async function step(direction, log) {
+  if (busy) return { ok: false, reason: "audio_undo_busy" };
+  const { past, future } = $audioUndo.get();
+  const from = direction === "undo" ? past : future;
+  const entry2 = from[from.length - 1];
+  if (!entry2) return { ok: false, reason: direction === "undo" ? "audio_nothing_to_undo" : "audio_nothing_to_redo" };
+  busy = true;
+  try {
+    const out = await (direction === "undo" ? entry2.undo() : entry2.redo());
+    if (out && out.ok === false) return { ok: false, reason: out.reason || "audio_undo_failed" };
+    const rest2 = from.slice(0, -1);
+    $audioUndo.set(direction === "undo" ? { past: rest2, future: [...future, entry2] } : { past: [...past, entry2], future: rest2 });
+    if (typeof log === "function") log(`${direction === "undo" ? "Undo" : "Redo"} · ${entry2.label}`);
+    return { ok: true, label: entry2.label };
+  } finally {
+    busy = false;
+  }
+}
+var undoAudio = (log) => step("undo", log);
+var redoAudio = (log) => step("redo", log);
+var clearAudioUndo = () => $audioUndo.set({ past: [], future: [] });
+function audioUndoKey(event) {
+  if (!event || event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.altKey) return null;
+  const t2 = event.target, tag = t2 && typeof t2.tagName === "string" ? t2.tagName.toUpperCase() : "";
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || t2 && t2.isContentEditable) return null;
+  const k = String(event.key || "").toLowerCase();
+  if (k === "z") return event.shiftKey ? "redo" : "undo";
+  if (k === "y" && !event.shiftKey) return "redo";
+  return null;
+}
+function AudioUndoButtons({ log }) {
+  const { past, future } = useValue33($audioUndo) || { past: [], future: [] };
+  const u = past[past.length - 1], r = future[future.length - 1];
+  return jsx149(UndoRedoPair, {
+    className: "aud-undo",
+    testid: "aud-undo",
+    undo: { can: Boolean(u), title: u ? `Undo ${u.label} (Ctrl+Z)` : "Undo · Nothing to undo", run: () => void undoAudio(log), testid: "aud-undo-b" },
+    redo: { can: Boolean(r), title: r ? `Redo ${r.label} (Ctrl+Shift+Z)` : "Redo · Nothing to redo", run: () => void redoAudio(log), testid: "aud-redo-b" }
+  });
+}
+var AUDIO_UNDO_CSS = UNDO_REDO_CSS + `
+.aud-undo{display:inline-flex;gap:2px;flex:none}
+.aud-undo .fw-btn{min-width:var(--fw-ctl-h,1.75rem);min-height:var(--fw-ctl-h,1.75rem);border-radius:var(--fw-r0,2px)}
+`;
+
+// desktop/film-suite/src/audio/audio-automation-edit.js
+var TENSION_LIMIT = 0.98;
+var BAKE_STEPS = 24;
+var MAX_POINTS = 5e3;
+var clamp014 = (x) => Math.max(0, Math.min(1, x));
+var curveExponent = (tension) => Math.pow(8, Math.max(-TENSION_LIMIT, Math.min(TENSION_LIMIT, Number(tension) || 0)));
+function segmentValue(x0, x1, shape, tension, u) {
+  if (shape === "hold") return u >= 1 ? x1 : x0;
+  if (shape === "smooth") return x0 + (x1 - x0) * (1 - Math.cos(Math.PI * u)) / 2;
+  if (shape === "curve") return x0 + (x1 - x0) * Math.pow(Math.max(0, u), curveExponent(tension));
+  return x0 + (x1 - x0) * u;
+}
+function valueAt3(points, t2) {
+  if (!points.length) return 0;
+  if (t2 <= points[0][0]) return points[0][1];
+  for (let i2 = 1; i2 < points.length; i2++) {
+    const p = points[i2];
+    if (t2 < p[0]) {
+      const q = points[i2 - 1];
+      return segmentValue(q[1], p[1], p[2], p[3], p[0] > q[0] ? (t2 - q[0]) / (p[0] - q[0]) : 1);
+    }
+  }
+  return points[points.length - 1][1];
+}
+function tensionFor(q, p, mid) {
+  const span2 = p[1] - q[1];
+  if (Math.abs(span2) < 1e-6) return 0;
+  const r = Math.max(0.02, Math.min(0.98, (mid - q[1]) / span2));
+  const tension = Math.log(Math.log(r) / Math.log(0.5)) / Math.log(8);
+  return Math.round(Math.max(-TENSION_LIMIT, Math.min(TENSION_LIMIT, tension)) * 1e3) / 1e3;
+}
+function withShape(point2, shape, tension = 0) {
+  if (shape === "curve") return Math.abs(tension) < 0.01 ? [point2[0], point2[1]] : [point2[0], point2[1], "curve", tension];
+  return shape && shape !== "linear" ? [point2[0], point2[1], shape] : [point2[0], point2[1]];
+}
+function bakeLane(points) {
+  const curved = points.filter((p) => p[2] === "curve").length;
+  const steps = curved ? Math.max(4, Math.min(BAKE_STEPS, Math.floor((MAX_POINTS - points.length) / curved))) : 0;
+  const out = [];
+  points.forEach((p, i2) => {
+    if (p[2] === "curve" && i2 > 0) {
+      const q = points[i2 - 1];
+      for (let k = 1; k < steps; k++) {
+        const u = k / steps;
+        out.push([Math.round((q[0] + (p[0] - q[0]) * u) * 1e3) / 1e3, Math.round(segmentValue(q[1], p[1], "curve", p[3], u) * 1e4) / 1e4]);
+      }
+      out.push([p[0], p[1]]);
+    } else out.push(p[2] && p[2] !== "linear" && p[2] !== "curve" ? [p[0], p[1], p[2]] : [p[0], p[1]]);
+  });
+  return out.filter((p, i2) => i2 === 0 || p[0] >= out[i2 - 1][0]);
+}
+function scaleLane(points, min = 0, max = 1) {
+  if (min === 0 && max === 1) return points;
+  return points.map((p) => [p[0], Math.round(clamp014(min + p[1] * (max - min)) * 1e4) / 1e4, ...p.slice(2)]);
+}
+function copyRange(points, from, to) {
+  const span2 = Math.max(0, to - from);
+  const inner = points.filter((p) => p[0] > from && p[0] < to).map((p) => [Math.round((p[0] - from) * 1e3) / 1e3, ...p.slice(1)]);
+  return { span: Math.round(span2 * 1e3) / 1e3, points: [[0, valueAt3(points, from)], ...inner, [Math.round(span2 * 1e3) / 1e3, valueAt3(points, to)]] };
+}
+function pasteAt(points, clip3, at2, seconds2 = Infinity) {
+  const end2 = at2 + clip3.span;
+  const laid = clip3.points.map((p) => [Math.round((p[0] + at2) * 1e3) / 1e3, ...p.slice(1)]).filter((p) => p[0] <= seconds2);
+  return [...points.filter((p) => p[0] < at2 || p[0] > end2), ...laid].sort((a, b) => a[0] - b[0]).slice(0, MAX_POINTS);
+}
+function removeRange(points, from, to) {
+  const kept = points.filter((p) => p[0] < from || p[0] > to);
+  return kept.length ? kept : [[from, valueAt3(points, from)]];
+}
+function beatClock(beats) {
+  const b = (beats || []).filter(Number.isFinite);
+  if (b.length < 2) return { toBeat: (t2) => t2, toTime: (n) => n, real: false };
+  const step0 = b[1] - b[0], stepN = b[b.length - 1] - b[b.length - 2];
+  const toBeat = (t2) => {
+    if (t2 <= b[0]) return (t2 - b[0]) / step0;
+    if (t2 >= b[b.length - 1]) return b.length - 1 + (t2 - b[b.length - 1]) / stepN;
+    let lo = 0, hi = b.length - 1;
+    while (hi - lo > 1) {
+      const mid = lo + hi >> 1;
+      if (b[mid] <= t2) lo = mid;
+      else hi = mid;
+    }
+    return lo + (t2 - b[lo]) / (b[hi] - b[lo]);
+  };
+  const toTime = (n) => {
+    if (n <= 0) return b[0] + n * step0;
+    if (n >= b.length - 1) return b[b.length - 1] + (n - (b.length - 1)) * stepN;
+    const i2 = Math.floor(n);
+    return b[i2] + (b[i2 + 1] - b[i2]) * (n - i2);
+  };
+  return { toBeat, toTime, real: true };
+}
+function fillPattern(points, { from, to, lo, hi }, kind, periodBeats, beats) {
+  const clock7 = beatClock(beats);
+  const b0 = clock7.toBeat(from), b1 = clock7.toBeat(to);
+  const cycles = Math.max(1, Math.round((b1 - b0) / Math.max(0.0625, periodBeats)));
+  const at2 = (k) => Math.round(clock7.toTime(b0 + (b1 - b0) * k / cycles) * 1e3) / 1e3;
+  const half = (k) => Math.round(clock7.toTime(b0 + (b1 - b0) * (k + 0.5) / cycles) * 1e3) / 1e3;
+  const out = [];
+  if (kind === "sine") {
+    out.push([at2(0), lo]);
+    for (let k = 0; k < cycles; k++) out.push([half(k), hi, "smooth"], [at2(k + 1), lo, "smooth"]);
+  } else if (kind === "saw") {
+    for (let k = 0; k < cycles; k++) out.push([at2(k), lo], [at2(k + 1), hi]);
+  } else {
+    out.push([at2(0), hi]);
+    for (let k = 0; k < cycles; k++) out.push([half(k), lo, "hold"], ...k + 1 < cycles ? [[at2(k + 1), hi, "hold"]] : [[at2(k + 1), lo]]);
+  }
+  return [...points.filter((p) => p[0] < from || p[0] > to), ...out].sort((a, b) => a[0] - b[0]).slice(0, MAX_POINTS);
+}
+
+// desktop/film-suite/src/audio/audio-automation.js
+import { jsx as jsx150, jsxs as jsxs128 } from "react/jsx-runtime";
+var LANES_KEY = "filmSuite.fxAutomation.v1";
+var KEEP_SONGS = 40;
+var MAX_POINTS2 = 5e3;
+var DRAW_TOLERANCE = 8e-3;
+var SHAPES2 = ["linear", "smooth", "hold"];
+var SHAPE_WORD = { linear: "Straight", smooth: "Smooth", hold: "Hold", curve: "Bent" };
+var LANE_COLORS = [
+  "var(--ui-yellow,#d8b545)",
+  "var(--ui-purple,#a07ce8)",
+  "var(--ui-orange,#e08a43)",
+  "var(--ui-green,#5fb36f)",
+  "var(--ui-red,#e0605a)",
+  "var(--ui-blue,#5b9cff)",
+  "var(--ui-cyan,#3fb8c9)"
+];
+var laneColor = (stage) => LANE_COLORS[Math.max(0, Number(stage) || 0) % LANE_COLORS.length];
+var laneId = (lane) => `${lane.stage}:${lane.param}`;
+var $laneVersion = atom34(0);
+var laneStore = null;
+var readAll2 = () => {
+  if (!laneStore) {
+    const kept = storageGet(LANES_KEY, {});
+    laneStore = kept && typeof kept === "object" ? kept : {};
+  }
+  return laneStore;
+};
+var laneKey = (project, track, chain) => [project && project.project_id || "-", track || "", chain || ""].join("|");
+var lanesOf = (key) => {
+  const row2 = readAll2()[key];
+  return row2 && Array.isArray(row2.lanes) ? row2.lanes : [];
+};
+function setLanes(key, lanes) {
+  const all = { ...readAll2() };
+  if (lanes.length) all[key] = { at: Date.now(), lanes };
+  else delete all[key];
+  const old = Object.keys(all).sort((a, b) => (all[b].at || 0) - (all[a].at || 0)).slice(KEEP_SONGS);
+  for (const k of old) delete all[k];
+  laneStore = all;
+  storageSet(LANES_KEY, all);
+  $laneVersion.set($laneVersion.get() + 1);
+}
+function editLanes(key, next, label2) {
+  const before = lanesOf(key);
+  if (JSON.stringify(before) === JSON.stringify(next)) return;
+  setLanes(key, next);
+  pushAudioUndo({ label: `Automation · ${label2}`, undo: () => setLanes(key, before), redo: () => setLanes(key, next) });
+}
+function useLanes(key) {
+  useValue34($laneVersion);
+  return key ? lanesOf(key) : [];
+}
+function lanesForEngine(lanes, stageNames) {
+  const usable = (lanes || []).filter((l) => l.points && l.points.length && (!stageNames || stageNames[l.stage] === l.stageName));
+  return usable.length ? usable.map((l) => ({
+    stage: l.stage,
+    param: l.param,
+    points: scaleLane(bakeLane(l.points), Number.isFinite(l.min) ? l.min : 0, Number.isFinite(l.max) ? l.max : 1)
+  })) : null;
+}
+var $automation = atom34(null);
+var $automationUi = atom34({ armed: null, tool: "point", snap: "beat", shown: true, sel: null });
+var setAutomationUi = (patch) => $automationUi.set({ ...$automationUi.get(), ...patch });
+var clock3 = (s) => {
+  const t2 = Math.max(0, Number(s) || 0);
+  return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(1).padStart(4, "0")}`;
+};
+var SNAP_BEATS = [{ id: "beat", label: "Beat", div: 1 }, { id: "half", label: "½", div: 2 }, { id: "quarter", label: "¼", div: 4 }, { id: "off", label: "Off" }];
+var SNAP_SECONDS = [{ id: "1", label: "1 s", step: 1 }, { id: "0.5", label: "½ s", step: 0.5 }, { id: "0.1", label: "0.1 s", step: 0.1 }, { id: "off", label: "Off" }];
+var snapChoices = (beats) => beats && beats.length > 1 ? SNAP_BEATS : SNAP_SECONDS;
+function snapGrid(beats, choice, seconds2) {
+  if (choice === "off") return null;
+  if (beats && beats.length > 1) {
+    const div = (SNAP_BEATS.find((s) => s.id === choice) || SNAP_BEATS[0]).div || 1;
+    const grid = [0];
+    for (let i2 = 0; i2 < beats.length; i2++) {
+      const a = beats[i2], b = i2 + 1 < beats.length ? beats[i2 + 1] : a + (a - beats[i2 - 1]);
+      for (let k = 0; k < div; k++) grid.push(a + (b - a) * k / div);
+    }
+    grid.push(seconds2);
+    return grid.filter((t2) => t2 >= 0 && t2 <= seconds2).sort((x, y) => x - y);
+  }
+  const step2 = (SNAP_SECONDS.find((s) => s.id === choice) || SNAP_SECONDS[0]).step || 1;
+  return { step: step2 };
+}
+function snapTime(t2, grid) {
+  if (!grid) return t2;
+  if (!Array.isArray(grid)) return Math.round(t2 / grid.step) * grid.step;
+  let lo = 0, hi = grid.length - 1;
+  while (hi - lo > 1) {
+    const mid = lo + hi >> 1;
+    if (grid[mid] <= t2) lo = mid;
+    else hi = mid;
+  }
+  return Math.abs(grid[lo] - t2) <= Math.abs(grid[hi] - t2) ? grid[lo] : grid[hi];
+}
+function simplifyStroke(points, tolerance = DRAW_TOLERANCE) {
+  if (points.length < 3) return points;
+  const keep = new Uint8Array(points.length);
+  keep[0] = 1;
+  keep[points.length - 1] = 1;
+  const stack = [[0, points.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    const [ta, xa] = points[a], [tb, xb] = points[b];
+    let idx = -1, max = 0;
+    for (let i2 = a + 1; i2 < b; i2++) {
+      const f2 = tb > ta ? (points[i2][0] - ta) / (tb - ta) : 0;
+      const d = Math.abs(points[i2][1] - (xa + (xb - xa) * f2));
+      if (d > max) {
+        max = d;
+        idx = i2;
+      }
+    }
+    if (idx > 0 && max > tolerance) {
+      keep[idx] = 1;
+      stack.push([a, idx], [idx, b]);
+    }
+  }
+  return points.filter((_p, i2) => keep[i2]);
+}
+function lanePath(points, viewStart, viewEnd) {
+  const span2 = viewEnd - viewStart;
+  if (!points.length || !(span2 > 0)) return "";
+  const X = (t2) => (t2 - viewStart) / span2 * 1e3, Y = (x) => (1 - x) * 100;
+  const d = [`M${Math.min(0, X(points[0][0]))} ${Y(points[0][1])}`, `L${X(points[0][0])} ${Y(points[0][1])}`];
+  for (let i2 = 1; i2 < points.length; i2++) {
+    const [t0, x0] = points[i2 - 1], [t1, x1, shape, tension] = points[i2];
+    if (t1 < viewStart || t0 > viewEnd) {
+      d.push(`L${X(t1)} ${Y(shape === "hold" ? x0 : x1)}`, `L${X(t1)} ${Y(x1)}`);
+      continue;
+    }
+    if (shape === "hold") d.push(`L${X(t1)} ${Y(x0)}`, `L${X(t1)} ${Y(x1)}`);
+    else if (shape === "smooth" || shape === "curve") for (let k = 1; k <= 24; k++) {
+      const f2 = k / 24;
+      d.push(`L${X(t0 + (t1 - t0) * f2)} ${Y(segmentValue(x0, x1, shape, tension, f2))}`);
+    }
+    else d.push(`L${X(t1)} ${Y(x1)}`);
+  }
+  d.push(`L${Math.max(1e3, X(points[points.length - 1][0]))} ${Y(points[points.length - 1][1])}`);
+  return d.join(" ");
+}
+function AutomationCurve({ lane, viewStart, viewEnd, seconds: seconds2, grid, tool = "point", editable: editable2 = true, color, onCommit, faint = false, testid = "fxa-area", sel = null, onSelect = null }) {
+  const area2 = useRef(null);
+  const drag = useRef(null);
+  const [draft, setDraft] = useState(null);
+  const [box, setBox] = useState(null);
+  const [focus, setFocus] = useState(null);
+  const points = draft || lane.points;
+  const span2 = Math.max(1e-6, viewEnd - viewStart);
+  const lo = Number.isFinite(lane.min) ? lane.min : 0, hi = Number.isFinite(lane.max) ? lane.max : 1;
+  const text2 = (x) => knobText(lane.knob || {}, lo + x * (hi - lo));
+  const at2 = (event, free = false) => {
+    const r = area2.current.getBoundingClientRect();
+    const fx = (event.clientX - r.left) / Math.max(1, r.width), fy = (event.clientY - r.top) / Math.max(1, r.height);
+    const raw = Math.max(0, Math.min(seconds2, viewStart + fx * span2));
+    const t2 = Math.round((free || event.shiftKey ? raw : Math.max(0, Math.min(seconds2, snapTime(raw, grid)))) * 1e3) / 1e3;
+    return { t: t2, x: Math.round(Math.max(0, Math.min(1, 1 - fy)) * 1e4) / 1e4, left: event.clientX - r.left, top: event.clientY - r.top };
+  };
+  const put2 = (list, idx, t2, x) => {
+    const before = idx > 0 ? list[idx - 1][0] : 0, after = idx < list.length - 1 ? list[idx + 1][0] : seconds2;
+    const next = list.slice();
+    next[idx] = [Math.max(before, Math.min(after, t2)), x, ...list[idx].slice(2)];
+    return next;
+  };
+  const selected = sel ? points.map((q) => q[0] >= sel.from - 1e-9 && q[0] <= sel.to + 1e-9) : points.map(() => false);
+  const commit = (next, label2) => {
+    setDraft(null);
+    if (onCommit) onCommit(next, label2);
+  };
+  const down = (event) => {
+    if (!editable2 || event.button !== 0) return;
+    event.stopPropagation();
+    const boxing = tool === "select" || event.ctrlKey || event.metaKey;
+    const p = at2(event, tool === "draw");
+    area2.current.setPointerCapture(event.pointerId);
+    if (boxing) {
+      drag.current = { box: true, t0: p.t, x0: p.x };
+      setBox({ from: p.t, to: p.t, lo: p.x, hi: p.x });
+      return;
+    }
+    if (sel && onSelect) onSelect(null);
+    if (tool === "draw") {
+      drag.current = { draw: true, from: p.t, samples: [[p.t, p.x]], base: lane.points };
+      setDraft(lane.points);
+      return;
+    }
+    if (lane.points.length >= MAX_POINTS2) return;
+    let idx = lane.points.findIndex((q) => q[0] > p.t);
+    if (idx < 0) idx = lane.points.length;
+    drag.current = { idx, label: "Add point" };
+    setDraft([...lane.points.slice(0, idx), [p.t, p.x], ...lane.points.slice(idx)]);
+    setFocus(p);
+  };
+  const move2 = (event) => {
+    const d = drag.current;
+    const p = at2(event, Boolean(d && d.draw));
+    setFocus(p);
+    if (!d) return;
+    if (d.box) {
+      setBox({ from: Math.min(d.t0, p.t), to: Math.max(d.t0, p.t), lo: Math.min(d.x0, p.x), hi: Math.max(d.x0, p.x) });
+      return;
+    }
+    if (d.draw) {
+      d.samples.push([p.t, p.x]);
+      const a = Math.min(d.from, p.t), b = Math.max(d.from, p.t);
+      const drawn = d.samples.filter((q) => q[0] >= a && q[0] <= b).sort((x, y) => x[0] - y[0]);
+      setDraft([...d.base.filter((q) => q[0] < a || q[0] > b), ...drawn].sort((x, y) => x[0] - y[0]));
+      return;
+    }
+    if (d.bend) {
+      const list = lane.points.slice(), q = list[d.bend - 1];
+      list[d.bend] = withShape(list[d.bend], "curve", tensionFor(q, list[d.bend], p.x));
+      setDraft(list);
+      return;
+    }
+    if (d.group) {
+      const dt = Math.max(d.minDt, Math.min(d.maxDt, p.t - d.t0)), dx = p.x - d.x0;
+      setDraft(lane.points.map((q, i2) => i2 >= d.i0 && i2 <= d.i1 ? [Math.round((q[0] + dt) * 1e3) / 1e3, Math.round(Math.max(0, Math.min(1, q[1] + dx)) * 1e4) / 1e4, ...q.slice(2)] : q));
+      d.dt = dt;
+      return;
+    }
+    setDraft((cur) => put2(cur || lane.points, d.idx, p.t, p.x));
+  };
+  const up = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (d && d.box) {
+      const b = box;
+      setBox(null);
+      if (onSelect) onSelect(b && b.to - b.from > 1e-3 ? { lane: laneId(lane), ...b, ...b.hi - b.lo < 0.05 ? { lo: 0, hi: 1 } : {} } : null);
+      return;
+    }
+    if (!d || !draft) {
+      setDraft(null);
+      return;
+    }
+    if (d.draw) {
+      const times = d.samples.map((q) => q[0]), a = Math.min(...times), b = Math.max(...times);
+      const sorted = d.samples.slice().sort((x, y) => x[0] - y[0]).filter((q, i2, all) => i2 === 0 || q[0] > all[i2 - 1][0]);
+      commit([...d.base.filter((q) => q[0] < a || q[0] > b), ...simplifyStroke(sorted)].sort((x, y) => x[0] - y[0]).slice(0, MAX_POINTS2), "Draw");
+      return;
+    }
+    if (d.group) {
+      commit(draft, "Move selection");
+      if (onSelect && sel && d.dt) onSelect({ ...sel, from: Math.round((sel.from + d.dt) * 1e3) / 1e3, to: Math.round((sel.to + d.dt) * 1e3) / 1e3 });
+      return;
+    }
+    commit(draft, d.bend ? "Bend" : d.label || "Move point");
+  };
+  const grab = (event, idx) => {
+    if (!editable2 || event.button !== 0 || tool === "draw" || tool === "select" || event.ctrlKey || event.metaKey) return;
+    event.stopPropagation();
+    area2.current.setPointerCapture(event.pointerId);
+    const p = at2(event);
+    if (selected[idx]) {
+      const idxs = lane.points.map((_q, i2) => i2).filter((i2) => selected[i2]), i0 = idxs[0], i1 = idxs[idxs.length - 1];
+      const minDt = (i0 > 0 ? lane.points[i0 - 1][0] : 0) - lane.points[i0][0];
+      const maxDt = (i1 < lane.points.length - 1 ? lane.points[i1 + 1][0] : seconds2) - lane.points[i1][0];
+      drag.current = { group: true, i0, i1, t0: p.t, x0: p.x, minDt, maxDt, dt: 0 };
+    } else drag.current = { idx, label: "Move point" };
+    setDraft(lane.points);
+  };
+  const bendGrab = (event, idx) => {
+    if (!editable2 || event.button !== 0) return;
+    event.stopPropagation();
+    area2.current.setPointerCapture(event.pointerId);
+    drag.current = { bend: idx };
+    setDraft(lane.points);
+  };
+  const unbend = (event, idx) => {
+    event.stopPropagation();
+    const list = lane.points.slice();
+    list[idx] = withShape(list[idx], "linear");
+    commit(list, "Straight");
+  };
+  const remove2 = (idx) => {
+    if (lane.points.length > 1) commit(lane.points.filter((_q, k) => k !== idx), "Remove point");
+  };
+  const reshape = (event) => {
+    event.preventDefault();
+    if (!editable2 || tool === "draw") return;
+    const p = at2({ clientX: event.clientX, clientY: event.clientY, shiftKey: true });
+    const j = lane.points.findIndex((q) => q[0] > p.t);
+    if (j <= 0) return;
+    const shape = lane.points[j][2] === "curve" ? "hold" : lane.points[j][2] || "linear", next = SHAPES2[(SHAPES2.indexOf(shape) + 1) % SHAPES2.length];
+    const list = lane.points.slice();
+    list[j] = withShape(list[j], next);
+    commit(list, SHAPE_WORD[next]);
+  };
+  const key = (event, idx) => {
+    const step2 = grid && !Array.isArray(grid) ? grid.step : 0.1;
+    const q = lane.points[idx];
+    if (event.key === "Delete" || event.key === "Backspace") {
+      if (sel) return;
+      event.preventDefault();
+      remove2(idx);
+    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      event.preventDefault();
+      commit(put2(lane.points, idx, q[0], Math.round(Math.max(0, Math.min(1, q[1] + (event.key === "ArrowUp" ? 0.01 : -0.01))) * 1e4) / 1e4), "Move point");
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      commit(put2(lane.points, idx, Math.round((q[0] + (event.key === "ArrowRight" ? step2 : -step2)) * 1e3) / 1e3, q[1]), "Move point");
+    }
+  };
+  const inView = (t2) => t2 >= viewStart - 1e-9 && t2 <= viewEnd + 1e-9;
+  const xPct = (t2) => `${(t2 - viewStart) / span2 * 100}%`;
+  const shownBox = box || (sel && sel.lane === laneId(lane) ? sel : null);
+  const handles2 = editable2 && tool !== "draw" ? points.map((p, i2) => {
+    if (i2 === 0 || p[2] === "hold" || Math.abs(p[1] - points[i2 - 1][1]) < 0.02) return null;
+    const q = points[i2 - 1], mt = (q[0] + p[0]) / 2;
+    if (!inView(mt) || (p[0] - q[0]) / span2 < 0.012) return null;
+    return jsx150("span", {
+      role: "button",
+      tabIndex: -1,
+      className: "fxa-bend",
+      "data-testid": "fxa-bend",
+      "data-bent": p[2] === "curve" ? "true" : "false",
+      style: { left: xPct(mt), top: `${(1 - segmentValue(q[1], p[1], p[2], p[3], 0.5)) * 100}%` },
+      "aria-label": `Bend the stretch into point ${i2 + 1}`,
+      onPointerDown: (e) => bendGrab(e, i2),
+      onDoubleClick: (e) => unbend(e, i2)
+    }, `b${i2}`);
+  }) : [];
+  return jsxs128("div", {
+    ref: area2,
+    className: `fxa-area${faint ? " is-faint" : ""}${editable2 ? " is-editable" : ""}`,
+    "data-tool": tool,
+    "data-testid": testid,
+    "data-lane": laneId(lane),
+    style: { "--fxa-c": color },
+    onPointerDown: down,
+    onPointerMove: editable2 ? move2 : void 0,
+    onPointerUp: up,
+    onPointerCancel: up,
+    onPointerLeave: () => {
+      if (!drag.current) setFocus(null);
+    },
+    onContextMenu: editable2 ? reshape : void 0,
+    children: [
+      shownBox ? jsx150("span", {
+        className: "fxa-band",
+        "data-testid": "fxa-sel",
+        style: { left: xPct(shownBox.from), width: `${(shownBox.to - shownBox.from) / span2 * 100}%` },
+        children: jsx150("i", { className: "fxa-band-box", style: { top: `${(1 - shownBox.hi) * 100}%`, height: `${(shownBox.hi - shownBox.lo) * 100}%` } })
+      }, "sel") : null,
+      jsxs128("svg", { className: "fxa-svg", viewBox: "0 0 1000 100", preserveAspectRatio: "none", "aria-hidden": "true", children: [
+        jsx150("path", { d: lanePath(points, viewStart, viewEnd), className: "fxa-halo" }, "h"),
+        // a dark edge, so the line reads over the waveform
+        jsx150("path", { d: lanePath(points, viewStart, viewEnd), className: "fxa-curve", "data-testid": "fxa-curve" }, "c")
+      ] }, "svg"),
+      ...handles2,
+      ...editable2 ? points.map((q, i2) => inView(q[0]) ? jsx150("span", {
+        role: "button",
+        tabIndex: 0,
+        className: "fxa-pt",
+        "data-testid": "fxa-point",
+        "data-shape": q[2] || "linear",
+        "data-sel": selected[i2] ? "true" : void 0,
+        style: { left: xPct(q[0]), top: `${(1 - q[1]) * 100}%` },
+        "aria-label": `Point ${i2 + 1} · ${clock3(q[0])} · ${text2(q[1])} · ${SHAPE_WORD[q[2] === "curve" ? "curve" : q[2] || "linear"]}`,
+        onPointerDown: (event) => grab(event, i2),
+        onKeyDown: (event) => key(event, i2),
+        onContextMenu: (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          remove2(i2);
+        }
+      }, `p${i2}`) : null) : [],
+      editable2 && focus ? jsx150("span", {
+        className: "fxa-tip",
+        "data-testid": "fxa-lane-value",
+        style: { left: `${Math.round(focus.left) + 10}px`, top: `${Math.max(0, Math.round(focus.top) - 18)}px` },
+        children: `${text2(focus.x)} · ${clock3(focus.t)}`
+      }, "tip") : null
+    ]
+  });
+}
+var AUTOMATION_CURVE_CSS = `
+/* Automation sizes (DESIGN.md §1 size/radius): lane rows are event lanes (22); dots and pucks are round. */
+.fmu{--fxa-row:22px;--fxa-ctl:20px;--fxa-btn:18px;--fxa-slider:16px;--fxa-tag-lh:14px;--fxa-pt:10px;--fxa-dot:8px;--fxa-track:3px;--fxa-round:50%}
+.fxa-area{position:relative;height:100%;width:100%;touch-action:none;user-select:none}
+.fxa-area.is-editable{cursor:crosshair}
+.fxa-area.is-editable[data-tool=draw]{cursor:cell}
+.fxa-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fxa-curve{fill:none;stroke:var(--fxa-c);stroke-width:2;vector-effect:non-scaling-stroke}
+.fxa-halo{fill:none;stroke:var(--ui-bg-editor,#16181c);stroke-width:4;opacity:.7;vector-effect:non-scaling-stroke}
+.fxa-area.is-faint .fxa-curve{stroke-width:1.5;opacity:.7}
+.fxa-area.is-faint .fxa-halo{stroke-width:3;opacity:.45}
+.fxa-pt{position:absolute;box-sizing:border-box;width:var(--fxa-pt);height:var(--fxa-pt);margin:-5px 0 0 -5px;border-radius:var(--fxa-round);border:2px solid var(--ui-bg-editor,#16181c);background:var(--fxa-c);cursor:grab;z-index:1}
+.fxa-pt[data-shape=hold]{border-radius:var(--fw-r0,2px)}
+.fxa-pt:hover{transform:scale(1.25)}
+.fxa-pt:focus-visible{outline:2px solid var(--ui-text-primary,#fff);outline-offset:1px}
+.fxa-bend{position:absolute;box-sizing:border-box;width:var(--fxa-dot);height:var(--fxa-dot);margin:-4px 0 0 -4px;border-radius:var(--fxa-round);border:1.5px solid var(--fxa-c);background:var(--ui-bg-editor,#16181c);cursor:ns-resize;z-index:1;opacity:.75}
+.fxa-bend[data-bent=true],.fxa-bend:hover{opacity:1;background:color-mix(in srgb,var(--fxa-c) 35%,var(--ui-bg-editor,#16181c))}
+.fxa-pt[data-sel=true]{box-shadow:0 0 0 2px var(--ui-text-primary,#fff)}
+.fxa-band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--fxa-c) 10%,transparent);border-left:1px solid color-mix(in srgb,var(--fxa-c) 70%,transparent);border-right:1px solid color-mix(in srgb,var(--fxa-c) 70%,transparent);pointer-events:none}
+.fxa-band-box{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--fxa-c) 60%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--fxa-c) 60%,transparent)}
+.fxa-area.is-editable[data-tool=select]{cursor:text}
+.fxa-tip{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;padding:1px 5px;border-radius:var(--fw-r1,3px);font-size:.6875rem;font-variant-numeric:tabular-nums;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 88%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 60%,transparent)}
+`;
+
+// desktop/film-suite/src/audio/audio-effects-live.js
+import { atom as atom35 } from "@hermes/plugin-sdk";
+
+// desktop/film-suite/src/music/transport/music-audio-el.js
+var musicAudio = { current: null };
+
+// desktop/film-suite/src/audio/audio-effects-live.js
+var DRIFT = 0.06;
+var $hear = atom35("effects");
+function useLiveVoice({ key, load, on }) {
+  const voice = useRef(null);
+  const main = useRef(null);
+  useEffect(() => {
+    let live2 = true;
+    const drop2 = (v) => {
+      if (!v) return;
+      v.el.pause();
+      v.el.removeAttribute("src");
+      try {
+        v.el.load();
+      } catch {
+      }
+      URL.revokeObjectURL(v.url);
+    };
+    const releaseMain = () => {
+      const m = main.current;
+      main.current = null;
+      if (m && m.el) {
+        for (const [type, fn] of m.handlers) m.el.removeEventListener(type, fn);
+        m.el.muted = m.wasMuted;
+      }
+    };
+    const release2 = () => {
+      releaseMain();
+      drop2(voice.current);
+      voice.current = null;
+    };
+    if (!on || !key) {
+      release2();
+      return () => {
+        live2 = false;
+      };
+    }
+    if (voice.current && voice.current.key === key) return () => {
+      live2 = false;
+    };
+    void Promise.resolve(load()).then((blob2) => {
+      const el0 = musicAudio.current;
+      if (!live2 || !blob2 || !el0) return;
+      const url = URL.createObjectURL(blob2);
+      const el = new Audio(url);
+      el.preload = "auto";
+      const sync = () => {
+        const m = musicAudio.current, v = voice.current;
+        if (!m || !v) return;
+        v.el.playbackRate = m.playbackRate || 1;
+        if (Math.abs(v.el.currentTime - m.currentTime) > DRIFT) {
+          try {
+            v.el.currentTime = m.currentTime;
+          } catch {
+          }
+        }
+        if (m.paused && !v.el.paused) v.el.pause();
+        if (!m.paused && v.el.paused) void v.el.play().catch(() => {
+        });
+      };
+      el.addEventListener("canplay", () => {
+        if (!live2) {
+          drop2({ el, url });
+          return;
+        }
+        const old = voice.current;
+        voice.current = { el, url, key };
+        try {
+          el.currentTime = el0.currentTime;
+        } catch {
+        }
+        if (!main.current || main.current.el !== el0) {
+          releaseMain();
+          const handlers2 = ["play", "pause", "seeking", "seeked", "ratechange", "timeupdate", "ended"].map((type) => [type, sync]);
+          for (const [type, fn] of handlers2) el0.addEventListener(type, fn);
+          main.current = { el: el0, wasMuted: el0.muted, handlers: handlers2 };
+          el0.muted = true;
+        }
+        sync();
+        if (old && old.el !== el) drop2(old);
+      }, { once: true });
+    });
+    return () => {
+      live2 = false;
+    };
+  }, [key, on]);
+  useEffect(() => () => {
+    const m = main.current;
+    if (m && m.el) {
+      for (const [type, fn] of m.handlers) m.el.removeEventListener(type, fn);
+      m.el.muted = m.wasMuted;
+    }
+    if (voice.current) {
+      voice.current.el.pause();
+      URL.revokeObjectURL(voice.current.url);
+    }
+    main.current = null;
+    voice.current = null;
+  }, []);
+}
+
+// desktop/film-suite/src/audio/audio-effects.js
+var $audioEffectsView = atom36(null);
+var $audioEffectsResult = atom36(null);
 var TARGETS = [-14, -16, -23];
-var failure2 = (out) => out && out.error && (out.error.message || out.error) || out && out.message || "Effects are unavailable.";
+var failure3 = (out) => out && out.error && (out.error.message || out.error) || out && out.message || "Effects are unavailable.";
 var minus2 = (n) => String(n).replace("-", "−");
 var fileName2 = (path) => String(path || "").split(/[\\/]/).pop();
 function loudnessOptions(chainTarget) {
@@ -118197,16 +119486,26 @@ function measuredText(m) {
   const longer = m.longer_by_seconds > 0.05 ? ` · +${m.longer_by_seconds.toFixed(1)} s` : "";
   return `${loud}${peak} · ${m.channels === 1 ? "mono" : "stereo"}${longer}`;
 }
-function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null }) {
-  const context = useValue32($shootContext);
+var clockText2 = (s) => {
+  const t2 = Math.max(0, Number(s) || 0);
+  return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(1).padStart(4, "0")}`;
+};
+function AudioEffects({ track, approvedRoots, project: given = null, visible = true, api = null, seconds: songSeconds = 0, beats = null, range = null, playheadRef = null, beatsPerBar = 4 }) {
+  const context = useValue35($shootContext);
   const project = context && context.project || given;
   const [chain, setChainState] = useState(null);
   const [setting, setSetting] = useState({ loudness: "chain", target: null });
   const [info, setInfo] = useState(null);
   const [result, setResult] = useState(null);
+  const [preview2, setPreview] = useState(null);
   const [job, setJob2] = useState(null);
   const [note, setNote] = useState("");
   const [playing, setPlaying] = useState("");
+  const [reread, setReread] = useState(0);
+  const [heard, setHeard] = useState(null);
+  const [readSig, setReadSig] = useState("");
+  const failedSig = useRef("");
+  const hear = useValue35($hear);
   const audio = useRef(null);
   const settleRef = useRef(null);
   const settle = () => {
@@ -118218,17 +119517,27 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
   const body2 = { ...base2, ...chain ? { chain } : {}, loudness: setting.loudness, ...setting.loudness === "target" ? { target_lufs: setting.target } : {} };
   const chains = info && info.chains || [];
   const row2 = chains.find((c) => c.name === chain) || null;
+  const savedRef = useRef(() => {
+  });
+  const lanes = useLanes(track && chain ? laneKey(project, track, chain) : null);
+  const automation = lanesForEngine(lanes, row2 ? row2.stages : null);
+  const autoSig = automation ? JSON.stringify(automation) : "";
+  const fileSeconds = Number(info && info.source && info.source.seconds) || Number(songSeconds) || 0;
+  if (automation) body2.automation = automation;
+  const sig = [track, chain, row2 ? row2.revision : "", setting.loudness, setting.target, autoSig].join("|");
   const read2 = async () => {
     if (!track) return;
+    const asked = sig;
     const out = await rest("/audio/effects/read", { method: "POST", body: body2, timeoutMs: 3e4 }).catch(() => null);
     if (!out || !out.ok) {
-      const message = failure2(out);
+      const message = failure3(out);
       setNote(message);
       setInfo((prev) => ({ ...prev || { chains: [] }, readiness: { ready: false, state: "refused", reason: message } }));
       return;
     }
     setInfo(out);
     setResult(out.result || null);
+    setReadSig(asked);
     if (!chain) {
       const first = (out.chains || []).find((c) => c.runnable) || (out.chains || [])[0];
       if (first) setChainState(first.name);
@@ -118242,14 +119551,34 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     audio.current = null;
     setPlaying("");
   };
+  const keepJob = (j) => Boolean(j && j.status === "running" && j.auto && j.sig.startsWith(`${track}|${chain}|`));
   useEffect(() => {
-    settle();
+    if (!keepJob(jobRef.current)) {
+      settle();
+      setJob2(null);
+    }
     setResult(null);
-    setJob2(null);
+    setPreview(null);
     setNote("");
     stopSound2();
     if (track && visible) void read2();
-  }, [track, chain, setting.loudness, setting.target, visible && "v"]);
+  }, [track, chain, setting.loudness, setting.target, visible && "v", reread, autoSig]);
+  useEffect(() => {
+    $automation.set(track && chain && row2 && visible && fileSeconds > 0 ? {
+      key: laneKey(project, track, chain),
+      chain,
+      revision: row2.revision,
+      seconds: fileSeconds,
+      beats: beats || [],
+      beatsPerBar,
+      playheadRef,
+      project,
+      track,
+      names: chains.map((c) => c.name),
+      saved: (name2) => savedRef.current(name2)
+    } : null);
+  }, [track, chain, row2 ? row2.revision : "", visible, fileSeconds, beats ? beats.length : 0, project ? project.project_id : "", beatsPerBar, chains.map((c) => c.name).join("|")]);
+  useEffect(() => () => $automation.set(null), []);
   useEffect(() => () => {
     stopSound2();
     settle();
@@ -118270,11 +119599,16 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
       }
       setJob2((j) => ({ ...j, ...out }));
       if (out.status === "done") {
-        setResult(out.result);
+        if (job.kind === "preview") {
+          setPreview(out.result);
+          void loop(out.result);
+        } else if (job.sig === sigRef.current) setResult(out.result);
+        else if (job.sig.startsWith(`${sigRef.current.split("|").slice(0, 2).join("|")}|`)) setHeard(out.result);
         settle();
       }
       if (out.status === "error") {
-        setNote(failure2(out));
+        setNote(failure3(out));
+        if (job.auto) failedSig.current = job.sig;
         settle();
       }
       if (out.status === "stopped") {
@@ -118287,6 +119621,29 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
       clearInterval(t2);
     };
   }, [job && job.job_id, job && job.status]);
+  const sigRef = useRef(sig);
+  sigRef.current = sig;
+  const jobRef = useRef(job);
+  jobRef.current = job;
+  useEffect(() => {
+    setHeard(null);
+  }, [track, chain]);
+  useEffect(() => {
+    if (result) setHeard(result);
+  }, [result ? result.result_id : ""]);
+  useLiveVoice({ key: visible && heard ? heard.result_id : null, on: hear === "effects", load: async () => {
+    const out = await rest("/audio/effects/sound", { method: "POST", body: { ...base2, result_id: heard.result_id, which: "result" }, timeoutMs: 12e4 }).catch(() => null);
+    return out && out.ok ? new Blob([Uint8Array.from(atob(out.data_b64), (c) => c.charCodeAt(0))], { type: out.mime }) : null;
+  } });
+  const busy2 = Boolean(job && job.status === "running");
+  useEffect(() => {
+    if (hear !== "effects" || !visible || !track || !row2 || !row2.runnable || busy2 || result || readSig !== sig || failedSig.current === sig) return void 0;
+    if (!heard && !lanes.length) return void 0;
+    const t2 = setTimeout(() => {
+      void kitRef.current.apply({ auto: true });
+    }, 1200);
+    return () => clearTimeout(t2);
+  }, [sig, readSig, busy2, result ? result.result_id : "", hear, visible, heard ? heard.result_id : "", lanes.length]);
   const apply = async (over = {}) => {
     if (!track) return { ok: false, reason_code: "effects_no_file", message: "No sound file open" };
     if (job && job.status === "running") return { ok: false, reason_code: "effects_running", message: "Already running" };
@@ -118294,24 +119651,38 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     if (!use) return { ok: false, reason_code: "effects_no_chain", message: "No chain chosen" };
     const set = over.loudness ? loudnessSetting(over.loudness, use.defaults ? use.defaults.target_lufs : null) : setting;
     setNote("");
-    const sent = { ...base2, chain: use.name, revision: use.revision, loudness: set.loudness, ...set.loudness === "target" ? { target_lufs: set.target } : {} };
+    const lanesUsed = use.name === chain ? automation : lanesForEngine(lanesOf(laneKey(project, track, use.name)), use.stages);
+    const sent = {
+      ...base2,
+      chain: use.name,
+      revision: use.revision,
+      loudness: set.loudness,
+      ...set.loudness === "target" ? { target_lufs: set.target } : {},
+      ...lanesUsed ? { automation: lanesUsed } : {},
+      ...over.preview ? { preview: over.preview } : {}
+    };
+    const kind = over.preview ? "preview" : "apply";
     const out = await rest("/audio/effects/start", { method: "POST", body: sent, timeoutMs: 6e4 }).catch(() => null);
     if (!out || !out.ok) {
-      const message = failure2(out);
+      const message = failure3(out);
       setNote(message);
+      if (over.auto) failedSig.current = sig;
       if (out && out.error && out.error.code === "effects_chain_changed") void read2();
       return { ok: false, reason_code: out && out.error && out.error.code || "effects_unavailable", message };
     }
     if (out.status === "done") {
-      setResult(out.result);
+      if (kind === "preview") {
+        setPreview(out.result);
+        void loop(out.result);
+      } else setResult(out.result);
       return { ok: true, status: "done", job_id: null, result_id: out.result.result_id };
     }
     settle();
-    frameJob("music", "Effects", () => new Promise((resolve) => {
+    if (!over.auto) frameJob("music", kind === "preview" ? "Effects preview" : "Effects", () => new Promise((resolve) => {
       settleRef.current = resolve;
     })).catch(() => {
     });
-    setJob2(out);
+    setJob2({ ...out, kind, sig, auto: Boolean(over.auto) });
     return { ok: true, status: out.status, job_id: out.job_id };
   };
   const stop2 = async () => {
@@ -118328,8 +119699,8 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     if (!result) return { ok: false, reason_code: "effects_no_result", message: "Nothing applied" };
     const out = await rest("/audio/effects/sound", { method: "POST", body: { ...base2, result_id: result.result_id, which }, timeoutMs: 12e4 }).catch(() => null);
     if (!out || !out.ok) {
-      setNote(failure2(out));
-      return { ok: false, reason_code: "effects_sound_failed", message: failure2(out) };
+      setNote(failure3(out));
+      return { ok: false, reason_code: "effects_sound_failed", message: failure3(out) };
     }
     const bytes = Uint8Array.from(atob(out.data_b64), (c) => c.charCodeAt(0));
     const el = new Audio(URL.createObjectURL(new Blob([bytes], { type: out.mime })));
@@ -118340,16 +119711,54 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     });
     return { ok: true, playing: which, result_id: result.result_id };
   };
+  const previewWindow = () => {
+    const end0 = fileSeconds > 0 ? fileSeconds : Infinity;
+    if (range && range.end > range.start) return { start: Math.round(range.start * 1e3) / 1e3, end: Math.round(Math.min(range.end, range.start + 60, end0) * 1e3) / 1e3 };
+    const at2 = Math.max(0, Number(playheadRef && playheadRef.current) || 0);
+    const start = at2 >= end0 - 0.5 ? 0 : at2;
+    return { start: Math.round(start * 1e3) / 1e3, end: Math.round(Math.min(start + 15, end0) * 1e3) / 1e3 };
+  };
+  const loop = async (res) => {
+    stopSound2();
+    const out = await rest("/audio/effects/sound", { method: "POST", body: { ...base2, result_id: res.result_id, which: "result" }, timeoutMs: 12e4 }).catch(() => null);
+    if (!out || !out.ok) {
+      setNote(failure3(out));
+      return { ok: false, reason_code: "effects_sound_failed", message: failure3(out) };
+    }
+    const bytes = Uint8Array.from(atob(out.data_b64), (c) => c.charCodeAt(0));
+    const el = new Audio(URL.createObjectURL(new Blob([bytes], { type: out.mime })));
+    el.loop = true;
+    audio.current = el;
+    setPlaying("preview");
+    const w = res.settings && res.settings.preview;
+    setNote(w ? `Preview · ${clockText2(w.start)}–${clockText2(w.end)} looping · loudness off` : "Preview looping");
+    await el.play().catch(() => {
+    });
+    return { ok: true, playing: "preview", result_id: res.result_id };
+  };
+  const previewRun = async () => {
+    if (playing === "preview") {
+      stopSound2();
+      setNote("");
+      return { ok: true, playing: false };
+    }
+    return apply({ preview: previewWindow() });
+  };
   const toMedia = async () => {
     if (!project || !project.project_id) return { ok: false, reason_code: "effects_no_project", message: "No project open" };
     if (!result) return { ok: false, reason_code: "effects_no_result", message: "Nothing applied" };
     const out = await rest("/audio/effects/to-media", { method: "POST", body: { ...base2, project_ref: { project_id: project.project_id }, result_id: result.result_id }, timeoutMs: 12e4 }).catch(() => null);
     if (!out || !out.ok) {
-      setNote(failure2(out));
-      return { ok: false, reason_code: "effects_to_media_failed", message: failure2(out) };
+      setNote(failure3(out));
+      return { ok: false, reason_code: "effects_to_media_failed", message: failure3(out) };
     }
-    setNote(`In Media · Effects/${out.folder}`);
-    return { ok: true, added: out.added.item_id, name: out.added.name };
+    setNote(`In Media · ${out.folder}`);
+    try {
+      if (shootMediaApi) void Promise.resolve(shootMediaApi.refresh()).catch(() => {
+      });
+    } catch {
+    }
+    return { ok: true, added: out.added.item_id, name: out.added.name, path: out.added.path || null };
   };
   const setChain = (name2) => {
     if (job && job.status === "running") return { ok: false, reason_code: "effects_running", message: "Stop the run first" };
@@ -118377,12 +119786,43 @@ function AudioEffects({ track, approvedRoots, project: given = null, visible = t
     ready: readiness ? readiness.ready : null,
     state: readiness ? readiness.state : null
   };
-  const kit = { apply, stop: stop2, play: () => play("result"), playSource: () => play("source"), toMedia, setChain, setLoudness, state };
+  const chainSaved = (name2) => {
+    if (job && job.status === "running") return;
+    setChainState(name2);
+    setReread((n) => n + 1);
+  };
+  savedRef.current = chainSaved;
+  const kit = { apply, stop: stop2, play: () => play("result"), playSource: () => play("source"), preview: previewRun, toMedia, setChain, setLoudness, chainSaved, state };
   if (api) api.current = kit;
+  const kitRef = useRef(kit);
+  kitRef.current = kit;
+  const seconds2 = result && result.measured ? Number(result.measured.seconds) : 0;
+  useEffect(() => {
+    $audioEffectsResult.set(track && result && seconds2 > 0 ? { track, chain: result.chain, seconds: seconds2, resultId: result.result_id, project: project && project.project_id ? { project_id: project.project_id } : null, toMedia: () => kitRef.current.toMedia() } : null);
+  }, [track, result ? result.result_id : "", seconds2, project ? project.project_id : ""]);
+  useEffect(() => () => $audioEffectsResult.set(null), []);
   const viewKey = `${track}|${chain}|${setting.loudness}|${setting.target}|${job ? job.status : ""}|${job ? Math.round((job.progress || 0) * 100) : ""}|${result ? result.result_id : ""}|${note}|${playing}|${readiness ? readiness.state : ""}|${chains.map((c) => c.name + c.revision).join()}`;
   useEffect(() => {
-    $audioEffectsView.set(track && visible ? { track, chain, row: row2, chains, setting, info, result, running, pct: running ? Math.round((job.progress || 0) * 100) : 0, note, playing, kit } : null);
-  }, [viewKey, visible]);
+    const w = previewWindow();
+    $audioEffectsView.set(track && visible ? {
+      track,
+      chain,
+      row: row2,
+      chains,
+      setting,
+      info,
+      result,
+      running,
+      runKind: job ? job.kind : "",
+      pct: running ? Math.round((job.progress || 0) * 100) : 0,
+      note,
+      playing,
+      kit,
+      previewText: range && range.end > range.start ? `IN–OUT · ${clockText2(w.start)}–${clockText2(w.end)}` : `${clockText2(w.start)}–${clockText2(w.end)} from the playhead`,
+      automation: { lanes: automation ? automation.length : 0, drawn: lanes.length, seconds: fileSeconds },
+      live: { hear, heard: Boolean(heard), auto: Boolean(job && job.auto && job.status === "running") }
+    } : null);
+  }, [viewKey, visible, autoSig, lanes.length, fileSeconds, range ? `${range.start}-${range.end}` : "", hear, heard ? heard.result_id : ""]);
   useEffect(() => () => $audioEffectsView.set(null), []);
   return null;
 }
@@ -118397,27 +119837,55 @@ function applyReason(view) {
   return null;
 }
 function EffectsSection() {
-  const view = useValue32($audioEffectsView);
+  const view = useValue35($audioEffectsView);
   if (!view) return null;
-  const { track, chain, row: row2, chains, setting, info, result, running, pct: pct4, note, playing, kit } = view;
+  const { track, chain, row: row2, chains, setting, info, result, running, runKind, pct: pct4, note, playing, kit, automation, previewText, live: live2 } = view;
+  const lanesShown = useValue35($automationUi).shown;
   const file = fileName2(track);
   const readiness = info && info.readiness;
   const engine = info && info.engine;
   const notReady = readiness && !readiness.ready && readiness.state !== "chain_unavailable";
   const target = row2 && row2.defaults ? row2.defaults.target_lufs : null;
   const why = applyReason(view);
-  const prow2 = (label2, ctl, key, testid) => jsxs126("div", { className: "fw-prow", children: [
-    jsx147("span", { className: "fw-lbl", children: label2 }, "l"),
-    jsx147("div", { className: "fw-pctl aei-fx-ctl", "data-testid": testid, children: ctl }, "c")
+  const canBuild = Boolean(readiness && ["ready", "chain_unavailable", "no_chains"].includes(readiness.state));
+  const prow2 = (label2, ctl, key, testid) => jsxs129("div", { className: "fw-prow", children: [
+    jsx151("span", { className: "fw-lbl", children: label2 }, "l"),
+    jsx151("div", { className: "fw-pctl aei-fx-ctl", "data-testid": testid, children: ctl }, "c")
   ] }, key);
-  return jsxs126("div", { className: "aei-fx", "data-testid": "aud-insp-effects", "data-state": running ? "running" : result ? "done" : "none", "data-ready": readiness ? readiness.state : "reading", children: [
+  return jsxs129("div", { className: "aei-fx", "data-testid": "aud-insp-effects", "data-state": running ? "running" : result ? "done" : "none", "data-ready": readiness ? readiness.state : "reading", children: [
     prow2("File", file || "—", "file", "aud-fx-file"),
     prow2("Engine", engine ? `${engine.label}${engine.local ? " · Local" : ""}${notReady ? " · not ready" : ""}` : "—", "engine", "aud-fx-engine"),
     notReady ? prow2("Reason", readiness.reason, "reason", "aud-fx-reason") : null,
-    prow2("Chain", chains.length ? jsx147(FwSelect, { label: "Chain", value: chain || "", options: chains.map((c) => c.name), onChange: (name2) => kit.setChain(name2) }) : "No chains", "chain", chains.length ? "aud-fx-chain" : "aud-fx-chain-none"),
+    prow2("Chain", chains.length ? jsx151(FwSelect, { label: "Chain", value: chain || "", options: chains.map((c) => c.name), onChange: (name2) => kit.setChain(name2) }) : "No chains", "chain", chains.length ? "aud-fx-chain" : "aud-fx-chain-none"),
+    // The chain builder: a new chain from the engine's plugins, or the chosen one edited (the dialog saves on the engine).
+    prow2("Build", [
+      jsx151(FwButton, { variant: "secondary", icon: "plus", disabled: !canBuild, disabledReason: !canBuild ? "New chain · the engine is not ready" : "", onClick: () => openChainBuilder({ mode: "new" }), "data-testid": "aud-fx-new-chain", children: "New chain" }, "n"),
+      jsx151(FwButton, { variant: "secondary", icon: "pencil", disabled: notReady || !row2, disabledReason: notReady || !row2 ? "Edit chain · no chain chosen" : "", onClick: () => openChainBuilder({ mode: "edit", name: chain }), "data-testid": "aud-fx-edit-chain", children: "Edit" }, "e")
+    ], "build", "aud-fx-build"),
+    // Automation: knobs of the chosen chain moving over the song (lanes kept per song and chain, sent with Apply).
+    // The lanes themselves live on the timeline, under and over the waveform; this shows or hides them.
+    prow2("Automate", [
+      jsx151(FwButton, {
+        variant: "secondary",
+        icon: "kf-track",
+        "aria-pressed": lanesShown,
+        disabled: notReady || !row2 || !(automation.seconds > 0),
+        disabledReason: notReady || !row2 ? "Lanes · no chain chosen" : !(automation.seconds > 0) ? "Lanes · the song length is not known yet" : "",
+        onClick: () => setAutomationUi({ shown: !lanesShown, armed: null }),
+        "data-testid": "aud-fx-automate",
+        children: lanesShown ? "Hide lanes" : "Show lanes"
+      }, "a"),
+      jsx151("span", { className: "aei-fx-meta", "data-testid": "aud-fx-lanes", children: automation.lanes ? `${automation.lanes} lane${automation.lanes === 1 ? "" : "s"}${automation.drawn > automation.lanes ? ` · ${automation.drawn - automation.lanes} for stages that moved` : ""}` : "None" }, "n")
+    ], "automate", "aud-fx-automate-row"),
+    // What the timeline's Play hears: the effects (the latest render, made again by itself after each edit) or the song.
+    prow2("Hear", [
+      jsx151(FwSeg, { label: "Hear on the timeline", testid: "aud-fx-hear", value: live2.hear, onChange: (id) => $hear.set(id), options: [{ id: "effects", label: "Effects" }, { id: "original", label: "Original" }] }, "s"),
+      jsx151("span", { className: "aei-fx-meta", role: "status", "data-testid": "aud-fx-hear-state", children: live2.hear !== "effects" ? "The song as it is" : live2.auto ? `Rendering · ${pct4} %` : result ? "Up to date" : live2.heard ? "The last render" : "No render" }, "t")
+    ], "hear", "aud-fx-hear-row"),
+    jsx151(ChainBuilder, { onSaved: (name2) => kit.chainSaved(name2) }, "builder"),
     // The full name, what it does and its stages stay visible (no tooltip carries them).
-    row2 ? jsx147("p", { className: "aei-fx-about", "data-testid": "aud-fx-about", children: [row2.name, row2.description, row2.stages.join(" → ")].filter(Boolean).join(" · ") }, "about") : null,
-    prow2("Loudness", jsx147(FwSeg, {
+    row2 ? jsx151("p", { className: "aei-fx-about", "data-testid": "aud-fx-about", children: [row2.name, row2.description, row2.stages.join(" → ")].filter(Boolean).join(" · ") }, "about") : null,
+    prow2("Loudness", jsx151(FwSeg, {
       label: "Loudness",
       testid: "aud-fx-loudness",
       value: loudnessId(setting, target),
@@ -118426,21 +119894,31 @@ function EffectsSection() {
       options: loudnessOptions(target).map((o) => ({ ...o, attrs: { "data-chain": o.id === loudnessId({ loudness: "chain" }, target) ? "true" : void 0 } }))
     }), "loud"),
     prow2("Ceiling", `${minus2(((info && info.contract && info.contract.ceiling_dbtp) ?? -1).toFixed(1))} dBTP`, "ceiling", "aud-fx-ceiling"),
-    result && !running ? prow2("Result", jsx147("span", { className: "aei-fx-name", "data-testid": "aud-fx-result", "data-id": result.result_id, children: `${file.replace(/\.[^.]+$/, "")} · ${result.chain}` }), "result") : null,
+    result && !running ? prow2("Result", jsx151("span", { className: "aei-fx-name", "data-testid": "aud-fx-result", "data-id": result.result_id, children: `${file.replace(/\.[^.]+$/, "")} · ${result.chain}${result.settings && result.settings.automation ? ` · ${result.settings.automation.lanes} lane${result.settings.automation.lanes === 1 ? "" : "s"}` : ""}` }), "result") : null,
     // A/B: the result that was heard against its untouched source, at the same place in the inspector.
     result && !running ? prow2("Listen", [
-      jsx147(FwButton, { variant: "secondary", "aria-pressed": playing === "result", onClick: () => void kit.play(), "data-testid": "aud-fx-play", children: playing === "result" ? "Stop" : "Play" }, "p"),
-      jsx147(FwButton, { variant: "secondary", "aria-pressed": playing === "source", onClick: () => void kit.playSource(), "data-testid": "aud-fx-source", children: playing === "source" ? "Stop" : "Source" }, "s")
+      jsx151(FwButton, { variant: "secondary", "aria-pressed": playing === "result", onClick: () => void kit.play(), "data-testid": "aud-fx-play", children: playing === "result" ? "Stop" : "Play" }, "p"),
+      jsx151(FwButton, { variant: "secondary", "aria-pressed": playing === "source", onClick: () => void kit.playSource(), "data-testid": "aud-fx-source", children: playing === "source" ? "Stop" : "Source" }, "s")
     ], "listen") : null,
     result && !running ? prow2("Check", measuredText(result.measured), "check", "aud-fx-measured") : null,
     prow2("Run", running ? [
-      jsx147(FwButton, { variant: "secondary", onClick: () => void kit.stop(), "data-testid": "aud-fx-stop", children: "Stop" }, "s"),
-      jsx147("span", { className: "mti-meta", role: "status", "data-testid": "aud-fx-status", children: `Applying · ${pct4} %` }, "t")
+      jsx151(FwButton, { variant: "secondary", onClick: () => void kit.stop(), "data-testid": "aud-fx-stop", children: "Stop" }, "s"),
+      jsx151("span", { className: "mti-meta", role: "status", "data-testid": "aud-fx-status", children: `${runKind === "preview" ? "Previewing" : "Applying"} · ${pct4} %` }, "t")
     ] : [
-      jsx147(FwButton, { variant: "secondary", className: "mti-fill", disabled: Boolean(why), disabledReason: why || void 0, onClick: () => void kit.apply(), "data-testid": "aud-fx-apply", children: result ? "Apply again" : "Apply chain" }, "a"),
-      result ? jsx147(FwButton, { variant: "secondary", onClick: () => void kit.toMedia(), "data-testid": "aud-fx-to-media", children: "Add to Media" }, "m") : null
+      jsx151(FwButton, { variant: "secondary", className: "mti-fill", disabled: Boolean(why), disabledReason: why || void 0, onClick: () => void kit.apply(), "data-testid": "aud-fx-apply", children: result ? "Apply again" : "Apply chain" }, "a"),
+      // Preview: hear the chain and its lanes on a short stretch before the whole song is rendered.
+      why && playing !== "preview" ? jsx151(FwButton, { variant: "secondary", icon: "play", disabled: true, disabledReason: why.replace("Apply chain", "Preview"), "data-testid": "aud-fx-preview", children: "Preview" }, "pv") : jsx151(Tip6, { label: playing === "preview" ? "Stop the preview" : `Preview ${previewText}, looped · loudness off`, children: jsx151(FwButton, {
+        variant: "secondary",
+        icon: playing === "preview" ? "stop" : "play",
+        "aria-pressed": playing === "preview",
+        onClick: () => void kit.preview(),
+        "data-testid": "aud-fx-preview",
+        children: playing === "preview" ? "Stop" : "Preview"
+      }) }, "pv")
     ], "run"),
-    note ? jsx147("p", { className: "aei-note", role: "status", "data-testid": "aud-fx-note", children: note }, "note") : null
+    // Its own row: beside Apply and Preview it ran past the inspector's edge.
+    result && !running ? prow2("Media", jsx151(FwButton, { variant: "secondary", className: "mti-fill", onClick: () => void kit.toMedia(), "data-testid": "aud-fx-to-media", children: "Add to Media" }), "media") : null,
+    note ? jsx151("p", { className: "aei-note", role: "status", "data-testid": "aud-fx-note", children: note }, "note") : null
   ] });
 }
 function effectsValue(view) {
@@ -118448,7 +119926,8 @@ function effectsValue(view) {
   if (view.running) return `${view.pct} %`;
   return view.result ? view.result.chain : "none";
 }
-var AUDIO_EFFECTS_CSS = `
+var AUDIO_EFFECTS_CSS = CHAIN_BUILDER_CSS + `
+.aei-fx-meta{color:var(--fw-t3,var(--ui-text-secondary));font-size:var(--fw-fs-meta,.6875rem);align-self:center}
 .aei-fx{display:flex;flex-direction:column;gap:8px;min-width:0;padding:4px 12px 12px}
 .aei-fx-ctl{display:flex;align-items:center;gap:4px;min-width:0}
 .aei-fx-ctl .fw-select,.aei-fx-ctl .fw-seg{flex:1 1 auto;min-width:0;max-width:100%}
@@ -118458,18 +119937,18 @@ var AUDIO_EFFECTS_CSS = `
 `;
 
 // desktop/film-suite/src/audio/audio-edit-inspector.js
-import { atom as atom33, cn as cn51, useValue as useValue33 } from "@hermes/plugin-sdk";
+import { atom as atom37, cn as cn51, useValue as useValue36 } from "@hermes/plugin-sdk";
 
 // desktop/film-suite/src/audio/voice-api.js
-var isObj8 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+var isObj9 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 function voiceProjectRef(project) {
   if (!project || typeof project.project_id !== "string" || !project.project_id.trim()) return null;
   const directory = typeof project.directory === "string" ? project.directory.trim() : "";
   return { project_id: project.project_id, ...directory ? { directory } : {} };
 }
 function voiceFailure(payload, fallback) {
-  if (isObj8(payload) && isObj8(payload.error) && typeof payload.error.message === "string") return payload.error.message;
-  if (isObj8(payload) && typeof payload.detail === "string") return payload.detail;
+  if (isObj9(payload) && isObj9(payload.error) && typeof payload.error.message === "string") return payload.error.message;
+  if (isObj9(payload) && typeof payload.detail === "string") return payload.detail;
   return fallback;
 }
 async function call2(path, body2, fallback, timeoutMs = 3e4) {
@@ -118481,9 +119960,9 @@ async function call2(path, body2, fallback, timeoutMs = 3e4) {
     out.code = "unreachable";
     throw out;
   }
-  if (!isObj8(payload) || payload.error || payload.detail) {
+  if (!isObj9(payload) || payload.error || payload.detail) {
     const out = new Error(voiceFailure(payload, fallback));
-    out.code = isObj8(payload) && isObj8(payload.error) && typeof payload.error.code === "string" ? payload.error.code : "failed";
+    out.code = isObj9(payload) && isObj9(payload.error) && typeof payload.error.code === "string" ? payload.error.code : "failed";
     throw out;
   }
   return payload;
@@ -118493,9 +119972,9 @@ function normalizeState(payload) {
   return {
     revision: Number(payload.revision) || 0,
     voices: Array.isArray(payload.voices) ? payload.voices : [],
-    characters: isObj8(payload.characters) ? payload.characters : {},
+    characters: isObj9(payload.characters) ? payload.characters : {},
     lines: Array.isArray(payload.lines) ? payload.lines : [],
-    takes: isObj8(payload.takes) ? payload.takes : {}
+    takes: isObj9(payload.takes) ? payload.takes : {}
   };
 }
 var readVoiceState = async (ref) => normalizeState(await call2("/voice/state/read", { project_ref: ref }, "The voices could not be read."));
@@ -118532,7 +120011,7 @@ async function takeSoundUrl(ref, studioJobId) {
 }
 async function takeToCut(ref, studioJobId) {
   const read2 = await rest("/projects/timeline/read", { method: "POST", body: { project_ref: ref, resolve: false }, timeoutMs: 3e4 }).catch(() => null);
-  const revision = isObj8(read2) && Number.isFinite(Number(read2.revision)) ? Number(read2.revision) : 0;
+  const revision = isObj9(read2) && Number.isFinite(Number(read2.revision)) ? Number(read2.revision) : 0;
   return call2("/voice/take/to-cut", { project_ref: ref, studio_job_id: studioJobId, expected_revision: revision, role: "dialogue", by: "artist" }, "The take could not be added to the cut.");
 }
 function splitDirection(value) {
@@ -118563,10 +120042,10 @@ async function generateMusic(ref, targetId, values2, count3) {
 }
 
 // desktop/film-suite/src/audio/audio-edit-inspector.js
-import { jsx as jsx148, jsxs as jsxs127 } from "react/jsx-runtime";
+import { jsx as jsx152, jsxs as jsxs130 } from "react/jsx-runtime";
 var SPLITS = [{ id: "vocals_rest", label: "Vocals + rest" }, { id: "four", label: "4 stems" }];
-var $audioStemsView = atom33(null);
-var $audioEditLog = atom33([]);
+var $audioStemsView = atom37(null);
+var $audioEditLog = atom37([]);
 var $audioEditRef = { current: null };
 function logAudioEdit(text2, by = audioActor.current) {
   $audioEditLog.set([{ by, text: String(text2).slice(0, 200), at: Date.now() / 1e3 }, ...$audioEditLog.get() || []].slice(0, 60));
@@ -118593,42 +120072,42 @@ var hhmm5 = (t2) => {
 };
 var stemsMeasuredText = (m) => m ? `${m.lengths_equal ? "Same length" : "Lengths differ"} · residual ${m.residual_db} dB` : "";
 function StemsTab() {
-  const view = useValue33($audioStemsView);
-  if (!view) return jsx148("p", { className: "aei-empty", "data-testid": "aud-insp-stems-none", children: null });
+  const view = useValue36($audioStemsView);
+  if (!view) return jsx152("p", { className: "aei-empty", "data-testid": "aud-insp-stems-none", children: null });
   const { track, split, status, model, stems, pct: pct4, kit, note, playing, notReady, measured } = view;
   const file = fileName3(track);
   const running = status === "running";
-  return jsxs127("div", { className: "aei-stems", "data-testid": "aud-insp-stems", "data-state": running ? "running" : stems.length ? "done" : "none", children: [
-    jsxs127("div", { className: "aei-kv", children: [jsx148("span", { children: "File" }), jsx148("span", { "data-testid": "aud-insp-stems-file", title: track || void 0, children: file || "—" })] }),
-    jsxs127("div", { className: "aei-kv", children: [jsx148("span", { children: "Model" }), jsx148("span", { "data-testid": "aud-insp-stems-model", title: notReady || void 0, children: model ? `${model} · Local${notReady ? " · not ready" : ""}` : "—" })] }),
-    jsx148(FwSeg, { label: "Split", testid: "aud-insp-split", className: "aud-mode", value: split, onChange: (s) => kit.setSplit(s), fill: true, options: SPLITS.map((o) => ({ ...o, attrs: { className: "fw-seg-b" } })) }),
+  return jsxs130("div", { className: "aei-stems", "data-testid": "aud-insp-stems", "data-state": running ? "running" : stems.length ? "done" : "none", children: [
+    jsxs130("div", { className: "aei-kv", children: [jsx152("span", { children: "File" }), jsx152("span", { "data-testid": "aud-insp-stems-file", title: track || void 0, children: file || "—" })] }),
+    jsxs130("div", { className: "aei-kv", children: [jsx152("span", { children: "Model" }), jsx152("span", { "data-testid": "aud-insp-stems-model", title: notReady || void 0, children: model ? `${model} · Local${notReady ? " · not ready" : ""}` : "—" })] }),
+    jsx152(FwSeg, { label: "Split", testid: "aud-insp-split", className: "aud-mode", value: split, onChange: (s) => kit.setSplit(s), fill: true, options: SPLITS.map((o) => ({ ...o, attrs: { className: "fw-seg-b" } })) }),
     // w35-ui GEM-216: the separation's measured fact, quiet, here (was text over the Mix lane).
-    stems.length && measured ? jsxs127("div", { className: "aei-kv", children: [jsx148("span", { children: "Check" }), jsx148("span", { "data-testid": "aud-stems-measured", children: stemsMeasuredText(measured) })] }) : null,
-    stems.length ? jsx148("div", { className: "aei-rows", children: stems.map((s) => jsxs127("div", { className: cn51("aei-row", !s.audible && "is-pale"), "data-testid": "aud-insp-stem", "data-id": s.id, children: [
-      jsx148("span", { children: s.label }),
-      jsx148(MuteSoloPair, { mute: { on: s.mute, title: `Mute ${s.label}`, run: () => kit.setStem(s.id, "mute", !s.mute) }, solo: { on: s.solo, title: `Solo ${s.label}`, run: () => kit.setStem(s.id, "solo", !s.solo) } }, "ms")
+    stems.length && measured ? jsxs130("div", { className: "aei-kv", children: [jsx152("span", { children: "Check" }), jsx152("span", { "data-testid": "aud-stems-measured", children: stemsMeasuredText(measured) })] }) : null,
+    stems.length ? jsx152("div", { className: "aei-rows", children: stems.map((s) => jsxs130("div", { className: cn51("aei-row", !s.audible && "is-pale"), "data-testid": "aud-insp-stem", "data-id": s.id, children: [
+      jsx152("span", { children: s.label }),
+      jsx152(MuteSoloPair, { mute: { on: s.mute, title: `Mute ${s.label}`, run: () => kit.setStem(s.id, "mute", !s.mute) }, solo: { on: s.solo, title: `Solo ${s.label}`, run: () => kit.setStem(s.id, "solo", !s.solo) } }, "ms")
     ] }, s.id)) }) : null,
-    running ? jsxs127("div", { className: "aei-run", role: "status", "data-testid": "aud-stems-status", children: [
-      jsx148("span", { className: "aud-stems-bar", children: jsx148("span", { style: { width: `${pct4}%` } }) }, "b"),
-      jsx148("span", { children: `Separating · ${pct4} %` }, "t"),
-      jsx148(FwButton, { variant: "secondary", onClick: () => void kit.stop(), "data-testid": "aud-stems-stop", title: "Stop waiting (nothing is kept)", children: "Stop" }, "s")
+    running ? jsxs130("div", { className: "aei-run", role: "status", "data-testid": "aud-stems-status", children: [
+      jsx152("span", { className: "aud-stems-bar", children: jsx152("span", { style: { width: `${pct4}%` } }) }, "b"),
+      jsx152("span", { children: `Separating · ${pct4} %` }, "t"),
+      jsx152(FwButton, { variant: "secondary", onClick: () => void kit.stop(), "data-testid": "aud-stems-stop", title: "Stop waiting (nothing is kept)", children: "Stop" }, "s")
     ] }) : null,
-    jsxs127("div", { className: "aei-btns", children: [
-      jsx148(FwButton, { variant: "secondary", disabled: running || Boolean(notReady), onClick: () => {
+    jsxs130("div", { className: "aei-btns", children: [
+      jsx152(FwButton, { variant: "secondary", disabled: running || Boolean(notReady), onClick: () => {
         void kit.separate();
         logAudioEdit(`Stems · ${split === "four" ? "4" : "vocals + rest"}${model ? ` · ${model}` : ""}`);
       }, "data-testid": "aud-insp-separate", title: notReady || `Split ${file || "the open file"} into ${split === "four" ? "vocals, drums, bass, other" : "vocals and the rest"} (local)`, children: stems.length ? "Separate again" : "Separate stems" }),
-      stems.length ? jsx148(FwButton, { variant: "secondary", onClick: () => void kit.play(), "data-testid": "aud-stems-play", title: `Play the audible stems of ${file || "the open file"}`, children: playing ? "Stop" : "Play stems" }) : null,
-      stems.length ? jsx148(FwButton, { variant: "secondary", onClick: () => {
+      stems.length ? jsx152(FwButton, { variant: "secondary", onClick: () => void kit.play(), "data-testid": "aud-stems-play", title: `Play the audible stems of ${file || "the open file"}`, children: playing ? "Stop" : "Play stems" }) : null,
+      stems.length ? jsx152(FwButton, { variant: "secondary", onClick: () => {
         void kit.toMedia();
         logAudioEdit(`Added ${stems.length} stems to Media`);
       }, "data-testid": "aud-insp-to-media", title: `Copy the stems of ${file || "the open file"} into the project folder (Stems/…), where Media lists them`, children: `Add ${stems.length} stems to Media` }) : null
     ] }),
-    note ? jsx148("p", { className: "aei-note", role: "status", "data-testid": "aud-stems-note", children: note }) : null
+    note ? jsx152("p", { className: "aei-note", role: "status", "data-testid": "aud-stems-note", children: note }) : null
   ] });
 }
 function HistoryTab3({ projectRef }) {
-  const own2 = useValue33($audioEditLog) || [];
+  const own2 = useValue36($audioEditLog) || [];
   const [kept, setKept] = useState([]);
   useEffect(() => {
     let live2 = true;
@@ -118643,10 +120122,10 @@ function HistoryTab3({ projectRef }) {
   }, [projectRef && projectRef.project_id, own2.length]);
   const seen = new Set(kept.map((k) => `${k.text}|${Math.round(k.at)}`));
   const rows = [...kept, ...own2.filter((h) => !seen.has(`${h.text}|${Math.round(h.at)}`))].sort((a, b) => b.at - a.at).slice(0, 80);
-  return rows.length ? jsx148("ol", { className: "aei-hist fw-hist", "data-testid": "aud-insp-history", children: rows.map((h, i2) => jsx148(HistoryRow, { by: h.by === "hermes" ? "hermes" : "artist", what: h.text, at: hhmm5(h.at), className: "aei-hist-r" }, i2)) }) : jsx148("div", { className: "aei-hist", "data-testid": "aud-insp-history", children: jsx148("p", { className: "aei-empty", "data-testid": "aud-insp-history-none", children: "—" }) });
+  return rows.length ? jsx152("ol", { className: "aei-hist fw-hist", "data-testid": "aud-insp-history", children: rows.map((h, i2) => jsx152(HistoryRow, { by: h.by === "hermes" ? "hermes" : "artist", what: h.text, at: hhmm5(h.at), className: "aei-hist-r" }, i2)) }) : jsx152("div", { className: "aei-hist", "data-testid": "aud-insp-history", children: jsx152("p", { className: "aei-empty", "data-testid": "aud-insp-history-none", children: "—" }) });
 }
 var AUDIO_INSP_KEY = "filmSuite.audio.inspector";
-var $audioInspOpen = atom33(null);
+var $audioInspOpen = atom37(null);
 var audioInspOpen = () => {
   const v = $audioInspOpen.get();
   return v === null ? storageGet(AUDIO_INSP_KEY, "open") !== "hidden" : v;
@@ -118658,11 +120137,11 @@ function setAudioInspOpen(open) {
   return true;
 }
 function useAudioInspOpen() {
-  const v = useValue33($audioInspOpen);
+  const v = useValue36($audioInspOpen);
   return v === null ? audioInspOpen() : v;
 }
 var audioInspKey = (event) => Boolean(event && !event.defaultPrevented && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key === "[");
-var $audioInspSecs = atom33({});
+var $audioInspSecs = atom37({});
 var AUDIO_INSP_TABS = [{ id: "song", label: "Song" }, { id: "history", label: "History" }];
 var fileFormat = (name2) => {
   const m = /\.([a-z0-9]{2,5})$/i.exec(String(name2 || ""));
@@ -118719,9 +120198,9 @@ function AudioEditInspector({ tab: tab2, onTab, parts, values: values2 = {}, tra
     };
   }, [insp.on, insp.shown]);
   $audioEditRef.current = projectRef;
-  const opened = useValue33($audioInspSecs) || {};
-  const stems = useValue33($audioStemsView);
-  const effects = useValue33($audioEffectsView);
+  const opened = useValue36($audioInspSecs) || {};
+  const stems = useValue36($audioStemsView);
+  const effects = useValue36($audioEffectsView);
   const an = parts && parts.analysis;
   const analysed = an ? an.state === "done" : false;
   const tim = parts && parts.timing;
@@ -118729,23 +120208,23 @@ function AudioEditInspector({ tab: tab2, onTab, parts, values: values2 = {}, tra
   const toggle = (id, dflt) => () => $audioInspSecs.set({ ...$audioInspSecs.get() || {}, [id]: !isOpen(id, dflt) });
   const sec = (id, icon, title, value, body2, dflt, extra = {}) => {
     const open = Boolean(body2) && isOpen(id, dflt);
-    return jsx148(FwSection, { id, icon, title, value: value || "–", valueTestid: `aud-sec-${id}-v`, testid: `aud-sec-${id}`, open, onToggle: body2 ? toggle(id, dflt) : void 0, fixed: !body2, ...extra, children: body2 }, id);
+    return jsx152(FwSection, { id, icon, title, value: value || "–", valueTestid: `aud-sec-${id}-v`, testid: `aud-sec-${id}`, open, onToggle: body2 ? toggle(id, dflt) : void 0, fixed: !body2, ...extra, children: body2 }, id);
   };
   const stemCount = stems && Array.isArray(stems.stems) ? stems.stems.length : 0;
-  const song = jsxs127("div", { className: "aei-song", "data-testid": "aud-insp-song", children: [
-    jsxs127("div", { className: "fw-ins-head", "data-testid": "aud-insp-head", children: [
+  const song = jsxs130("div", { className: "aei-song", "data-testid": "aud-insp-song", children: [
+    jsxs130("div", { className: "fw-ins-head", "data-testid": "aud-insp-head", children: [
       // w39-p2-detail2 (decided, rule 3): the song's place reads project-relative (‹Sample film›\\sound\\harbour-pad.mp3) like
       // Deliver's Location; a file outside the project shows its name only, never a full user path on the surface.
-      jsx148("span", { className: "fw-ins-name", "data-testid": "aud-insp-name", title: track ? projectOutputText({ folder: track, projectFolder: projectDir }, projectName) !== String(track).replace(/[\\/]+$/, "") ? projectOutputText({ folder: track, projectFolder: projectDir }, projectName) : fileName3(track) : void 0, children: fileName3(track) || "—" }, "n"),
-      fileFormat(track) ? jsx148("span", { className: "fw-ins-meta", children: fileFormat(track) }, "m") : null
+      jsx152("span", { className: "fw-ins-name", "data-testid": "aud-insp-name", title: track ? projectOutputText({ folder: track, projectFolder: projectDir }, projectName) !== String(track).replace(/[\\/]+$/, "") ? projectOutputText({ folder: track, projectFolder: projectDir }, projectName) : fileName3(track) : void 0, children: fileName3(track) || "—" }, "n"),
+      fileFormat(track) ? jsx152("span", { className: "fw-ins-meta", children: fileFormat(track) }, "m") : null
     ] }, "head"),
     an ? sec("analysis", "spark", "Analysis", an.value, an.body, an.open !== void 0 ? an.open : !analysed) : null,
     // w17-ainsp item 2: the timing editor's three parts, each stored at once (aud-insp-timing keeps the Tempo part).
-    sec("tempo", "clock", "Tempo", values2.tempo, analysed && tim && tim.tempo ? jsx148("div", { className: "aei-timing", "data-testid": "aud-insp-timing", "data-state": tim.state, children: tim.tempo }) : null, true),
-    sec("meter", "grid", "Meter", values2.meter, analysed && tim && tim.meter ? jsx148("div", { className: "aei-timing", "data-testid": "aud-insp-meter", children: tim.meter }) : null, false),
+    sec("tempo", "clock", "Tempo", values2.tempo, analysed && tim && tim.tempo ? jsx152("div", { className: "aei-timing", "data-testid": "aud-insp-timing", "data-state": tim.state, children: tim.tempo }) : null, true),
+    sec("meter", "grid", "Meter", values2.meter, analysed && tim && tim.meter ? jsx152("div", { className: "aei-timing", "data-testid": "aud-insp-meter", children: tim.meter }) : null, false),
     // w18-aedit item 5 (owner audit 9; Tafel 2d's Key row): the detected key under Meter, dimmer and "unsure" below the
     // sure threshold of music-layers.js (musicKeyFact); a fixed row (no body), the value is the fact.
-    values2.key ? jsx148(FwSection, { id: "key", icon: "music", title: "Key", value: jsx148("span", {
+    values2.key ? jsx152(FwSection, { id: "key", icon: "music", title: "Key", value: jsx152("span", {
       className: `aei-key ${values2.key.sure ? "is-sure" : "is-unsure"}`,
       "data-testid": "aud-key",
       "data-sure": values2.key.sure ? "true" : "false",
@@ -118753,27 +120232,27 @@ function AudioEditInspector({ tab: tab2, onTab, parts, values: values2 = {}, tra
       children: values2.key.sure ? values2.key.text : `${values2.key.text}?`
       /* w18-aedit2 item 5: the tempo's convention ("120? BPM") */
     }), valueTestid: "aud-sec-key-v", testid: "aud-sec-key", open: false, fixed: true }, "key") : null,
-    sec("bar1", "bar-one", "Bar 1", values2.barOne, analysed && tim && tim.bar1 ? jsx148("div", { className: "aei-timing", "data-testid": "aud-insp-bar1", children: tim.bar1 }) : null, false),
+    sec("bar1", "bar-one", "Bar 1", values2.barOne, analysed && tim && tim.bar1 ? jsx152("div", { className: "aei-timing", "data-testid": "aud-insp-bar1", children: tim.bar1 }) : null, false),
     // w17-ainspb item 3: the list in the body, the '+' (M) in the head (Tafel 2 D2.s2a: act ibtn plus).
     sec("markers", "markers", "Markers", parts && parts.markers && parts.markers.value || values2.markers, parts && parts.markers ? parts.markers.body : null, true, parts && parts.markers ? { action: parts.markers.action } : {}),
     // w24-rest AUD-066: the lyrics the Words lane is aligned to (the recognizer's draft until corrected).
-    values2.lyrics ? sec("lyrics", "focus-text", "Lyrics", lyricsValue(values2.lyrics.body && values2.lyrics.body.lyrics), jsx148(LyricsField, { body: values2.lyrics.body, onEdit: values2.lyrics.onEdit }), false) : null,
-    sec("stems", "wave", "Stems", stems ? stems.status === "running" ? `${stems.pct} %` : stemCount ? `${stemCount} stems` : "none" : "none", stems ? jsx148(StemsTab, {}) : null, false),
+    values2.lyrics ? sec("lyrics", "focus-text", "Lyrics", lyricsValue(values2.lyrics.body && values2.lyrics.body.lyrics), jsx152(LyricsField, { body: values2.lyrics.body, onEdit: values2.lyrics.onEdit }), false) : null,
+    sec("stems", "wave", "Stems", stems ? stems.status === "running" ? `${stems.pct} %` : stemCount ? `${stemCount} stems` : "none" : "none", stems ? jsx152(StemsTab, {}) : null, false),
     // A saved chain of the artist's own VST3 plugins on the open file (audio-effects.js); the source is never changed.
-    sec("effects", "plug", "Effects", effectsValue(effects), effects ? jsx148(EffectsSection, {}) : null, false),
+    sec("effects", "plug", "Effects", effectsValue(effects), effects ? jsx152(EffectsSection, {}) : null, false),
     // w35-ui item B (critic run 3, Audio Edit): a fact row only when there is a map ("N of M lanes"); without one no dead
     // "Song map · none" row (the lanes on the canvas are the map; Analyse makes it)
     parts && parts.songMap || values2.songMap ? sec("map", "layers", "Song map", parts && parts.songMap || values2.songMap, null, false) : null
   ] });
-  return jsxs127("aside", { ref: asideRef, className: "mpro-aside fmu-aside fw-ins aei", "aria-label": "Inspector", "data-testid": "fmu-aside", "data-tab": tab2, style: insp.on ? { "--aei-w": insp.shown + "px" } : void 0, children: [
-    insp.on ? jsx148(FwSplitter, { label: "Inspector width", testid: "aud-split-insp", side: "right", value: insp.shown, min: insp.min, max: insp.max, onSize: insp.size, onReset: () => insp.size(null) }, "split") : null,
-    jsxs127("div", { className: "fw-dtabs fw-ins-row", "data-testid": "aud-insp-tabs", children: [
-      jsx148(FwTabs, { label: "Inspector", value: tab2, onChange: onTab, tabTestid: "aud-insp-tab-", tabs: AUDIO_INSP_TABS }, "t"),
-      jsx148("span", { className: "fw-grow" }, "g"),
-      jsx148(FwButton, { variant: "ghost", icon: "x", className: "fw-dock-hide", "data-testid": "aud-insp-hide", "aria-label": "Hide the inspector", title: "Hide the inspector (Ctrl+[)", onClick: onHide }, "x")
+  return jsxs130("aside", { ref: asideRef, className: "mpro-aside fmu-aside fw-ins aei", "aria-label": "Inspector", "data-testid": "fmu-aside", "data-tab": tab2, style: insp.on ? { "--aei-w": insp.shown + "px" } : void 0, children: [
+    insp.on ? jsx152(FwSplitter, { label: "Inspector width", testid: "aud-split-insp", side: "right", value: insp.shown, min: insp.min, max: insp.max, onSize: insp.size, onReset: () => insp.size(null) }, "split") : null,
+    jsxs130("div", { className: "fw-dtabs fw-ins-row", "data-testid": "aud-insp-tabs", children: [
+      jsx152(FwTabs, { label: "Inspector", value: tab2, onChange: onTab, tabTestid: "aud-insp-tab-", tabs: AUDIO_INSP_TABS }, "t"),
+      jsx152("span", { className: "fw-grow" }, "g"),
+      jsx152(FwButton, { variant: "ghost", icon: "x", className: "fw-dock-hide", "data-testid": "aud-insp-hide", "aria-label": "Hide the inspector", title: "Hide the inspector (Ctrl+[)", onClick: onHide }, "x")
     ] }, "row"),
-    jsx148(FwSectionColumn().Provider, { value: true, children: jsx148("div", { className: "fw-insp-b fw-ins-b", "data-testid": "aud-insp-edit", children: tab2 === "history" ? jsx148(HistoryTab3, { projectRef }) : song }) }, "b"),
-    foot ? jsx148("div", { className: "fw-insp-f fw-ins-f", "data-testid": "aud-insp-foot", ref: footRef, children: foot }, "foot") : null
+    jsx152(FwSectionColumn().Provider, { value: true, children: jsx152("div", { className: "fw-insp-b fw-ins-b", "data-testid": "aud-insp-edit", children: tab2 === "history" ? jsx152(HistoryTab3, { projectRef }) : song }) }, "b"),
+    foot ? jsx152("div", { className: "fw-insp-f fw-ins-f", "data-testid": "aud-insp-foot", ref: footRef, children: foot }, "foot") : null
   ] });
 }
 function useFootClearance(on) {
@@ -118794,7 +120273,7 @@ function useFootClearance(on) {
   return ref;
 }
 function AudioInspShow() {
-  return jsx148(FwButton, { variant: "ghost", icon: "panel-r", className: "aud-insp-show", "data-testid": "aud-insp-show", "aria-label": "Show the inspector", title: "Show the inspector (Ctrl+[)", onClick: () => setAudioInspOpen(true) }, "show");
+  return jsx152(FwButton, { variant: "ghost", icon: "panel-r", className: "aud-insp-show", "data-testid": "aud-insp-show", "aria-label": "Show the inspector", title: "Show the inspector (Ctrl+[)", onClick: () => setAudioInspOpen(true) }, "show");
 }
 var AUDIO_INSP_BLOCKS_CSS = FW_CSS.split("\n").filter((line) => /^\.fw-(ins|insp-b|insp-f|sec|dtabs|tabs?|grow|btn|ic|prow|lbl|pctl|select|seg|num|input|dock-hide)\b[^{]*\{[^}]*\}$/.test(line)).map((line) => {
   const at2 = line.indexOf("{");
@@ -119288,13 +120767,13 @@ function musicCueTime(markers, n) {
 function musicBarJump(time, direction, bars, analysis, duration) {
   if (!Number.isFinite(time) || !Number.isFinite(duration) || duration <= 0) return null;
   const list = (key) => (Array.isArray(analysis?.[key]) ? analysis[key] : []).map((v) => typeof v === "number" ? v : Number(v?.time)).filter(Number.isFinite).sort((a, b) => a - b);
-  const downs = list("downbeats"), unit2 = downs.length ? "bar" : "beat";
+  const downs = list("downbeats"), unit3 = downs.length ? "bar" : "beat";
   const marks2 = downs.length ? downs : list("beats");
   const count3 = Math.max(1, Math.round(Number(bars) || 1)), eps = 1e-4;
   if (!marks2.length) return { time, unit: "none", reason: "No beats in this song" };
   const ahead = direction > 0 ? marks2.filter((t2) => t2 > time + eps) : marks2.filter((t2) => t2 < time - eps).reverse();
   const target = ahead.length >= count3 ? ahead[count3 - 1] : direction > 0 ? duration : 0;
-  return { time: Math.min(duration, Math.max(0, target)), unit: unit2, reason: unit2 === "beat" ? "Meter unsure: jumps go by beats" : "" };
+  return { time: Math.min(duration, Math.max(0, target)), unit: unit3, reason: unit3 === "beat" ? "Meter unsure: jumps go by beats" : "" };
 }
 
 // desktop/film-suite/src/music/markers/music-marker-keys.js
@@ -119332,9 +120811,9 @@ async function musicMarkerKey(shortcut, { markers, playhead, analysis, duration,
 }
 
 // desktop/film-suite/src/music/timeline/music-timeline.js
-import { Button as Button6, CopyButton as CopyButton2, EmptyState, Input as Input3 } from "@hermes/plugin-sdk";
+import { Button as Button6, CopyButton as CopyButton2, EmptyState, Input as Input5 } from "@hermes/plugin-sdk";
 import React8 from "react";
-import { jsx as jsx149, jsxs as jsxs128 } from "react/jsx-runtime";
+import { jsx as jsx153, jsxs as jsxs131 } from "react/jsx-runtime";
 function MusicTimeline({
   source,
   analysis,
@@ -119377,6 +120856,13 @@ function MusicTimeline({
   const [followSuspended, setFollowSuspended] = useState(false);
   const [loopSelection, setLoopSelection] = useState(false);
   const audioRef = useRef(null);
+  useEffect(() => {
+    const el = audioRef.current;
+    musicAudio.current = el;
+    return () => {
+      if (musicAudio.current === el) musicAudio.current = null;
+    };
+  });
   const transportRef = useRef(transport);
   const duration = musicEvidenceDuration(analysis);
   const selectionMax = variant2 === "pro" ? Infinity : maxGenerationSeconds;
@@ -119850,19 +121336,19 @@ function MusicTimeline({
     if (transportRef.current.playing || audioRef.current?.paused === false) await togglePlay();
     seek(currentSelection.start);
   };
-  const audioElement = jsx149("audio", { ref: audioRef, preload: "metadata", className: "hidden", "aria-label": "Music playback" }, "audio");
+  const audioElement = jsx153("audio", { ref: audioRef, preload: "metadata", className: "hidden", "aria-label": "Music playback" }, "audio");
   const scrubGuard = { disabled: transport.status === "error" };
   const selectionWiring = { onSelectionChange: applySelection };
   if (variant2 === "pro") {
-    return jsxs128("div", {
+    return jsxs131("div", {
       className: "mpro-root",
       role: "region",
       tabIndex: 0,
       "aria-label": "Music timeline",
       onKeyDown: handleTimelineKeyDown,
       children: [
-        error || transportError ? jsx149("p", { className: "mpro-err", role: "alert", children: error || transportError }) : null,
-        analysis && currentSelection ? jsx149(MusicProPanel, {
+        error || transportError ? jsx153("p", { className: "mpro-err", role: "alert", children: error || transportError }) : null,
+        analysis && currentSelection ? jsx153(MusicProPanel, {
           analysis,
           peaks,
           duration,
@@ -119916,34 +121402,34 @@ function MusicTimeline({
           onInsertTimestamp,
           onAddKeyframe,
           timing
-        }) : source ? jsxs128("div", { className: "mpro-wait", "data-testid": "mpro-wait", children: [
+        }) : source ? jsxs131("div", { className: "mpro-wait", "data-testid": "mpro-wait", children: [
           // p12-audb finding 1: busy is /music/open (length, waveform, playback proxy), never an analysis; it says so.
-          jsx149("span", { "data-testid": "mpro-wait-text", children: busy2 ? "Opening…" : error ? "Analysis did not finish." : "This track has not been analysed." }, "t"),
-          busy2 ? null : jsx149(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "mpro-analyse", onClick: () => void analyze(), children: error ? "Retry" : "Analyse" }, "b")
+          jsx153("span", { "data-testid": "mpro-wait-text", children: busy2 ? "Opening…" : error ? "Analysis did not finish." : "This track has not been analysed." }, "t"),
+          busy2 ? null : jsx153(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "mpro-analyse", onClick: () => void analyze(), children: error ? "Retry" : "Analyse" }, "b")
         ] }) : null,
         audioElement
       ]
     });
   }
-  return jsxs128("div", {
+  return jsxs131("div", {
     className: "flex flex-col gap-2",
     role: "region",
     tabIndex: 0,
     "aria-label": "Music timeline",
     onKeyDown: handleTimelineKeyDown,
     children: [
-      jsxs128("div", {
+      jsxs131("div", {
         className: "flex items-center gap-2",
         children: [
-          jsx149(Button6, {
+          jsx153(Button6, {
             type: "button",
             variant: "secondary",
             size: "sm",
             onClick: onPickTrack,
             children: source ? "Change track" : "Choose track"
           }),
-          source ? jsx149("span", { className: "min-w-0 flex-1 truncate text-xs", title: basename(source), children: basename(source) }) : jsx149("span", { className: "text-xs text-(--ui-text-quaternary)", children: "No track selected" }),
-          source ? jsx149(Button6, {
+          source ? jsx153("span", { className: "min-w-0 flex-1 truncate text-xs", title: basename(source), children: basename(source) }) : jsx153("span", { className: "text-xs text-(--ui-text-quaternary)", children: "No track selected" }),
+          source ? jsx153(Button6, {
             type: "button",
             variant: "text",
             size: "micro",
@@ -119953,14 +121439,14 @@ function MusicTimeline({
           }) : null
         ]
       }),
-      error || transportError ? jsx149("p", { className: "text-xs text-destructive", children: error || transportError }) : null,
-      analysis && currentSelection ? jsxs128(React8.Fragment, {
+      error || transportError ? jsx153("p", { className: "text-xs text-destructive", children: error || transportError }) : null,
+      analysis && currentSelection ? jsxs131(React8.Fragment, {
         children: [
-          jsx149("div", {
+          jsx153("div", {
             className: "text-xs text-(--ui-text-quaternary)",
             children: "Overview"
           }),
-          jsx149(MusicOverview, {
+          jsx153(MusicOverview, {
             duration,
             peaks: peaks?.peaks || [],
             bucketsPerSecond: peaks?.buckets_per_sec,
@@ -119969,14 +121455,14 @@ function MusicTimeline({
             playhead,
             onViewCenter: changeViewCenter
           }),
-          jsxs128("div", {
+          jsxs131("div", {
             className: "flex items-center gap-2",
             children: [
-              jsx149("span", {
+              jsx153("span", {
                 className: "shrink-0 text-xs text-(--ui-text-quaternary)",
                 children: "Detail"
               }),
-              jsx149(Slider, {
+              jsx153(Slider, {
                 id: "musicTimelineZoom",
                 value: zoom,
                 min: 1,
@@ -119984,18 +121470,18 @@ function MusicTimeline({
                 onChange: changeZoom,
                 ariaLabel: "Music timeline zoom"
               }),
-              jsx149(Button6, {
+              jsx153(Button6, {
                 type: "button",
                 variant: "ghost",
                 size: "micro",
                 onClick: fitSelection,
                 children: "Fit selection"
               }),
-              jsx149("span", {
+              jsx153("span", {
                 className: "w-16 shrink-0 text-right text-xs tabular-nums text-(--ui-text-quaternary)",
                 children: `${formatMusicTime(viewSpan)} view`
               }),
-              jsx149(Button6, {
+              jsx153(Button6, {
                 type: "button",
                 variant: "ghost",
                 size: "micro",
@@ -120005,7 +121491,7 @@ function MusicTimeline({
               })
             ]
           }),
-          jsx149(MusicWaveform, {
+          jsx153(MusicWaveform, {
             duration,
             peaks: peaks?.peaks || [],
             bucketsPerSecond: peaks?.buckets_per_sec,
@@ -120021,38 +121507,38 @@ function MusicTimeline({
             maxGenerationSeconds,
             disabled: scrubGuard.disabled
           }),
-          jsxs128("div", {
+          jsxs131("div", {
             className: "grid grid-cols-2 gap-x-3 gap-y-1 text-xs tabular-nums",
             children: [
-              jsxs128("span", {
-                children: ["IN ", jsx149("b", { children: formatMusicTime(currentSelection.start, true) })]
+              jsxs131("span", {
+                children: ["IN ", jsx153("b", { children: formatMusicTime(currentSelection.start, true) })]
               }),
-              jsxs128("span", {
-                children: ["OUT ", jsx149("b", { children: formatMusicTime(currentSelection.end, true) })]
+              jsxs131("span", {
+                children: ["OUT ", jsx153("b", { children: formatMusicTime(currentSelection.end, true) })]
               }),
-              jsxs128("span", { children: ["Selection ", jsx149("b", { children: `${rawLength.toFixed(3)} s` })] }),
-              jsxs128("span", { children: ["Generated ", jsx149("b", { children: `${generatedDuration} s` })] }),
-              jsxs128("span", {
+              jsxs131("span", { children: ["Selection ", jsx153("b", { children: `${rawLength.toFixed(3)} s` })] }),
+              jsxs131("span", { children: ["Generated ", jsx153("b", { children: `${generatedDuration} s` })] }),
+              jsxs131("span", {
                 className: drift ? "text-(--ui-text-secondary)" : "text-(--ui-text-quaternary)",
-                children: ["Drift ", jsx149("b", { children: `${drift >= 0 ? "+" : ""}${drift.toFixed(3)} s` })]
+                children: ["Drift ", jsx153("b", { children: `${drift >= 0 ? "+" : ""}${drift.toFixed(3)} s` })]
               }),
-              jsxs128("span", {
+              jsxs131("span", {
                 className: approximateBars ? "text-(--ui-text-quaternary)" : "",
                 title: approximateBars ? `Tempo confidence ${Number(tempo.confidence).toFixed(3)}` : void 0,
                 children: [
                   "Bars ",
-                  jsx149("b", { children: barCount === null ? "—" : `${approximateBars ? "~" : ""}${barCount}` })
+                  jsx153("b", { children: barCount === null ? "—" : `${approximateBars ? "~" : ""}${barCount}` })
                 ]
               }),
-              jsxs128("span", {
+              jsxs131("span", {
                 className: "col-span-2 text-(--ui-text-quaternary)",
                 children: [
                   "Tempo ",
-                  jsx149("b", { children: tempo?.bpm == null ? "—" : Number(tempo.bpm).toFixed(2) }),
+                  jsx153("b", { children: tempo?.bpm == null ? "—" : Number(tempo.bpm).toFixed(2) }),
                   ` · ${tempoStatus} · confidence `,
-                  jsx149("b", { children: tempo?.confidence == null ? "—" : Number(tempo.confidence).toFixed(3) }),
+                  jsx153("b", { children: tempo?.confidence == null ? "—" : Number(tempo.confidence).toFixed(3) }),
                   " · meter ",
-                  jsx149("b", {
+                  jsx153("b", {
                     children: (
                       // p13b-aud item 1: the artist's meter first, the detector's after.
                       Number.isInteger(timing?.beatsPerBar) ? `${timing.beatsPerBar} beats/bar` : meterStatus === "fixed" && meter?.value != null ? `${meter.value} beats/bar` : meterStatus
@@ -120060,29 +121546,29 @@ function MusicTimeline({
                   })
                 ]
               }),
-              analysis?.identified_recording?.title ? jsxs128("span", {
+              analysis?.identified_recording?.title ? jsxs131("span", {
                 className: "col-span-2 text-(--ui-text-quaternary)",
                 children: [
                   "Identified exact recording · ",
-                  jsx149("b", { children: analysis.identified_recording.title })
+                  jsx153("b", { children: analysis.identified_recording.title })
                 ]
               }) : null
             ]
           }),
-          jsxs128("div", {
+          jsxs131("div", {
             className: "grid grid-cols-2 gap-1",
             children: [
               ["in", "In"],
               ["out", "Out"],
               ["length", "Length"]
             ].map(
-              ([field, label2]) => jsxs128(
+              ([field, label2]) => jsxs131(
                 "label",
                 {
                   className: "flex min-w-0 flex-col gap-0.5 text-xs text-(--ui-text-quaternary)",
                   children: [
                     label2,
-                    jsx149(Input3, {
+                    jsx153(Input5, {
                       size: "xs",
                       type: field === "length" ? "number" : "text",
                       min: field === "length" ? lengthBounds.min : void 0,
@@ -120105,10 +121591,10 @@ function MusicTimeline({
               )
             )
           }),
-          jsxs128("div", {
+          jsxs131("div", {
             className: "flex items-center gap-2",
             children: [
-              jsx149(Button6, {
+              jsx153(Button6, {
                 type: "button",
                 variant: "secondary",
                 size: "sm",
@@ -120118,7 +121604,7 @@ function MusicTimeline({
                 "aria-pressed": playing,
                 children: playing ? "Pause" : "Play selection"
               }),
-              jsx149(Button6, {
+              jsx153(Button6, {
                 type: "button",
                 variant: "ghost",
                 size: "micro",
@@ -120128,7 +121614,7 @@ function MusicTimeline({
                 "aria-pressed": loopSelection,
                 children: "Loop"
               }),
-              jsx149("div", {
+              jsx153("div", {
                 role: "slider",
                 tabIndex: 0,
                 className: "min-w-20 outline-none focus-visible:ring-1",
@@ -120142,7 +121628,7 @@ function MusicTimeline({
                 },
                 children: playhead === null ? "—" : formatMusicTime(playhead, true)
               }),
-              jsx149(Button6, {
+              jsx153(Button6, {
                 type: "button",
                 variant: "ghost",
                 size: "micro",
@@ -120151,42 +121637,42 @@ function MusicTimeline({
                 "aria-label": "Return to IN",
                 children: "Return to IN"
               }),
-              !audioReady ? jsx149("span", {
+              !audioReady ? jsx153("span", {
                 className: "text-xs text-(--ui-text-quaternary)",
                 children: playbackSrc ? "Loading audio…" : "Song not analysed"
               }) : null
             ]
           }),
           audioElement,
-          jsx149("div", {
+          jsx153("div", {
             className: "flex flex-col gap-1 border-t border-(--fw-line) pt-2",
             children: [
-              jsx149(GroupLabel, { label: "Musical events" }),
+              jsx153(GroupLabel, { label: "Musical events" }),
               rebasedEvents.length ? rebasedEvents.map(
-                (event, index) => jsxs128(
+                (event, index) => jsxs131(
                   "div",
                   {
                     className: "flex items-center gap-1 border-b border-(--fw-line) py-1",
                     children: [
-                      jsx149(CopyButton2, {
+                      jsx153(CopyButton2, {
                         appearance: "inline",
                         text: formatMusicTime(event.frame / FPS, true),
                         label: "Copy shot timestamp",
                         showLabel: true,
                         iconClassName: "hidden"
                       }),
-                      jsx149("span", {
+                      jsx153("span", {
                         className: "min-w-0 flex-1 truncate text-xs",
                         children: `${event.label} · shot ${formatMusicTime(event.frame / FPS, true)}`
                       }),
-                      jsx149(Button6, {
+                      jsx153(Button6, {
                         type: "button",
                         variant: "text",
                         size: "micro",
                         onClick: () => onInsertTimestamp(event.frame / FPS),
                         children: "Insert"
                       }),
-                      jsx149(Button6, {
+                      jsx153(Button6, {
                         type: "button",
                         variant: "text",
                         size: "micro",
@@ -120197,14 +121683,14 @@ function MusicTimeline({
                   },
                   `${event.kind}-${event.frame}-${index}`
                 )
-              ) : jsx149("p", {
+              ) : jsx153("p", {
                 className: "text-xs text-(--ui-text-quaternary)",
                 children: "No detected events in this selection."
               })
             ]
           })
         ]
-      }) : jsx149(EmptyState, {
+      }) : jsx153(EmptyState, {
         className: "min-h-28",
         title: source ? "Analyse this track" : "Choose a track",
         description: source ? "The timeline and playback proxy are created from the local track." : "Music stays local to this desktop backend."
@@ -120214,7 +121700,7 @@ function MusicTimeline({
 }
 
 // desktop/film-suite/src/music/markers/use-music-markers.js
-var isObj9 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+var isObj10 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 function useMusicMarkers({ projectId, sha: sha2 }) {
   const [doc2, setDoc] = useState({ revision: 0, state: null, error: "" });
   const docRef = useRef(doc2);
@@ -120224,8 +121710,8 @@ function useMusicMarkers({ projectId, sha: sha2 }) {
     if (!projectId || !rest) return null;
     try {
       const payload = await rest("/projects/timeline/read", { method: "POST", body: { project_ref: { project_id: projectId }, resolve: false }, timeoutMs: 3e4 });
-      if (!isObj9(payload) || payload.error) throw new Error("read");
-      const next = { revision: Number.isInteger(payload.revision) ? payload.revision : 0, state: payload.exists !== false && isObj9(payload.state) ? payload.state : null, error: "" };
+      if (!isObj10(payload) || payload.error) throw new Error("read");
+      const next = { revision: Number.isInteger(payload.revision) ? payload.revision : 0, state: payload.exists !== false && isObj10(payload.state) ? payload.state : null, error: "" };
       docRef.current = next;
       setDoc(next);
       return next;
@@ -120249,12 +121735,12 @@ function useMusicMarkers({ projectId, sha: sha2 }) {
       const op = makeOp(current2.state || defaultState());
       if (!op) return { ok: false, reason: "music_marker_invalid" };
       const result = await rest("/projects/timeline/apply", { method: "POST", body: { project_ref: { project_id: projectId }, expected_revision: current2.revision, ops: [op], label: op.op === "move_marker" ? "Music: move cue" : "Music: marker", by }, timeoutMs: 3e4 }).catch(() => null);
-      if (isObj9(result) && !result.error && Number.isInteger(result.revision)) {
+      if (isObj10(result) && !result.error && Number.isInteger(result.revision)) {
         const after = await read2();
         const marker2 = after ? musicMarkersOf(after.state, sha2).find((m) => m.id === op.id) || null : null;
         return { ok: true, op, marker: marker2 };
       }
-      if (!(isObj9(result) && isObj9(result.error) && result.error.code === "timeline_conflict")) return { ok: false, reason: "music_marker_failed" };
+      if (!(isObj10(result) && isObj10(result.error) && result.error.code === "timeline_conflict")) return { ok: false, reason: "music_marker_failed" };
     }
     return { ok: false, reason: "music_marker_conflict" };
   }, [projectId, read2, sha2]);
@@ -120272,11 +121758,11 @@ function useMusicMarkers({ projectId, sha: sha2 }) {
 
 // desktop/film-suite/src/music/view/film-suite-music-view.js
 import React9 from "react";
-import { jsx as jsx157, jsxs as jsxs135 } from "react/jsx-runtime";
+import { jsx as jsx162, jsxs as jsxs140 } from "react/jsx-runtime";
 
 // desktop/film-suite/src/audio/audio-create.js
-import { cn as cn53, useValue as useValue34 } from "@hermes/plugin-sdk";
-import { jsx as jsx152, jsxs as jsxs131 } from "react/jsx-runtime";
+import { cn as cn53, useValue as useValue37 } from "@hermes/plugin-sdk";
+import { jsx as jsx156, jsxs as jsxs134 } from "react/jsx-runtime";
 
 // desktop/film-suite/src/audio/audio-css.js
 var AUDIO_CSS = HISTORY_ROW_CSS + `
@@ -120377,10 +121863,10 @@ var AUDIO_CSS = HISTORY_ROW_CSS + `
 
 // desktop/film-suite/src/audio/music-create.js
 import { cn as cn52 } from "@hermes/plugin-sdk";
-import { jsx as jsx150, jsxs as jsxs129 } from "react/jsx-runtime";
+import { jsx as jsx154, jsxs as jsxs132 } from "react/jsx-runtime";
 var MUSIC_TAKES_MAX = 4;
 var LONG_TEXT = 600;
-var clock3 = (s) => {
+var clock4 = (s) => {
   const v = Math.max(0, Number(s) || 0);
   const m = Math.floor(v / 60);
   return `${m}:${(v - m * 60).toFixed(3).padStart(6, "0")}`;
@@ -120410,11 +121896,11 @@ function abcNotes(abc) {
       } else if (!(m[1] in head2)) head2[m[1]] = m[2].trim();
     } else if (line.trim()) lines.push({ body: line });
   }
-  const unit2 = fraction(head2.L, 1 / 8);
+  const unit3 = fraction(head2.L, 1 / 8);
   const q = /(?:(\d+\s*\/\s*\d+)\s*=\s*)?(\d+(?:\.\d+)?)\s*$/.exec(head2.Q || "");
   const bpm = q ? Number(q[2]) : 120;
   const beat = q && q[1] ? fraction(q[1], 1 / 4) : 1 / 4;
-  const unitSec = unit2 / beat * 60 / bpm;
+  const unitSec = unit3 / beat * 60 / bpm;
   const meterFrac = fraction(head2.M === "C" ? "4/4" : head2.M, 1);
   const barSec = meterFrac / beat * 60 / bpm;
   const lead = voices[0] || "";
@@ -120512,15 +121998,15 @@ function PlanLanes({ plan, scale, laneW, hide: hide2 = /* @__PURE__ */ new Set()
   const pitches = plan.notes.map((n) => n.midi);
   const lo = Math.min(...pitches), hi = Math.max(...pitches);
   const y = (midi) => hi === lo ? 50 : 100 - (midi - lo) / (hi - lo) * 100;
-  const head2 = (name2, title) => jsx150("span", { className: "mus-head", title, children: jsx150("b", { children: name2 }) });
+  const head2 = (name2, title) => jsx154("span", { className: "mus-head", title, children: jsx154("b", { children: name2 }) });
   return [
-    hide2.has("bars") ? null : jsxs129("div", { className: "mus-row is-event", "data-testid": "mus-bars-lane", children: [head2("Bars", `Bars · ${plan.meter || "4/4"} · every ${every === 1 ? "bar" : `${every} bars`}`), jsx150("span", { className: "mus-lane", children: bars.map((b) => jsx150("span", { className: "mus-bar", "data-x": b.t, style: { left: pct4(b.t) }, children: String(b.n) }, b.n)) })] }, "bars"),
-    secs.length && !hide2.has("sections") ? jsxs129("div", { className: "mus-row is-event", "data-testid": "mus-sections-lane", children: [head2("Sections", "Sections of the note plan"), jsx150("span", { className: "mus-lane", children: secs.map((s, i2) => jsx150("span", { className: "mus-secb", "data-x": s.t, title: `${s.name} · ${clock3(s.t)}`, style: { left: pct4(s.t), width: pct4(s.end - s.t) }, children: s.name }, i2)) })] }, "secs") : null,
-    hide2.has("notes") ? null : jsxs129("div", { className: "mus-row is-notes", "data-testid": "mus-notes-lane", children: [
+    hide2.has("bars") ? null : jsxs132("div", { className: "mus-row is-event", "data-testid": "mus-bars-lane", children: [head2("Bars", `Bars · ${plan.meter || "4/4"} · every ${every === 1 ? "bar" : `${every} bars`}`), jsx154("span", { className: "mus-lane", children: bars.map((b) => jsx154("span", { className: "mus-bar", "data-x": b.t, style: { left: pct4(b.t) }, children: String(b.n) }, b.n)) })] }, "bars"),
+    secs.length && !hide2.has("sections") ? jsxs132("div", { className: "mus-row is-event", "data-testid": "mus-sections-lane", children: [head2("Sections", "Sections of the note plan"), jsx154("span", { className: "mus-lane", children: secs.map((s, i2) => jsx154("span", { className: "mus-secb", "data-x": s.t, title: `${s.name} · ${clock4(s.t)}`, style: { left: pct4(s.t), width: pct4(s.end - s.t) }, children: s.name }, i2)) })] }, "secs") : null,
+    hide2.has("notes") ? null : jsxs132("div", { className: "mus-row is-notes", "data-testid": "mus-notes-lane", children: [
       head2("Notes", `Notes · ${[keyWords(plan.key), plan.bpm ? `${plan.bpm} BPM` : "", plan.meter].filter(Boolean).join(" · ")}`),
-      jsxs129("span", { className: "mus-lane", children: [
-        ...chords.map((c, i2) => jsx150("span", { className: "mus-chord", "data-x": c.t, style: { left: pct4(c.t) }, children: c.name }, `c${i2}`)),
-        ...plan.notes.filter((n) => inside(n.t)).map((n, i2) => jsx150("span", { className: "mus-note", "data-midi": n.midi, style: { left: pct4(n.t), width: `${Math.max(0.2, n.d / scale * 100 - 0.15)}%`, top: `calc(16px + ${y(n.midi) * 0.12}px)` } }, `n${i2}`))
+      jsxs132("span", { className: "mus-lane", children: [
+        ...chords.map((c, i2) => jsx154("span", { className: "mus-chord", "data-x": c.t, style: { left: pct4(c.t) }, children: c.name }, `c${i2}`)),
+        ...plan.notes.filter((n) => inside(n.t)).map((n, i2) => jsx154("span", { className: "mus-note", "data-midi": n.midi, style: { left: pct4(n.t), width: `${Math.max(0.2, n.d / scale * 100 - 0.15)}%`, top: `calc(16px + ${y(n.midi) * 0.12}px)` } }, `n${i2}`))
       ] })
     ] }, "notes")
   ];
@@ -120534,14 +122020,14 @@ function TakeLane({ take, index, scale, ownerScope, selected, onSelect, onPlay }
   const notesOnly = ready && !take.seconds && Boolean(take.notes);
   const plan = notesOnly ? abcNotes(take.notes) : null;
   const name2 = notesOnly ? `Take ${index + 1} · Notes` : `Take ${index + 1}`;
-  const sub = notesOnly ? null : ready ? jsx150("span", { "data-testid": "mus-take-dur", children: `${Number(take.seconds).toFixed(1)} s` }) : jsx150("span", { children: take.state === "running" ? `Running ${pct4} %` : stateWord[take.state] || take.state });
+  const sub = notesOnly ? null : ready ? jsx154("span", { "data-testid": "mus-take-dur", children: `${Number(take.seconds).toFixed(1)} s` }) : jsx154("span", { children: take.state === "running" ? `Running ${pct4} %` : stateWord[take.state] || take.state });
   let dashes = [];
   if (plan && plan.notes.length) {
     const pitches = plan.notes.map((n) => n.midi), lo = Math.min(...pitches), hi = Math.max(...pitches);
     const y = (midi) => hi === lo ? 50 : 100 - (midi - lo) / (hi - lo) * 100;
-    dashes = plan.notes.filter((n) => n.t < scale - 1e-6).map((n, i2) => jsx150("span", { className: "mus-note", "data-midi": n.midi, style: { left: `${n.t / scale * 100}%`, width: `${Math.max(0.2, n.d / scale * 100 - 0.15)}%`, top: `calc(20px + ${y(n.midi) * 0.24}px)` } }, `n${i2}`));
+    dashes = plan.notes.filter((n) => n.t < scale - 1e-6).map((n, i2) => jsx154("span", { className: "mus-note", "data-midi": n.midi, style: { left: `${n.t / scale * 100}%`, width: `${Math.max(0.2, n.d / scale * 100 - 0.15)}%`, top: `calc(20px + ${y(n.midi) * 0.24}px)` } }, `n${i2}`));
   }
-  return jsxs129("div", {
+  return jsxs132("div", {
     className: cn52("mus-row", selected && "is-selected", take.state === "failed" && "is-failed", notesOnly && "is-notes-take"),
     role: "button",
     tabIndex: 0,
@@ -120559,12 +122045,12 @@ function TakeLane({ take, index, scale, ownerScope, selected, onSelect, onPlay }
       }
     },
     children: [
-      jsxs129("span", { className: "mus-head", "data-testid": "mus-take-head", title: [take.error || (notesOnly ? `${name2} · ${plan.notes.length} notes` : ready ? `Take ${index + 1} · ${clock3(take.seconds)}` : stateWord[take.state]), ...(take.warnings || []).map((w) => w.message)].filter(Boolean).join(" · "), children: [jsx150("b", { children: name2 }), sub] }),
-      jsxs129("span", { className: "mus-lane", children: [
-        ready && take.studio_job_id ? jsx150("span", { style: { position: "absolute", left: 0, top: 0, bottom: 0, width: `${width}%` }, children: jsx150(SoundWave, { source: { owner_scope: ownerScope, studio_job_id: take.studio_job_id }, testid: "mus-take-wave" }) }) : null,
+      jsxs132("span", { className: "mus-head", "data-testid": "mus-take-head", title: [take.error || (notesOnly ? `${name2} · ${plan.notes.length} notes` : ready ? `Take ${index + 1} · ${clock4(take.seconds)}` : stateWord[take.state]), ...(take.warnings || []).map((w) => w.message)].filter(Boolean).join(" · "), children: [jsx154("b", { children: name2 }), sub] }),
+      jsxs132("span", { className: "mus-lane", children: [
+        ready && take.studio_job_id ? jsx154("span", { style: { position: "absolute", left: 0, top: 0, bottom: 0, width: `${width}%` }, children: jsx154(SoundWave, { source: { owner_scope: ownerScope, studio_job_id: take.studio_job_id }, testid: "mus-take-wave" }) }) : null,
         ...dashes,
-        take.state === "running" ? jsx150("span", { className: "mus-fill", style: { width: `${pct4}%` } }) : null,
-        jsx150("span", { className: "mus-cap", "data-testid": "mus-take-cap", title: ready && !notesOnly ? [lufs, peak].filter(Boolean).join(" · ") || void 0 : void 0, children: notesOnly ? "Notes only" : ready ? lufs : "" })
+        take.state === "running" ? jsx154("span", { className: "mus-fill", style: { width: `${pct4}%` } }) : null,
+        jsx154("span", { className: "mus-cap", "data-testid": "mus-take-cap", title: ready && !notesOnly ? [lufs, peak].filter(Boolean).join(" · ") || void 0 : void 0, children: notesOnly ? "Notes only" : ready ? lufs : "" })
       ] })
     ]
   });
@@ -120578,9 +122064,9 @@ function NumField({ id, control, value, onChange, label: label2 = control.label,
   const step2 = control.step || 1;
   const clamp8 = (n) => Math.min(control.max ?? Infinity, Math.max(control.min ?? -Infinity, control.kind === "integer" ? Math.round(n) : Number(n.toFixed(4))));
   const nudge = (d) => onChange(clamp8((Number(value) || 0) + d));
-  return jsxs129("span", { className: "fw-num mus-num", "data-testid": testid, children: [
+  return jsxs132("span", { className: "fw-num mus-num", "data-testid": testid, children: [
     // 0 = the model chooses: the field reads "Model" (the header says "Model length"), without a unit.
-    jsx150("input", {
+    jsx154("input", {
       id,
       inputMode: "decimal",
       "aria-label": label2,
@@ -120597,9 +122083,9 @@ function NumField({ id, control, value, onChange, label: label2 = control.label,
         if (t2 !== "" && Number.isFinite(n)) onChange(clamp8(n));
       }
     }, "i"),
-    UNIT[control.id] && !auto ? jsx150("span", { className: "fw-num-u", "aria-hidden": "true", children: UNIT[control.id] }, "u") : null,
-    jsx150("button", { type: "button", tabIndex: -1, "aria-label": `Lower ${label2}`, title: `Lower ${label2}`, onClick: () => nudge(-step2), children: jsx150(FwIcon, { name: "minus" }) }, "m"),
-    jsx150("button", { type: "button", tabIndex: -1, "aria-label": `Raise ${label2}`, title: `Raise ${label2}`, onClick: () => nudge(step2), children: jsx150(FwIcon, { name: "plus" }) }, "p")
+    UNIT[control.id] && !auto ? jsx154("span", { className: "fw-num-u", "aria-hidden": "true", children: UNIT[control.id] }, "u") : null,
+    jsx154("button", { type: "button", tabIndex: -1, "aria-label": `Lower ${label2}`, title: `Lower ${label2}`, onClick: () => nudge(-step2), children: jsx154(FwIcon, { name: "minus" }) }, "m"),
+    jsx154("button", { type: "button", tabIndex: -1, "aria-label": `Raise ${label2}`, title: `Raise ${label2}`, onClick: () => nudge(step2), children: jsx154(FwIcon, { name: "plus" }) }, "p")
   ] });
 }
 var shownValue = (c, v) => c.kind === "boolean" ? v ? c.label : "" : MODEL_DEFAULT[c.id] && Number(v) === 0 ? MODEL_DEFAULT[c.id] : v === "" || v == null ? "" : UNIT[c.id] ? `${minus3(v)} ${UNIT[c.id]}` : String(v);
@@ -120627,13 +122113,13 @@ function ControlRow({ control, values: values2, onChange, onReset, missing = fal
   const value = controlValue(control, values2);
   const id = `mus-in-${control.id}`;
   const fact = [trainedNote(control, values2, controls), control.hint || ""].filter(Boolean).join(" · ");
-  const label2 = jsx150("label", { htmlFor: id, title: [`${control.label} · double-click resets`, fact].filter(Boolean).join(" · "), onDoubleClick: () => onReset(control.id), children: control.label });
+  const label2 = jsx154("label", { htmlFor: id, title: [`${control.label} · double-click resets`, fact].filter(Boolean).join(" · "), onDoubleClick: () => onReset(control.id), children: control.label });
   let field;
   if (control.kind === "boolean") {
-    field = jsx150(FwSeg, { label: control.label, value: value ? "on" : "off", onChange: (v) => onChange(control.id, v === "on"), options: [{ id: "off", label: "Off" }, { id: "on", label: "On" }] });
+    field = jsx154(FwSeg, { label: control.label, value: value ? "on" : "off", onChange: (v) => onChange(control.id, v === "on"), options: [{ id: "off", label: "Off" }, { id: "on", label: "On" }] });
   } else if (control.kind === "choice") {
     const opts = control.options || [];
-    field = jsx150("select", {
+    field = jsx154("select", {
       id,
       className: "fw-select",
       "aria-label": control.label,
@@ -120642,14 +122128,14 @@ function ControlRow({ control, values: values2, onChange, onReset, missing = fal
         const hit2 = opts.find((o) => String(o) === e.target.value);
         onChange(control.id, hit2 === void 0 ? e.target.value : hit2);
       },
-      children: opts.map((o) => jsx150("option", { value: String(o), children: o === "" ? "Any" : control.id === "stages" && STAGE_WORDS[o] ? STAGE_WORDS[o] : String(o) }, String(o)))
+      children: opts.map((o) => jsx154("option", { value: String(o), children: o === "" ? "Any" : control.id === "stages" && STAGE_WORDS[o] ? STAGE_WORDS[o] : String(o) }, String(o)))
     });
   } else if (control.kind === "text") {
-    field = jsx150("input", { id, className: "aud-in", type: "text", value, maxLength: control.max_chars, "aria-invalid": missing ? "true" : void 0, onChange: (e) => onChange(control.id, e.target.value) });
+    field = jsx154("input", { id, className: "aud-in", type: "text", value, maxLength: control.max_chars, "aria-invalid": missing ? "true" : void 0, onChange: (e) => onChange(control.id, e.target.value) });
   } else {
     field = NumField({ id, control, value, onChange: (v) => onChange(control.id, v) });
   }
-  return jsxs129("div", { className: "mus-prow", "data-testid": `mus-ctl-${control.id}`, children: [label2, field] });
+  return jsxs132("div", { className: "mus-prow", "data-testid": `mus-ctl-${control.id}`, children: [label2, field] });
 }
 var MUSIC_DRAFTS = /* @__PURE__ */ new Map();
 function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible = true, zoom = 1, toolRow = null }) {
@@ -120821,12 +122307,12 @@ function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible =
   });
   const step2 = scale > 60 ? 10 : scale > 20 ? 5 : scale > 8 ? 2 : 1;
   const ticks = [];
-  for (let t2 = 0; t2 <= scale + 1e-6; t2 += step2) ticks.push(jsx150("span", { className: "mus-tick", style: { left: `${t2 / scale * 100}%` }, children: `${Math.floor(t2 / 60)}:${String(Math.round(t2 % 60)).padStart(2, "0")}` }, t2));
+  for (let t2 = 0; t2 <= scale + 1e-6; t2 += step2) ticks.push(jsx154("span", { className: "mus-tick", style: { left: `${t2 / scale * 100}%` }, children: `${Math.floor(t2 / 60)}:${String(Math.round(t2 % 60)).padStart(2, "0")}` }, t2));
   const plan = hasNotes && notesText.trim() ? abcNotes(notesText) : null;
-  const sheet = jsxs129("div", { className: "mus-sheet", "data-testid": "mus-sheet", ref: sheetRef, "data-zoom": zoom, style: zoom > 1 ? { width: `${zoom * 100}%` } : void 0, children: [
-    jsxs129("div", { className: "mus-ruler", children: [jsx150("span", {}), jsx150("span", { className: "mus-ticks", "data-testid": "mus-ruler", children: ticks })] }),
+  const sheet = jsxs132("div", { className: "mus-sheet", "data-testid": "mus-sheet", ref: sheetRef, "data-zoom": zoom, style: zoom > 1 ? { width: `${zoom * 100}%` } : void 0, children: [
+    jsxs132("div", { className: "mus-ruler", children: [jsx154("span", {}), jsx154("span", { className: "mus-ticks", "data-testid": "mus-ruler", children: ticks })] }),
     ...plan && laneW ? PlanLanes({ plan, scale, laneW, hide: hideLanes }) : [],
-    ...mine.map((take, i2) => jsx150(TakeLane, { take, index: i2, scale, ownerScope, selected: focused === take, onSelect: (t2) => setFocusId(t2.take_id), onPlay: play }, take.take_id))
+    ...mine.map((take, i2) => jsx154(TakeLane, { take, index: i2, scale, ownerScope, selected: focused === take, onSelect: (t2) => setFocusId(t2.take_id), onPlay: play }, take.take_id))
   ] });
   const long = controls.filter((c) => c.kind === "text" && c.max_chars >= LONG_TEXT);
   const sound2 = controls.filter((c) => c.kind === "text" && c.max_chars < LONG_TEXT);
@@ -120838,11 +122324,11 @@ function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible =
     return t2 ? `${target.engine_label || target.label} · seed ${t2.seed}` : "";
   })();
   const edited = Object.prototype.hasOwnProperty.call(values2, "notes");
-  const fieldRow = (label2, child, key) => jsxs129("div", { className: "fw-prow", children: [jsx150("span", { className: "fw-lbl", children: label2 }), jsx150("div", { className: "fw-pctl", children: child })] }, key || label2);
+  const fieldRow = (label2, child, key) => jsxs132("div", { className: "fw-prow", children: [jsx154("span", { className: "fw-lbl", children: label2 }), jsx154("div", { className: "fw-pctl", children: child })] }, key || label2);
   const notesBody = () => {
     const keys = parsed ? [.../* @__PURE__ */ new Set([keyWords(parsed.key), ...KEY_CHOICES])] : KEY_CHOICES;
     const rows = parsed ? [
-      fieldRow("Key", jsx150("select", { className: "fw-select", "aria-label": "Key of the notes", title: "Key of the notes", "data-testid": "mus-notes-key", value: keyWords(parsed.key), onChange: (e) => editNotes(abcSet(notesText, "K", keyAbc(e.target.value))), children: keys.map((k) => jsx150("option", { value: k, children: k }, k)) })),
+      fieldRow("Key", jsx154("select", { className: "fw-select", "aria-label": "Key of the notes", title: "Key of the notes", "data-testid": "mus-notes-key", value: keyWords(parsed.key), onChange: (e) => editNotes(abcSet(notesText, "K", keyAbc(e.target.value))), children: keys.map((k) => jsx154("option", { value: k, children: k }, k)) })),
       fieldRow("Tempo", NumField({
         id: "mus-notes-tempo-in",
         control: { id: "bpm", label: "Tempo", kind: "integer", min: 20, max: 300, step: 1 },
@@ -120851,15 +122337,15 @@ function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible =
         value: parsed.bpm || 120,
         onChange: (n) => editNotes(abcSet(notesText, "Q", /=/.test((/^Q:(.*)$/m.exec(notesText) || [])[1] || "") ? /^Q:(.*)$/m.exec(notesText)[1].trim().replace(/[\d.]+\s*$/, String(n)) : `1/4=${n}`))
       })),
-      fieldRow("Meter", jsx150("span", { className: "aud-v", children: parsed.meter || "4/4" })),
-      fieldRow("Notes", jsx150("span", { className: "aud-v", children: `${parsed.notes.length} notes · ${parsed.chordCount} chords` })),
+      fieldRow("Meter", jsx154("span", { className: "aud-v", children: parsed.meter || "4/4" })),
+      fieldRow("Notes", jsx154("span", { className: "aud-v", children: `${parsed.notes.length} notes · ${parsed.chordCount} chords` })),
       // w18-acre2: one line (no wrap at 1600 / 1456); a narrow inspector truncates it, the tooltip holds it whole.
-      fieldRow("From", jsxs129("span", { className: "aud-v mus-lock", title: edited ? "Edited by you" : `${notesFrom || "—"} · written by the model`, children: [jsx150("span", { className: "mus-lock-t", children: edited ? "Edited" : notesFrom || "—" }, "t"), jsx150(FwIcon, { name: "lock" }, "l")] }))
+      fieldRow("From", jsxs132("span", { className: "aud-v mus-lock", title: edited ? "Edited by you" : `${notesFrom || "—"} · written by the model`, children: [jsx154("span", { className: "mus-lock-t", children: edited ? "Edited" : notesFrom || "—" }, "t"), jsx154(FwIcon, { name: "lock" }, "l")] }))
     ] : [];
-    return jsxs129("div", { className: "mus-sec-b", "data-testid": "mus-ctl-notes", children: [
+    return jsxs132("div", { className: "mus-sec-b", "data-testid": "mus-ctl-notes", children: [
       ...rows,
-      jsx150(FwButton, { variant: "ghost", className: "mus-edit", "aria-pressed": editAbc, "data-testid": "mus-edit-notes", title: "Edit the notes as ABC", onClick: () => setEditAbc((v) => !v), children: "Edit notes" }),
-      editAbc ? jsx150("textarea", { className: "aud-ta mus-ta", rows: 8, "aria-label": "Notes (ABC)", value: notesText, maxLength: (controls.find((c) => c.id === "notes") || {}).max_chars, spellCheck: false, onChange: (e) => editNotes(e.target.value) }) : null
+      jsx154(FwButton, { variant: "ghost", className: "mus-edit", "aria-pressed": editAbc, "data-testid": "mus-edit-notes", title: "Edit the notes as ABC", onClick: () => setEditAbc((v) => !v), children: "Edit notes" }),
+      editAbc ? jsx154("textarea", { className: "aud-ta mus-ta", rows: 8, "aria-label": "Notes (ABC)", value: notesText, maxLength: (controls.find((c) => c.id === "notes") || {}).max_chars, spellCheck: false, onChange: (e) => editNotes(e.target.value) }) : null
     ] });
   };
   const longSection = (c) => {
@@ -120867,7 +122353,7 @@ function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible =
     const text2 = isNotes ? notesText : String(controlValue(c, values2) || "");
     const isMissing = missing === c;
     const value = isNotes ? parsed ? [parsed.key, parsed.bpm ? `${parsed.bpm} BPM` : "", parsed.meter].filter(Boolean).join(" · ") : "" : c.id === "lyrics" ? `${text2.split("\n").filter((l) => l.trim()).length} lines` : `${words(text2)} words`;
-    return jsx150(FwSection, {
+    return jsx154(FwSection, {
       id: c.id,
       title: c.label,
       icon: isNotes ? "music" : c.id === "lyrics" ? "focus-text" : "pencil",
@@ -120875,8 +122361,8 @@ function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible =
       onToggle: () => setShut((o) => ({ ...o, [c.id]: !o[c.id] })),
       value,
       testid: `mus-sec-${c.id}`,
-      action: isNotes && edited ? jsx150(FwButton, { variant: "ghost", icon: "restore", "aria-label": "Write the notes again", title: "Write the notes again", onClick: rewriteNotes }) : null,
-      children: isNotes ? notesBody() : jsx150("div", { className: "mus-sec-b", "data-testid": `mus-ctl-${c.id}`, "data-missing": isMissing ? "true" : void 0, children: jsx150("textarea", {
+      action: isNotes && edited ? jsx154(FwButton, { variant: "ghost", icon: "restore", "aria-label": "Write the notes again", title: "Write the notes again", onClick: rewriteNotes }) : null,
+      children: isNotes ? notesBody() : jsx154("div", { className: "mus-sec-b", "data-testid": `mus-ctl-${c.id}`, "data-missing": isMissing ? "true" : void 0, children: jsx154("textarea", {
         className: "aud-ta mus-ta",
         rows: c.id === "lyrics" ? 8 : 4,
         "aria-label": c.label,
@@ -120892,16 +122378,16 @@ function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible =
     const pick = ["length", "key", "bpm"].map((id) => list.find((c) => c.id === id)).filter(Boolean).map((c) => shownValue(c, controlValue(c, values2))).filter(Boolean).slice(0, 2);
     return pick.length ? pick.join(" · ") : list.slice(0, 1).map((c) => shownValue(c, controlValue(c, values2))).filter(Boolean).join("");
   };
-  const rowSection = (id, title, list, icon) => list.length ? jsx150(FwSection, {
+  const rowSection = (id, title, list, icon) => list.length ? jsx154(FwSection, {
     id,
     title,
     icon,
     fixed: true,
     testid: `mus-sec-${id}`,
     value: id === "sound" ? list.slice(0, 1).map((c) => String(controlValue(c, values2) || "")).filter(Boolean).join("") : headline(list),
-    children: jsx150("div", { className: "mus-sec-b", "data-missing": list.includes(missing) ? "true" : void 0, children: list.map((c) => jsx150(ControlRow, { control: c, values: values2, onChange: setValue, onReset: resetValue, missing: missing === c, controls }, c.id)) })
+    children: jsx154("div", { className: "mus-sec-b", "data-missing": list.includes(missing) ? "true" : void 0, children: list.map((c) => jsx154(ControlRow, { control: c, values: values2, onChange: setValue, onReset: resetValue, missing: missing === c, controls }, c.id)) })
   }, id) : null;
-  const stagesSection = stagesCtl ? jsx150(FwSection, {
+  const stagesSection = stagesCtl ? jsx154(FwSection, {
     id: "stages",
     title: "Stages",
     icon: "layers",
@@ -120909,21 +122395,21 @@ function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible =
     onToggle: () => setStagesOpen((o) => !o),
     testid: "mus-sec-stages",
     summary: STAGE_WORDS[controlValue(stagesCtl, values2)] || String(controlValue(stagesCtl, values2)),
-    children: jsx150("div", { className: "mus-sec-b", children: jsx150(ControlRow, { control: stagesCtl, values: values2, onChange: setValue, onReset: resetValue }) })
+    children: jsx154("div", { className: "mus-sec-b", children: jsx154(ControlRow, { control: stagesCtl, values: values2, onChange: setValue, onReset: resetValue }) })
   }, "stages") : null;
-  const settings = jsxs129("div", { children: [modelRow, ...long.map(longSection), rowSection("sound", "Sound", sound2, "music"), stagesSection, rowSection("music", "Music", music2, "grid")] });
-  const kv = (k, v) => [jsx150("span", { children: k }, `k${k}`), jsx150("span", { children: v }, `v${k}`)];
-  const takeTab = !focused ? jsx150("div", { className: "aud-empty" }) : jsx150(FwSection, {
+  const settings = jsxs132("div", { children: [modelRow, ...long.map(longSection), rowSection("sound", "Sound", sound2, "music"), stagesSection, rowSection("music", "Music", music2, "grid")] });
+  const kv = (k, v) => [jsx154("span", { children: k }, `k${k}`), jsx154("span", { children: v }, `v${k}`)];
+  const takeTab = !focused ? jsx154("div", { className: "aud-empty" }) : jsx154(FwSection, {
     id: "take",
     title: `Take ${mine.indexOf(focused) + 1}`,
     fixed: true,
-    value: focused.seconds ? clock3(focused.seconds) : stateWord[focused.state],
+    value: focused.seconds ? clock4(focused.seconds) : stateWord[focused.state],
     testid: "mus-take-detail",
-    children: jsxs129("div", { className: "mus-kv", "data-testid": "mus-take-kv", children: [
+    children: jsxs132("div", { className: "mus-kv", "data-testid": "mus-take-kv", children: [
       ...kv("State", focused.state === "running" ? `Running ${Math.round((focused.progress || 0) * 100)} %` : stateWord[focused.state] || focused.state),
       ...kv("Model", target.engine_label || target.label),
       ...kv("Seed", String(focused.seed ?? "")),
-      ...kv("Length", focused.seconds ? clock3(focused.seconds) : "—"),
+      ...kv("Length", focused.seconds ? clock4(focused.seconds) : "—"),
       ...kv("Peak", focused.peak != null ? Number(focused.peak).toFixed(3) : "—"),
       ...kv("Clipped", focused.clipped_samples != null ? String(focused.clipped_samples) : "—"),
       ...kv("Loudness", focused.loudness && focused.loudness.integrated_lufs != null ? `${minus3(focused.loudness.integrated_lufs)} LUFS` : "—"),
@@ -120932,47 +122418,47 @@ function MusicCreate({ target, modelRow, projectRef, ownerScope, lead, visible =
       ...focused.error ? kv("Why", focused.error) : []
     ] })
   });
-  const historyTab = jsx150("ol", { className: "aud-hist fw-hist", "data-testid": "mus-history", children: mine.slice().reverse().map((t2) => jsx150(HistoryRow, { by: t2.by === "hermes" ? "hermes" : "artist", what: `Take ${mine.indexOf(t2) + 1} · ${stateWord[t2.state] || t2.state}${t2.seed != null ? ` · seed ${t2.seed}` : ""}`, at: "", className: "aud-hist-r" }, t2.take_id)) });
+  const historyTab = jsx154("ol", { className: "aud-hist fw-hist", "data-testid": "mus-history", children: mine.slice().reverse().map((t2) => jsx154(HistoryRow, { by: t2.by === "hermes" ? "hermes" : "artist", what: `Take ${mine.indexOf(t2) + 1} · ${stateWord[t2.state] || t2.state}${t2.seed != null ? ` · seed ${t2.seed}` : ""}`, at: "", className: "aud-hist-r" }, t2.take_id)) });
   const next = mine.length + 1;
-  return jsxs129("div", { className: "mus-create", "data-testid": "mus-create", "data-target": target.id, children: [
-    jsxs129("div", { className: "aud-main", children: [
-      jsxs129("div", { className: "aud-head", children: [lead, jsx150("span", { className: "aud-status", "data-testid": "mus-status", children: `${mine.length} take${mine.length === 1 ? "" : "s"}` })] }),
+  return jsxs132("div", { className: "mus-create", "data-testid": "mus-create", "data-target": target.id, children: [
+    jsxs132("div", { className: "aud-main", children: [
+      jsxs132("div", { className: "aud-head", children: [lead, jsx154("span", { className: "aud-status", "data-testid": "mus-status", children: `${mine.length} take${mine.length === 1 ? "" : "s"}` })] }),
       toolRow ? toolRow(plan ? [{ id: "bars", name: "Bars" }, { id: "sections", name: "Sections" }, { id: "notes", name: "Notes" }].map((l) => ({ ...l, shown: !hideLanes.has(l.id), toggle: () => setHideLanes((h) => {
         const n = new Set(h);
         if (n.has(l.id)) n.delete(l.id);
         else n.add(l.id);
         return n;
       }) })) : []) : null,
-      jsx150("div", { className: "aud-body", children: sheet }),
-      jsxs129("div", { className: "mus-tp", "data-testid": "mus-transport", children: [
-        jsx150("span", { className: "mus-tp-clock", "data-testid": "mus-clock", children: clock3(playing.at) }),
-        jsxs129("span", { className: "mus-tp-btns", children: [
-          jsx150(FwButton, { variant: "ghost", icon: "to-start", "aria-label": "To start", title: "To start (Home)", onClick: toStart }),
-          jsx150(FwButton, { variant: "ghost", icon: playing.id && !playing.all ? "pause" : "play", "aria-label": playing.id && !playing.all ? "Pause" : "Play", title: "Play/Pause (Space)", disabled: !focused || focused.state !== "ready", disabledReason: !focused ? "Play · No take selected" : focused.state !== "ready" ? "Play · The take is not finished" : "", onClick: toggle }),
-          jsx150(FwButton, { variant: "ghost", icon: "layers", "aria-label": "Play all takes in turn", "aria-pressed": playing.all, title: "Play all takes in turn", disabled: !ready.length, disabledReason: ready.length ? "" : "Play all takes · No finished take", onClick: playAll }),
-          jsx150(FwButton, { variant: "ghost", icon: "loop", "aria-label": "Loop", "aria-pressed": loop, title: "Loop (L)", onClick: () => setLoop((v) => !v) })
+      jsx154("div", { className: "aud-body", children: sheet }),
+      jsxs132("div", { className: "mus-tp", "data-testid": "mus-transport", children: [
+        jsx154("span", { className: "mus-tp-clock", "data-testid": "mus-clock", children: clock4(playing.at) }),
+        jsxs132("span", { className: "mus-tp-btns", children: [
+          jsx154(FwButton, { variant: "ghost", icon: "to-start", "aria-label": "To start", title: "To start (Home)", onClick: toStart }),
+          jsx154(FwButton, { variant: "ghost", icon: playing.id && !playing.all ? "pause" : "play", "aria-label": playing.id && !playing.all ? "Pause" : "Play", title: "Play/Pause (Space)", disabled: !focused || focused.state !== "ready", disabledReason: !focused ? "Play · No take selected" : focused.state !== "ready" ? "Play · The take is not finished" : "", onClick: toggle }),
+          jsx154(FwButton, { variant: "ghost", icon: "layers", "aria-label": "Play all takes in turn", "aria-pressed": playing.all, title: "Play all takes in turn", disabled: !ready.length, disabledReason: ready.length ? "" : "Play all takes · No finished take", onClick: playAll }),
+          jsx154(FwButton, { variant: "ghost", icon: "loop", "aria-label": "Loop", "aria-pressed": loop, title: "Loop (L)", onClick: () => setLoop((v) => !v) })
         ] }),
-        jsx150("span", { className: "mus-tp-total", "data-testid": "mus-total", title: "Total length", children: clock3(scale) })
+        jsx154("span", { className: "mus-tp-total", "data-testid": "mus-total", title: "Total length", children: clock4(scale) })
       ] })
     ] }),
-    jsxs129("aside", { className: "aud-insp", "data-testid": "aud-insp", children: [
-      jsx150(FwTabs, { label: "Inspector", value: tab2, onChange: setTab, tabTestid: "mus-tab-", tabs: [{ id: "settings", label: "Settings" }, { id: "take", label: "Take" }, { id: "history", label: "History" }] }),
-      jsx150("div", { className: "aud-insp-b", children: tab2 === "settings" ? settings : tab2 === "take" ? takeTab : historyTab }),
-      jsxs129("div", { className: "aud-foot", children: [
-        note ? jsx150("span", { className: "aud-note", "data-testid": "mus-note", role: "status", children: note }) : null,
+    jsxs132("aside", { className: "aud-insp", "data-testid": "aud-insp", children: [
+      jsx154(FwTabs, { label: "Inspector", value: tab2, onChange: setTab, tabTestid: "mus-tab-", tabs: [{ id: "settings", label: "Settings" }, { id: "take", label: "Take" }, { id: "history", label: "History" }] }),
+      jsx154("div", { className: "aud-insp-b", children: tab2 === "settings" ? settings : tab2 === "take" ? takeTab : historyTab }),
+      jsxs132("div", { className: "aud-foot", children: [
+        note ? jsx154("span", { className: "aud-note", "data-testid": "mus-note", role: "status", children: note }) : null,
         // w18-acre item 2 (AUD-081, board 2d): place and time always; a missing input is marked on its field and named
         // in Generate's tooltip, never as a footer sentence.
-        jsxs129("span", { className: "aud-foot-i", "data-testid": "mus-time-line", children: [jsx150("span", { children: ["Local", took ? `about ${clockShort(took)}` : "", active ? `${takes.filter((t2) => t2.state === "waiting").length} waiting` : ""].filter(Boolean).join(" · ") }), jsx150("span", { "data-testid": "mus-next-takes", children: count3 > 1 ? `Takes ${next}–${next + count3 - 1}` : `Take ${next}` })] }),
-        jsxs129("div", { className: "mus-gen", children: [
-          jsx150(FwButton, { variant: "primary", large: true, disabled: Boolean(why) || busy2, disabledReason: why ? `Generate · ${why}` : busy2 ? "Generate · Sending the takes" : "", onClick: generate, "data-testid": "mus-generate", title: why ? `Generate · ${why}` : `Generate ${count3 === 1 ? "one take" : `${count3} takes`} (Ctrl+Enter)`, children: "Generate" }),
-          jsx150("select", {
+        jsxs132("span", { className: "aud-foot-i", "data-testid": "mus-time-line", children: [jsx154("span", { children: ["Local", took ? `about ${clockShort(took)}` : "", active ? `${takes.filter((t2) => t2.state === "waiting").length} waiting` : ""].filter(Boolean).join(" · ") }), jsx154("span", { "data-testid": "mus-next-takes", children: count3 > 1 ? `Takes ${next}–${next + count3 - 1}` : `Take ${next}` })] }),
+        jsxs132("div", { className: "mus-gen", children: [
+          jsx154(FwButton, { variant: "primary", large: true, disabled: Boolean(why) || busy2, disabledReason: why ? `Generate · ${why}` : busy2 ? "Generate · Sending the takes" : "", onClick: generate, "data-testid": "mus-generate", title: why ? `Generate · ${why}` : `Generate ${count3 === 1 ? "one take" : `${count3} takes`} (Ctrl+Enter)`, children: "Generate" }),
+          jsx154("select", {
             className: "fw-select",
             "aria-label": "Takes per run",
             title: "Takes per run",
             "data-testid": "mus-count",
             value: String(count3),
             onChange: (e) => setCount(Number(e.target.value)),
-            children: Array.from({ length: MUSIC_TAKES_MAX }, (_, i2) => jsx150("option", { value: String(i2 + 1), children: `× ${i2 + 1}` }, i2))
+            children: Array.from({ length: MUSIC_TAKES_MAX }, (_, i2) => jsx154("option", { value: String(i2 + 1), children: `× ${i2 + 1}` }, i2))
           })
         ] })
       ] })
@@ -121043,8 +122529,8 @@ var MUSIC_CREATE_CSS = `
 `;
 
 // desktop/film-suite/src/music/view/audio-tool-row.js
-import { jsx as jsx151, jsxs as jsxs130 } from "react/jsx-runtime";
-import { Tip as Tip6 } from "@hermes/plugin-sdk";
+import { jsx as jsx155, jsxs as jsxs133 } from "react/jsx-runtime";
+import { Tip as Tip7 } from "@hermes/plugin-sdk";
 var AUDIO_HIDE_ORDER = ["snap-beats", "zoom-out", "zoom-in", "beat", "whole", "marker", "fit", "range", "snap", "lanes", "select"];
 function audioRowOverflow(groups2, width, { btn, inner, gap, trackPad }) {
   const hidden3 = /* @__PURE__ */ new Set();
@@ -121129,7 +122615,7 @@ function RowMenu({ label: label2, testid, items, at: at2, onClose, anchorTestid 
     };
   }, []);
   const role = (k) => k === "radio" ? "menuitemradio" : k === "check" ? "menuitemcheckbox" : "menuitem";
-  return jsx151("div", {
+  return jsx155("div", {
     ref,
     className: "fw-menu atr-menu",
     role: "menu",
@@ -121137,7 +122623,7 @@ function RowMenu({ label: label2, testid, items, at: at2, onClose, anchorTestid 
     "data-testid": testid,
     "data-ready": "true",
     style: { left: at2.right - 200 + "px", top: at2.top + "px" },
-    children: items.map((it) => it.head ? jsx151("div", { className: "fw-menu-h", role: "presentation", children: it.head }, "h-" + it.head) : jsx151(Tip6, { label: it.title, children: jsxs130("button", {
+    children: items.map((it) => it.head ? jsx155("div", { className: "fw-menu-h", role: "presentation", children: it.head }, "h-" + it.head) : jsx155(Tip7, { label: it.title, children: jsxs133("button", {
       type: "button",
       role: role(it.kind),
       className: "fw-menu-i",
@@ -121152,10 +122638,10 @@ function RowMenu({ label: label2, testid, items, at: at2, onClose, anchorTestid 
         it.run();
       },
       children: [
-        jsx151("span", { className: "atr-mc", "aria-hidden": "true", children: it.kind !== "cmd" && it.pressed ? jsx151(FwIcon, { name: "check" }) : null }, "c"),
-        it.icon ? jsx151(FwIcon, { name: it.icon }, "i") : null,
-        jsx151("span", { children: it.label }, "t"),
-        it.key ? jsx151("span", { className: "atr-mk", children: it.key }, "k") : null
+        jsx155("span", { className: "atr-mc", "aria-hidden": "true", children: it.kind !== "cmd" && it.pressed ? jsx155(FwIcon, { name: "check" }) : null }, "c"),
+        it.icon ? jsx155(FwIcon, { name: it.icon }, "i") : null,
+        jsx155("span", { children: it.label }, "t"),
+        it.key ? jsx155("span", { className: "atr-mk", children: it.key }, "k") : null
       ]
     }) }, it.id))
   });
@@ -121227,7 +122713,7 @@ function AudioToolRow({ tool, onTool, snap, onSnap, snapBeats = null, onSnapBeat
     const back = k === "lanes" ? lanesRef.current : moreRef.current;
     if (refocus && back) back.focus();
   };
-  const button2 = (i2) => jsx151(Tip6, { label: i2.title, children: jsx151("button", {
+  const button2 = (i2) => jsx155(Tip7, { label: i2.title, children: jsx155("button", {
     type: "button",
     ref: i2.id === "lanes" ? lanesRef : void 0,
     className: "fw-tlbtn atr-b",
@@ -121255,19 +122741,19 @@ function AudioToolRow({ tool, onTool, snap, onSnap, snapBeats = null, onSnapBeat
       if (i2.kind === "menu") open("lanes", lanesRef);
       else if (i2.run) i2.run(event);
     },
-    children: jsx151(FwIcon, { name: i2.icon })
+    children: jsx155(FwIcon, { name: i2.icon })
   }) }, i2.id);
   const children = [];
   for (const g of groups2) {
-    if (g.spacer) children.push(jsx151("span", { className: "atr-sp" }, "sp-" + g.id));
-    children.push(jsx151("div", { className: "atr-g", role: "group", "aria-label": g.id, "data-group": g.id, "data-off": g.items.every((i2) => hidden3.has(i2.id)) ? "" : void 0, children: g.items.map(button2) }, g.id));
+    if (g.spacer) children.push(jsx155("span", { className: "atr-sp" }, "sp-" + g.id));
+    children.push(jsx155("div", { className: "atr-g", role: "group", "aria-label": g.id, "data-group": g.id, "data-off": g.items.every((i2) => hidden3.has(i2.id)) ? "" : void 0, children: g.items.map(button2) }, g.id));
   }
   if (extra) children.push(extra);
-  if (hiddenItems.length) children.push(jsx151("button", { ref: moreRef, type: "button", className: "fw-tlbtn atr-b", "data-testid": "aud-toolrow-more", "data-hidden": hiddenItems.map((i2) => i2.id).join(","), "aria-haspopup": "menu", "aria-expanded": Boolean(menu && menu.kind === "more"), "aria-label": "More tools", title: `More: ${hiddenItems.map((i2) => i2.label).join(", ")}`, onClick: () => open("more", moreRef), children: jsx151(FwIcon, { name: "more" }) }, "more"));
-  return jsxs130("div", { ref: rowRef, className: "atr", role: "toolbar", "aria-label": "Audio tools", "data-testid": "aud-toolrow", "data-tool": tool, "data-hidden": hiddenItems.map((i2) => i2.id).join(","), children: [
+  if (hiddenItems.length) children.push(jsx155("button", { ref: moreRef, type: "button", className: "fw-tlbtn atr-b", "data-testid": "aud-toolrow-more", "data-hidden": hiddenItems.map((i2) => i2.id).join(","), "aria-haspopup": "menu", "aria-expanded": Boolean(menu && menu.kind === "more"), "aria-label": "More tools", title: `More: ${hiddenItems.map((i2) => i2.label).join(", ")}`, onClick: () => open("more", moreRef), children: jsx155(FwIcon, { name: "more" }) }, "more"));
+  return jsxs133("div", { ref: rowRef, className: "atr", role: "toolbar", "aria-label": "Audio tools", "data-testid": "aud-toolrow", "data-tool": tool, "data-hidden": hiddenItems.map((i2) => i2.id).join(","), children: [
     ...children,
-    menu && menu.kind === "lanes" ? jsx151(RowMenu, { label: "Lanes", testid: "aud-lanes-menu", items: laneItems, at: menu, onClose: closeMenu, anchorTestid: "aud-lanes" }, "lm") : null,
-    menu && menu.kind === "more" && moreItems.length ? jsx151(RowMenu, { label: "More tools", testid: "aud-toolrow-menu", items: moreItems, at: menu, onClose: closeMenu, anchorTestid: "aud-toolrow-more" }, "mm") : null
+    menu && menu.kind === "lanes" ? jsx155(RowMenu, { label: "Lanes", testid: "aud-lanes-menu", items: laneItems, at: menu, onClose: closeMenu, anchorTestid: "aud-lanes" }, "lm") : null,
+    menu && menu.kind === "more" && moreItems.length ? jsx155(RowMenu, { label: "More tools", testid: "aud-toolrow-menu", items: moreItems, at: menu, onClose: closeMenu, anchorTestid: "aud-toolrow-more" }, "mm") : null
   ] });
 }
 
@@ -121280,7 +122766,7 @@ var charOf = (l) => l && l.character && l.character !== NO_CHARACTER ? l.charact
 var ZOOMS = [1, 2, 4, 8];
 var SOUND_EXT = ["wav", "mp3", "flac", "ogg", "opus", "m4a", "aac"];
 var SOUND_FILTER = [{ name: "Sound", extensions: SOUND_EXT }];
-var clock4 = (s) => {
+var clock5 = (s) => {
   const v = Math.max(0, Number(s) || 0);
   const m = Math.floor(v / 60);
   return `${m}:${(v - m * 60).toFixed(3).padStart(6, "0")}`;
@@ -121305,14 +122791,14 @@ function ControlField({ control, values: values2, onChange, onReset }) {
   const value = controlValue2(control, values2);
   const reset = { title: `${control.label} · double-click resets to ${control.default}`, onDoubleClick: () => onReset(control.id) };
   if (control.kind === "boolean") {
-    return jsxs131("label", { className: "aud-check", ...reset, children: [jsx152("input", { type: "checkbox", checked: Boolean(value), "data-testid": `aud-ctl-${control.id}`, onChange: (e) => onChange(control.id, e.target.checked) }), control.label] });
+    return jsxs134("label", { className: "aud-check", ...reset, children: [jsx156("input", { type: "checkbox", checked: Boolean(value), "data-testid": `aud-ctl-${control.id}`, onChange: (e) => onChange(control.id, e.target.checked) }), control.label] });
   }
   if (control.kind === "choice" && Array.isArray(control.options)) {
-    return jsxs131("div", { className: "aud-f aud-f-row", "data-testid": `aud-ctl-${control.id}`, children: [jsx152("label", { ...reset, children: control.label }), jsx152(FwSelect, { label: control.label, value: String(value), options: control.options.map(String), labels: { "": "Any" }, onChange: (v) => onChange(control.id, v) })] });
+    return jsxs134("div", { className: "aud-f aud-f-row", "data-testid": `aud-ctl-${control.id}`, children: [jsx156("label", { ...reset, children: control.label }), jsx156(FwSelect, { label: control.label, value: String(value), options: control.options.map(String), labels: { "": "Any" }, onChange: (v) => onChange(control.id, v) })] });
   }
-  return jsxs131("div", { className: "aud-f aud-f-row", children: [
-    jsx152("label", { htmlFor: `aud-ctl-${control.id}`, ...reset, children: control.label }),
-    jsx152("input", {
+  return jsxs134("div", { className: "aud-f aud-f-row", children: [
+    jsx156("label", { htmlFor: `aud-ctl-${control.id}`, ...reset, children: control.label }),
+    jsx156("input", {
       id: `aud-ctl-${control.id}`,
       className: "aud-in",
       type: "number",
@@ -121333,8 +122819,8 @@ function TakeRow({ take, index, scale, gridStep, ownerScope, marks: marks2, sele
   const width = ready && take.seconds ? Math.min(100, take.seconds / scale * 100) : 100;
   const kept = Boolean(take.kept || marks2[take.studio_job_id] && marks2[take.studio_job_id].kept);
   const pct4 = Math.round((take.progress || 0) * 100);
-  const lane = take.state === "waiting" ? jsx152("span", { className: "aud-wait" }) : take.state === "running" ? jsxs131("span", { className: "aud-run", children: [jsx152("span", { className: "aud-fill", style: { width: `${pct4}%` } }), jsx152("span", { className: "aud-pct", "data-testid": "aud-take-pct", children: `${pct4} %` })] }) : ready ? jsx152("span", { style: { position: "absolute", left: 0, top: 0, bottom: 0, width: `${width}%` }, children: jsx152(SoundWave, { source: { owner_scope: ownerScope, studio_job_id: take.studio_job_id }, testid: "aud-take-wave" }) }) : null;
-  return jsxs131("div", {
+  const lane = take.state === "waiting" ? jsx156("span", { className: "aud-wait" }) : take.state === "running" ? jsxs134("span", { className: "aud-run", children: [jsx156("span", { className: "aud-fill", style: { width: `${pct4}%` } }), jsx156("span", { className: "aud-pct", "data-testid": "aud-take-pct", children: `${pct4} %` })] }) : ready ? jsx156("span", { style: { position: "absolute", left: 0, top: 0, bottom: 0, width: `${width}%` }, children: jsx156(SoundWave, { source: { owner_scope: ownerScope, studio_job_id: take.studio_job_id }, testid: "aud-take-wave" }) }) : null;
+  return jsxs134("div", {
     className: cn53("aud-row", "is-take", selected && "is-selected", take.state === "failed" && "is-failed"),
     role: "button",
     tabIndex: 0,
@@ -121354,12 +122840,12 @@ function TakeRow({ take, index, scale, gridStep, ownerScope, marks: marks2, sele
       }
     },
     children: [
-      jsxs131("span", { className: "aud-lbl", children: [`Take ${index + 1}`, kept ? jsx152("span", { className: "aud-flag", "aria-label": "Kept", title: "Kept", children: "⚑" }) : null, playing ? jsx152("span", { "aria-label": "Playing", children: "▸" }) : null] }),
-      jsxs131("span", { className: "aud-lane", children: [jsx152("span", { className: "aud-grid", style: { "--aud-step": `${gridStep / scale * 100}%` } }), lane] }),
-      jsxs131("span", { className: "aud-facts", "data-testid": "aud-take-facts", children: [
-        ready ? jsx152("b", { children: `${Number(take.seconds || 0).toFixed(1)} s` }) : jsx152("b", { children: takeStateText[take.state] || take.state }),
-        ready ? jsx152("span", { children: lufsText(take.loudness) }) : null,
-        ready ? jsx152("span", { children: gainText2(take.gain_db) || `seed ${take.seed}` }) : take.state === "failed" ? jsx152("span", { className: "aud-err", children: "see Take" }) : jsx152("span", { children: `seed ${take.seed}` })
+      jsxs134("span", { className: "aud-lbl", children: [`Take ${index + 1}`, kept ? jsx156("span", { className: "aud-flag", "aria-label": "Kept", title: "Kept", children: "⚑" }) : null, playing ? jsx156("span", { "aria-label": "Playing", children: "▸" }) : null] }),
+      jsxs134("span", { className: "aud-lane", children: [jsx156("span", { className: "aud-grid", style: { "--aud-step": `${gridStep / scale * 100}%` } }), lane] }),
+      jsxs134("span", { className: "aud-facts", "data-testid": "aud-take-facts", children: [
+        ready ? jsx156("b", { children: `${Number(take.seconds || 0).toFixed(1)} s` }) : jsx156("b", { children: takeStateText[take.state] || take.state }),
+        ready ? jsx156("span", { children: lufsText(take.loudness) }) : null,
+        ready ? jsx156("span", { children: gainText2(take.gain_db) || `seed ${take.seed}` }) : take.state === "failed" ? jsx156("span", { className: "aud-err", children: "see Take" }) : jsx156("span", { children: `seed ${take.seed}` })
       ] })
     ]
   });
@@ -121370,16 +122856,16 @@ function VoiceRows({ voice, voices, character, hasLine, characters: characters2,
     if (voice) setFrom((f2) => f2 === "seed" ? f2 : voice.source === "description" ? "description" : "clip");
   }, [voice && voice.id]);
   const choices = voices.filter((v) => from === "seed" || v.source === from);
-  return jsxs131("div", { className: "aud-sec-b", "data-testid": "aud-voice", children: [
+  return jsxs134("div", { className: "aud-sec-b", "data-testid": "aud-voice", children: [
     prow("Character", [
-      jsx152("input", { className: "aud-in", "aria-label": "Character", "data-testid": "aud-character", placeholder: "Character", readOnly: !hasLine, "aria-disabled": hasLine ? void 0 : "true", title: hasLine ? "Character of this line" : "Character · No line", defaultValue: character, key: character, list: "aud-characters", onBlur: (e) => {
+      jsx156("input", { className: "aud-in", "aria-label": "Character", "data-testid": "aud-character", placeholder: "Character", readOnly: !hasLine, "aria-disabled": hasLine ? void 0 : "true", title: hasLine ? "Character of this line" : "Character · No line", defaultValue: character, key: character, list: "aud-characters", onBlur: (e) => {
         const v = e.target.value.trim();
         if (v && v !== character) onCharacter(v.slice(0, 60));
       } }, "i"),
-      jsx152("datalist", { id: "aud-characters", children: characters2.map((c) => jsx152("option", { value: c }, c)) }, "d")
+      jsx156("datalist", { id: "aud-characters", children: characters2.map((c) => jsx156("option", { value: c }, c)) }, "d")
     ]),
-    prow("From", jsx152(FwSeg, { label: "From", testid: "aud-voice-source", value: from, onChange: setFrom, fill: true, options: [{ id: "clip", label: "Clip", title: "Clone from a clip" }, { id: "description", label: "Text", title: "Describe the voice" }, { id: "seed", label: "Seed", title: "Voice from a seed" }].map((o) => ({ ...o, attrs: { className: "fw-seg-b" } })) })),
-    prow("Voice", jsx152("select", {
+    prow("From", jsx156(FwSeg, { label: "From", testid: "aud-voice-source", value: from, onChange: setFrom, fill: true, options: [{ id: "clip", label: "Clip", title: "Clone from a clip" }, { id: "description", label: "Text", title: "Describe the voice" }, { id: "seed", label: "Seed", title: "Voice from a seed" }].map((o) => ({ ...o, attrs: { className: "fw-seg-b" } })) })),
+    prow("Voice", jsx156("select", {
       className: "fw-select",
       "aria-label": "Voice",
       "data-testid": "aud-voice-select",
@@ -121387,41 +122873,41 @@ function VoiceRows({ voice, voices, character, hasLine, characters: characters2,
       title: "Voice",
       value: voice && choices.includes(voice) ? voice.id : "",
       onChange: (e) => e.target.value && onBind(e.target.value),
-      children: [jsx152("option", { value: "", children: "—" }, ""), ...choices.map((v) => jsx152("option", { value: v.id, children: v.name }, v.id))]
+      children: [jsx156("option", { value: "", children: "—" }, ""), ...choices.map((v) => jsx156("option", { value: v.id, children: v.name }, v.id))]
     }), { missing: missing === "voice" }),
-    from === "clip" ? prow("Clip", jsx152("span", { className: "aud-v", "data-testid": "aud-voice-clip", title: voice && voice.clip ? voice.clip.name : "", children: voice && voice.source === "clip" && voice.clip ? `${voice.clip.name}${voice.clip.out ? ` · ${voice.clip.in}–${voice.clip.out} s` : ""}` : "—" })) : null,
+    from === "clip" ? prow("Clip", jsx156("span", { className: "aud-v", "data-testid": "aud-voice-clip", title: voice && voice.clip ? voice.clip.name : "", children: voice && voice.source === "clip" && voice.clip ? `${voice.clip.name}${voice.clip.out ? ` · ${voice.clip.in}–${voice.clip.out} s` : ""}` : "—" })) : null,
     from === "clip" ? prow("Words", [
-      voice && voice.source === "clip" ? jsx152("textarea", { className: "aud-ta aud-ta-s", "aria-label": "Words of the clip", "data-testid": "aud-voice-words", "aria-invalid": missing === "words" ? "true" : void 0, key: voice.id + voice.words, defaultValue: voice.words, onBlur: (e) => {
+      voice && voice.source === "clip" ? jsx156("textarea", { className: "aud-ta aud-ta-s", "aria-label": "Words of the clip", "data-testid": "aud-voice-words", "aria-invalid": missing === "words" ? "true" : void 0, key: voice.id + voice.words, defaultValue: voice.words, onBlur: (e) => {
         if (e.target.value !== voice.words) onEdit(voice.id, { words: e.target.value.slice(0, 4e3) });
       } }, "t") : null,
-      jsxs131("div", { className: "aud-words-act", children: [
-        jsx152(FwButton, { variant: "secondary", disabled: Boolean(busy2) || !voice || voice.source !== "clip", disabledReason: busy2 ? busyReason(busy2, "Read words") : !voice ? "Read words · No voice for this character" : voice.source !== "clip" ? "Read words · The voice has no clip" : "", onClick: onReadWords, "data-testid": "aud-read-words", title: "Read the words of the clip (local)", children: "Read words" }),
-        jsx152(FwButton, { variant: "ghost", icon: "folder", disabled: Boolean(busy2), disabledReason: busyReason(busy2, "Import voices"), onClick: onImport, "data-testid": "aud-import", "aria-label": "Import voices…", title: "Import voices…" })
+      jsxs134("div", { className: "aud-words-act", children: [
+        jsx156(FwButton, { variant: "secondary", disabled: Boolean(busy2) || !voice || voice.source !== "clip", disabledReason: busy2 ? busyReason(busy2, "Read words") : !voice ? "Read words · No voice for this character" : voice.source !== "clip" ? "Read words · The voice has no clip" : "", onClick: onReadWords, "data-testid": "aud-read-words", title: "Read the words of the clip (local)", children: "Read words" }),
+        jsx156(FwButton, { variant: "ghost", icon: "folder", disabled: Boolean(busy2), disabledReason: busyReason(busy2, "Import voices"), onClick: onImport, "data-testid": "aud-import", "aria-label": "Import voices…", title: "Import voices…" })
       ] }, "a")
     ], { top: true, missing: missing === "words" }) : null,
     // w35-ui item A (critic run 3, OmniVoice Design): Text always has its description field. Without a description voice
     // for this character, a typed description makes one and casts it (one /voice/state/write); 400 characters as stored.
-    from === "description" ? prow("Text", voice && voice.source === "description" ? jsx152("textarea", { className: "aud-ta aud-ta-s", "aria-label": "Description", "data-testid": "aud-voice-description", key: voice.id, defaultValue: voice.description, maxLength: 400, onBlur: (e) => {
+    from === "description" ? prow("Text", voice && voice.source === "description" ? jsx156("textarea", { className: "aud-ta aud-ta-s", "aria-label": "Description", "data-testid": "aud-voice-description", key: voice.id, defaultValue: voice.description, maxLength: 400, onBlur: (e) => {
       const v = e.target.value.slice(0, 400);
       if (v.trim() && v !== voice.description) onEdit(voice.id, { description: v });
-    } }) : jsx152("textarea", { className: "aud-ta aud-ta-s", "aria-label": "Description", "data-testid": "aud-voice-description", key: "new-" + character, defaultValue: "", maxLength: 400, readOnly: !character, "aria-disabled": character ? void 0 : "true", placeholder: character ? "Describe the voice" : "", title: character ? `Describe the voice of ${character}` : "Description · No character", onBlur: (e) => {
+    } }) : jsx156("textarea", { className: "aud-ta aud-ta-s", "aria-label": "Description", "data-testid": "aud-voice-description", key: "new-" + character, defaultValue: "", maxLength: 400, readOnly: !character, "aria-disabled": character ? void 0 : "true", placeholder: character ? "Describe the voice" : "", title: character ? `Describe the voice of ${character}` : "Description · No character", onBlur: (e) => {
       const v = e.target.value.trim();
       if (v && character) onDescribe(v.slice(0, 400));
     } }), { top: true }) : null,
-    from === "seed" && voice ? prow("Seed", jsx152("input", { id: "aud-voice-seed", className: "aud-in", type: "number", "aria-label": "Seed", "data-testid": "aud-voice-seed", title: "Seed of this voice", key: voice.id + String(voice.seed), defaultValue: voice.seed ?? "", onBlur: (e) => {
+    from === "seed" && voice ? prow("Seed", jsx156("input", { id: "aud-voice-seed", className: "aud-in", type: "number", "aria-label": "Seed", "data-testid": "aud-voice-seed", title: "Seed of this voice", key: voice.id + String(voice.seed), defaultValue: voice.seed ?? "", onBlur: (e) => {
       const n = e.target.value === "" ? null : Math.round(Number(e.target.value));
       if (n === null || Number.isFinite(n)) onEdit(voice.id, { seed: n });
     } })) : null
   ] });
 }
 var spokenWords = (text2) => lineWords(text2).filter((w) => w.word).length;
-var prow = (label2, children, { key, missing = false, top: top2 = false, testid } = {}) => jsxs131("div", { className: cn53("fw-prow", top2 && "fw-prow-2"), "data-missing": missing ? "true" : void 0, "data-testid": testid, children: [jsx152("span", { className: "fw-lbl", children: label2 }), jsx152("div", { className: "fw-pctl", children })] }, key || label2);
+var prow = (label2, children, { key, missing = false, top: top2 = false, testid } = {}) => jsxs134("div", { className: cn53("fw-prow", top2 && "fw-prow-2"), "data-missing": missing ? "true" : void 0, "data-testid": testid, children: [jsx156("span", { className: "fw-lbl", children: label2 }), jsx156("div", { className: "fw-pctl", children })] }, key || label2);
 var clockShort2 = (v) => {
   const t2 = Math.max(0, Math.round(Number(v) || 0));
   return `${Math.floor(t2 / 60)}:${String(t2 % 60).padStart(2, "0")}`;
 };
 function AudioCreate({ visible = true, project: given = null, lead = null }) {
-  const context = useValue34($shootContext);
+  const context = useValue37($shootContext);
   const project = context && context.project || given;
   const rootRef = useRef(null);
   const [narrow, setNarrow] = useState(false);
@@ -121822,24 +123308,24 @@ function AudioCreate({ visible = true, project: given = null, lead = null }) {
   const characters2 = [.../* @__PURE__ */ new Set([...Object.keys(state.characters), ...state.lines.map((l) => l.character)])];
   const ticks = [];
   const step2 = scale > 8 ? 1 : 0.5;
-  for (let t2 = 0; t2 <= scale + 1e-6; t2 += step2) ticks.push(jsx152("span", { className: "aud-tick", style: { left: `${t2 / scale * 100}%` }, children: jsx152("span", { children: `${t2.toFixed(1)} s` }) }, t2));
+  for (let t2 = 0; t2 <= scale + 1e-6; t2 += step2) ticks.push(jsx156("span", { className: "aud-tick", style: { left: `${t2 / scale * 100}%` }, children: jsx156("span", { children: `${t2.toFixed(1)} s` }) }, t2));
   const timed = focused && Array.isArray(focused.words) && focused.words.length ? focused.words : null;
-  const wordsRow = jsxs131("div", { className: "aud-row is-words", "data-testid": "aud-words", "data-timed": timed ? "true" : "false", children: [
-    jsx152("span", { className: "aud-lbl", title: timed ? `Words of take ${takes.indexOf(focused) + 1}` : "Words of the line", children: timed ? `Words · ${takes.indexOf(focused) + 1}` : "Words" }),
-    timed ? jsx152("span", { className: "aud-words is-timed", children: timed.map((w, i2) => jsx152("span", { className: "aud-word", "data-start": w.start, "data-end": w.end, title: `${w.w} · ${w.start.toFixed(2)}–${w.end.toFixed(2)} s`, style: { left: `${w.start / scale * 100}%`, width: `${Math.max(0.05, w.end - w.start) / scale * 100}%` }, children: w.w }, i2)) }) : jsx152("span", { className: "aud-words", children: lineWords(line ? line.text : "").map((w, i2) => jsx152("span", { className: w.cue ? "aud-cue" : "aud-word", children: w.cue ? `(${w.cue})` : w.word }, i2)) }),
-    focused && focused.state === "ready" && !timed ? jsx152(FwButton, { variant: "ghost", disabled: Boolean(busy2), disabledReason: busyWhy("Read words"), onClick: () => void readWords4(focused), "data-testid": "aud-take-words", title: "Place the words of this take on the time (local recognizer)", children: busy2 === "takewords" ? "Reading…" : "Read words" }) : jsx152("span", {})
+  const wordsRow = jsxs134("div", { className: "aud-row is-words", "data-testid": "aud-words", "data-timed": timed ? "true" : "false", children: [
+    jsx156("span", { className: "aud-lbl", title: timed ? `Words of take ${takes.indexOf(focused) + 1}` : "Words of the line", children: timed ? `Words · ${takes.indexOf(focused) + 1}` : "Words" }),
+    timed ? jsx156("span", { className: "aud-words is-timed", children: timed.map((w, i2) => jsx156("span", { className: "aud-word", "data-start": w.start, "data-end": w.end, title: `${w.w} · ${w.start.toFixed(2)}–${w.end.toFixed(2)} s`, style: { left: `${w.start / scale * 100}%`, width: `${Math.max(0.05, w.end - w.start) / scale * 100}%` }, children: w.w }, i2)) }) : jsx156("span", { className: "aud-words", children: lineWords(line ? line.text : "").map((w, i2) => jsx156("span", { className: w.cue ? "aud-cue" : "aud-word", children: w.cue ? `(${w.cue})` : w.word }, i2)) }),
+    focused && focused.state === "ready" && !timed ? jsx156(FwButton, { variant: "ghost", disabled: Boolean(busy2), disabledReason: busyWhy("Read words"), onClick: () => void readWords4(focused), "data-testid": "aud-take-words", title: "Place the words of this take on the time (local recognizer)", children: busy2 === "takewords" ? "Reading…" : "Read words" }) : jsx156("span", {})
   ] });
-  const drop2 = jsx152("div", { className: cn53("aud-drop", dropOver && "is-over"), "data-testid": "aud-drop", role: "button", tabIndex: 0, title: "Add recording (Enter)", "aria-label": "Add recording", onKeyDown: (e) => {
+  const drop2 = jsx156("div", { className: cn53("aud-drop", dropOver && "is-over"), "data-testid": "aud-drop", role: "button", tabIndex: 0, title: "Add recording (Enter)", "aria-label": "Add recording", onKeyDown: (e) => {
     if (e.key === "Enter") void addRecordings();
   }, onDoubleClick: () => void addRecordings(), onDragOver: (e) => {
     e.preventDefault();
     setDropOver(true);
   }, onDragLeave: () => setDropOver(false), onDrop, children: busy2 === "record" ? "Adding the recording…" : dropOver ? "Drop to add a take" : "" });
-  const centre = !ref ? jsx152("div", { className: "aud-empty", "data-testid": "aud-no-project", children: null }) : !line ? jsx152("div", { className: "aud-empty", "data-testid": "aud-no-line", children: null }) : jsxs131("div", { "data-testid": "aud-takes", "data-zoom": zoom, style: zoom > 1 ? { width: `${zoom * 100}%` } : void 0, children: [
-    jsxs131("div", { className: "aud-ruler", children: [jsx152("span", {}), jsx152("span", { className: "aud-ticks", "data-testid": "aud-ruler", children: ticks }), jsx152("span", {})] }),
+  const centre = !ref ? jsx156("div", { className: "aud-empty", "data-testid": "aud-no-project", children: null }) : !line ? jsx156("div", { className: "aud-empty", "data-testid": "aud-no-line", children: null }) : jsxs134("div", { "data-testid": "aud-takes", "data-zoom": zoom, style: zoom > 1 ? { width: `${zoom * 100}%` } : void 0, children: [
+    jsxs134("div", { className: "aud-ruler", children: [jsx156("span", {}), jsx156("span", { className: "aud-ticks", "data-testid": "aud-ruler", children: ticks }), jsx156("span", {})] }),
     hideWords ? null : wordsRow,
-    takes.map((take, i2) => jsx152(TakeRow, { take, index: i2, scale, gridStep: step2, ownerScope, marks: markItems, selected: Boolean(take.selected), onSelect: selectTake, onPlay: play, playing: playing.id === take.studio_job_id }, take.studio_job_id || take.request_id)),
-    takes.length ? null : jsx152("div", { className: "aud-empty", "data-testid": "aud-no-takes", children: null }),
+    takes.map((take, i2) => jsx156(TakeRow, { take, index: i2, scale, gridStep: step2, ownerScope, marks: markItems, selected: Boolean(take.selected), onSelect: selectTake, onPlay: play, playing: playing.id === take.studio_job_id }, take.studio_job_id || take.request_id)),
+    takes.length ? null : jsx156("div", { className: "aud-empty", "data-testid": "aud-no-takes", children: null }),
     drop2
   ] });
   const sections = target ? Object.keys(SECTION_TITLE).filter((id) => target.controls.some((c) => c.section === id)) : [];
@@ -121857,39 +123343,39 @@ function AudioCreate({ visible = true, project: given = null, lead = null }) {
   const timedTake = focused && focused.state === "ready" && Array.isArray(focused.words) && focused.words.length > 1 ? focused : null;
   const recutWhy = !timedTake ? "No take with read words" : pauseMax === "" && pauseEnd === "" ? "Inside and End empty" : "";
   const pauseSummary = `Inside ${pauseMax === "" ? "as is" : `${pauseMax} s`} · End ${pauseEnd === "" ? "as is" : `${pauseEnd} s`}`;
-  const pauseField = (id, label2, value, set, title) => jsxs131("div", { className: "aud-f aud-f-row", children: [
-    jsx152("label", { htmlFor: `aud-pause-${id}`, title: `${title} · double-click resets`, onDoubleClick: () => set(""), children: label2 }),
-    jsx152("input", { id: `aud-pause-${id}`, className: "aud-in", type: "number", min: 0, max: 10, step: 0.05, placeholder: "as is", "data-testid": `aud-pause-${id}`, value, onChange: (e) => set(e.target.value === "" ? "" : e.target.value) })
+  const pauseField = (id, label2, value, set, title) => jsxs134("div", { className: "aud-f aud-f-row", children: [
+    jsx156("label", { htmlFor: `aud-pause-${id}`, title: `${title} · double-click resets`, onDoubleClick: () => set(""), children: label2 }),
+    jsx156("input", { id: `aud-pause-${id}`, className: "aud-in", type: "number", min: 0, max: 10, step: 0.05, placeholder: "as is", "data-testid": `aud-pause-${id}`, value, onChange: (e) => set(e.target.value === "" ? "" : e.target.value) })
   ] });
-  const recutBox = jsxs131("div", { className: "aud-f", "data-testid": "aud-recut", children: [
+  const recutBox = jsxs134("div", { className: "aud-f", "data-testid": "aud-recut", children: [
     pauseField("max", "Inside (s)", pauseMax, setPauseMax, "Longest pause between words"),
     pauseField("end", "End (s)", pauseEnd, setPauseEnd, "Sound after the last word"),
-    jsx152(FwButton, { variant: "secondary", disabled: Boolean(recutWhy) || Boolean(busy2), disabledReason: recutWhy ? `Re-cut · ${recutWhy}` : busyWhy("Re-cut"), onClick: () => void recut(timedTake), "data-testid": "aud-recut-go", title: recutWhy || `Re-cut the pauses of take ${takes.indexOf(timedTake) + 1} (a new take; no re-speaking)`, children: busy2 === "recut" ? "Re-cutting…" : "Re-cut pauses" })
+    jsx156(FwButton, { variant: "secondary", disabled: Boolean(recutWhy) || Boolean(busy2), disabledReason: recutWhy ? `Re-cut · ${recutWhy}` : busyWhy("Re-cut"), onClick: () => void recut(timedTake), "data-testid": "aud-recut-go", title: recutWhy || `Re-cut the pauses of take ${takes.indexOf(timedTake) + 1} (a new take; no re-speaking)`, children: busy2 === "recut" ? "Re-cutting…" : "Re-cut pauses" })
   ] });
   const modelSection = (current2, music2) => {
     const h = current2 && current2.health;
     const filesText = !h || h.ready === null ? "Not checked" : h.ready ? "Installed" : (h.reasons || []).join(" ");
-    return jsxs131("section", { className: "fw-sec aud-model-b", "data-blk": "model", "data-testid": "aud-sec-model", children: [
-      jsxs131("div", { className: "mus-model", children: [
-        jsx152("select", { className: "fw-select", "aria-label": "Model", "data-testid": "aud-model", "aria-invalid": !music2 && missingField === "model" ? "true" : void 0, value: current2 ? current2.id : "", onChange: (e) => {
+    return jsxs134("section", { className: "fw-sec aud-model-b", "data-blk": "model", "data-testid": "aud-sec-model", children: [
+      jsxs134("div", { className: "mus-model", children: [
+        jsx156("select", { className: "fw-select", "aria-label": "Model", "data-testid": "aud-model", "aria-invalid": !music2 && missingField === "model" ? "true" : void 0, value: current2 ? current2.id : "", onChange: (e) => {
           setTargetId(e.target.value);
           setValues({});
         }, children: [
-          jsx152("optgroup", { label: "Voice · Local", children: usable.map((t2) => jsx152("option", { value: t2.id, children: `${t2.label} · Local` }, t2.id)) }, "v"),
-          musicTargets.length ? jsx152("optgroup", { label: "Music · Local", children: musicTargets.map((t2) => jsx152("option", { value: t2.id, children: t2.engine_label || t2.label }, t2.id)) }, "m") : null
+          jsx156("optgroup", { label: "Voice · Local", children: usable.map((t2) => jsx156("option", { value: t2.id, children: `${t2.label} · Local` }, t2.id)) }, "v"),
+          musicTargets.length ? jsx156("optgroup", { label: "Music · Local", children: musicTargets.map((t2) => jsx156("option", { value: t2.id, children: t2.engine_label || t2.label }, t2.id)) }, "m") : null
         ] }),
-        jsx152(FwButton, { variant: "ghost", icon: "folder", "aria-label": "Model files", "aria-expanded": filesOpen, title: `Model files · ${filesText}`, "data-testid": "aud-model-files-btn", onClick: () => setFilesOpen((o) => !o) })
+        jsx156(FwButton, { variant: "ghost", icon: "folder", "aria-label": "Model files", "aria-expanded": filesOpen, title: `Model files · ${filesText}`, "data-testid": "aud-model-files-btn", onClick: () => setFilesOpen((o) => !o) })
       ] }),
-      h && h.ready === false || filesOpen ? jsxs131("div", { className: "aud-kv", "data-testid": "aud-model-files", children: [jsx152("span", { children: "Model files" }), jsx152("span", { className: h && h.ready === false ? "aud-why" : "", "data-testid": "aud-model-why", children: filesText })] }) : null
+      h && h.ready === false || filesOpen ? jsxs134("div", { className: "aud-kv", "data-testid": "aud-model-files", children: [jsx156("span", { children: "Model files" }), jsx156("span", { className: h && h.ready === false ? "aud-why" : "", "data-testid": "aud-model-why", children: filesText })] }) : null
     ] });
   };
-  const settings = jsxs131("div", { children: [
+  const settings = jsxs134("div", { children: [
     modelSection(target, false),
     // w18-acre item 1 (board 2c): Text is always a composer (header "n words"); Voice is a section of rows
     // Character · From (Clip | Text | Seed) · Voice · Clip · Words, no popover.
-    jsx152(FwSection, { id: "text", title: "Text", icon: "pencil", open: open.text, onToggle: () => setOpen((o) => ({ ...o, text: !o.text })), testid: "aud-sec-text", value: line && spokenWords(line.text) ? `${spokenWords(line.text)} words` : null, children: ref ? jsx152("div", { className: "aud-sec-b", "data-missing": missingField === "text" ? "true" : void 0, children: jsx152("textarea", { className: "aud-ta", "aria-label": "Text with [direction]", "data-testid": "aud-text", "aria-invalid": missingField === "text" ? "true" : void 0, value: draft !== null ? draft : line ? joinDirection(line) : "", placeholder: "[softer, to himself] The line…", onChange: (e) => setDraft(e.target.value), onBlur: (e) => void commitText(e.target.value) }) }) : null }),
-    jsx152(FwSection, { id: "voice", title: "Voice", icon: "users", open: open.voice, onToggle: () => setOpen((o) => ({ ...o, voice: !o.voice })), testid: "aud-sec-voice", value: voice && charName ? `${charName} · ${voice.source === "clip" ? "Clip" : "Text"}` : null, children: ref ? jsx152(VoiceRows, { voice, voices: state.voices, character: charName, hasLine: Boolean(line), characters: characters2, busy: busy2, missing: missingField, onBind: (id) => void bindVoice(id), onEdit: (id, f2) => void editVoice(id, f2), onDescribe: (text2) => void describeVoice(text2), onCharacter: (n) => void setCharacter(n), onImport: () => void importClips(), onReadWords: readWords }) : null }),
-    ...sections.map((id) => jsx152(FwSection, {
+    jsx156(FwSection, { id: "text", title: "Text", icon: "pencil", open: open.text, onToggle: () => setOpen((o) => ({ ...o, text: !o.text })), testid: "aud-sec-text", value: line && spokenWords(line.text) ? `${spokenWords(line.text)} words` : null, children: ref ? jsx156("div", { className: "aud-sec-b", "data-missing": missingField === "text" ? "true" : void 0, children: jsx156("textarea", { className: "aud-ta", "aria-label": "Text with [direction]", "data-testid": "aud-text", "aria-invalid": missingField === "text" ? "true" : void 0, value: draft !== null ? draft : line ? joinDirection(line) : "", placeholder: "[softer, to himself] The line…", onChange: (e) => setDraft(e.target.value), onBlur: (e) => void commitText(e.target.value) }) }) : null }),
+    jsx156(FwSection, { id: "voice", title: "Voice", icon: "users", open: open.voice, onToggle: () => setOpen((o) => ({ ...o, voice: !o.voice })), testid: "aud-sec-voice", value: voice && charName ? `${charName} · ${voice.source === "clip" ? "Clip" : "Text"}` : null, children: ref ? jsx156(VoiceRows, { voice, voices: state.voices, character: charName, hasLine: Boolean(line), characters: characters2, busy: busy2, missing: missingField, onBind: (id) => void bindVoice(id), onEdit: (id, f2) => void editVoice(id, f2), onDescribe: (text2) => void describeVoice(text2), onCharacter: (n) => void setCharacter(n), onImport: () => void importClips(), onReadWords: readWords }) : null }),
+    ...sections.map((id) => jsx156(FwSection, {
       id,
       title: SECTION_TITLE[id],
       icon: SECTION_ICON[id],
@@ -121897,61 +123383,61 @@ function AudioCreate({ visible = true, project: given = null, lead = null }) {
       open: open[id],
       onToggle: () => setOpen((o) => ({ ...o, [id]: !o[id] })),
       summary: id === "pauses" ? [summary(id), pauseSummary].filter(Boolean).join(" · ") : summary(id),
-      children: [...target.controls.filter((c) => c.section === id).map((c) => jsx152(ControlField, { control: c, values: values2, onChange: setValue, onReset: resetValue }, c.id)), id === "pauses" ? recutBox : null]
+      children: [...target.controls.filter((c) => c.section === id).map((c) => jsx156(ControlField, { control: c, values: values2, onChange: setValue, onReset: resetValue }, c.id)), id === "pauses" ? recutBox : null]
     }, id)),
-    sections.includes("pauses") ? null : jsx152(FwSection, { id: "pauses", title: "Pauses", icon: SECTION_ICON.pauses, testid: "aud-sec-pauses", open: open.pauses, onToggle: () => setOpen((o) => ({ ...o, pauses: !o.pauses })), summary: pauseSummary, children: recutBox }, "pauses-recut")
+    sections.includes("pauses") ? null : jsx156(FwSection, { id: "pauses", title: "Pauses", icon: SECTION_ICON.pauses, testid: "aud-sec-pauses", open: open.pauses, onToggle: () => setOpen((o) => ({ ...o, pauses: !o.pauses })), summary: pauseSummary, children: recutBox }, "pauses-recut")
   ] });
   const focusedKept = focused && Boolean(focused.kept || markItems[focused.studio_job_id] && markItems[focused.studio_job_id].kept);
   const focusedRating = focused ? Number(focused.rating || markItems[focused.studio_job_id] && markItems[focused.studio_job_id].rating || 0) : 0;
   const focusedTarget = focused ? targets.find((t2) => t2.id === focused.target_id) : null;
-  const takeTab = !focused ? jsx152("div", { className: "aud-empty" }) : jsx152(FwSection, {
+  const takeTab = !focused ? jsx156("div", { className: "aud-empty" }) : jsx156(FwSection, {
     id: "take",
     title: `Take ${takes.indexOf(focused) + 1}${line ? ` · Line ${state.lines.indexOf(line) + 1}` : ""}${focused.seconds ? ` · ${Number(focused.seconds).toFixed(1)} s` : ""}`,
     fixed: true,
     testid: "aud-take-detail",
-    children: jsxs131("div", { className: "aud-f", children: [
-      focused.state === "ready" ? jsxs131("div", { className: "fw-row", children: [
-        jsx152(FwButton, { variant: "secondary", "aria-pressed": focusedKept, "data-testid": "aud-keep", title: "Keep (K)", onClick: () => mark(focused, { kept: !focusedKept }), children: focusedKept ? "⚑ Kept" : "Keep" }),
-        jsx152("span", { className: "aud-stars", role: "group", "aria-label": "Rating", children: [1, 2, 3, 4, 5].map((n) => jsx152("button", { type: "button", "aria-label": `${n} star${n === 1 ? "" : "s"}`, "aria-pressed": focusedRating >= n, onClick: () => mark(focused, { rating: focusedRating === n ? 0 : n }), children: "★" }, n)) })
+    children: jsxs134("div", { className: "aud-f", children: [
+      focused.state === "ready" ? jsxs134("div", { className: "fw-row", children: [
+        jsx156(FwButton, { variant: "secondary", "aria-pressed": focusedKept, "data-testid": "aud-keep", title: "Keep (K)", onClick: () => mark(focused, { kept: !focusedKept }), children: focusedKept ? "⚑ Kept" : "Keep" }),
+        jsx156("span", { className: "aud-stars", role: "group", "aria-label": "Rating", children: [1, 2, 3, 4, 5].map((n) => jsx156("button", { type: "button", "aria-label": `${n} star${n === 1 ? "" : "s"}`, "aria-pressed": focusedRating >= n, onClick: () => mark(focused, { rating: focusedRating === n ? 0 : n }), children: "★" }, n)) })
       ] }) : null,
-      line ? jsx152("p", { className: "aud-take-text", "data-testid": "aud-take-text", children: joinDirection(line) }) : null,
-      jsxs131("div", { className: "aud-kv", "data-testid": "aud-take-kv", children: [
-        jsx152("span", { children: "State" }),
-        jsx152("span", { children: takeStateText[focused.state] || focused.state }),
-        jsx152("span", { children: "Model" }),
-        jsx152("span", { children: focusedTarget ? focusedTarget.engine_label || focusedTarget.label : "" }),
-        jsx152("span", { children: "Voice" }),
-        jsx152("span", { children: voice ? [charOf(line), voice.name].filter(Boolean).join(" · ") : "" }),
-        jsx152("span", { children: "Seed" }),
-        jsx152("span", { "data-testid": "aud-take-seed", children: String(focused.seed ?? "") }),
-        jsx152("span", { children: "Loudness" }),
-        jsx152("span", { "data-testid": "aud-take-lufs", children: focused.loudness && focused.loudness.integrated_lufs != null ? `${focused.loudness.integrated_lufs} LUFS · peak ${focused.loudness.true_peak_dbtp} dBTP` : "—" }),
-        jsx152("span", { children: "Gain" }),
-        jsx152("span", { children: `${Number(focused.gain_db || 0).toFixed(1)} dB` }),
-        jsx152("span", { children: "Took" }),
-        jsx152("span", { children: focused.took_seconds ? `0:${String(Math.round(focused.took_seconds)).padStart(2, "0")}` : "—" }),
-        jsx152("span", { children: "Made" }),
-        jsx152("span", { children: hhmm6(focused.created_at) || "—" }),
-        ...focused.error ? [jsx152("span", { children: "Why" }, "w"), jsx152("span", { className: "aud-err", "data-testid": "aud-take-error", children: focused.error }, "e")] : [],
-        ...(focused.warnings || []).length ? [jsx152("span", { children: "Note" }, "n"), jsx152("span", { children: focused.warnings.join(" ") }, "m")] : []
+      line ? jsx156("p", { className: "aud-take-text", "data-testid": "aud-take-text", children: joinDirection(line) }) : null,
+      jsxs134("div", { className: "aud-kv", "data-testid": "aud-take-kv", children: [
+        jsx156("span", { children: "State" }),
+        jsx156("span", { children: takeStateText[focused.state] || focused.state }),
+        jsx156("span", { children: "Model" }),
+        jsx156("span", { children: focusedTarget ? focusedTarget.engine_label || focusedTarget.label : "" }),
+        jsx156("span", { children: "Voice" }),
+        jsx156("span", { children: voice ? [charOf(line), voice.name].filter(Boolean).join(" · ") : "" }),
+        jsx156("span", { children: "Seed" }),
+        jsx156("span", { "data-testid": "aud-take-seed", children: String(focused.seed ?? "") }),
+        jsx156("span", { children: "Loudness" }),
+        jsx156("span", { "data-testid": "aud-take-lufs", children: focused.loudness && focused.loudness.integrated_lufs != null ? `${focused.loudness.integrated_lufs} LUFS · peak ${focused.loudness.true_peak_dbtp} dBTP` : "—" }),
+        jsx156("span", { children: "Gain" }),
+        jsx156("span", { children: `${Number(focused.gain_db || 0).toFixed(1)} dB` }),
+        jsx156("span", { children: "Took" }),
+        jsx156("span", { children: focused.took_seconds ? `0:${String(Math.round(focused.took_seconds)).padStart(2, "0")}` : "—" }),
+        jsx156("span", { children: "Made" }),
+        jsx156("span", { children: hhmm6(focused.created_at) || "—" }),
+        ...focused.error ? [jsx156("span", { children: "Why" }, "w"), jsx156("span", { className: "aud-err", "data-testid": "aud-take-error", children: focused.error }, "e")] : [],
+        ...(focused.warnings || []).length ? [jsx156("span", { children: "Note" }, "n"), jsx156("span", { children: focused.warnings.join(" ") }, "m")] : []
       ] }),
-      focused.state === "ready" ? jsxs131("div", { className: "fw-row", children: [
-        jsx152(FwButton, { variant: "secondary", onClick: () => play(focused), "data-testid": "aud-take-play", children: playing.id === focused.studio_job_id ? "Stop" : "Play" }),
-        jsx152(FwButton, { variant: "secondary", onClick: () => useSettings2(focused), "data-testid": "aud-use-settings", title: "Model and seed of this take into Settings", children: "Use these settings" }),
-        jsx152(FwButton, { variant: "secondary", disabled: !voice, disabledReason: voice ? "" : "Save as voice · No voice for this character", onClick: () => void saveAsVoice(focused), "data-testid": "aud-save-voice", title: "The character’s voice keeps this take’s seed", children: "Save as voice" })
+      focused.state === "ready" ? jsxs134("div", { className: "fw-row", children: [
+        jsx156(FwButton, { variant: "secondary", onClick: () => play(focused), "data-testid": "aud-take-play", children: playing.id === focused.studio_job_id ? "Stop" : "Play" }),
+        jsx156(FwButton, { variant: "secondary", onClick: () => useSettings2(focused), "data-testid": "aud-use-settings", title: "Model and seed of this take into Settings", children: "Use these settings" }),
+        jsx156(FwButton, { variant: "secondary", disabled: !voice, disabledReason: voice ? "" : "Save as voice · No voice for this character", onClick: () => void saveAsVoice(focused), "data-testid": "aud-save-voice", title: "The character’s voice keeps this take’s seed", children: "Save as voice" })
       ] }) : null,
-      focused.state === "ready" ? jsx152(FwButton, { variant: "primary", disabled: Boolean(busy2), disabledReason: busyWhy("Add to Cut"), onClick: () => addToCut(focused), "data-testid": "aud-to-cut", title: "On Dialogue (A1) of the cut", children: "Add to Cut" }) : null
+      focused.state === "ready" ? jsx156(FwButton, { variant: "primary", disabled: Boolean(busy2), disabledReason: busyWhy("Add to Cut"), onClick: () => addToCut(focused), "data-testid": "aud-to-cut", title: "On Dialogue (A1) of the cut", children: "Add to Cut" }) : null
     ] })
   });
   const takeHistory = takes.filter((t2) => t2.created_at).map((t2) => ({ who: "Take", text: `Take ${takes.indexOf(t2) + 1} · ${takeStateText[t2.state]}${t2.seed != null ? ` · seed ${t2.seed}` : ""}`, at: t2.created_at }));
   const keptRows = kept.map((k) => ({ who: k.by === "hermes" ? "Hermes" : "You", text: k.text, at: k.at }));
   const seen = new Set(keptRows.map((k) => `${k.text}|${Math.round(k.at)}`));
   const historyRows = [...keptRows, ...history2.filter((h) => !seen.has(`${h.text}|${Math.round(h.at)}`)), ...takeHistory];
-  const historyTab = jsx152("ol", { className: "aud-hist fw-hist", "data-testid": "aud-history", children: historyRows.sort((a, b) => b.at - a.at).map((h, i2) => jsx152(HistoryRow, { by: h.who === "Hermes" ? "hermes" : "artist", whoWord: h.who === "Take" ? "Take" : "", what: h.text, at: hhmm6(h.at), className: "aud-hist-r", attrs: { "data-who": h.who.toLowerCase() } }, i2)) });
+  const historyTab = jsx156("ol", { className: "aud-hist fw-hist", "data-testid": "aud-history", children: historyRows.sort((a, b) => b.at - a.at).map((h, i2) => jsx156(HistoryRow, { by: h.who === "Hermes" ? "hermes" : "artist", whoWord: h.who === "Take" ? "Take" : "", what: h.text, at: hhmm6(h.at), className: "aud-hist-r", attrs: { "data-who": h.who.toLowerCase() } }, i2)) });
   const lineOptions = state.lines.map((l) => l.id);
   const lineLabels = Object.fromEntries(state.lines.map((l, i2) => [l.id, charOf(l) ? `Line ${i2 + 1} · ${charOf(l)}` : `Line ${i2 + 1}`]));
   const nextTake = takes.length + 1;
-  const toolRow = (lanes) => jsx152(AudioToolRow, {
+  const toolRow = (lanes) => jsx156(AudioToolRow, {
     tool: "select",
     onTool: () => {
     },
@@ -121964,58 +123450,58 @@ function AudioCreate({ visible = true, project: given = null, lead = null }) {
   const tookList = takes.filter((t2) => t2.state === "ready" && Number(t2.took_seconds) > 0 && (!target || !t2.target_id || t2.target_id === target.id)).map((t2) => Number(t2.took_seconds)).sort((x, y) => x - y);
   const took = tookList.length ? tookList[Math.floor(tookList.length / 2)] : null;
   if (musicTarget) {
-    return jsxs131("div", { ref: rootRef, className: cn53("fw-scope", "aud", "is-music", narrow && "is-narrow"), "data-testid": "aud", "data-state": ref ? "ready" : "no-project", children: [
-      jsx152("style", { children: FW_CSS + SOUND_CSS + AUDIO_CSS + MUSIC_CREATE_CSS + AUDIO_TOOLROW_CSS }),
-      jsx152(MusicCreate, { target: musicTarget, modelRow: modelSection(musicTarget, true), projectRef: ref, ownerScope, lead, visible, zoom, toolRow })
+    return jsxs134("div", { ref: rootRef, className: cn53("fw-scope", "aud", "is-music", narrow && "is-narrow"), "data-testid": "aud", "data-state": ref ? "ready" : "no-project", children: [
+      jsx156("style", { children: FW_CSS + SOUND_CSS + AUDIO_CSS + MUSIC_CREATE_CSS + AUDIO_TOOLROW_CSS }),
+      jsx156(MusicCreate, { target: musicTarget, modelRow: modelSection(musicTarget, true), projectRef: ref, ownerScope, lead, visible, zoom, toolRow })
     ] });
   }
-  return jsxs131("div", { ref: rootRef, className: cn53("fw-scope", "aud", narrow && "is-narrow"), "data-testid": "aud", "data-state": ref ? "ready" : "no-project", children: [
-    jsx152("style", { children: FW_CSS + SOUND_CSS + AUDIO_CSS + MUSIC_CREATE_CSS + AUDIO_TOOLROW_CSS }),
-    jsxs131("div", { className: "aud-main", children: [
-      jsxs131("div", { className: "aud-head", children: [
+  return jsxs134("div", { ref: rootRef, className: cn53("fw-scope", "aud", narrow && "is-narrow"), "data-testid": "aud", "data-state": ref ? "ready" : "no-project", children: [
+    jsx156("style", { children: FW_CSS + SOUND_CSS + AUDIO_CSS + MUSIC_CREATE_CSS + AUDIO_TOOLROW_CSS }),
+    jsxs134("div", { className: "aud-main", children: [
+      jsxs134("div", { className: "aud-head", children: [
         lead,
-        state.lines.length ? jsx152("span", { className: "aud-line", "data-testid": "aud-line", children: jsx152(FwSelect, { label: "Line", value: lineId, options: lineOptions, labels: lineLabels, onChange: (id) => {
+        state.lines.length ? jsx156("span", { className: "aud-line", "data-testid": "aud-line", children: jsx156(FwSelect, { label: "Line", value: lineId, options: lineOptions, labels: lineLabels, onChange: (id) => {
           setLineId(id);
           setFocusTake("");
           setDraft(null);
         } }) }) : null,
-        ref ? jsx152(FwButton, { variant: "ghost", icon: "plus", onClick: () => void addLine(), "data-testid": "aud-add-line", "aria-label": "Add a line", title: "Add a line" }) : null,
-        jsx152("span", { className: "aud-status", "data-testid": "aud-status", children: status })
+        ref ? jsx156(FwButton, { variant: "ghost", icon: "plus", onClick: () => void addLine(), "data-testid": "aud-add-line", "aria-label": "Add a line", title: "Add a line" }) : null,
+        jsx156("span", { className: "aud-status", "data-testid": "aud-status", children: status })
       ] }),
       line ? toolRow([{ id: "words", name: "Words", shown: !hideWords, toggle: () => setHideWords((v) => !v) }]) : null,
-      jsx152("div", { className: "aud-body", children: centre }),
+      jsx156("div", { className: "aud-body", children: centre }),
       // w18-acre (board 2c transport, DESIGN Time view Audio Create): time left, To start · Play/Pause · Play all takes in
       // turn · Loop as ghost icons in the middle, the length at the right end. Match level stays beside it (gain moves to
       // the Take tab's Sound section with board 2c's Take state).
-      jsxs131("div", { className: "mus-tp aud-transport", "data-testid": "aud-transport", children: [
-        jsx152("span", { className: "mus-tp-clock", "data-testid": "aud-clock", children: clock4(playing.at) }),
-        jsxs131("span", { className: "mus-tp-btns", children: [
-          jsx152(FwButton, { variant: "ghost", icon: "to-start", "aria-label": "To start", title: "To start (Home)", disabled: !playing.id, disabledReason: playing.id ? "" : "To start · Nothing is playing", onClick: () => {
+      jsxs134("div", { className: "mus-tp aud-transport", "data-testid": "aud-transport", children: [
+        jsx156("span", { className: "mus-tp-clock", "data-testid": "aud-clock", children: clock5(playing.at) }),
+        jsxs134("span", { className: "mus-tp-btns", children: [
+          jsx156(FwButton, { variant: "ghost", icon: "to-start", "aria-label": "To start", title: "To start (Home)", disabled: !playing.id, disabledReason: playing.id ? "" : "To start · Nothing is playing", onClick: () => {
             if (audio.current) audio.current.currentTime = 0;
           } }),
-          jsx152(FwButton, { variant: "ghost", icon: playing.id && !playing.all ? "pause" : "play", disabled: !focused || focused.state !== "ready", disabledReason: !focused ? "Play · No take selected" : focused.state !== "ready" ? "Play · The take is not finished" : "", onClick: () => focused && play(focused), "data-testid": "aud-play", "aria-label": playing.id ? "Stop" : "Play", title: "Play/Pause (Space on a take)" }),
-          jsx152(FwButton, { variant: "ghost", icon: "layers", disabled: !ready.length, disabledReason: ready.length ? "" : "Play all takes · No finished take", "aria-pressed": playing.all, onClick: playAll, "data-testid": "aud-all-takes", "aria-label": "Play all takes in turn", title: "Play all takes in turn" }),
-          jsx152(FwButton, { variant: "ghost", icon: "loop", "aria-pressed": loopOn, onClick: () => setLoopOn((v) => !v), "data-testid": "aud-loop", "aria-label": "Loop", title: "Loop" })
+          jsx156(FwButton, { variant: "ghost", icon: playing.id && !playing.all ? "pause" : "play", disabled: !focused || focused.state !== "ready", disabledReason: !focused ? "Play · No take selected" : focused.state !== "ready" ? "Play · The take is not finished" : "", onClick: () => focused && play(focused), "data-testid": "aud-play", "aria-label": playing.id ? "Stop" : "Play", title: "Play/Pause (Space on a take)" }),
+          jsx156(FwButton, { variant: "ghost", icon: "layers", disabled: !ready.length, disabledReason: ready.length ? "" : "Play all takes · No finished take", "aria-pressed": playing.all, onClick: playAll, "data-testid": "aud-all-takes", "aria-label": "Play all takes in turn", title: "Play all takes in turn" }),
+          jsx156(FwButton, { variant: "ghost", icon: "loop", "aria-pressed": loopOn, onClick: () => setLoopOn((v) => !v), "data-testid": "aud-loop", "aria-label": "Loop", title: "Loop" })
         ] }),
-        ready.length > 1 ? jsx152(FwButton, { variant: "ghost", disabled: Boolean(busy2), disabledReason: busyWhy("Match level"), onClick: () => match(false), "data-testid": "aud-match", title: "Give each take a gain so they sit at one loudness (files unchanged)", children: "Match level" }) : null,
-        ready.some((t2) => Number(t2.gain_db)) ? jsx152(FwButton, { variant: "ghost", disabled: Boolean(busy2), disabledReason: busyWhy("Reset levels"), onClick: () => match(true), "data-testid": "aud-match-reset", title: "Every gain back to 0 dB", children: "Reset levels" }) : null,
+        ready.length > 1 ? jsx156(FwButton, { variant: "ghost", disabled: Boolean(busy2), disabledReason: busyWhy("Match level"), onClick: () => match(false), "data-testid": "aud-match", title: "Give each take a gain so they sit at one loudness (files unchanged)", children: "Match level" }) : null,
+        ready.some((t2) => Number(t2.gain_db)) ? jsx156(FwButton, { variant: "ghost", disabled: Boolean(busy2), disabledReason: busyWhy("Reset levels"), onClick: () => match(true), "data-testid": "aud-match-reset", title: "Every gain back to 0 dB", children: "Reset levels" }) : null,
         // w18-amapc item 5 (AUD-142): nothing to play, no length (was the 2 s scale floor, "0:02.000").
-        jsx152("span", { className: "mus-tp-total", "data-testid": "aud-total", title: "Length", children: playing.length || focused && focused.seconds || ready.length ? clock4(playing.length || focused && focused.seconds || scale) : "" })
+        jsx156("span", { className: "mus-tp-total", "data-testid": "aud-total", title: "Length", children: playing.length || focused && focused.seconds || ready.length ? clock5(playing.length || focused && focused.seconds || scale) : "" })
       ] })
     ] }),
-    jsxs131("aside", { className: "aud-insp", "data-testid": "aud-insp", children: [
-      jsx152(FwTabs, { label: "Inspector", value: tab2, onChange: setTab, tabTestid: "aud-tab-", tabs: [{ id: "settings", label: "Settings" }, { id: "take", label: "Take" }, { id: "history", label: "History" }] }),
-      jsx152("div", { className: "aud-insp-b", children: tab2 === "settings" ? settings : tab2 === "take" ? takeTab : historyTab }),
-      jsxs131("div", { className: "aud-foot", children: [
-        note ? jsx152("span", { className: "aud-note", "data-testid": "aud-note", role: "status", children: note }) : null,
+    jsxs134("aside", { className: "aud-insp", "data-testid": "aud-insp", children: [
+      jsx156(FwTabs, { label: "Inspector", value: tab2, onChange: setTab, tabTestid: "aud-tab-", tabs: [{ id: "settings", label: "Settings" }, { id: "take", label: "Take" }, { id: "history", label: "History" }] }),
+      jsx156("div", { className: "aud-insp-b", children: tab2 === "settings" ? settings : tab2 === "take" ? takeTab : historyTab }),
+      jsxs134("div", { className: "aud-foot", children: [
+        note ? jsx156("span", { className: "aud-note", "data-testid": "aud-note", role: "status", children: note }) : null,
         // w10-audio item 7 (E15 ⑭, as Image / Video): the time line "Local · about 0:15 · Takes 7–9" (the time from the
         // finished takes' own measured time, omitted without one) and Generate × N as one control.
         // w18-acre item 1 (board 2c footer): place · time and the next takes always; a disabled Generate names its reason
         // in its tooltip and on the marked field, never as a sentence here.
-        jsxs131("span", { className: "aud-foot-i", "data-testid": "aud-time-line", children: [jsx152("span", { "data-testid": "aud-time", children: ["Local", took ? `about ${clockShort2(took)}` : "", waiting ? `+${waiting} waiting` : ""].filter(Boolean).join(" · ") }), jsx152("span", { "data-testid": "aud-next-takes", children: count3 > 1 ? `Takes ${nextTake}–${nextTake + count3 - 1}` : `Take ${nextTake}` })] }),
-        jsxs131("div", { className: "aud-gen", children: [
-          jsx152(FwButton, { variant: "primary", large: true, disabled: Boolean(why) || busy2 === "generate", disabledReason: why ? `Generate · ${why}` : busy2 === "generate" ? "Generate · Sending the takes" : "", onClick: generate, "data-testid": "aud-generate", title: why ? `Generate · ${why}` : `Generate ${count3} take${count3 === 1 ? "" : "s"} (Ctrl+Enter)`, children: "Generate" }),
-          jsx152("select", { className: "fw-select", "aria-label": "Takes per run", title: "Takes per run", "data-testid": "aud-count", value: String(count3), onChange: (e) => setCount(Number(e.target.value)), children: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => jsx152("option", { value: String(n), children: `× ${n}` }, n)) })
+        jsxs134("span", { className: "aud-foot-i", "data-testid": "aud-time-line", children: [jsx156("span", { "data-testid": "aud-time", children: ["Local", took ? `about ${clockShort2(took)}` : "", waiting ? `+${waiting} waiting` : ""].filter(Boolean).join(" · ") }), jsx156("span", { "data-testid": "aud-next-takes", children: count3 > 1 ? `Takes ${nextTake}–${nextTake + count3 - 1}` : `Take ${nextTake}` })] }),
+        jsxs134("div", { className: "aud-gen", children: [
+          jsx156(FwButton, { variant: "primary", large: true, disabled: Boolean(why) || busy2 === "generate", disabledReason: why ? `Generate · ${why}` : busy2 === "generate" ? "Generate · Sending the takes" : "", onClick: generate, "data-testid": "aud-generate", title: why ? `Generate · ${why}` : `Generate ${count3} take${count3 === 1 ? "" : "s"} (Ctrl+Enter)`, children: "Generate" }),
+          jsx156("select", { className: "fw-select", "aria-label": "Takes per run", title: "Takes per run", "data-testid": "aud-count", value: String(count3), onChange: (e) => setCount(Number(e.target.value)), children: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => jsx156("option", { value: String(n), children: `× ${n}` }, n)) })
         ] })
       ] })
     ] })
@@ -122023,7 +123509,7 @@ function AudioCreate({ visible = true, project: given = null, lead = null }) {
 }
 
 // desktop/film-suite/src/audio/audio-edit-head.js
-import { jsx as jsx153, jsxs as jsxs132 } from "react/jsx-runtime";
+import { jsx as jsx157, jsxs as jsxs135 } from "react/jsx-runtime";
 var clockShort3 = (s) => {
   const v = Math.max(0, Math.round(Number(s) || 0));
   return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`;
@@ -122082,14 +123568,14 @@ function AudioEditHead({ track, seconds: seconds2, analysis, approvedRoots, bpm 
   const probe2 = useAudioProbe(fileOnly ? null : track, approvedRoots);
   if (!track) return null;
   const parts = fileOnly ? [] : audioFileFactParts({ seconds: seconds2, probe: probe2, analysis, bpm, trust, beatsPerBar });
-  const span2 = (part) => part.id === "tempo" ? jsx153("span", { className: "aud-file-tempo", "data-testid": "aud-tempo", "data-own": part.mine ? "true" : "false", "data-trust": part.word, title: tempoTitle || (part.mine ? "Your tempo" : "Detected tempo"), children: part.text }, part.id) : part.id === "key" ? jsx153("span", { className: `aud-file-key ${part.sure ? "is-sure" : "is-unsure"}`, "data-testid": "aud-key", "data-sure": part.sure ? "true" : "false", title: part.sure ? "Detected key" : "Detected key · unsure", children: part.text }, part.id) : jsx153("span", { children: part.text }, part.id);
+  const span2 = (part) => part.id === "tempo" ? jsx157("span", { className: "aud-file-tempo", "data-testid": "aud-tempo", "data-own": part.mine ? "true" : "false", "data-trust": part.word, title: tempoTitle || (part.mine ? "Your tempo" : "Detected tempo"), children: part.text }, part.id) : part.id === "key" ? jsx157("span", { className: `aud-file-key ${part.sure ? "is-sure" : "is-unsure"}`, "data-testid": "aud-key", "data-sure": part.sure ? "true" : "false", title: part.sure ? "Detected key" : "Detected key · unsure", children: part.text }, part.id) : jsx157("span", { children: part.text }, part.id);
   const children = [];
   parts.forEach((part) => {
     children.push(" · ", span2(part));
   });
-  return jsxs132("span", { className: "aud-file", "data-testid": "aud-file", "data-doc-title": "", title: basename(track), children: [
-    jsx153("b", { className: "aud-file-n", "data-testid": "fmu-track", children: basename(track) }, "n"),
-    parts.length ? jsx153("span", { className: "aud-file-f", "data-testid": "aud-file-facts", children }, "f") : null
+  return jsxs135("span", { className: "aud-file", "data-testid": "aud-file", "data-doc-title": "", title: basename(track), children: [
+    jsx157("b", { className: "aud-file-n", "data-testid": "fmu-track", children: basename(track) }, "n"),
+    parts.length ? jsx157("span", { className: "aud-file-f", "data-testid": "aud-file-facts", children }, "f") : null
   ] });
 }
 var AUDIO_EDIT_HEAD_CSS = `
@@ -122102,14 +123588,14 @@ var AUDIO_EDIT_HEAD_CSS = `
 var audioKeyText = (key) => key ? `${String(key.name).replace("#", "♯").replace(/^([A-G])b$/, "$1♭")} ${key.mode}` : "";
 
 // desktop/film-suite/src/audio/audio-stems.js
-import { cn as cn54, useValue as useValue35 } from "@hermes/plugin-sdk";
-import { jsx as jsx154, jsxs as jsxs133 } from "react/jsx-runtime";
+import { cn as cn54, useValue as useValue38 } from "@hermes/plugin-sdk";
+import { jsx as jsx158, jsxs as jsxs136 } from "react/jsx-runtime";
 var AUDIO_WAVE_H = 220;
 var STEM_LANE_H = 24;
 var STEM_GAP = 2;
 var audioStemsHeight = (stems) => stems > 0 ? (stems + 1) * STEM_LANE_H + stems * STEM_GAP : 0;
 var audioWaveHeight = (stems) => stems > 0 ? Math.max(80, AUDIO_WAVE_H - audioStemsHeight(stems)) : AUDIO_WAVE_H;
-var failure3 = (out) => out && out.error && (out.error.message || out.error) || out && out.detail || "Stems are unavailable.";
+var failure4 = (out) => out && out.error && (out.error.message || out.error) || out && out.detail || "Stems are unavailable.";
 function stemPath(peaks) {
   if (!peaks || !peaks.length) return "";
   const n = peaks.length, top2 = [], bottom = [];
@@ -122124,7 +123610,7 @@ function stemSilent(peaks) {
   return peaks.every((p) => Array.isArray(p) && Math.max(Math.abs(Number(p[0]) || 0), Math.abs(Number(p[1]) || 0)) < 1e-3);
 }
 function AudioStems({ track, approvedRoots, project: given = null, visible = true, api = null }) {
-  const context = useValue35($shootContext);
+  const context = useValue38($shootContext);
   const project = context && context.project || given;
   const [split, setSplit] = useState("four");
   const [info, setInfo] = useState(null);
@@ -122142,7 +123628,7 @@ function AudioStems({ track, approvedRoots, project: given = null, visible = tru
       if (out && out.ok) {
         setInfo(out);
         setResult(out.result || null);
-      } else setNote(failure3(out));
+      } else setNote(failure4(out));
     } catch {
       setNote("Stems are unavailable.");
     }
@@ -122172,7 +123658,7 @@ function AudioStems({ track, approvedRoots, project: given = null, visible = tru
         job.settle && job.settle();
       }
       if (out.status === "error") {
-        setNote(failure3(out));
+        setNote(failure4(out));
         job.settle && job.settle();
       }
       if (out.status === "stopped") {
@@ -122191,7 +123677,7 @@ function AudioStems({ track, approvedRoots, project: given = null, visible = tru
     setNote("");
     const out = await rest("/audio/stems/start", { method: "POST", body: { ...body2, split: want }, timeoutMs: 6e4 }).catch(() => null);
     if (!out || !out.ok) {
-      const message = failure3(out);
+      const message = failure4(out);
       setNote(message);
       return { ok: false, reason_code: out && out.error && out.error.code || "stems_unavailable", message };
     }
@@ -122239,8 +123725,8 @@ function AudioStems({ track, approvedRoots, project: given = null, visible = tru
     }
     const out = await rest("/audio/stems/sound", { method: "POST", body: { ...body2, audible }, timeoutMs: 12e4 }).catch(() => null);
     if (!out || !out.ok) {
-      setNote(failure3(out));
-      return { ok: false, reason_code: "stems_sound_failed", message: failure3(out) };
+      setNote(failure4(out));
+      return { ok: false, reason_code: "stems_sound_failed", message: failure4(out) };
     }
     const bytes = Uint8Array.from(atob(out.data_b64), (c) => c.charCodeAt(0));
     const el = new Audio(URL.createObjectURL(new Blob([bytes], { type: out.mime })));
@@ -122257,8 +123743,8 @@ function AudioStems({ track, approvedRoots, project: given = null, visible = tru
     }
     const out = await rest("/audio/stems/to-media", { method: "POST", body: { ...body2, project_ref: { project_id: project.project_id } }, timeoutMs: 12e4 }).catch(() => null);
     if (!out || !out.ok) {
-      setNote(failure3(out));
-      return { ok: false, reason_code: "stems_to_media_failed", message: failure3(out) };
+      setNote(failure4(out));
+      return { ok: false, reason_code: "stems_to_media_failed", message: failure4(out) };
     }
     setNote(`${out.added.length} stems added to Media (Stems/${out.folder}).`);
     return { ok: true, added: out.added.map((a) => a.item_id) };
@@ -122300,28 +123786,28 @@ function AudioStems({ track, approvedRoots, project: given = null, visible = tru
   return null;
 }
 function AudioStemLanes({ viewStart = 0, viewEnd = 0, duration = 0, Head = null }) {
-  const view = useValue35($audioStemsView);
+  const view = useValue38($audioStemsView);
   if (!view || !view.stems || !view.stems.length) return null;
   const kit = view.kit;
-  const head2 = (id, name2, extra = null) => Head ? jsx154(Head, { id: `stem-${id}`, name: name2, extra }, "hd") : null;
+  const head2 = (id, name2, extra = null) => Head ? jsx158(Head, { id: `stem-${id}`, name: name2, extra }, "hd") : null;
   const lane = (stem) => {
     const n = (stem.peaks || []).length;
     const d = stemPath(stem.peaks);
     const x0 = duration > 0 ? viewStart / duration * n : 0, w = duration > 0 ? Math.max(1e-3, (viewEnd - viewStart) / duration * n) : n;
     const silent = stemSilent(stem.peaks);
-    const sm = jsx154(MuteSoloPair, {
+    const sm = jsx158(MuteSoloPair, {
       className: "aud-stem-sm",
       mute: { on: stem.mute, title: `Mute ${stem.label}`, testid: "aud-stem-mute", run: () => kit && kit.setStem(stem.id, "mute", !stem.mute) },
       solo: { on: stem.solo, title: `Solo ${stem.label}`, testid: "aud-stem-solo", run: () => kit && kit.setStem(stem.id, "solo", !stem.solo) }
     }, "sm");
-    return jsxs133("div", { className: cn54("mpro-trk aud-stem", !stem.audible && "is-pale", silent && "is-silent"), "data-testid": "aud-stem", "data-id": stem.id, "data-audible": stem.audible ? "true" : "false", "data-silent": silent ? "true" : void 0, children: [
+    return jsxs136("div", { className: cn54("mpro-trk aud-stem", !stem.audible && "is-pale", silent && "is-silent"), "data-testid": "aud-stem", "data-id": stem.id, "data-audible": stem.audible ? "true" : "false", "data-silent": silent ? "true" : void 0, children: [
       head2(stem.id, stem.label, sm),
-      silent ? jsx154("span", { className: "aud-stem-w aud-stem-silent", "data-testid": "aud-stem-silent", children: "silent" }, "w") : jsx154("span", { className: "aud-stem-w", children: d ? jsx154("svg", { viewBox: `${x0.toFixed(3)} 0 ${w.toFixed(3)} 100`, preserveAspectRatio: "none", "aria-hidden": "true", children: jsx154("path", { d, fill: "currentColor" }) }) : null }, "w")
+      silent ? jsx158("span", { className: "aud-stem-w aud-stem-silent", "data-testid": "aud-stem-silent", children: "silent" }, "w") : jsx158("span", { className: "aud-stem-w", children: d ? jsx158("svg", { viewBox: `${x0.toFixed(3)} 0 ${w.toFixed(3)} 100`, preserveAspectRatio: "none", "aria-hidden": "true", children: jsx158("path", { d, fill: "currentColor" }) }) : null }, "w")
     ] }, stem.id);
   };
-  return jsxs133("section", { className: "aud-stems has-stems", "data-testid": "aud-stems", "data-state": view.status === "running" ? "running" : "done", "aria-label": "Stems", children: [
-    jsxs133("div", { className: "aud-stems-lanes", "data-testid": "aud-stems-lanes", children: [
-      jsxs133("div", { className: "mpro-trk aud-stem is-mix", children: [head2("mix", "Mix"), jsx154("span", { className: "aud-stem-w" }, "w")] }),
+  return jsxs136("section", { className: "aud-stems has-stems", "data-testid": "aud-stems", "data-state": view.status === "running" ? "running" : "done", "aria-label": "Stems", children: [
+    jsxs136("div", { className: "aud-stems-lanes", "data-testid": "aud-stems-lanes", children: [
+      jsxs136("div", { className: "mpro-trk aud-stem is-mix", children: [head2("mix", "Mix"), jsx158("span", { className: "aud-stem-w" }, "w")] }),
       ...view.stems.map(lane)
     ] })
   ] });
@@ -122355,34 +123841,657 @@ var AUDIO_STEMS_CSS = MUTE_SOLO_CSS + `
 `;
 
 // desktop/film-suite/src/music/view/film-suite-music-view.js
-import { useValue as useValue37 } from "@hermes/plugin-sdk";
+import { useValue as useValue41 } from "@hermes/plugin-sdk";
 
-// desktop/film-suite/src/audio/audio-use-in-cut.js
-import { jsx as jsx155, jsxs as jsxs134 } from "react/jsx-runtime";
-var SOURCES = [{ id: "mix-range", label: "Mix · IN–OUT", whole: false }, { id: "mix-whole", label: "Mix · Whole file", whole: true }];
-var clock5 = (s) => {
+// desktop/film-suite/src/audio/audio-automation-lanes.js
+import { Tip as Tip9, useValue as useValue40 } from "@hermes/plugin-sdk";
+
+// desktop/film-suite/src/audio/audio-automation-rack.js
+import { Tip as Tip8, atom as atom38, useValue as useValue39 } from "@hermes/plugin-sdk";
+import { jsx as jsx159, jsxs as jsxs137 } from "react/jsx-runtime";
+var RACK_H = 150;
+var SHOWN4 = 3;
+var press = (run) => ({ role: "button", tabIndex: 0, onClick: run, onKeyDown: (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    run();
+  }
+} });
+var tip = (label2, el) => label2 ? jsx159(Tip8, { label: label2, children: el }) : el;
+var failure5 = (out) => out && out.error && (out.error.message || out.error) || out && out.message || "The engine did not answer.";
+var $rack = atom38({});
+var rackOf = (chain) => $rack.get()[chain] || { edits: {}, bypass: {}, pins: {} };
+var setRack = (chain, fn) => $rack.set({ ...$rack.get(), [chain]: fn(rackOf(chain)) });
+function mainKnob(stage, knobs) {
+  if (!stage || !/filter/i.test(String(stage.name || ""))) return null;
+  return (knobs || []).find((k) => /cutoff/i.test(k.param)) || null;
+}
+function laneFor(stage, knob, position2 = knob.position) {
+  const spec = {
+    param: knob.param,
+    label: knob.label,
+    ...knob.table ? { table: knob.table } : {},
+    ...knob.steps ? { steps: knob.steps } : {},
+    ...knob.range ? { range: knob.range, scale: knob.scale } : {}
+  };
+  return { stage: stage.index, stageName: stage.name, param: knob.param, label: knob.label, knob: spec, points: [[0, position2]] };
+}
+function openLane(ctx, lanes, stage, knob, position2) {
+  const id = `${stage.index}:${knob.param}`;
+  if (!lanes.some((l) => laneId(l) === id)) editLanes(ctx.key, [...lanes, laneFor(stage, knob, position2)], `Add ${knob.label}`);
+  setAutomationUi({ armed: id, shown: true });
+}
+function useRackKnobs(ctx, stages) {
+  const [knobs, setKnobs] = useState({});
+  const key = ctx && stages ? `${ctx.chain}|${ctx.revision}|${stages.map((s) => s.index).join(",")}` : "";
+  useEffect(() => {
+    if (!key) {
+      setKnobs({});
+      return void 0;
+    }
+    let live2 = true;
+    setKnobs({});
+    for (const st of stages) {
+      void readKnobs({ chain: ctx.chain, stage: st.index }).then((out) => {
+        if (!live2) return;
+        let list = out && out.ok !== false ? out.knobs.filter((k) => !k.locked) : [];
+        if (!list.some((k) => k.param === "stage_mix")) list = [{ param: "stage_mix", label: "Mix", position: Number.isFinite(st.stage_mix) ? st.stage_mix : 1, range: [0, 1], scale: "linear" }, ...list];
+        setKnobs((cur) => ({ ...cur, [st.index]: list }));
+      });
+    }
+    return () => {
+      live2 = false;
+    };
+  }, [key]);
+  return knobs;
+}
+function RackKnob({ ctx, lanes, stage, knob, value, moved, onMove, main = false }) {
+  const id = `${stage.index}:${knob.param}`;
+  const lane = lanes.find((l) => laneId(l) === id);
+  const step2 = knob.steps ? 1 / (knob.steps - 1) : 1e-3;
+  const label2 = knob.param === "stage_mix" ? "Mix" : knob.label;
+  return jsxs137("div", { className: "fxr-knob", "data-testid": "fxr-knob", "data-param": knob.param, "data-moved": moved ? "true" : "false", "data-main": main ? "true" : void 0, children: [
+    tip(knob.label, jsx159("span", { className: "fxr-kl", children: label2 })),
+    jsx159(FwSlider, { label: `${stage.name} ${label2}`, value, min: 0, max: 1, step: step2, onChange: onMove }),
+    jsx159("span", { className: "fxr-kv", "data-testid": "fxr-value", children: knobText(knob, value) }),
+    tip(
+      lane ? `${label2} has a lane: on render it follows the lane, not this value. Click to edit it on the waveform.` : `Automate ${label2}: a lane under the waveform`,
+      jsx159("span", {
+        className: "fxr-lane",
+        "data-testid": "fxr-lane",
+        "aria-label": `${lane ? "Edit" : "Add"} the ${label2} lane`,
+        "aria-pressed": Boolean(lane),
+        ...press(() => openLane(ctx, lanes, stage, knob, value)),
+        children: "〰"
+      })
+    )
+  ] });
+}
+function RackCard({ ctx, lanes, stage, knobs, rack }) {
+  const edits = rack.edits[stage.index] || {};
+  const bypass = Object.prototype.hasOwnProperty.call(rack.bypass, stage.index) ? rack.bypass[stage.index] : Boolean(stage.bypass);
+  const all = knobs || [];
+  const pins = rack.pins[stage.index] || [];
+  const mix2 = all.find((k) => k.param === "stage_mix");
+  const main = mainKnob(stage, all);
+  const rest_ = all.filter((k) => k.param !== "stage_mix" && k !== main);
+  const shown = [...main ? [main] : [], ...mix2 ? [mix2] : [], ...rest_.slice(0, SHOWN4 - (main ? 1 : 0)), ...rest_.slice(SHOWN4 - (main ? 1 : 0)).filter((k) => pins.includes(k.param))];
+  const more = rest_.slice(SHOWN4 - (main ? 1 : 0)).filter((k) => !pins.includes(k.param));
+  const move2 = (param) => (v) => setRack(ctx.chain, (r) => ({ ...r, edits: { ...r.edits, [stage.index]: { ...r.edits[stage.index] || {}, [param]: v } } }));
+  const kind = stage.kind === "builtin" ? "Built-in" : "VST3";
+  return jsxs137("section", { className: `fxr-card${bypass ? " is-off" : ""}`, "data-testid": "fxr-card", "data-stage": String(stage.index), "data-kind": stage.kind, style: { "--fxa-c": laneColor(stage.index) }, children: [
+    jsxs137("header", { className: "fxr-head", children: [
+      jsx159("i", { className: "fxa-dot", "aria-hidden": "true" }, "d"),
+      tip(`Effect ${stage.index + 1} of ${ctx.chain}`, jsx159("b", { className: "fxr-name", children: stage.name })),
+      tip(
+        stage.kind === "builtin" ? "An effect built into the engine (no plugin needed)" : "A VST3 plugin installed on the engine",
+        jsx159("span", { className: "fxr-kind", "data-testid": "fxr-kind", children: kind })
+      ),
+      tip(bypass ? `Turn ${stage.name} on` : `Bypass ${stage.name}`, jsx159("span", {
+        className: "fxr-pow",
+        "data-testid": "fxr-bypass",
+        "aria-label": `${stage.name} on`,
+        "aria-pressed": !bypass,
+        ...press(() => setRack(ctx.chain, (r) => ({ ...r, bypass: { ...r.bypass, [stage.index]: !bypass } }))),
+        children: "⏻"
+      }))
+    ] }, "h"),
+    knobs == null ? jsx159("span", { className: "fxr-note", children: "Reading the knobs" }, "r") : shown.map((k) => jsx159(RackKnob, {
+      ctx,
+      lanes,
+      stage,
+      knob: k,
+      value: Object.prototype.hasOwnProperty.call(edits, k.param) ? edits[k.param] : k.position,
+      moved: Object.prototype.hasOwnProperty.call(edits, k.param),
+      onMove: move2(k.param),
+      main: k === main
+    }, k.param)),
+    more.length ? jsxs137("select", {
+      className: "fw-select fxr-more",
+      "data-testid": "fxr-more",
+      "aria-label": `More knobs of ${stage.name}`,
+      value: "",
+      onChange: (e) => {
+        const p = e.target.value;
+        if (p) setRack(ctx.chain, (r) => ({ ...r, pins: { ...r.pins, [stage.index]: [...r.pins[stage.index] || [], p] } }));
+      },
+      children: [
+        jsx159("option", { value: "", children: `+ Knob (${more.length})` }, ""),
+        ...more.map((k) => jsx159("option", { value: k.param, children: k.label }, k.param))
+      ]
+    }, "more") : null
+  ] });
+}
+function AutomationRack({ ctx, stages }) {
+  const all = useValue39($rack);
+  const lanes = useLanes(ctx.key);
+  const knobs = useRackKnobs(ctx, stages);
+  const [busy2, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const rack = all[ctx.chain] || { edits: {}, bypass: {}, pins: {} };
+  const moved = Object.values(rack.edits).reduce((n, e) => n + Object.keys(e).length, 0) + Object.keys(rack.bypass).filter((i2) => {
+    const st = (stages || []).find((s) => String(s.index) === String(i2));
+    return st && Boolean(st.bypass) !== rack.bypass[i2];
+  }).length;
+  const example = Boolean(ctx.example);
+  const target = example ? `${ctx.chain}-mine`.slice(0, 80) : ctx.chain;
+  const save = async () => {
+    if (!moved || busy2 || !stages) return;
+    setBusy(true);
+    setNote("");
+    const body2 = {
+      name: target,
+      base: { name: ctx.chain, revision: ctx.revision },
+      replace: !example || (ctx.names || []).includes(target),
+      stages: stages.map((st) => {
+        const e = { ...rack.edits[st.index] || {} };
+        const out2 = { keep: st.index };
+        if (Object.prototype.hasOwnProperty.call(e, "stage_mix")) {
+          out2.stage_mix = e.stage_mix;
+          delete e.stage_mix;
+        }
+        if (Object.keys(e).length) out2.knobs = e;
+        if (Object.prototype.hasOwnProperty.call(rack.bypass, st.index)) out2.bypass = rack.bypass[st.index];
+        return out2;
+      })
+    };
+    const out = await rest("/audio/effects/chain/save", { method: "POST", body: body2, timeoutMs: 6e4 }).catch(() => null);
+    setBusy(false);
+    if (!out || !out.ok) {
+      setNote(failure5(out));
+      return;
+    }
+    forgetKnobs(ctx.chain);
+    forgetKnobs(target);
+    if (target !== ctx.chain && !lanesOf(laneKey(ctx.project, ctx.track, target)).length && lanes.length) setLanes(laneKey(ctx.project, ctx.track, target), lanes);
+    setRack(ctx.chain, (r) => ({ ...r, edits: {}, bypass: {} }));
+    if (target !== ctx.chain) setRack(target, () => ({ edits: {}, bypass: {}, pins: rack.pins }));
+    if (ctx.saved) ctx.saved(out.saved || target);
+  };
+  return jsxs137("div", { className: "mpro-trk fxa-row is-rack", "data-testid": "fxr-row", children: [
+    jsxs137("div", { className: "mpro-hd fxr-hd", children: [
+      jsx159("span", { className: "mpro-hd-name", children: jsx159("span", { className: "mpro-hd-full", children: "Rack" }) }, "n"),
+      jsx159("small", { className: "fxr-moved", "data-testid": "fxr-moved", children: moved ? `${moved} moved` : ctx.chain }, "m"),
+      moved ? tip(example ? `Save as ${target} (the example stays as it is)` : `Save into ${ctx.chain}`, jsx159("button", {
+        type: "button",
+        className: "fw-btn fw-btn-primary fxa-btn",
+        "data-testid": "fxr-save",
+        "aria-disabled": busy2 ? "true" : void 0,
+        onClick: () => void save(),
+        children: busy2 ? "Saving" : example ? "Save copy" : "Save"
+      })) : null,
+      moved ? jsx159("button", { type: "button", className: "fw-btn fw-btn-ghost fxa-btn", "data-testid": "fxr-revert", onClick: () => {
+        setNote("");
+        setRack(ctx.chain, (r) => ({ ...r, edits: {}, bypass: {} }));
+      }, children: "Revert" }, "rv") : null
+    ] }, "hd"),
+    jsxs137("div", { className: "fxr-cards", "data-testid": "fxr-cards", children: [
+      note ? jsx159("p", { className: "fxr-err", role: "alert", "data-testid": "fxr-note", children: note }, "note") : null,
+      ...(stages || []).map((st) => jsx159(RackCard, { ctx, lanes, stage: st, knobs: knobs[st.index], rack }, `${st.index}${st.name}`))
+    ] }, "c")
+  ] });
+}
+var AUTOMATION_RACK_CSS = `
+.fxa-row.is-rack{height:${RACK_H}px}
+.fxr-hd{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.fxr-moved{color:var(--ui-text-secondary);font-size:.6875rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxr-cards{flex:1 1 auto;min-width:0;display:flex;gap:6px;padding:6px;overflow-x:auto;overflow-y:hidden;align-items:stretch}
+.fxr-card{flex:none;width:208px;display:flex;flex-direction:column;gap:2px;padding:4px 6px;border-radius:var(--fw-r2,4px);border:1px solid color-mix(in srgb,var(--fxa-c) 35%,transparent);background:color-mix(in srgb,var(--fxa-c) 6%,var(--ui-bg-chrome));overflow:hidden}
+.fxr-card.is-off{opacity:.55}
+.fxr-head{display:flex;align-items:center;gap:6px;min-height:var(--fxa-ctl)}
+.fxr-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75rem}
+.fxr-kind{flex:none;padding:0 5px;border-radius:var(--fw-r1,3px);font-size:.625rem;line-height:var(--fxa-tag-lh);border:1px solid color-mix(in srgb,var(--ui-text-secondary) 40%,transparent);color:var(--ui-text-secondary)}
+.fxr-card[data-kind=plugin] .fxr-kind{color:var(--fxa-c);border-color:color-mix(in srgb,var(--fxa-c) 60%,transparent)}
+.fxr-pow{flex:none;display:inline-grid;place-items:center;width:var(--fxa-ctl);height:var(--fxa-btn);padding:0;border:0;border-radius:var(--fw-r1,3px);background:transparent;color:var(--ui-text-secondary);cursor:pointer;font-size:.75rem}
+.fxr-pow[aria-pressed=true]{color:var(--fxa-c)}
+.fxr-knob{display:grid;grid-template-columns:52px minmax(0,1fr) 52px 18px;align-items:center;gap:4px;min-height:var(--fxa-ctl)}
+.fxr-card input.fw-slider{-webkit-appearance:none;appearance:none;min-width:0;width:100%;height:var(--fxa-slider);margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline-offset:2px}
+.fxr-card input.fw-slider::-webkit-slider-runnable-track{height:var(--fxa-track);border-radius:var(--fw-r0,2px);background:linear-gradient(90deg,var(--fxa-c) var(--v),color-mix(in srgb,var(--ui-text-secondary) 30%,transparent) var(--v))}
+.fxr-card input.fw-slider::-webkit-slider-thumb{-webkit-appearance:none;width:var(--fxa-pt);height:var(--fxa-pt);margin-top:-3.5px;border-radius:var(--fxa-round);background:var(--ui-text-primary);border:0;box-shadow:0 0 0 1px var(--fw-cast,color-mix(in srgb,#000 40%,transparent))}
+.fxr-knob[data-main=true] .fxr-kl{color:var(--fxa-c);font-weight:600}
+.fxr-knob[data-moved=true] .fxr-kl{font-weight:600;color:var(--ui-text-primary)}
+.fxr-kl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.6875rem;color:var(--ui-text-secondary)}
+.fxr-kv{text-align:right;font-variant-numeric:tabular-nums;font-size:.6875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxr-lane{display:inline-grid;place-items:center;width:var(--fxa-btn);height:var(--fxa-btn);padding:0;border:0;border-radius:var(--fw-r1,3px);background:transparent;color:var(--ui-text-secondary);cursor:pointer;font-size:.6875rem;line-height:var(--fxa-btn)}
+.fxr-lane:hover{background:var(--chrome-action-hover,rgba(127,127,127,.2))}
+.fxr-lane[aria-pressed=true]{color:var(--fxa-c);background:color-mix(in srgb,var(--fxa-c) 18%,transparent)}
+.fxa-bar .fxr-more,.fxr-card .fxr-more{height:var(--fxa-ctl);min-height:var(--fxa-ctl);margin-top:auto;padding:0 20px 0 6px;font-size:.6875rem}
+.fxr-note{color:var(--ui-text-secondary);font-size:.6875rem}
+.fxr-err{flex:none;align-self:center;max-width:280px;margin:0;color:var(--ui-danger,#e5484d);font-size:.75rem}
+`;
+
+// desktop/film-suite/src/audio/audio-automation-lanes.js
+import { jsx as jsx160, jsxs as jsxs138 } from "react/jsx-runtime";
+var HEAD_ROW_H = 30;
+var SUB_ROW_H2 = 28;
+var LANE_ROW_H = 44;
+var clockText3 = (s) => {
   const t2 = Math.max(0, Number(s) || 0);
   return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(1).padStart(4, "0")}`;
 };
-function AudioUseInCut({ song, why = "", onUse, dragType, note = "" }) {
+var FILL_EVERY_BEATS = [{ id: "1", label: "1 beat", beats: 1 }, { id: "half", label: "½ bar", bars: 0.5 }, { id: "bar", label: "1 bar", bars: 1 }, { id: "2bar", label: "2 bars", bars: 2 }];
+var FILL_EVERY_SECONDS = [{ id: "0.5", label: "½ s", beats: 0.5 }, { id: "1", label: "1 s", beats: 1 }, { id: "2", label: "2 s", beats: 2 }, { id: "4", label: "4 s", beats: 4 }];
+var isField = (t2) => {
+  const tag = t2 && typeof t2.tagName === "string" ? t2.tagName.toUpperCase() : "";
+  return ["INPUT", "TEXTAREA", "SELECT"].includes(tag) || t2 && t2.isContentEditable;
+};
+var tip2 = (label2, el) => label2 ? jsx160(Tip9, { label: label2, children: el }) : el;
+function useAutomationHeight() {
+  const ctx = useValue40($automation), ui = useValue40($automationUi);
+  const lanes = useLanes(ctx && ui.shown ? ctx.key : null);
+  const sub = Boolean(lanes.find((l) => laneId(l) === ui.armed) || ui.sel && lanes.some((l) => laneId(l) === ui.sel.lane));
+  return ctx && ui.shown ? HEAD_ROW_H + (ui.rack ? RACK_H : 0) + (sub ? SUB_ROW_H2 : 0) + lanes.length * LANE_ROW_H : 0;
+}
+function useChain(ctx) {
+  const [stages, setStages] = useState(null);
+  useEffect(() => {
+    if (!ctx || !ctx.chain) {
+      setStages(null);
+      return void 0;
+    }
+    let live2 = true;
+    void rest("/audio/effects/chain", { method: "POST", body: { name: ctx.chain }, timeoutMs: 3e4 }).catch(() => null).then((out) => {
+      if (live2) setStages(out && out.ok ? out.chain : { stages: [] });
+    });
+    return () => {
+      live2 = false;
+    };
+  }, [ctx && ctx.chain, ctx && ctx.revision]);
+  return stages;
+}
+function AddLane({ ctx, lanes, stages }) {
+  const usable = (stages || []).filter((s) => !s.bypass);
+  const [stage, setStage] = useState("");
+  const [knobs, setKnobs] = useState(null);
+  const [param, setParam] = useState("");
+  const pick = stage !== "" && usable.some((s) => String(s.index) === stage) ? stage : usable[0] ? String(usable[0].index) : "";
+  useEffect(() => {
+    if (pick === "" || !ctx) {
+      setKnobs(null);
+      return void 0;
+    }
+    let live2 = true;
+    setKnobs(null);
+    setParam("");
+    void readKnobs({ chain: ctx.chain, stage: Number(pick) }).then((out) => {
+      if (live2) setKnobs(out && out.ok !== false ? out.knobs.filter((k) => !k.locked) : []);
+    });
+    return () => {
+      live2 = false;
+    };
+  }, [pick, ctx && ctx.chain, ctx && ctx.revision]);
+  const taken = new Set(lanes.filter((l) => String(l.stage) === pick).map((l) => l.param));
+  const choices = (knobs || []).filter((k) => !taken.has(k.param));
+  const chosen = choices.find((k) => k.param === param) || mainKnob(usable.find((s) => String(s.index) === pick), choices) || choices[0] || null;
+  const add = () => {
+    const st = usable.find((s) => String(s.index) === pick);
+    if (!chosen || !st) return;
+    editLanes(ctx.key, [...lanes, laneFor(st, chosen)], `Add ${chosen.label}`);
+    setAutomationUi({ armed: `${st.index}:${chosen.param}` });
+  };
+  const why = !usable.length ? "Add lane · no effect to automate" : !knobs ? "Add lane · reading the knobs" : !chosen ? "Add lane · every knob of this effect has a lane" : "";
+  return jsxs138("span", { className: "fxa-add", children: [
+    jsx160("i", { className: "fxa-dot", style: { "--fxa-c": laneColor(Number(pick)) }, "aria-hidden": "true" }, "dot"),
+    jsx160("select", {
+      className: "fw-select fxa-sel",
+      "aria-label": "Effect",
+      "data-testid": "fxa-stage",
+      value: pick,
+      onChange: (e) => setStage(e.target.value),
+      children: usable.map((s) => jsx160("option", { value: String(s.index), children: `${s.index + 1} · ${s.name}` }, s.index))
+    }, "s"),
+    jsx160("select", {
+      className: "fw-select fxa-sel",
+      "aria-label": "Knob",
+      "data-testid": "fxa-knob",
+      value: chosen ? chosen.param : "",
+      disabled: !choices.length,
+      onChange: (e) => setParam(e.target.value),
+      children: choices.map((k) => jsx160("option", { value: k.param, children: k.label }, k.param))
+    }, "k"),
+    tip2(why || "Add a lane for this knob", jsx160("button", { type: "button", className: "fw-btn fw-btn-secondary fxa-btn fxa-cta", "data-testid": "fxa-add", "aria-disabled": why ? "true" : void 0, onClick: () => {
+      if (!why) add();
+    }, children: "+ Lane" }))
+  ] });
+}
+var seg = (testid, value, options, onPick) => jsx160("span", { className: "fxa-seg", role: "group", "data-testid": testid, children: options.map((o) => jsx160(Tip9, { label: o.title || o.label, children: jsx160("button", { type: "button", className: "fxa-segb", "aria-pressed": value === o.id, "data-id": o.id, onClick: () => onPick(o.id), children: o.label }) }, o.id)) });
+function RangeFields({ ctx, lanes, lane }) {
+  const pct4 = (v) => Math.round((Number.isFinite(v) ? v : 0) * 1e3) / 10;
+  const set = (which, value) => {
+    const v = Math.max(0, Math.min(100, Number(value))) / 100;
+    if (!Number.isFinite(v)) return;
+    const min = which === "min" ? Math.min(v, Number.isFinite(lane.max) ? lane.max : 1) : Number.isFinite(lane.min) ? lane.min : 0;
+    const max = which === "max" ? Math.max(v, Number.isFinite(lane.min) ? lane.min : 0) : Number.isFinite(lane.max) ? lane.max : 1;
+    editLanes(ctx.key, lanes.map((l) => l === lane ? { ...l, min, max } : l), `${lane.label} range`);
+  };
+  const field = (which, value) => jsx160("input", {
+    type: "number",
+    className: "fw-num fxa-num",
+    "data-testid": `fxa-range-${which}`,
+    "aria-label": `${lane.label} range ${which === "min" ? "low" : "high"} end (%)`,
+    min: 0,
+    max: 100,
+    step: 1,
+    defaultValue: pct4(value),
+    key: `${which}${pct4(value)}`,
+    onBlur: (e) => set(which, e.target.value),
+    onKeyDown: (e) => {
+      if (e.key === "Enter") e.currentTarget.blur();
+    }
+  });
+  return jsxs138("span", { className: "fxa-range", children: [
+    jsx160("i", { className: "fxa-dot", style: { "--fxa-c": laneColor(lane.stage) }, "aria-hidden": "true" }, "d"),
+    jsx160("span", { children: `${lane.label} range` }, "l"),
+    field("min", Number.isFinite(lane.min) ? lane.min : 0),
+    jsx160("span", { children: "–" }, "s"),
+    field("max", Number.isFinite(lane.max) ? lane.max : 1),
+    jsx160("span", { children: "%" }, "u")
+  ] });
+}
+function useLaneTools(ctx, lanes, ui) {
+  const target = ui.sel && lanes.find((l) => laneId(l) === ui.sel.lane) || lanes.find((l) => laneId(l) === ui.armed) || null;
+  const seconds2 = Math.max(0.1, Number(ctx && ctx.seconds) || 0);
+  const change = (next, label2) => editLanes(ctx.key, lanes.map((l) => l === target ? { ...l, points: next } : l), `${target.label} · ${label2}`);
+  const sel = ui.sel && target && ui.sel.lane === laneId(target) ? ui.sel : null;
+  const playhead = () => Math.max(0, Math.min(seconds2, Number(ctx && ctx.playheadRef && ctx.playheadRef.current) || 0));
+  const tools = {
+    target,
+    sel,
+    copy: () => {
+      if (sel) setAutomationUi({ clip: copyRange(target.points, sel.from, sel.to) });
+    },
+    paste: () => {
+      const clip3 = $automationUi.get().clip;
+      if (!target || !clip3) return;
+      const at2 = Math.round(playhead() * 1e3) / 1e3;
+      change(pasteAt(target.points, clip3, at2, seconds2), "Paste");
+      setAutomationUi({ sel: { lane: laneId(target), from: at2, to: Math.min(seconds2, at2 + clip3.span), lo: 0, hi: 1 } });
+    },
+    repeat: () => {
+      if (!sel || sel.to >= seconds2) return;
+      const clip3 = copyRange(target.points, sel.from, sel.to);
+      change(pasteAt(target.points, clip3, sel.to, seconds2), "Repeat");
+      setAutomationUi({ sel: { ...sel, from: sel.to, to: Math.min(seconds2, Math.round((sel.to + clip3.span) * 1e3) / 1e3) }, clip: clip3 });
+    },
+    remove: () => {
+      if (sel) {
+        change(removeRange(target.points, sel.from, sel.to), "Remove stretch");
+        setAutomationUi({ sel: null });
+      }
+    },
+    fill: (kind) => {
+      if (!sel) return;
+      const choices = ctx.beats && ctx.beats.length > 1 ? FILL_EVERY_BEATS : FILL_EVERY_SECONDS;
+      const every = choices.find((c) => c.id === ui.every) || choices[ctx.beats && ctx.beats.length > 1 ? 2 : 1];
+      const beats = every.beats || every.bars * (ctx.beatsPerBar || 4);
+      change(fillPattern(target.points, sel, kind, beats, ctx.beats), `${kind[0].toUpperCase()}${kind.slice(1)} fill`);
+    }
+  };
+  return tools;
+}
+function useLaneKeys(tools, on) {
+  useEffect(() => {
+    if (!on) return void 0;
+    const onKey = (e) => {
+      if (e.defaultPrevented || isField(e.target)) return;
+      const k = String(e.key || "").toLowerCase(), mod2 = e.ctrlKey || e.metaKey;
+      const run = (fn) => {
+        e.preventDefault();
+        e.stopPropagation();
+        fn();
+      };
+      if (mod2 && k === "c" && tools.sel) run(tools.copy);
+      else if (mod2 && k === "v" && $automationUi.get().clip && tools.target) run(tools.paste);
+      else if (mod2 && k === "b" && tools.sel) run(tools.repeat);
+      else if ((k === "delete" || k === "backspace") && tools.sel) run(tools.remove);
+      else if (k === "escape" && tools.sel) run(() => setAutomationUi({ sel: null }));
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  });
+}
+function AutomationLanes({ viewStart = 0, viewEnd = 0 }) {
+  const ctx = useValue40($automation), ui = useValue40($automationUi);
+  const lanes = useLanes(ctx && ui.shown ? ctx.key : null);
+  const info = useChain(ui.shown ? ctx : null);
+  const stages = info ? info.stages : null;
+  const tools = useLaneTools(ctx, lanes, ui);
+  useLaneKeys(tools, Boolean(ctx && ui.shown && (tools.sel || ui.clip)));
+  if (!ctx || !ui.shown) return null;
+  const seconds2 = Math.max(0.1, Number(ctx.seconds) || 0);
+  const choices = snapChoices(ctx.beats);
+  const snap = choices.some((c) => c.id === ui.snap) ? ui.snap : choices[0].id;
+  const grid = snapGrid(ctx.beats, snap, seconds2);
+  const names = stages ? Object.fromEntries(stages.map((s) => [s.index, s.name])) : null;
+  const commit = (idx, label2) => (points, what) => editLanes(ctx.key, lanes.map((l, k) => k === idx ? { ...l, points } : l), `${label2} · ${what}`);
+  const armedLane = lanes.find((l) => laneId(l) === ui.armed) || null;
+  const everyChoices = ctx.beats && ctx.beats.length > 1 ? FILL_EVERY_BEATS : FILL_EVERY_SECONDS;
+  const every = everyChoices.some((c) => c.id === ui.every) ? ui.every : everyChoices[ctx.beats && ctx.beats.length > 1 ? 2 : 1].id;
+  const small = (testid, label2, run, why = "") => tip2(why || label2, jsx160("button", { type: "button", className: "fw-btn fw-btn-ghost fxa-btn", "data-testid": testid, "aria-disabled": why ? "true" : void 0, onClick: () => {
+    if (!why) run();
+  }, children: label2.split(" (")[0] }));
+  return jsxs138("section", { className: "fxa-group", "data-testid": "fxa-group", "aria-label": "Automation", children: [
+    jsxs138("div", { className: "mpro-trk fxa-row is-head", children: [
+      jsx160("div", { className: "mpro-hd", "data-testid": "trk-head", "data-id": "automation", "aria-label": `Automation · ${ctx.chain}`, children: jsx160("span", { className: "mpro-hd-name", children: jsx160("span", { className: "mpro-hd-full", children: "Automation" }) }) }, "hd"),
+      jsxs138("div", { className: "fxa-bar", children: [
+        tip2(
+          ui.rack ? "Hide the rack" : "Show the rack: every effect of the chain with its values, its Mix and a lane button per knob",
+          jsx160("button", { type: "button", className: "fw-btn fw-btn-secondary fxa-btn fxa-cta", "data-testid": "fxa-rack", "aria-pressed": Boolean(ui.rack), onClick: () => setAutomationUi({ rack: !ui.rack }), children: ui.rack ? "▾ Rack" : "▸ Rack" })
+        ),
+        jsx160(AddLane, { ctx, lanes, stages }, "add"),
+        seg("fxa-tool", ui.tool, [
+          { id: "point", label: "Points", title: "Click adds a point, drag moves it · Ctrl+drag chooses a stretch" },
+          { id: "select", label: "Select", title: "Drag a box: the stretch to copy, repeat, remove or fill" },
+          { id: "draw", label: "Draw", title: "Paint the curve" }
+        ], (id) => setAutomationUi({ tool: id })),
+        seg("fxa-snap", snap, choices.map((c) => ({ ...c, title: c.id === "off" ? "No snap" : `Snap to ${c.label}` })), (id) => setAutomationUi({ snap: id })),
+        jsx160("span", { className: "fxa-hint", children: lanes.length ? "Click a lane name to edit it on the waveform · drag a round middle handle to bend · right-click a point removes it, the curve changes its shape · Shift: no snap" : `Knobs of ${ctx.chain} that move over the song` }, "h")
+      ] }, "bar")
+    ] }, "head"),
+    ui.rack ? jsx160(AutomationRack, { ctx: { ...ctx, example: Boolean(info && info.example) }, stages }, "rack") : null,
+    // The second line: the edited lane's range, and what can be done with the chosen stretch.
+    armedLane || tools.sel ? jsxs138("div", { className: "mpro-trk fxa-row is-sub", "data-testid": "fxa-sub", children: [
+      jsx160("div", { className: "mpro-hd", "aria-hidden": "true" }, "hd"),
+      jsxs138("div", { className: "fxa-bar", children: [
+        armedLane ? jsx160(RangeFields, { ctx, lanes, lane: armedLane }, `r${laneId(armedLane)}`) : null,
+        tools.sel ? jsxs138("span", { className: "fxa-seltools", "data-testid": "fxa-seltools", style: { "--fxa-c": laneColor(tools.target.stage) }, children: [
+          jsx160("span", { className: "fxa-selt", "data-testid": "fxa-sel-text", children: `${tools.target.label} · ${clockText3(tools.sel.from)}–${clockText3(tools.sel.to)}` }, "t"),
+          small("fxa-copy", "Copy (Ctrl+C)", tools.copy),
+          small("fxa-paste", "Paste at the playhead (Ctrl+V)", tools.paste, ui.clip ? "" : "Paste · nothing copied"),
+          small("fxa-repeat", "Repeat after itself (Ctrl+B)", tools.repeat),
+          small("fxa-remove", "Remove the points (Delete)", tools.remove),
+          jsx160("span", { className: "fxa-fill-l", children: "Fill" }, "fl"),
+          seg("fxa-fill", "", [{ id: "sine", label: "∿ Sine", title: "Smooth swings inside the box" }, { id: "saw", label: "⩘ Saw", title: "Ramps up, then drops" }, { id: "square", label: "⊓ Square", title: "High, then low" }], (id) => tools.fill(id)),
+          seg("fxa-every", every, everyChoices.map((c) => ({ ...c, title: `One cycle every ${c.label}` })), (id) => setAutomationUi({ every: id }))
+        ] }, "sel") : ui.clip && armedLane ? small("fxa-paste", "Paste at the playhead (Ctrl+V)", tools.paste) : jsx160("span", { className: "fxa-hint", children: "Select tool or Ctrl+drag: choose a stretch to copy, repeat or fill" }, "h")
+      ] }, "bar")
+    ] }, "sub") : null,
+    ...lanes.map((lane, i2) => {
+      const id = laneId(lane), armed = ui.armed === id;
+      const stale = names && names[lane.stage] !== lane.stageName;
+      const color = laneColor(lane.stage);
+      return jsxs138("div", { className: `mpro-trk fxa-row${armed ? " is-armed" : ""}${stale ? " is-stale" : ""}`, "data-testid": "fxa-lane", "data-param": lane.param, "data-stage": String(lane.stage), style: { "--fxa-c": color }, children: [
+        tip2(
+          stale ? `${lane.stageName} is no longer effect ${lane.stage + 1} of ${ctx.chain}: this lane is not sent` : armed ? `Editing ${lane.label} on the waveform (Esc ends)` : `${lane.stageName} · ${lane.label} · edit on the waveform`,
+          jsxs138("div", {
+            className: "mpro-hd fxa-hd",
+            role: "button",
+            tabIndex: 0,
+            "aria-pressed": armed,
+            "data-testid": "fxa-lane-head",
+            onClick: () => setAutomationUi({ armed: armed ? null : id }),
+            onKeyDown: (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setAutomationUi({ armed: armed ? null : id });
+              }
+            },
+            children: [
+              jsx160("i", { className: "fxa-dot", "aria-hidden": "true" }, "d"),
+              jsxs138("span", { className: "fxa-hd-t", children: [jsx160("b", { children: lane.label }, "l"), jsx160("small", { children: lane.stageName }, "s")] }, "t"),
+              jsx160("button", {
+                type: "button",
+                className: "fxa-x",
+                "data-testid": "fxa-lane-remove",
+                "aria-label": `Remove the ${lane.label} lane`,
+                onClick: (e) => {
+                  e.stopPropagation();
+                  if (armed) setAutomationUi({ armed: null });
+                  editLanes(ctx.key, lanes.filter((_l, k) => k !== i2), `Remove ${lane.label}`);
+                },
+                children: "×"
+              }, "x")
+            ]
+          })
+        ),
+        jsx160("div", { className: "fxa-body", children: jsx160(AutomationCurve, {
+          lane,
+          viewStart,
+          viewEnd,
+          seconds: seconds2,
+          grid,
+          tool: ui.tool,
+          color,
+          onCommit: commit(i2, lane.label),
+          sel: ui.sel && ui.sel.lane === id ? ui.sel : null,
+          onSelect: (next) => setAutomationUi({ sel: next })
+        }) }, "b")
+      ] }, id);
+    })
+  ] });
+}
+function AutomationOverlay({ viewStart = 0, viewEnd = 0 }) {
+  const ctx = useValue40($automation), ui = useValue40($automationUi);
+  const lanes = useLanes(ctx && ui.shown ? ctx.key : null);
+  const armedLane = lanes.find((l) => laneId(l) === ui.armed) || null;
+  useEffect(() => {
+    if (!armedLane) return void 0;
+    const onKey = (e) => {
+      if (e.key === "Escape") setAutomationUi({ armed: null });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [Boolean(armedLane)]);
+  if (!ctx || !ui.shown || !lanes.length) return null;
+  const seconds2 = Math.max(0.1, Number(ctx.seconds) || 0);
+  const choices = snapChoices(ctx.beats);
+  const grid = snapGrid(ctx.beats, choices.some((c) => c.id === ui.snap) ? ui.snap : choices[0].id, seconds2);
+  const idx = armedLane ? lanes.indexOf(armedLane) : -1;
+  return jsxs138("div", { className: `fxa-over${armedLane ? " is-armed" : ""}`, "data-testid": "fxa-over", children: [
+    ...lanes.filter((l) => l !== armedLane).map((l) => jsx160(AutomationCurve, { lane: l, viewStart, viewEnd, seconds: seconds2, editable: false, faint: true, color: laneColor(l.stage), testid: "fxa-over-curve" }, laneId(l))),
+    armedLane ? jsx160(AutomationCurve, {
+      lane: armedLane,
+      viewStart,
+      viewEnd,
+      seconds: seconds2,
+      grid,
+      tool: ui.tool,
+      color: laneColor(armedLane.stage),
+      testid: "fxa-over-area",
+      sel: ui.sel && ui.sel.lane === laneId(armedLane) ? ui.sel : null,
+      onSelect: (next) => setAutomationUi({ sel: next }),
+      onCommit: (points, what) => editLanes(ctx.key, lanes.map((l, k) => k === idx ? { ...l, points } : l), `${armedLane.label} · ${what}`)
+    }, "armed") : null,
+    armedLane ? jsxs138("span", { className: "fxa-chip", style: { "--fxa-c": laneColor(armedLane.stage) }, "data-testid": "fxa-over-chip", children: [
+      jsx160("i", { className: "fxa-dot", "aria-hidden": "true" }, "d"),
+      `${armedLane.stageName} · ${armedLane.label}`,
+      tip2("Stop editing on the waveform (Esc). The lane stays in its row under the waveform; click its name to edit it again.", jsx160("button", { type: "button", className: "fxa-done", "data-testid": "fxa-over-done", onClick: () => setAutomationUi({ armed: null }), children: "Done" }))
+    ] }, "chip") : null
+  ] });
+}
+var AUTOMATION_LANES_CSS = AUTOMATION_CURVE_CSS + AUTOMATION_RACK_CSS + `
+.fxa-group{display:block}
+.fxa-row{height:${LANE_ROW_H}px;border-bottom:1px solid var(--fw-line);background:var(--ui-bg-editor,var(--ui-bg-chrome))}
+.fxa-done{margin-left:4px;padding:0 6px;height:var(--fxa-btn);border:1px solid color-mix(in srgb,var(--fxa-c,#fff) 50%,transparent);border-radius:var(--fw-r2,4px);background:transparent;color:inherit;font:inherit;font-size:.6875rem;cursor:pointer}
+.fxa-row.is-sub{height:${SUB_ROW_H2}px;background:color-mix(in srgb,var(--ui-bg-chrome) 40%,var(--ui-bg-editor,var(--ui-bg-chrome)))}
+.fxa-range,.fxa-seltools{display:inline-flex;align-items:center;gap:6px;flex:none}
+.fxa-bar .fxa-num{flex:none;width:54px;min-width:54px;max-width:54px;height:var(--fxa-ctl);padding:0 4px;font-size:.75rem}
+.fxa-selt{font-variant-numeric:tabular-nums;color:var(--ui-text-primary)}
+.fxa-fill-l{margin-left:6px;color:var(--ui-text-secondary)}
+.fxa-row.is-head{height:${HEAD_ROW_H}px;background:color-mix(in srgb,var(--ui-bg-chrome) 60%,var(--ui-bg-editor,var(--ui-bg-chrome)))}
+.fxa-row.is-stale{opacity:.45}
+.fxa-row.is-armed{background:color-mix(in srgb,var(--fxa-c) 7%,var(--ui-bg-editor,var(--ui-bg-chrome)))}
+.fxa-body{position:absolute;inset:5px 0}
+.fxa-hd{display:flex;align-items:center;gap:6px;cursor:pointer;padding-right:2px}
+.fxa-hd:hover{background:var(--fw-hover,rgba(255,255,255,.04))}
+.fxa-row.is-armed>.fxa-hd{box-shadow:inset 3px 0 0 var(--fxa-c);color:var(--ui-text-primary)}
+.fxa-hd-t{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.15}
+.fxa-hd-t>b,.fxa-hd-t>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxa-hd-t>b{font-weight:600}
+.fxa-hd-t>small{font-weight:400;font-size:.6875rem!important;color:var(--ui-text-tertiary,var(--ui-text-secondary))}
+.fxa-dot{flex:none;width:var(--fxa-dot);height:var(--fxa-dot);border-radius:var(--fxa-round);background:var(--fxa-c)}
+.fxa-x{flex:none;width:var(--fxa-btn);height:var(--fxa-btn);padding:0;border:0;border-radius:var(--fw-r1,3px);background:none;color:var(--ui-text-secondary);font-size:var(--fw-fs-title,.875rem);line-height:1;cursor:pointer;opacity:.6}
+.fxa-x:hover{opacity:1;background:var(--fw-hover,rgba(255,255,255,.06))}
+.fxa-bar{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 8px;font-size:.75rem;min-width:0;overflow:hidden}
+.fxa-add{display:inline-flex;align-items:center;gap:4px;flex:none;min-width:max-content}
+.fxa-bar .fxa-sel{flex:none;width:132px;min-width:132px;max-width:132px;height:var(--fxa-row);min-height:var(--fxa-row);padding:0 20px 0 6px;font-size:.75rem}
+.fxa-btn{height:var(--fxa-row);min-height:var(--fxa-row);padding:0 8px;font-size:.75rem}
+/* + Lane and Rack read as buttons at a glance: a filled face and a border, lit while the rack is open. */
+.fxa-bar .fxa-cta{flex:none;padding:0 10px;font-weight:600;border:1px solid color-mix(in srgb,var(--ui-text-primary,#fff) 28%,transparent);background:color-mix(in srgb,var(--ui-text-primary,#fff) 10%,transparent);color:var(--ui-text-primary,inherit);border-radius:var(--fw-r2,4px);cursor:pointer}
+.fxa-bar .fxa-cta:hover{background:color-mix(in srgb,var(--ui-text-primary,#fff) 18%,transparent);border-color:color-mix(in srgb,var(--ui-text-primary,#fff) 45%,transparent)}
+.fxa-bar .fxa-cta[aria-pressed=true]{border-color:var(--ui-accent,#4c8dff);background:color-mix(in srgb,var(--ui-accent,#4c8dff) 22%,transparent)}
+.fxa-bar .fxa-cta[aria-disabled=true]{opacity:.5;cursor:default}
+.fxa-seg{display:inline-flex;flex:none;border:1px solid var(--fw-line);border-radius:var(--fw-r2,4px);overflow:hidden}
+.fxa-segb{height:var(--fxa-ctl);padding:0 8px;border:0;background:none;color:var(--ui-text-secondary);font-size:.75rem;cursor:pointer}
+.fxa-segb+.fxa-segb{border-left:1px solid var(--fw-line)}
+.fxa-segb[aria-pressed=true]{background:var(--fw-row-sel,rgba(255,255,255,.08));color:var(--ui-text-primary)}
+.fxa-hint{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ui-text-tertiary,var(--ui-text-secondary))}
+.fxa-over{position:absolute;inset:8px 0;z-index:2;pointer-events:none}
+.fxa-over.is-armed::before{content:'';position:absolute;inset:-8px 0;background:color-mix(in srgb,var(--ui-bg-editor,#16181c) 35%,transparent);pointer-events:none}
+.fxa-over>.fxa-area{position:absolute;inset:0}
+.fxa-over>.fxa-area.is-editable{pointer-events:auto}
+.fxa-over.is-armed>.fxa-area.is-faint{opacity:.5}
+.fxa-chip{position:absolute;left:6px;top:-2px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:1px 2px 1px 7px;border-radius:var(--fw-r2,4px);pointer-events:auto;font-size:.6875rem;color:var(--ui-text-primary);background:color-mix(in srgb,var(--ui-bg-chrome,#111) 85%,transparent);border:1px solid color-mix(in srgb,var(--fxa-c) 55%,transparent)}
+`;
+
+// desktop/film-suite/src/audio/audio-use-in-cut.js
+import { jsx as jsx161, jsxs as jsxs139 } from "react/jsx-runtime";
+var SOURCES = [{ id: "mix-range", label: "Mix · IN–OUT", whole: false }, { id: "mix-whole", label: "Mix · Whole file", whole: true }];
+var clock6 = (s) => {
+  const t2 = Math.max(0, Number(s) || 0);
+  return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(1).padStart(4, "0")}`;
+};
+function AudioUseInCut({ song, why = "", onUse, dragType, note = "", effects = null }) {
   const [source, setSource] = useState("mix-range");
-  const pick = SOURCES.find((s) => s.id === source) || SOURCES[0];
+  const sources = effects ? [...SOURCES, { id: "fx", label: `Effects · ${effects.chain}`, whole: false, fx: true }] : SOURCES;
+  const pick = sources.find((s) => s.id === source) || SOURCES[0];
   const hasRange = Boolean(song && song.range && !(song.range.start <= 1e-6 && song.range.end >= song.seconds - 1e-6));
   const whole2 = pick.whole || !hasRange;
-  const payload = song ? { ...song, range: whole2 ? null : song.range } : null;
+  const fxRange = !whole2 && song ? { start: song.range.start, end: Math.min(song.range.end, effects ? effects.seconds : song.range.end) } : null;
+  const payload = !song ? null : pick.fx ? { file: true, effects: true, path: null, seconds: effects.seconds, name: `${song.name || "song"} · ${effects.chain}`.slice(0, 80), range: fxRange && fxRange.end > fxRange.start ? fxRange : null, replaces: effects.track } : { ...song, range: whole2 ? null : song.range };
   const off = !payload;
-  const what = !payload ? "" : whole2 ? "the whole song" : `${clock5(song.range.start)}–${clock5(song.range.end)} of the song`;
-  return jsxs134("div", { className: "aud-use", "data-testid": "aud-use", children: [
-    jsx155("select", {
+  const what = !payload ? "" : `${whole2 ? "the whole song" : `${clock6(song.range.start)}–${clock6(song.range.end)} of the song`}${pick.fx ? ` with ${effects.chain}` : ""}`;
+  return jsxs139("div", { className: "aud-use", "data-testid": "aud-use", children: [
+    jsx161("select", {
       className: "fw-select aud-use-src",
       "data-testid": "aud-use-source",
       "aria-label": "Source for the Cut",
       title: "What goes to the Cut",
       value: source,
       onChange: (event) => setSource(event.target.value),
-      children: SOURCES.map((s) => jsx155("option", { value: s.id, children: s.label }, s.id))
+      children: sources.map((s) => jsx161("option", { value: s.id, children: s.label }, s.id))
     }, "src"),
-    jsx155(FwButton, {
+    jsx161(FwButton, {
       variant: "primary",
       large: true,
       "data-testid": "aud-use-in-cut",
@@ -122399,7 +124508,7 @@ function AudioUseInCut({ song, why = "", onUse, dragType, note = "" }) {
       children: "Use in Cut"
     }, "go"),
     // p12-audb finding 2: a refused placement is said, never silent (the page stays on Audio because nothing was placed).
-    note ? jsx155("span", { className: "aud-use-note", role: "status", "data-testid": "aud-use-note", title: note, children: note }, "n") : null
+    note ? jsx161("span", { className: "aud-use-note", role: "status", "data-testid": "aud-use-note", title: note, children: note }, "n") : null
   ] });
 }
 var AUDIO_USE_CSS = `
@@ -122448,16 +124557,17 @@ async function useSongFileInCut(project, payload) {
   const st = read2 && read2.state;
   const timeline = st && Array.isArray(st.timelines) ? st.timelines.find((t2) => t2.id === st.active) || st.timelines[0] : null;
   const known = songClipsOf(timeline, payload.path);
-  if (payload.range || known.ids.length) {
+  const dry = payload.replaces ? songClipsOf(timeline, payload.replaces).ids : [];
+  if (payload.range || known.ids.length || dry.length) {
     const reg = await rest("/projects/timeline/audio/add", { method: "POST", body: { project_ref: projectRef, paths: [payload.path] }, timeoutMs: 3e5 });
     const entry2 = reg && !reg.error && Array.isArray(reg.audio) ? reg.audio[0] : null;
     if (!entry2) return { ok: false, reason: reg && reg.error && reg.error.code || reg && reg.errors && reg.errors[0] && reg.errors[0].code || "not_placed" };
     const range = payload.range || { start: 0, end: payload.seconds };
     const placed = rangeOps2(timeline, entry2, range);
     if (!placed) return { ok: false, reason: "not_placed" };
-    const same3 = songClipsOf(timeline, payload.path, entry2.ref).ids;
+    const same3 = [.../* @__PURE__ */ new Set([...songClipsOf(timeline, payload.path, entry2.ref).ids, ...dry])];
     const ops = [...same3.length ? [{ op: "delete", clips: same3 }] : [], ...placed];
-    const what = payload.range ? `${clock5(range.start)}–${clock5(range.end)} of ${payload.name || "the song"}` : payload.name || "the song";
+    const what = payload.range ? `${clock6(range.start)}–${clock6(range.end)} of ${payload.name || "the song"}` : payload.name || "the song";
     const out2 = await rest("/projects/timeline/apply", { method: "POST", body: { project_ref: projectRef, expected_revision: revision, ops, label: `${same3.length ? "Replace" : "Add"} ${what}`.slice(0, 120), by: "artist" }, timeoutMs: 3e4 });
     if (!out2 || out2.error || !Number.isInteger(out2.revision)) return { ok: false, reason: out2 && out2.error && out2.error.code || "not_placed" };
     requestPage("timeline");
@@ -122476,73 +124586,6 @@ function useInCutRefusal(result) {
   const words2 = code2.replace(/_/g, " ");
   return `Not placed · ${words2[0].toUpperCase()}${words2.slice(1)}`;
 }
-
-// desktop/film-suite/src/audio/audio-undo.js
-import { atom as atom34, useValue as useValue36 } from "@hermes/plugin-sdk";
-import { jsx as jsx156 } from "react/jsx-runtime";
-var UNDO_MAX = 60;
-var $audioUndo = atom34({ past: [], future: [] });
-var busy = false;
-function pushAudioUndo(entry2) {
-  if (!entry2 || typeof entry2.undo !== "function" || typeof entry2.redo !== "function") return;
-  const { past } = $audioUndo.get();
-  $audioUndo.set({ past: [...past, { label: String(entry2.label || "Change"), undo: entry2.undo, redo: entry2.redo, at: Date.now(), key: entry2.key || "" }].slice(-UNDO_MAX), future: [] });
-}
-function mergeAudioUndo(key, ms, makeEntry) {
-  const { past, future } = $audioUndo.get();
-  const top2 = past[past.length - 1];
-  if (top2 && top2.key === key && Date.now() - top2.at < ms) {
-    const next = makeEntry(top2);
-    $audioUndo.set({ past: [...past.slice(0, -1), { ...top2, ...next, at: Date.now(), key }], future });
-    return true;
-  }
-  pushAudioUndo({ ...makeEntry(null), key });
-  return false;
-}
-async function step(direction, log) {
-  if (busy) return { ok: false, reason: "audio_undo_busy" };
-  const { past, future } = $audioUndo.get();
-  const from = direction === "undo" ? past : future;
-  const entry2 = from[from.length - 1];
-  if (!entry2) return { ok: false, reason: direction === "undo" ? "audio_nothing_to_undo" : "audio_nothing_to_redo" };
-  busy = true;
-  try {
-    const out = await (direction === "undo" ? entry2.undo() : entry2.redo());
-    if (out && out.ok === false) return { ok: false, reason: out.reason || "audio_undo_failed" };
-    const rest2 = from.slice(0, -1);
-    $audioUndo.set(direction === "undo" ? { past: rest2, future: [...future, entry2] } : { past: [...past, entry2], future: rest2 });
-    if (typeof log === "function") log(`${direction === "undo" ? "Undo" : "Redo"} · ${entry2.label}`);
-    return { ok: true, label: entry2.label };
-  } finally {
-    busy = false;
-  }
-}
-var undoAudio = (log) => step("undo", log);
-var redoAudio = (log) => step("redo", log);
-var clearAudioUndo = () => $audioUndo.set({ past: [], future: [] });
-function audioUndoKey(event) {
-  if (!event || event.defaultPrevented || !(event.ctrlKey || event.metaKey) || event.altKey) return null;
-  const t2 = event.target, tag = t2 && typeof t2.tagName === "string" ? t2.tagName.toUpperCase() : "";
-  if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || t2 && t2.isContentEditable) return null;
-  const k = String(event.key || "").toLowerCase();
-  if (k === "z") return event.shiftKey ? "redo" : "undo";
-  if (k === "y" && !event.shiftKey) return "redo";
-  return null;
-}
-function AudioUndoButtons({ log }) {
-  const { past, future } = useValue36($audioUndo) || { past: [], future: [] };
-  const u = past[past.length - 1], r = future[future.length - 1];
-  return jsx156(UndoRedoPair, {
-    className: "aud-undo",
-    testid: "aud-undo",
-    undo: { can: Boolean(u), title: u ? `Undo ${u.label} (Ctrl+Z)` : "Undo · Nothing to undo", run: () => void undoAudio(log), testid: "aud-undo-b" },
-    redo: { can: Boolean(r), title: r ? `Redo ${r.label} (Ctrl+Shift+Z)` : "Redo · Nothing to redo", run: () => void redoAudio(log), testid: "aud-redo-b" }
-  });
-}
-var AUDIO_UNDO_CSS = UNDO_REDO_CSS + `
-.aud-undo{display:inline-flex;gap:2px;flex:none}
-.aud-undo .fw-btn{min-width:var(--fw-ctl-h,1.75rem);min-height:var(--fw-ctl-h,1.75rem);border-radius:var(--fw-r0,2px)}
-`;
 
 // desktop/film-suite/src/music/view/film-suite-music-view.js
 function FilmSuiteMusicView({ wb, suite }) {
@@ -122663,7 +124706,19 @@ function FilmSuiteMusicView({ wb, suite }) {
     const r = await useSongFileInCut(activeProject, payload);
     if (!r || !r.ok) setUseNote(useInCutRefusal(r));
   };
-  const useFoot = musicTrack ? jsx157(AudioUseInCut, { song: suite.onUseSongInCut ? songPick.song || songFile : null, why: suite.onUseSongInCut ? songPick.why : "Not in a project", note: useNote, onUse: (payload) => payload && payload.file ? void useFile(payload) : suite.onUseSongInCut(payload), dragType: SONG_DRAG }, "use") : null;
+  const fxResult = useValue41($audioEffectsResult);
+  const fxForSong = fxResult && fxResult.track === musicTrack ? fxResult : null;
+  const useEffects = async (payload) => {
+    setUseNote("");
+    const added = await fxForSong.toMedia();
+    if (!added || !added.ok || !added.path) {
+      setUseNote(`Not placed · ${added && added.message || "The Effects result could not be added to Media"}`);
+      return;
+    }
+    const r = await useSongFileInCut(fxForSong.project || activeProject, { ...payload, path: added.path });
+    if (!r || !r.ok) setUseNote(useInCutRefusal(r));
+  };
+  const useFoot = musicTrack ? jsx162(AudioUseInCut, { song: suite.onUseSongInCut ? songPick.song || songFile : null, why: suite.onUseSongInCut ? songPick.why : "Not in a project", note: useNote, effects: suite.onUseSongInCut ? fxForSong : null, onUse: (payload) => payload && payload.effects ? void useEffects(payload) : payload && payload.file ? void useFile(payload) : suite.onUseSongInCut(payload), dragType: SONG_DRAG }, "use") : null;
   const formatMusicClock = (s) => {
     const t2 = Math.max(0, Number(s) || 0);
     return `${Math.floor(t2 / 60)}:${(t2 % 60).toFixed(3).padStart(6, "0")}`;
@@ -122681,6 +124736,8 @@ function FilmSuiteMusicView({ wb, suite }) {
   const savedIsArtist = timingState === "saved" && savedLayer?.tempo?.grid_source === "regular_grid";
   const gridLayer = useMemo(() => musicTimingLayer(previewLayer, savedLayer, savedIsArtist), [previewLayer, savedLayer, savedIsArtist]);
   const savedBars = useMemo(() => musicLayerTimes(savedLayer?.bars), [savedLayer]);
+  const automationH = useAutomationHeight();
+  const fxBeats = useMemo(() => musicLayerTimes((savedIsArtist && savedLayer?.beats?.length ? savedLayer : musicAnalysis)?.beats), [savedIsArtist, savedLayer, musicAnalysis]);
   const draftBody = musicTimingDraft?.draftBody || null;
   const sequence = useMemo(() => musicLayerTimes(inspectorSequence), [inspectorSequence]);
   const firstBar = musicLayerTimes((previewLayer || savedLayer)?.downbeats)[0];
@@ -122753,7 +124810,7 @@ function FilmSuiteMusicView({ wb, suite }) {
   const markerStore = useMusicMarkers({ projectId: activeProject?.project_id || null, sha: musicAnalysis?.source_sha256 || musicAnalysis?.track_sha256 || null });
   const [jumpBars, setJumpBars] = useState(4);
   const meterFixed = musicAnalysis?.meter?.status === "fixed" && (musicAnalysis?.downbeats || []).length > 0 || draftBody?.meter?.mode === "fixed" && Number.isInteger(draftBody.meter.numerator);
-  const stemsView = useValue37($audioStemsView);
+  const stemsView = useValue41($audioStemsView);
   const [editTool, setEditTool] = useState("select");
   const [inspTab, setInspTab] = useState("song");
   const inspOpen = useAudioInspOpen();
@@ -122807,7 +124864,7 @@ function FilmSuiteMusicView({ wb, suite }) {
   useEffect(() => {
     $audioOpenSong.set(musicTrack || "");
   }, [musicTrack]);
-  const openRequest = useValue37($audioOpenRequest);
+  const openRequest = useValue41($audioOpenRequest);
   const openPicked = (path) => {
     if (!path || path === musicTrack) return;
     if (musicTimingWriteFence({ saveInFlight: wb.musicSaveInFlightRef.current !== null }).transitionsBlocked) return;
@@ -122845,7 +124902,7 @@ function FilmSuiteMusicView({ wb, suite }) {
     // header's old testid, trust word and low-confidence mark "120? BPM" (p13-aud AUD-061).
     tempo: Number.isFinite(shownBpm) && shownBpm > 0 ? ((own2) => {
       const mark = !own2 && (trust.word === "unsure" || trust.word === "varies") ? "?" : "";
-      return jsx157("span", { className: "aud-file-tempo", "data-testid": "aud-tempo", "data-own": own2 ? "true" : "false", "data-trust": own2 ? "sure" : trust.word, title: musicTempoTitle(trust, musicAnalysis, own2), children: `${Math.round(shownBpm * 10) / 10}${mark} BPM` });
+      return jsx162("span", { className: "aud-file-tempo", "data-testid": "aud-tempo", "data-own": own2 ? "true" : "false", "data-trust": own2 ? "sure" : trust.word, title: musicTempoTitle(trust, musicAnalysis, own2), children: `${Math.round(shownBpm * 10) / 10}${mark} BPM` });
     })(draftBody?.tempo?.mode === "fixed" && Number.isFinite(draftBody.tempo.bpm)) : "",
     meter: shownMeter,
     key: ((k) => k ? { text: audioKeyText(k), sure: k.sure } : null)(musicKeyFact(musicAnalysis)),
@@ -122854,15 +124911,15 @@ function FilmSuiteMusicView({ wb, suite }) {
     // w24-rest AUD-066: the lyrics (draft or the artist's) and the same edit path as every timing edit (History, Undo, stored).
     ...draftBody && typeof applyTimingDraftEdit === "function" ? { lyrics: { body: draftBody, onEdit: lyricsEditNow } } : {}
   } : { markers: markersHead };
-  const smapSections = useValue37($smapSections);
+  const smapSections = useValue41($smapSections);
   const songPartsNow = useMemo(() => songParts({ map: smapSections && smapSections.source === musicTrack ? smapSections.sections : null, basic: musicAnalysis?.sections, duration: musicEvidenceDuration(musicAnalysis) }), [smapSections, musicTrack, musicAnalysis]);
   const timing = {
     tool: editTool,
     // w16-tv item 1 (Tafel 2a; MOVED "Tool column -> tool group in the tool row"): the one tool row above the lanes.
     onTool: setEditTool,
-    toolRow: musicTrack ? (row2) => jsx157(AudioToolRow, { tool: editTool, onTool: setEditTool, onBeatHere: beatHere, beatHereWhy, ...row2 }, "toolrow") : null,
+    toolRow: musicTrack ? (row2) => jsx162(AudioToolRow, { tool: editTool, onTool: setEditTool, onBeatHere: beatHere, beatHereWhy, ...row2 }, "toolrow") : null,
     onMarkerAt: markerAt2,
-    inspector: (parts) => inspOpen ? jsx157(AudioEditInspector, { tab: inspTab, onTab: setInspTab, parts, track: musicTrack, projectName: activeProject ? activeProject.name || "" : "", projectDir: activeProject ? activeProject.directory || "" : "", values: inspValues, foot: useFoot, onHide: () => setAudioInspOpen(false), projectRef: activeProject && activeProject.project_id ? { project_id: activeProject.project_id } : null }, "insp") : null,
+    inspector: (parts) => inspOpen ? jsx162(AudioEditInspector, { tab: inspTab, onTab: setInspTab, parts, track: musicTrack, projectName: activeProject ? activeProject.name || "" : "", projectDir: activeProject ? activeProject.directory || "" : "", values: inspValues, foot: useFoot, onHide: () => setAudioInspOpen(false), projectRef: activeProject && activeProject.project_id ? { project_id: activeProject.project_id } : null }, "insp") : null,
     // w17-ainsp item 1: what Hermes reads (music.inspector).
     inspectorState: { open: inspOpen, tab: inspTab },
     markers: { ...markerStore, addMarker: addMarkerLogged, jumpBars, setJumpBars, jumpReason: meterFixed ? "" : "Meter unsure: Ctrl/Alt+←/→ jump by beats", onAdd: () => void addMarkerLogged(musicPlayheadRef?.current ?? 0) },
@@ -122891,8 +124948,10 @@ function FilmSuiteMusicView({ wb, suite }) {
     partsSource: songPartsNow.source,
     // w6-song: the song map rows under the waveform read/start the map of this file with these roots and lyrics.
     songMap: { approvedRoots, projectId: activeProject?.project_id || null },
-    waveHeight: audioWaveHeight(stemsView && stemsView.stems ? stemsView.stems.length : 0),
-    underWave: stemsView && stemsView.stems && stemsView.stems.length ? (v) => jsx157(AudioStemLanes, v, "stems") : null
+    // The Effects automation lanes sit under the stems and take their height from the waveform (down to its minimum).
+    waveHeight: Math.max(80, audioWaveHeight(stemsView && stemsView.stems ? stemsView.stems.length : 0) - automationH),
+    underWave: stemsView && stemsView.stems && stemsView.stems.length || automationH > 0 ? (v) => [stemsView && stemsView.stems && stemsView.stems.length ? jsx162(AudioStemLanes, v, "stems") : null, jsx162(AutomationLanes, v, "automation")] : null,
+    overWave: (v) => jsx162(AutomationOverlay, v, "automation-over")
   };
   const [saveSoon, setSaveSoon] = useState(false);
   const saveReady = Boolean(timingSaveOwnership && timingSaveOwnership.eligibility && timingSaveOwnership.eligibility.enabled);
@@ -122928,12 +124987,12 @@ function FilmSuiteMusicView({ wb, suite }) {
     onReviewLatest: reviewTimingConflictLatest,
     onRetryMapRefresh: retryTimingMapRefresh
   } : null;
-  const timingPart = (which) => timingProps ? jsx157(MusicTimingInspector, { ...timingProps, which }, `insp-${which}-${musicTimingDraft.trackSha256}-${timingNonce}`) : null;
-  const timingStatus = musicTimingDraft ? jsx157("span", { className: "fw-sr", role: "status", "data-testid": "fmu-timing-state", "data-state": timingState, "data-pending": musicPreviewPending === true ? "true" : "false", children: TIMING_STATE_LABEL[timingState] }, "state") : null;
-  const timingSection = musicTimingDraft ? { tempo: jsxs135(React9.Fragment, { children: [timingStatus, timingPart("tempo")] }), meter: timingPart("meter"), bar1: timingPart("bar1"), state: timingState } : null;
+  const timingPart = (which) => timingProps ? jsx162(MusicTimingInspector, { ...timingProps, which }, `insp-${which}-${musicTimingDraft.trackSha256}-${timingNonce}`) : null;
+  const timingStatus = musicTimingDraft ? jsx162("span", { className: "fw-sr", role: "status", "data-testid": "fmu-timing-state", "data-state": timingState, "data-pending": musicPreviewPending === true ? "true" : "false", children: TIMING_STATE_LABEL[timingState] }, "state") : null;
+  const timingSection = musicTimingDraft ? { tempo: jsxs140(React9.Fragment, { children: [timingStatus, timingPart("tempo")] }), meter: timingPart("meter"), bar1: timingPart("bar1"), state: timingState } : null;
   timing.aside = musicTimingDraft && state === "ready" ? timingSection : null;
-  const modeSeg = jsx157(AudioModeSeg, { mode: audioMode, onMode: setAudioMode2 }, "mode");
-  return jsx157("div", { className: "fim-host", children: jsxs135("div", {
+  const modeSeg = jsx162(AudioModeSeg, { mode: audioMode, onMode: setAudioMode2 }, "mode");
+  return jsx162("div", { className: "fim-host", children: jsxs140("div", {
     className: "fim fmu has-controls",
     "data-testid": "fmu",
     "data-state": state,
@@ -122953,33 +125012,33 @@ function FilmSuiteMusicView({ wb, suite }) {
       }
     },
     children: [
-      jsx157("style", { children: FIM_CSS + FMU_CSS + AUDIO_TOOLROW_CSS + TRANSPORT_CSS + AUDIO_EDIT_HEAD_CSS + AUDIO_STEMS_CSS + AUDIO_EDIT_INSPECTOR_CSS + MTI_CSS + AUDIO_USE_CSS + AUDIO_UNDO_CSS + MPRO_CSS + MLAYER_CSS + MUSIC_MARKER_CSS + INOUT_CSS + SMAP_CSS + AUDIO_BOARD2_CSS }, "css"),
-      creating ? jsx157("div", { className: "fmu-create", "data-testid": "fmu-create", children: jsx157(AudioCreate, { visible, project: activeProject || null, lead: modeSeg }) }, "create") : null,
-      jsxs135(PanelHeader, { skin: "music", className: "fmu-head", "aria-label": "Music track", "data-testid": "fmu-controls", hidden: creating, children: [
+      jsx162("style", { children: FIM_CSS + FMU_CSS + AUDIO_TOOLROW_CSS + TRANSPORT_CSS + AUDIO_EDIT_HEAD_CSS + AUDIO_STEMS_CSS + AUTOMATION_LANES_CSS + AUDIO_EDIT_INSPECTOR_CSS + MTI_CSS + AUDIO_USE_CSS + AUDIO_UNDO_CSS + MPRO_CSS + MLAYER_CSS + MUSIC_MARKER_CSS + INOUT_CSS + SMAP_CSS + AUDIO_BOARD2_CSS }, "css"),
+      creating ? jsx162("div", { className: "fmu-create", "data-testid": "fmu-create", children: jsx162(AudioCreate, { visible, project: activeProject || null, lead: modeSeg }) }, "create") : null,
+      jsxs140(PanelHeader, { skin: "music", className: "fmu-head", "aria-label": "Music track", "data-testid": "fmu-controls", hidden: creating, children: [
         musicDirtyDecisionDialog,
         modeSeg,
-        musicTrack ? jsx157(AudioEditHead, { track: musicTrack, seconds: musicEvidenceDuration(musicAnalysis), analysis: musicAnalysis, approvedRoots, bpm: headBpm, tempoTitle: musicTempoTitle(trust, musicAnalysis, headBpm !== null), trust, beatsPerBar: draftBody?.meter?.mode === "fixed" && Number.isInteger(draftBody.meter.numerator) ? draftBody.meter.numerator : null, fileOnly: true }, "tr") : null,
+        musicTrack ? jsx162(AudioEditHead, { track: musicTrack, seconds: musicEvidenceDuration(musicAnalysis), analysis: musicAnalysis, approvedRoots, bpm: headBpm, tempoTitle: musicTempoTitle(trust, musicAnalysis, headBpm !== null), trust, beatsPerBar: draftBody?.meter?.mode === "fixed" && Number.isInteger(draftBody.meter.numerator) ? draftBody.meter.numerator : null, fileOnly: true }, "tr") : null,
         // AUD-055: no song open -> no prose; a song arrives from the Media column (click, drag or Import… there).
         // w33-design GEM-201 point 2: Undo / Redo directly after the document (song) name, as on Image.
-        musicTrack ? jsx157(AudioUndoButtons, { log: logAudioEdit }, "undo") : null,
+        musicTrack ? jsx162(AudioUndoButtons, { log: logAudioEdit }, "undo") : null,
         // R-18 / R-29: no permanent hint line; with no track the one action lives in the empty card.
         // w16-tv item 1 (AUD-060, Tafel 2 MOVED "Change track -> dropped"): another song opens from Media (or a drop).
-        jsx157("span", { className: "fmu-grow" }, "g"),
-        musicTrack && !inspOpen ? jsx157(AudioInspShow, {}, "insp-show") : null,
+        jsx162("span", { className: "fmu-grow" }, "g"),
+        musicTrack && !inspOpen ? jsx162(AudioInspShow, {}, "insp-show") : null,
         // w10-audio item 8: no prose; a short note with Undo (takes the folder off the approved folders again).
-        musicFolderNote && musicTrack ? jsxs135("span", { className: "fmu-folder-note", role: "status", "data-testid": "fmu-folder-note", title: musicFolderNote.root, children: [
-          jsx157("span", { children: ["Folder added · ", jsx157("b", { "data-user-text": "folder", children: basename(musicFolderNote.root) || musicFolderNote.root }, "b")] }, "t"),
-          typeof commitApprovedRoots === "function" ? jsx157(ToolbarButton, { type: "button", className: "fw-btn fw-btn-ghost", "data-testid": "fmu-folder-note-undo", title: "Take the folder off your folders again", onClick: () => {
+        musicFolderNote && musicTrack ? jsxs140("span", { className: "fmu-folder-note", role: "status", "data-testid": "fmu-folder-note", title: musicFolderNote.root, children: [
+          jsx162("span", { children: ["Folder added · ", jsx162("b", { "data-user-text": "folder", children: basename(musicFolderNote.root) || musicFolderNote.root }, "b")] }, "t"),
+          typeof commitApprovedRoots === "function" ? jsx162(ToolbarButton, { type: "button", className: "fw-btn fw-btn-ghost", "data-testid": "fmu-folder-note-undo", title: "Take the folder off your folders again", onClick: () => {
             const root = musicFolderNote.root;
             setMusicFolderNote(null);
             void commitApprovedRoots((approvedRoots || []).filter((r) => r !== root));
           }, children: "Undo" }, "u") : null,
-          jsx157(ToolbarButton, { type: "button", className: "fw-btn fw-btn-ghost", "data-testid": "fmu-folder-note-ok", "aria-label": "Close", title: "Close", onClick: () => setMusicFolderNote(null), children: "OK" }, "ok")
+          jsx162(ToolbarButton, { type: "button", className: "fw-btn fw-btn-ghost", "data-testid": "fmu-folder-note-ok", "aria-label": "Close", title: "Close", onClick: () => setMusicFolderNote(null), children: "OK" }, "ok")
         ] }, "fnote") : null
       ] }),
-      jsxs135("section", { className: `fmu-main${timing.aside ? " has-aside" : ""}`, "data-testid": "fmu-main", "data-state": state, "aria-label": "Music timeline", hidden: creating, children: [
-        jsxs135("div", { className: "fmu-tl", "data-testid": "fmu-work", children: [
-          jsx157(MusicTimeline, {
+      jsxs140("section", { className: `fmu-main${timing.aside ? " has-aside" : ""}`, "data-testid": "fmu-main", "data-state": state, "aria-label": "Music timeline", hidden: creating, children: [
+        jsxs140("div", { className: "fmu-tl", "data-testid": "fmu-work", children: [
+          jsx162(MusicTimeline, {
             variant: "pro",
             source: musicTrack,
             analysis: musicAnalysis,
@@ -123004,9 +125063,9 @@ function FilmSuiteMusicView({ wb, suite }) {
             timing
           }, "tl"),
           // w3-audio (E15 ⑤ ⑧): stems under the waveform (Separate stems, then one lane per stem with S / M).
-          musicTrack ? jsx157(AudioStems, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioStemsApi }, "stems") : null,
-          musicTrack ? jsx157(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioEffectsApi }, "effects") : null,
-          state === "none" ? jsx157(EmptySurface, { skin: "music", className: "fmu-empty", "data-testid": "fmu-empty" }, "empty") : null
+          musicTrack ? jsx162(AudioStems, { track: musicTrack, approvedRoots, project: activeProject || null, visible: visible && !creating, api: $audioStemsApi }, "stems") : null,
+          musicTrack ? jsx162(AudioEffects, { track: musicTrack, approvedRoots, project: activeProject || null, seconds: songSeconds || 0, beats: fxBeats, range: artistRange, playheadRef: musicPlayheadRef, beatsPerBar: Number.isInteger(draftBody?.meter?.numerator) ? draftBody.meter.numerator : 4, visible: visible && !creating, api: $audioEffectsApi }, "effects") : null,
+          state === "none" ? jsx162(EmptySurface, { skin: "music", className: "fmu-empty", "data-testid": "fmu-empty" }, "empty") : null
         ] }, "work")
       ] }, "main")
     ]
@@ -123116,7 +125175,7 @@ var FMU_CSS = `
 
 // desktop/film-suite/src/shoot/continuation/continuation-timeline.js
 import { Button as Button7, GlyphSpinner as GlyphSpinner16 } from "@hermes/plugin-sdk";
-import { jsx as jsx158, jsxs as jsxs136 } from "react/jsx-runtime";
+import { jsx as jsx163, jsxs as jsxs141 } from "react/jsx-runtime";
 function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPrepare, onPlay, onRangeChange }) {
   const cleanSource = String(source || "").trim();
   const trackRef = useRef(null);
@@ -123397,26 +125456,26 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
     moveSelectionTo(inFrame + direction * delta);
   };
   if (isUrl(cleanSource)) {
-    return jsx158("p", {
+    return jsx163("p", {
       className: "text-xs text-(--ui-text-quaternary)",
       children: "Frame-accurate trimming needs a local MP4 source."
     });
   }
   if (loading2) {
-    return jsxs136("div", {
+    return jsxs141("div", {
       className: "flex flex-col gap-2 border-t border-(--fw-line) pt-2",
       children: [
-        jsx158(GroupLabel, { label: "Frame-accurate trim" }),
-        jsx158(GlyphSpinner16, { ariaLabel: "Reading source frames" })
+        jsx163(GroupLabel, { label: "Frame-accurate trim" }),
+        jsx163(GlyphSpinner16, { ariaLabel: "Reading source frames" })
       ]
     });
   }
   if (error || !meta3) {
-    return jsxs136("div", {
+    return jsxs141("div", {
       className: "flex flex-col gap-2 border-t border-(--fw-line) pt-2",
       children: [
-        jsx158(GroupLabel, { label: "Frame-accurate trim" }),
-        jsx158("p", {
+        jsx163(GroupLabel, { label: "Frame-accurate trim" }),
+        jsx163("p", {
           className: "text-xs text-destructive",
           children: error || "No frame metadata is available."
         })
@@ -123428,23 +125487,23 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
   const overviewViewStart = `${viewStart / maxFrame * 100}%`;
   const overviewViewWidth = `${viewSpan / maxFrame * 100}%`;
   const warning = overDuration ? `Selection is ${selectionDuration.toFixed(3)} s; continuation caps at ${CONTINUATION_MAX_SECONDS} s.` : overBytes ? `Source is ${formatBytes(meta3.bytes)}; the re-encoded result must still be at most 50 MB.` : "";
-  return jsxs136("div", {
+  return jsxs141("div", {
     className: "flex flex-col gap-2 border-t border-(--fw-line) pt-2",
     children: [
       // fs-inout: the trim track is a 24 px row (the shared sign needs room for its 12 px grab areas; was an 8 px bar).
-      jsx158("style", { children: INOUT_CSS.replace(/\.io/g, ".fsh-trim-track .io") + ".fsh-trim-track{block-size:24px!important}" }, "io-css"),
-      jsx158(GroupLabel, { label: "Frame-accurate trim" }),
-      jsxs136("div", {
+      jsx163("style", { children: INOUT_CSS.replace(/\.io/g, ".fsh-trim-track .io") + ".fsh-trim-track{block-size:24px!important}" }, "io-css"),
+      jsx163(GroupLabel, { label: "Frame-accurate trim" }),
+      jsxs141("div", {
         className: "flex gap-2",
         children: [
-          jsx158(ContinuationFramePreview, {
+          jsx163(ContinuationFramePreview, {
             source: cleanSource,
             label: "IN",
             requestedFrame: inFrame,
             fps: meta3.fps,
             maxFrame
           }),
-          jsx158(ContinuationFramePreview, {
+          jsx163(ContinuationFramePreview, {
             source: cleanSource,
             label: "OUT",
             requestedFrame: outFrame,
@@ -123453,33 +125512,33 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
           })
         ]
       }),
-      jsxs136("div", {
+      jsxs141("div", {
         className: "flex items-center justify-between gap-2",
         children: [
-          jsx158("p", {
+          jsx163("p", {
             className: "font-mono tabular-nums text-xs text-(--ui-text-tertiary)",
             children: `Selection ${selectionDuration.toFixed(3)} s · ${formatFrameTimecode(inFrame, meta3.fps)} → ${formatFrameTimecode(outFrame, meta3.fps)}`
           }),
-          jsx158("p", {
+          jsx163("p", {
             className: "shrink-0 font-mono tabular-nums text-xs text-(--ui-text-secondary)",
             children: `${meta3.fps.toFixed(3)} fps`
           })
         ]
       }),
-      jsxs136("div", {
+      jsxs141("div", {
         className: "flex flex-col gap-1",
         children: [
-          jsxs136("div", {
+          jsxs141("div", {
             className: "flex items-center justify-between gap-2",
             children: [
-              jsx158("p", { className: "text-xs text-(--ui-text-quaternary)", children: "Overview" }),
-              jsx158("p", {
+              jsx163("p", { className: "text-xs text-(--ui-text-quaternary)", children: "Overview" }),
+              jsx163("p", {
                 className: "font-mono tabular-nums text-xs text-(--ui-text-secondary)",
                 children: `View ${formatFrameTimecode(viewStart, meta3.fps)} → ${formatFrameTimecode(viewEnd, meta3.fps)}`
               })
             ]
           }),
-          jsxs136("div", {
+          jsxs141("div", {
             ref: overviewRef,
             className: "relative h-2 touch-none select-none rounded-[3px] border border-(--fw-line) bg-(--fw-track)",
             onPointerDown: onOverviewPointerDown,
@@ -123487,11 +125546,11 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
             onPointerUp: onOverviewPointerUp,
             onPointerCancel: onOverviewPointerUp,
             children: [
-              jsx158("div", {
+              jsx163("div", {
                 className: "absolute left-0 h-2 bg-(--ui-accent)",
                 style: { left: overviewInPosition, width: `${(outFrame - inFrame) / maxFrame * 100}%`, opacity: 0.55 }
               }),
-              jsx158("button", {
+              jsx163("button", {
                 type: "button",
                 className: "absolute z-10 cursor-grab select-none touch-none border border-(--ui-accent) outline-none focus-visible:ring-2",
                 style: {
@@ -123504,12 +125563,12 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
                 },
                 "aria-label": "Move detail view window",
                 onPointerDown: onOverviewWindowPointerDown,
-                children: jsx158("span", {
+                children: jsx163("span", {
                   className: "absolute left-0 h-2 w-px bg-(--ui-accent)",
                   style: { left: "50%", top: "50%", transform: "translate(-50%, -50%)" }
                 })
               }),
-              jsx158("button", {
+              jsx163("button", {
                 type: "button",
                 className: "absolute z-20 outline-none focus-visible:ring-2",
                 style: {
@@ -123525,12 +125584,12 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
                 },
                 "aria-label": "Resize detail view start",
                 onPointerDown: (event) => onOverviewEdgePointerDown("start", event),
-                children: jsx158("span", {
+                children: jsx163("span", {
                   className: "absolute left-0 h-8 w-px rounded-[3px] border border-(--ui-accent) bg-(--ui-accent)",
                   style: { left: "50%", top: "50%", transform: "translate(-50%, -50%)" }
                 })
               }),
-              jsx158("button", {
+              jsx163("button", {
                 type: "button",
                 className: "absolute z-20 outline-none focus-visible:ring-2",
                 style: {
@@ -123546,7 +125605,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
                 },
                 "aria-label": "Resize detail view end",
                 onPointerDown: (event) => onOverviewEdgePointerDown("end", event),
-                children: jsx158("span", {
+                children: jsx163("span", {
                   className: "absolute left-0 h-8 w-px rounded-[3px] border border-(--ui-accent) bg-(--ui-accent)",
                   style: { left: "50%", top: "50%", transform: "translate(-50%, -50%)" }
                 })
@@ -123555,23 +125614,23 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
           })
         ]
       }),
-      jsxs136("div", {
+      jsxs141("div", {
         className: "flex flex-col gap-1",
         children: [
-          jsxs136("div", {
+          jsxs141("div", {
             className: "flex items-center justify-between gap-2",
             children: [
-              jsx158("p", { className: "text-xs text-(--ui-text-quaternary)", children: "Detail" }),
-              jsx158("p", {
+              jsx163("p", { className: "text-xs text-(--ui-text-quaternary)", children: "Detail" }),
+              jsx163("p", {
                 className: "font-mono tabular-nums text-xs text-(--ui-text-secondary)",
                 children: `${viewDuration.toFixed(3)} s visible`
               })
             ]
           }),
-          jsxs136("div", {
+          jsxs141("div", {
             className: "flex items-center gap-1",
             children: [
-              jsx158(Button7, {
+              jsx163(Button7, {
                 type: "button",
                 variant: "ghost",
                 size: "micro",
@@ -123580,7 +125639,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
                 children: "Fit"
               }),
               ...zoomPresets.map(
-                (seconds2) => jsx158(
+                (seconds2) => jsx163(
                   Button7,
                   {
                     type: "button",
@@ -123593,7 +125652,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
                   seconds2
                 )
               ),
-              jsx158(Slider, {
+              jsx163(Slider, {
                 id: "film-suite-detail-zoom",
                 value: viewSpan,
                 min: minDetailSpan,
@@ -123603,7 +125662,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
               })
             ]
           }),
-          jsxs136("div", {
+          jsxs141("div", {
             ref: trackRef,
             className: "fsh-trim-track relative h-2 touch-none select-none rounded-[3px] border border-(--fw-line) bg-(--fw-track)",
             onPointerMove,
@@ -123611,7 +125670,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
             onPointerCancel: onPointerUp,
             children: [
               ...frameTicks.map(
-                (frame, index) => jsx158(
+                (frame, index) => jsx163(
                   "span",
                   {
                     className: "absolute bottom-0 h-2 w-px bg-(--ui-text-quaternary)",
@@ -123623,7 +125682,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
                   `tick-${index}`
                 )
               ),
-              jsx158(
+              jsx163(
                 "button",
                 {
                   type: "button",
@@ -123645,7 +125704,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
               ),
               // fs-inout: the shared IN/OUT sign (E17) replaces the accent bar and the two IN / OUT pins: tint inside, dim outside,
               // thin accent edges with the |◀ / ▶| cursors and the drag tooltip; seconds = frames / fps, OUT inclusive.
-              jsx158(InoutRange, {
+              jsx163(InoutRange, {
                 start: inFrame / meta3.fps,
                 end: (outFrame + 1) / meta3.fps,
                 duration: (maxFrame + 1) / meta3.fps,
@@ -123670,11 +125729,11 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
           })
         ]
       }),
-      warning ? jsx158("p", { className: "text-xs text-destructive", children: warning }) : null,
-      jsxs136("div", {
+      warning ? jsx163("p", { className: "text-xs text-destructive", children: warning }) : null,
+      jsxs141("div", {
         className: "flex flex-wrap gap-1",
         children: [
-          jsx158(Button7, {
+          jsx163(Button7, {
             type: "button",
             variant: "ghost",
             size: "sm",
@@ -123688,7 +125747,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
             }),
             children: preparing ? "Preparing selected range…" : "Prepare selected range"
           }),
-          jsx158(Button7, {
+          jsx163(Button7, {
             type: "button",
             variant: "ghost",
             size: "sm",
@@ -123710,7 +125769,7 @@ function ContinuationTimeline({ source, approvedRoots, preparing, playing, onPre
 
 // desktop/film-suite/src/shoot/keyframes/keyframe-card.js
 import { cn as cn55 } from "@hermes/plugin-sdk";
-import { jsx as jsx159, jsxs as jsxs137 } from "react/jsx-runtime";
+import { jsx as jsx164, jsxs as jsxs142 } from "react/jsx-runtime";
 var KF_PIC_H = 72;
 var KF_CAP_MIN = 104;
 function kfGeometry(ratio) {
@@ -123724,14 +125783,14 @@ function KeyframeCard({ row: row2, place: place2, geo, caption, label: label2, t
   const { state, src } = useThumbnail(source);
   const cardW = Number.isFinite(place2.width) ? place2.width : geo.cardW;
   const narrow = cardW < geo.cardW;
-  const pic = jsx159("span", {
+  const pic = jsx164("span", {
     className: cn55("fsh-kf-pic", !source && "is-empty"),
     style: { width: `${Math.min(geo.picW, cardW)}px` },
-    children: state === "ready" && src ? jsx159("img", { src, alt: "", draggable: false, style: { objectFit: cover ? "cover" : "contain" } }) : jsx159(FwIcon, { name: source ? "image" : "plus" })
+    children: state === "ready" && src ? jsx164("img", { src, alt: "", draggable: false, style: { objectFit: cover ? "cover" : "contain" } }) : jsx164(FwIcon, { name: source ? "image" : "plus" })
   }, "pic");
-  const cap3 = jsx159("span", { className: "fsh-kf-cap", "data-testid": "fsh-kf-cap", children: caption }, "cap");
-  const flag = badge ? jsx159("span", { className: cn55("fsh-kf-badge", badge.tone === "ok" ? "is-ok" : "is-stale"), "data-testid": "fsh-kf-badge", title: badge.title, children: badge.text }, "b") : null;
-  return jsx159("button", {
+  const cap3 = jsx164("span", { className: "fsh-kf-cap", "data-testid": "fsh-kf-cap", children: caption }, "cap");
+  const flag = badge ? jsx164("span", { className: cn55("fsh-kf-badge", badge.tone === "ok" ? "is-ok" : "is-stale"), "data-testid": "fsh-kf-badge", title: badge.title, children: badge.text }, "b") : null;
+  return jsx164("button", {
     type: "button",
     className: cn55("fsh-kf-card fw-b", bad2 && "is-bad", over && "is-over", place2.edge && `is-${place2.edge}`, narrow && "is-narrow"),
     "data-testid": "fsh-kf-marker",
@@ -123743,7 +125802,7 @@ function KeyframeCard({ row: row2, place: place2, geo, caption, label: label2, t
     "data-edge": place2.edge || void 0,
     style: { left: `${place2.left}px`, width: `${cardW}px` },
     ...handlers2,
-    children: geo.below ? [jsx159("span", { className: "fsh-kf-picwrap", children: [pic, flag] }, "w"), cap3] : jsxs137("span", { className: "fsh-kf-picwrap", children: [pic, flag, cap3] })
+    children: geo.below ? [jsx164("span", { className: "fsh-kf-picwrap", children: [pic, flag] }, "w"), cap3] : jsxs142("span", { className: "fsh-kf-picwrap", children: [pic, flag, cap3] })
   });
 }
 
@@ -123896,7 +125955,7 @@ var KF_CSS = `
 
 // desktop/film-suite/src/shoot/chain/chain-track.js
 import { cn as cn56 } from "@hermes/plugin-sdk";
-import { jsx as jsx160, jsxs as jsxs138 } from "react/jsx-runtime";
+import { jsx as jsx165, jsxs as jsxs143 } from "react/jsx-runtime";
 var frameLabel = (frame) => formatFrameTimecode(frame, FPS);
 var THUMB_W = 96;
 var thumbs = /* @__PURE__ */ new Map();
@@ -123926,24 +125985,24 @@ function ChainStrip({ chain, inset, laneW, maxFrame }) {
     };
   }, [key]);
   const cellW = ticks.length ? laneW / ticks.length : laneW;
-  return jsx160("div", {
+  return jsx165("div", {
     className: "fsh-kf-strip",
     "data-testid": "fsh-chain-strip",
     "data-guide": guide.sha256,
     "aria-hidden": "true",
     style: { left: `${inset}px`, width: `${laneW}px` },
-    children: ticks.map((f2, i2) => jsx160("span", {
+    children: ticks.map((f2, i2) => jsx165("span", {
       className: "fsh-kf-sf",
       "data-testid": "fsh-chain-sf",
       "data-frame": f2,
       style: { left: `${Math.round(i2 * cellW)}px`, width: `${Math.ceil(cellW)}px` },
-      children: urls[f2] ? jsx160("img", { src: urls[f2], alt: "", draggable: false }) : null
+      children: urls[f2] ? jsx165("img", { src: urls[f2], alt: "", draggable: false }) : null
     }, f2))
   });
 }
 function chainSlots({ chain, rows, maxFrame, geo, inset, laneW, placeOf: placeOf2 }) {
   if (chain.placement !== "first_last" || rows.length >= chain.max) return [];
-  return [0, maxFrame].filter((f2) => !rows.some((r) => Number(r.frame) === f2)).map((f2) => jsx160("button", {
+  return [0, maxFrame].filter((f2) => !rows.some((r) => Number(r.frame) === f2)).map((f2) => jsx165("button", {
     type: "button",
     className: "fsh-kf-slot fw-b",
     "data-testid": "fsh-kf-slot",
@@ -123952,7 +126011,7 @@ function chainSlots({ chain, rows, maxFrame, geo, inset, laneW, placeOf: placeOf
     "aria-label": `Add a mark at ${placeOf2(f2)}`,
     title: `Add a mark at ${placeOf2(f2)}: its still is pulled from the guide`,
     onClick: () => void chain.ops.add(f2),
-    children: jsx160(FwIcon, { name: "plus" })
+    children: jsx165(FwIcon, { name: "plus" })
   }, "end" + f2));
 }
 function ChainInspector({ chain, row: row2, maxFrame, onRemove }) {
@@ -123986,19 +126045,19 @@ function ChainInspector({ chain, row: row2, maxFrame, onRemove }) {
       setFrame(String(row2.frame));
     }
   };
-  return jsxs138("div", { className: "fsh-kf-insp", "data-testid": "fsh-kf-chosen", "data-mark": mk.mark_id, children: [
-    jsx160("input", { type: "text", className: "fw-input fsh-ch-label", "data-testid": "fsh-chain-label", "aria-label": "Mark name", title: "Mark name (Enter keeps it)", value: label2, maxLength: 80, onChange: (event) => setLabel(event.target.value), onBlur: commitLabel, onKeyDown: enter2(commitLabel) }, "l"),
-    jsxs138("label", { className: "fsh-kf-tc", children: [
-      jsx160("span", { children: "Frame" }, "l"),
-      jsx160("input", { type: "number", className: "fw-input", min: 0, max: maxFrame, step: 1, value: frame, "aria-label": `Mark ${mk.label} position in frames`, title: `0 to ${maxFrame} at ${FPS} fps (Enter moves it)`, onChange: (event) => setFrame(event.target.value), onBlur: commitFrame, onKeyDown: enter2(commitFrame) }, "i"),
-      jsx160("span", { "data-testid": "fsh-kf-tc", children: frameLabel(row2.frame) }, "t")
+  return jsxs143("div", { className: "fsh-kf-insp", "data-testid": "fsh-kf-chosen", "data-mark": mk.mark_id, children: [
+    jsx165("input", { type: "text", className: "fw-input fsh-ch-label", "data-testid": "fsh-chain-label", "aria-label": "Mark name", title: "Mark name (Enter keeps it)", value: label2, maxLength: 80, onChange: (event) => setLabel(event.target.value), onBlur: commitLabel, onKeyDown: enter2(commitLabel) }, "l"),
+    jsxs143("label", { className: "fsh-kf-tc", children: [
+      jsx165("span", { children: "Frame" }, "l"),
+      jsx165("input", { type: "number", className: "fw-input", min: 0, max: maxFrame, step: 1, value: frame, "aria-label": `Mark ${mk.label} position in frames`, title: `0 to ${maxFrame} at ${FPS} fps (Enter moves it)`, onChange: (event) => setFrame(event.target.value), onBlur: commitFrame, onKeyDown: enter2(commitFrame) }, "i"),
+      jsx165("span", { "data-testid": "fsh-kf-tc", children: frameLabel(row2.frame) }, "t")
     ] }, "tc"),
-    jsx160("span", { className: cn56("fsh-ch-kind", refined && "is-refined"), "data-testid": "fsh-chain-kind", title: pic ? pic.path : "The still is pulled when the mark is placed", children: pic ? refined ? "Refined" : "Still" : "No picture" }, "k"),
-    row2.stale && row2.stale.picture_stale ? jsx160("span", { className: "fsh-ch-stale", "data-testid": "fsh-chain-stale", title: row2.stale.why || "", children: "Stale" }, "s") : null,
-    jsxs138("span", { className: "fsh-kf-iacts", children: [
-      jsx160(FwButton, { variant: "secondary", icon: "image", "data-testid": "fsh-chain-refine", disabled: !mk.still || Boolean(chain.busy), title: "Refine in Image: the still goes in as the reference; the picture you keep there comes back to this mark", onClick: () => chain.ops.refine(mk.mark_id), children: "Refine in Image" }, "r"),
-      refined ? jsx160(FwButton, { variant: "ghost", icon: "restore", "data-testid": "fsh-chain-unbind", disabled: Boolean(chain.busy), title: "Use the still from the guide again (the refined picture stays in Media)", onClick: () => void chain.ops.unbind(mk.mark_id), children: "Use still" }, "u") : null,
-      jsx160(FwButton, { variant: "secondary", icon: "x", "data-testid": "fsh-kf-remove", "aria-label": `Remove mark ${mk.label}`, title: `Remove mark ${mk.label} (Delete)`, disabled: Boolean(chain.busy), disabledReason: chain.busy ? "Remove · The chain is working" : "", onClick: onRemove, children: "Remove" }, "x")
+    jsx165("span", { className: cn56("fsh-ch-kind", refined && "is-refined"), "data-testid": "fsh-chain-kind", title: pic ? pic.path : "The still is pulled when the mark is placed", children: pic ? refined ? "Refined" : "Still" : "No picture" }, "k"),
+    row2.stale && row2.stale.picture_stale ? jsx165("span", { className: "fsh-ch-stale", "data-testid": "fsh-chain-stale", title: row2.stale.why || "", children: "Stale" }, "s") : null,
+    jsxs143("span", { className: "fsh-kf-iacts", children: [
+      jsx165(FwButton, { variant: "secondary", icon: "image", "data-testid": "fsh-chain-refine", disabled: !mk.still || Boolean(chain.busy), title: "Refine in Image: the still goes in as the reference; the picture you keep there comes back to this mark", onClick: () => chain.ops.refine(mk.mark_id), children: "Refine in Image" }, "r"),
+      refined ? jsx165(FwButton, { variant: "ghost", icon: "restore", "data-testid": "fsh-chain-unbind", disabled: Boolean(chain.busy), title: "Use the still from the guide again (the refined picture stays in Media)", onClick: () => void chain.ops.unbind(mk.mark_id), children: "Use still" }, "u") : null,
+      jsx165(FwButton, { variant: "secondary", icon: "x", "data-testid": "fsh-kf-remove", "aria-label": `Remove mark ${mk.label}`, title: `Remove mark ${mk.label} (Delete)`, disabled: Boolean(chain.busy), disabledReason: chain.busy ? "Remove · The chain is working" : "", onClick: onRemove, children: "Remove" }, "x")
     ] }, "a")
   ] }, "insp");
 }
@@ -124017,7 +126076,7 @@ var CHAIN_TRACK_CSS = `
 
 // desktop/film-suite/src/shoot/keyframes/keyframe-editor.js
 import { SegmentedControl, cn as cn57, haptic as haptic8 } from "@hermes/plugin-sdk";
-import { jsx as jsx161, jsxs as jsxs139 } from "react/jsx-runtime";
+import { jsx as jsx166, jsxs as jsxs144 } from "react/jsx-runtime";
 var KF_EDGE = 8;
 var BIN_DRAG = "application/x-fsh-bin";
 var IMAGE_JOB_RE2 = /^imgjob_[0-9a-f]{32}$/;
@@ -124207,12 +126266,12 @@ function KeyframeEditor({
     };
   }, [sourceKey]);
   const target = RATIO_VALUES[aspectRatio] || 0;
-  const shapeOf2 = (row2) => dims[row2.source.trim()] || null;
+  const shapeOf3 = (row2) => dims[row2.source.trim()] || null;
   const offFrame = (row2) => {
-    const shape = shapeOf2(row2);
+    const shape = shapeOf3(row2);
     return Boolean(target && shape && !sameRatio(shape.w / shape.h, target));
   };
-  const measured = rows.map(shapeOf2).filter(Boolean);
+  const measured = rows.map(shapeOf3).filter(Boolean);
   const sharedShape = measured.length && measured.every((shape) => sameRatio(shape.w / shape.h, measured[0].w / measured[0].h)) ? measured[0].w / measured[0].h : 0;
   const sharedName = sharedShape ? closestRatio(sharedShape) : "";
   const shared = sharedName && sameRatio(sharedShape, RATIO_VALUES[sharedName]) ? sharedName : "";
@@ -124525,11 +126584,11 @@ function KeyframeEditor({
     { id: "images", label: "Add images…", why: full ? `${limit} keyframes at most` : "", run: () => void browseMany() }
   ];
   const menuEl = menu ? [
-    jsx161("div", { className: "fw-menu-scrim fsh-kf-scrim", onPointerDown: () => setMenu(null), onContextMenu: (event) => {
+    jsx166("div", { className: "fw-menu-scrim fsh-kf-scrim", onPointerDown: () => setMenu(null), onContextMenu: (event) => {
       event.preventDefault();
       setMenu(null);
     } }, "mscrim"),
-    jsx161("div", {
+    jsx166("div", {
       className: "fw-menu fsh-kf-menu",
       role: "menu",
       "aria-label": "Keyframe",
@@ -124542,7 +126601,7 @@ function KeyframeEditor({
           setMenu(null);
         }
       },
-      children: menuItems.map((item) => jsxs139("button", {
+      children: menuItems.map((item) => jsxs144("button", {
         type: "button",
         role: "menuitem",
         className: "fw-menu-i",
@@ -124554,7 +126613,7 @@ function KeyframeEditor({
           setMenu(null);
           item.run();
         },
-        children: [jsx161("span", { className: "fw-grow", children: item.label }, "l"), item.keys ? jsx161("span", { className: "fw-menu-k", children: item.keys }, "k") : null]
+        children: [jsx166("span", { className: "fw-grow", children: item.label }, "l"), item.keys ? jsx166("span", { className: "fw-menu-k", children: item.keys }, "k") : null]
       }, item.id))
     }, "menu")
   ] : [];
@@ -124570,12 +126629,12 @@ function KeyframeEditor({
   }), inset, inset + laneW, geo.picW);
   const slotFrame = slot ? kfFreeFrame(rows, Math.round((slot.x - inset) / laneW * span2), "", maxFrame) : -1;
   const roleWords = { First: "opening frame", Last: "closing frame", Guide: "guide" };
-  const ruler = jsxs139("div", { className: "fsh-kf-ruler", "data-testid": "fsh-kf-ruler", children: [
-    ...ticks.map((second) => jsx161("span", { className: "fsh-kf-tk", style: { left: `${xOf2(second * FPS)}px` } }, `t${second}`)),
-    ...rows.map((row2) => jsx161("span", { className: cn57("fsh-kf-pin", selected && row2.id === selected.id && "is-sel"), style: { left: `${xOf2(row2.frame)}px` } }, `p${row2.id}`)),
-    ...marks2.map((second, i2) => jsx161("span", { className: cn57("fsh-kf-rl", i2 === 0 && "is-first", i2 === marks2.length - 1 && i2 > 0 && second * FPS >= maxFrame - FPS && "is-last"), "data-testid": "fsh-kf-rl", "data-second": second, style: { left: `${xOf2(second * FPS)}px` }, children: frameLabel2(second * FPS) }, `m${second}`))
+  const ruler = jsxs144("div", { className: "fsh-kf-ruler", "data-testid": "fsh-kf-ruler", children: [
+    ...ticks.map((second) => jsx166("span", { className: "fsh-kf-tk", style: { left: `${xOf2(second * FPS)}px` } }, `t${second}`)),
+    ...rows.map((row2) => jsx166("span", { className: cn57("fsh-kf-pin", selected && row2.id === selected.id && "is-sel"), style: { left: `${xOf2(row2.frame)}px` } }, `p${row2.id}`)),
+    ...marks2.map((second, i2) => jsx166("span", { className: cn57("fsh-kf-rl", i2 === 0 && "is-first", i2 === marks2.length - 1 && i2 > 0 && second * FPS >= maxFrame - FPS && "is-last"), "data-testid": "fsh-kf-rl", "data-second": second, style: { left: `${xOf2(second * FPS)}px` }, children: frameLabel2(second * FPS) }, `m${second}`))
   ] }, "ruler");
-  const track = jsxs139("div", {
+  const track = jsxs144("div", {
     className: cn57("fsh-kf-track", geo.below && "is-below"),
     "data-testid": "fsh-kf-track",
     title: hint || void 0,
@@ -124590,22 +126649,22 @@ function KeyframeEditor({
       openMenu(event, { frame: kfFreeFrame(rows, kfSnap(frameAt2(event.clientX), maxFrame, true), "", maxFrame) });
     },
     children: [
-      chain ? jsx161(ChainStrip, { chain, inset, laneW, maxFrame }, "strip") : null,
+      chain ? jsx166(ChainStrip, { chain, inset, laneW, maxFrame }, "strip") : null,
       ...chain ? chainSlots({ chain, rows, maxFrame, xOf: xOf2, geo, inset, laneW, placeOf: placeOf2 }) : [],
-      jsx161("span", { className: "fsh-kf-lane", "data-testid": "fsh-kf-lane", style: { position: "absolute", top: 0, bottom: 0, left: `${inset}px`, width: `${laneW}px`, pointerEvents: "none" } }, "lane"),
-      rows.length > 1 ? jsx161("span", { className: "fsh-kf-used", style: { left: `${xOf2(rows[0].frame)}px`, width: `${Math.max(0, xOf2(lastFrame) - xOf2(rows[0].frame))}px` } }, "used") : null,
-      ...ticks.map((second) => jsx161("span", { className: "fsh-kf-grid", style: { left: `${xOf2(second * FPS)}px` } }, `g${second}`)),
-      strandedRows.length ? jsx161("span", { className: "fsh-kf-end", style: { left: `${inset + laneW}px` } }, "end") : null,
-      over && !over.onto && over.frame !== null ? jsx161("span", { className: "fsh-kf-drop", "data-testid": "fsh-kf-drop", "data-frame": over.frame, style: { left: `${xOf2(over.frame)}px` } }, "drop") : null,
+      jsx166("span", { className: "fsh-kf-lane", "data-testid": "fsh-kf-lane", style: { position: "absolute", top: 0, bottom: 0, left: `${inset}px`, width: `${laneW}px`, pointerEvents: "none" } }, "lane"),
+      rows.length > 1 ? jsx166("span", { className: "fsh-kf-used", style: { left: `${xOf2(rows[0].frame)}px`, width: `${Math.max(0, xOf2(lastFrame) - xOf2(rows[0].frame))}px` } }, "used") : null,
+      ...ticks.map((second) => jsx166("span", { className: "fsh-kf-grid", style: { left: `${xOf2(second * FPS)}px` } }, `g${second}`)),
+      strandedRows.length ? jsx166("span", { className: "fsh-kf-end", style: { left: `${inset + laneW}px` } }, "end") : null,
+      over && !over.onto && over.frame !== null ? jsx166("span", { className: "fsh-kf-drop", "data-testid": "fsh-kf-drop", "data-frame": over.frame, style: { left: `${xOf2(over.frame)}px` } }, "drop") : null,
       // Lane p5e-vid: while a picture is dragged over the lane, a picture-shaped drop cell at the frame it would land on.
-      over && !over.onto && over.frame !== null ? jsx161("span", {
+      over && !over.onto && over.frame !== null ? jsx166("span", {
         className: "fsh-kf-dropcell",
         "data-testid": "fsh-kf-dropcell",
         "data-frame": over.frame,
         style: { left: `${kfPlace(xOf2(over.frame), geo.picW, inset, inset + laneW).left}px`, width: `${geo.picW}px` },
-        children: jsx161("span", { className: "fsh-kf-cap", children: String(over.frame) })
+        children: jsx166("span", { className: "fsh-kf-cap", children: String(over.frame) })
       }, "dropcell") : null,
-      refusal ? jsx161("span", {
+      refusal ? jsx166("span", {
         className: "fsh-kf-refusal",
         role: "status",
         "data-testid": "fsh-kf-refusal",
@@ -124614,7 +126673,7 @@ function KeyframeEditor({
         title: refusal.text,
         children: refusal.text
       }, `refusal${refusal.at}`) : null,
-      slotFrame >= 0 ? jsx161("button", {
+      slotFrame >= 0 ? jsx166("button", {
         type: "button",
         className: "fsh-kf-slot fw-b",
         "data-testid": "fsh-kf-slot",
@@ -124623,7 +126682,7 @@ function KeyframeEditor({
         "aria-label": `Add a keyframe at ${placeOf2(slotFrame)}`,
         title: `Add a keyframe at ${placeOf2(slotFrame)}`,
         onClick: () => chain ? void chain.ops.add(slotFrame) : void browseAt(slotFrame),
-        children: jsx161(FwIcon, { name: "plus" })
+        children: jsx166(FwIcon, { name: "plus" })
       }, "slot") : null,
       ...rows.map((row2, index) => {
         const frame = Number(row2.frame) || 0;
@@ -124631,7 +126690,7 @@ function KeyframeEditor({
         const source = row2.source.trim();
         const name2 = source ? assetName(source) : "—";
         const mk = chain ? row2.mark : null;
-        return jsx161(KeyframeCard, {
+        return jsx166(KeyframeCard, {
           row: row2,
           place: placeOfRow(row2),
           geo,
@@ -124651,7 +126710,7 @@ ${role ? `${role} (${roleWords[role]}) · ` : ""}${placeOf2(frame)} · drag to m
       })
     ]
   }, "track");
-  const tl = jsxs139("div", {
+  const tl = jsxs144("div", {
     ref: boxRef,
     role: "group",
     "aria-label": "Keyframe timeline",
@@ -124662,18 +126721,18 @@ ${role ? `${role} (${roleWords[role]}) · ` : ""}${placeOf2(frame)} · drag to m
     title: fitNote2 || void 0,
     children: [ruler, track, ...menuEl]
   }, "tl");
-  const inspector = chain ? selected ? jsx161(ChainInspector, { chain, row: selected, maxFrame, onRemove: () => remove2(selected.id) }, "insp") : jsx161("div", { className: "fsh-kf-insp is-empty", "data-testid": "fsh-kf-chosen", children: jsx161("span", { className: "fsh-kf-ino", children: "No mark" }) }, "insp") : selected ? (() => {
+  const inspector = chain ? selected ? jsx166(ChainInspector, { chain, row: selected, maxFrame, onRemove: () => remove2(selected.id) }, "insp") : jsx166("div", { className: "fsh-kf-insp is-empty", "data-testid": "fsh-kf-chosen", children: jsx166("span", { className: "fsh-kf-ino", children: "No mark" }) }, "insp") : selected ? (() => {
     const row2 = selected;
     const frame = Number(row2.frame) || 0;
     const role = roleOf3(frame);
     const source = row2.source.trim();
     const off = !fitNote2 && offFrame(row2);
-    return jsxs139("div", { className: "fsh-kf-insp", "data-testid": "fsh-kf-chosen", children: [
-      jsx161("span", { className: "fsh-kf-ino", children: `Keyframe ${selIndex + 1}${role ? ` · ${role}` : ""}` }, "n"),
-      jsx161("span", { className: "fsh-kf-iname", "data-testid": "fsh-kf-name", title: source || void 0, children: source ? assetName(source) : "—" }, "nm"),
-      jsxs139("label", { className: "fsh-kf-tc", children: [
-        jsx161("span", { children: "Frame" }, "l"),
-        jsx161("input", {
+    return jsxs144("div", { className: "fsh-kf-insp", "data-testid": "fsh-kf-chosen", children: [
+      jsx166("span", { className: "fsh-kf-ino", children: `Keyframe ${selIndex + 1}${role ? ` · ${role}` : ""}` }, "n"),
+      jsx166("span", { className: "fsh-kf-iname", "data-testid": "fsh-kf-name", title: source || void 0, children: source ? assetName(source) : "—" }, "nm"),
+      jsxs144("label", { className: "fsh-kf-tc", children: [
+        jsx166("span", { children: "Frame" }, "l"),
+        jsx166("input", {
           type: "number",
           className: "fw-input",
           min: 0,
@@ -124685,17 +126744,17 @@ ${role ? `${role} (${roleWords[role]}) · ` : ""}${placeOf2(frame)} · drag to m
           title: `0 to ${maxFrame} at ${FPS} fps`,
           onChange: (event) => update(row2.id, "frame", event.target.value)
         }, "i"),
-        jsx161("span", { "data-testid": "fsh-kf-tc", children: frameLabel2(frame) }, "t")
+        jsx166("span", { "data-testid": "fsh-kf-tc", children: frameLabel2(frame) }, "t")
       ] }, "tc"),
-      off ? isUrl(source) ? jsx161("span", { title: "A remote still cannot be reframed here; the service fits it.", children: "Remote" }, "r") : jsx161(SegmentedControl, { value: row2.fit || "original", onChange: (next) => update(row2.id, "fit", next), options: FIT_OPTIONS }, "fit") : null,
-      jsxs139("span", { className: "fsh-kf-iacts", children: [
+      off ? isUrl(source) ? jsx166("span", { title: "A remote still cannot be reframed here; the service fits it.", children: "Remote" }, "r") : jsx166(SegmentedControl, { value: row2.fit || "original", onChange: (next) => update(row2.id, "fit", next), options: FIT_OPTIONS }, "fit") : null,
+      jsxs144("span", { className: "fsh-kf-iacts", children: [
         // Lane p5e-vid (charter Video 11): icons, never framed words or a red outline; the same actions as the context menu.
-        jsx161(FwButton, { variant: "ghost", icon: "image", "data-testid": "fsh-kf-pick", "aria-label": `${source ? "Replace the picture of" : "Choose a picture for"} keyframe ${selIndex + 1}`, title: `${source ? "Replace picture" : "Choose picture"} (Enter, or double-click it on the track)`, onClick: () => void browseInto(row2.id) }, "p"),
-        jsx161(FwButton, { variant: "ghost", icon: "x", "data-testid": "fsh-kf-remove", "aria-label": `Remove keyframe ${selIndex + 1}`, title: `Remove keyframe ${selIndex + 1} (Delete)`, disabled: rows.length <= 1, disabledReason: rows.length <= 1 ? "Remove · The track keeps at least one keyframe" : "", onClick: () => remove2(row2.id) }, "x")
+        jsx166(FwButton, { variant: "ghost", icon: "image", "data-testid": "fsh-kf-pick", "aria-label": `${source ? "Replace the picture of" : "Choose a picture for"} keyframe ${selIndex + 1}`, title: `${source ? "Replace picture" : "Choose picture"} (Enter, or double-click it on the track)`, onClick: () => void browseInto(row2.id) }, "p"),
+        jsx166(FwButton, { variant: "ghost", icon: "x", "data-testid": "fsh-kf-remove", "aria-label": `Remove keyframe ${selIndex + 1}`, title: `Remove keyframe ${selIndex + 1} (Delete)`, disabled: rows.length <= 1, disabledReason: rows.length <= 1 ? "Remove · The track keeps at least one keyframe" : "", onClick: () => remove2(row2.id) }, "x")
       ] }, "a")
     ] }, "insp");
   })() : null;
-  return jsxs139("div", {
+  return jsxs144("div", {
     className: "fsh-kf",
     "data-testid": "fsh-kf",
     // Ctrl+Z and Delete belong to the track, except inside a text field.
@@ -124712,20 +126771,20 @@ ${role ? `${role} (${roleWords[role]}) · ` : ""}${placeOf2(frame)} · drag to m
       undo2();
     },
     children: [
-      jsx161("style", { children: KF_CSS + (chain ? CHAIN_TRACK_CSS : "") }, "css"),
-      jsxs139("div", { className: "fsh-kf-bar", "data-testid": "fsh-kf-bar", children: [
-        jsx161("span", { className: "fsh-kf-title", "data-testid": "fsh-kf-title", children: `${chain ? "Marks" : "Keyframes"} · ${rows.length}/${limit}` }, "t"),
-        jsx161("span", { className: "fsh-kf-fps", "data-testid": "fsh-kf-fps", title: `Frames 0 to ${maxFrame}`, children: `${FPS} fps` }, "f"),
-        jsxs139("span", { className: "fsh-kf-acts", children: [
-          chain ? null : depth2 ? jsx161(FwButton, { variant: "ghost", icon: "restore", title: "Undo (Ctrl+Z)", onClick: undo2, children: "Undo" }, "u") : null,
-          rows.length > 1 && !chain ? jsx161(FwButton, { variant: "ghost", icon: "sliders", title: "Space the keyframes evenly over the take", onClick: distribute, children: "Space evenly" }, "s") : null,
-          chain ? null : jsx161(FwButton, { variant: "ghost", icon: "image", "data-testid": "fsh-kf-add-images", "aria-label": "Add images", disabled: full, title: "Add images as keyframes", onClick: () => void browseMany() }, "i"),
-          chain ? null : jsx161(FwButton, { variant: "ghost", icon: "plus", "data-testid": "fsh-kf-add", "aria-label": "Add keyframe", disabled: full, title: "Add keyframe one second after the last", onClick: add }, "k")
+      jsx166("style", { children: KF_CSS + (chain ? CHAIN_TRACK_CSS : "") }, "css"),
+      jsxs144("div", { className: "fsh-kf-bar", "data-testid": "fsh-kf-bar", children: [
+        jsx166("span", { className: "fsh-kf-title", "data-testid": "fsh-kf-title", children: `${chain ? "Marks" : "Keyframes"} · ${rows.length}/${limit}` }, "t"),
+        jsx166("span", { className: "fsh-kf-fps", "data-testid": "fsh-kf-fps", title: `Frames 0 to ${maxFrame}`, children: `${FPS} fps` }, "f"),
+        jsxs144("span", { className: "fsh-kf-acts", children: [
+          chain ? null : depth2 ? jsx166(FwButton, { variant: "ghost", icon: "restore", title: "Undo (Ctrl+Z)", onClick: undo2, children: "Undo" }, "u") : null,
+          rows.length > 1 && !chain ? jsx166(FwButton, { variant: "ghost", icon: "sliders", title: "Space the keyframes evenly over the take", onClick: distribute, children: "Space evenly" }, "s") : null,
+          chain ? null : jsx166(FwButton, { variant: "ghost", icon: "image", "data-testid": "fsh-kf-add-images", "aria-label": "Add images", disabled: full, title: "Add images as keyframes", onClick: () => void browseMany() }, "i"),
+          chain ? null : jsx166(FwButton, { variant: "ghost", icon: "plus", "data-testid": "fsh-kf-add", "aria-label": "Add keyframe", disabled: full, title: "Add keyframe one second after the last", onClick: add }, "k")
         ] }, "a")
       ] }, "bar"),
-      reconcile ? jsxs139("div", { className: "fsh-kf-warn", role: "status", children: [
-        jsx161("span", { className: "fsh-kf-warn-t", children: reconcile.text }, "t"),
-        ...reconcile.actions.map((action) => jsx161(FwButton, { variant: "ghost", onClick: action.run, children: action.label }, action.label))
+      reconcile ? jsxs144("div", { className: "fsh-kf-warn", role: "status", children: [
+        jsx166("span", { className: "fsh-kf-warn-t", children: reconcile.text }, "t"),
+        ...reconcile.actions.map((action) => jsx166(FwButton, { variant: "ghost", onClick: action.run, children: action.label }, action.label))
       ] }, "warn") : null,
       tl,
       inspector
@@ -124734,26 +126793,26 @@ ${role ? `${role} (${roleWords[role]}) · ` : ""}${placeOf2(frame)} · drag to m
 }
 
 // desktop/film-suite/src/shoot/classic/parts/render-classic-create.js
-import { Button as Button8, GlyphSpinner as GlyphSpinner17, Input as Input4, KbdGroup, SegmentedControl as SegmentedControl2, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea, Tip as Tip7, cn as cn58, icons as icons5 } from "@hermes/plugin-sdk";
-import { jsx as jsx162, jsxs as jsxs140 } from "react/jsx-runtime";
+import { Button as Button8, GlyphSpinner as GlyphSpinner17, Input as Input6, KbdGroup, SegmentedControl as SegmentedControl2, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea, Tip as Tip10, cn as cn58, icons as icons5 } from "@hermes/plugin-sdk";
+import { jsx as jsx167, jsxs as jsxs145 } from "react/jsx-runtime";
 function renderClassicCreate(ctx) {
-  return jsxs140("div", {
+  return jsxs145("div", {
     className: cn58("flex min-h-0 flex-1 flex-col", ctx.tab !== "create" && "hidden"),
     children: [
-      jsxs140("div", {
+      jsxs145("div", {
         className: "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3",
         children: [
           // -- mode ---------------------------------------------------
-          !ctx.targetIsCatalog ? jsxs140("div", {
+          !ctx.targetIsCatalog ? jsxs145("div", {
             className: "flex flex-col gap-1.5",
             children: [
-              jsx162(SegmentedControl2, {
+              jsx167(SegmentedControl2, {
                 className: "w-full",
                 value: ctx.mode,
                 onChange: ctx.selectWorkMode,
                 options: MODE_OPTIONS
               }),
-              jsx162("p", {
+              jsx167("p", {
                 className: "text-[0.6875rem] leading-snug text-(--ui-text-quaternary)",
                 children: MODES[ctx.mode].detail
               })
@@ -124764,15 +126823,15 @@ function renderClassicCreate(ctx) {
           // each control's kind (textarea / integer / select / boolean /
           // image / video / audio) picks the field, and every bound,
           // option and default comes from the control record.
-          ctx.targetIsCatalog && ctx.selectedTarget ? jsxs140("div", {
+          ctx.targetIsCatalog && ctx.selectedTarget ? jsxs145("div", {
             className: "flex flex-col gap-2",
             children: [
-              jsx162(Field, {
+              jsx167(Field, {
                 id: "film-suite-catalog-prompt",
                 label: "Prompt",
                 hint: ctx.catalogValue("prompt_extend") === true ? "The model may rewrite this prompt (Settings)." : void 0,
                 title: ctx.catalogValue("prompt_extend") === true ? void 0 : "Sent word for word",
-                children: jsx162(Textarea, {
+                children: jsx167(Textarea, {
                   id: "film-suite-catalog-prompt",
                   size: "sm",
                   rows: 4,
@@ -124782,16 +126841,16 @@ function renderClassicCreate(ctx) {
                   "aria-label": "Prompt"
                 })
               }),
-              jsx162(CatalogMediaSlots, { wb: ctx.wb, target: ctx.selectedTarget, providerLabel: providerLabelFromCatalog(ctx.catalog, ctx.selectedProviderId) }),
-              jsx162(CatalogSettings, { wb: ctx.wb, target: ctx.selectedTarget }),
-              ctx.selectedTarget.output && ctx.selectedTarget.output.audio === "required_generated" ? jsx162("p", {
+              jsx167(CatalogMediaSlots, { wb: ctx.wb, target: ctx.selectedTarget, providerLabel: providerLabelFromCatalog(ctx.catalog, ctx.selectedProviderId) }),
+              jsx167(CatalogSettings, { wb: ctx.wb, target: ctx.selectedTarget }),
+              ctx.selectedTarget.output && ctx.selectedTarget.output.audio === "required_generated" ? jsx167("p", {
                 className: "text-[0.6875rem] text-(--ui-text-quaternary)",
                 children: "Native generated audio"
               }) : null
             ]
           }) : null,
           // -- recipe restore ----------------------------------------
-          !ctx.targetIsCatalog && jsxs140("div", {
+          !ctx.targetIsCatalog && jsxs145("div", {
             role: "button",
             tabIndex: 0,
             "aria-label": "Recipe from an MP4",
@@ -124807,19 +126866,19 @@ function renderClassicCreate(ctx) {
               ctx.recipeDropOver ? "border-(--ui-accent) bg-(--chrome-action-hover) text-(--ui-text-secondary)" : "border-transparent text-(--ui-text-quaternary)"
             ),
             children: [
-              jsx162(icons5.Upload, { className: "size-3 shrink-0" }),
-              jsx162("span", {
+              jsx167(icons5.Upload, { className: "size-3 shrink-0" }),
+              jsx167("span", {
                 className: "min-w-0 truncate",
                 children: ctx.recipeDropOver ? "Release to restore the exact recipe" : ""
               })
             ]
           }),
           // -- prompt -------------------------------------------------
-          !ctx.targetIsCatalog && jsx162(Field, {
+          !ctx.targetIsCatalog && jsx167(Field, {
             id: "film-suite-prompt",
             label: "Prompt",
             hint: "Sent verbatim — no rewriting. Cover subject, action, camera, light, and sound when they matter.",
-            children: jsx162(Textarea, {
+            children: jsx167(Textarea, {
               id: "film-suite-prompt",
               ref: ctx.promptRef,
               value: ctx.prompt,
@@ -124829,14 +126888,14 @@ function renderClassicCreate(ctx) {
               className: "resize-y leading-relaxed"
             })
           }),
-          ctx.musicAnalysis && ctx.musicSelection ? jsxs140("div", {
+          ctx.musicAnalysis && ctx.musicSelection ? jsxs145("div", {
             className: "flex flex-col gap-1 rounded border border-(--fw-line) p-2",
             children: [
-              jsxs140("div", {
+              jsxs145("div", {
                 className: "flex items-center gap-2",
                 children: [
-                  jsx162(GroupLabel, { label: "Music selection" }),
-                  jsx162(Button8, {
+                  jsx167(GroupLabel, { label: "Music selection" }),
+                  jsx167(Button8, {
                     type: "button",
                     variant: "text",
                     size: "micro",
@@ -124845,7 +126904,7 @@ function renderClassicCreate(ctx) {
                   })
                 ]
               }),
-              jsxs140("span", {
+              jsxs145("span", {
                 className: "text-[0.6875rem] tabular-nums text-(--ui-text-quaternary)",
                 children: [
                   `${formatMusicTime(ctx.musicSelection.start, true)} → ${formatMusicTime(ctx.musicSelection.end, true)}`,
@@ -124855,7 +126914,7 @@ function renderClassicCreate(ctx) {
               })
             ]
           }) : null,
-          !ctx.targetIsCatalog && ctx.mode === "image_to_video" ? jsx162(AssetField, {
+          !ctx.targetIsCatalog && ctx.mode === "image_to_video" ? jsx167(AssetField, {
             id: "film-suite-image",
             label: "Opening frame",
             hint: "PNG · JPEG · WebP · 10 MB",
@@ -124864,7 +126923,7 @@ function renderClassicCreate(ctx) {
             onChange: ctx.setImage,
             onNotice: (text2) => ctx.note(text2, "warn")
           }) : null,
-          ctx.selectedTarget?.capabilities?.keyframes && ctx.wb.keyframesControl ? jsx162(KeyframeEditor, {
+          ctx.selectedTarget?.capabilities?.keyframes && ctx.wb.keyframesControl ? jsx167(KeyframeEditor, {
             value: ctx.keyframes,
             onChange: ctx.setKeyframes,
             maxFrame: ctx.wb.catalogMaxFrame,
@@ -124877,7 +126936,7 @@ function renderClassicCreate(ctx) {
             onDuration: (seconds2) => ctx.wb.setCatalogValue("duration_seconds", String(seconds2)),
             fitNote: ctx.wb.keyframesControl.note || "fitted by the model",
             roles: ctx.selectedTarget.mode === "keyframes_to_video" ? "ends" : "guides"
-          }) : ctx.selectedTarget?.capabilities?.keyframes ? jsx162(KeyframeEditor, {
+          }) : ctx.selectedTarget?.capabilities?.keyframes ? jsx167(KeyframeEditor, {
             value: ctx.keyframes,
             onChange: ctx.setKeyframes,
             maxFrame: ctx.maxFrame,
@@ -124888,10 +126947,10 @@ function renderClassicCreate(ctx) {
             durationCap: ctx.durationCap,
             onDuration: (seconds2) => ctx.setDurationText(String(seconds2))
           }) : null,
-          ctx.selectedTarget?.capabilities?.continuation ? jsxs140("div", {
+          ctx.selectedTarget?.capabilities?.continuation ? jsxs145("div", {
             className: "flex flex-col gap-2",
             children: [
-              jsx162(AssetField, {
+              jsx167(AssetField, {
                 id: "film-suite-video",
                 label: "Source clip",
                 hint: "MP4 · 50 MB · 15 s",
@@ -124906,7 +126965,7 @@ function renderClassicCreate(ctx) {
                 },
                 onNotice: (text2) => ctx.note(text2, "warn")
               }),
-              ctx.video ? jsx162(ContinuationTimeline, {
+              ctx.video ? jsx167(ContinuationTimeline, {
                 source: ctx.video,
                 approvedRoots: ctx.approvedRoots,
                 preparing: ctx.preparingSelection,
@@ -124918,21 +126977,21 @@ function renderClassicCreate(ctx) {
             ]
           }) : null,
           // -- shape --------------------------------------------------
-          !ctx.targetIsCatalog && jsxs140("div", {
+          !ctx.targetIsCatalog && jsxs145("div", {
             className: "flex gap-2",
             children: [
-              jsx162(Field, {
+              jsx167(Field, {
                 id: "film-suite-aspect",
                 label: "Aspect ratio",
                 className: "w-24 shrink-0",
-                children: jsxs140(Select, {
+                children: jsxs145(Select, {
                   value: ctx.aspectRatio,
                   onValueChange: ctx.setAspectRatio,
                   children: [
-                    jsx162(SelectTrigger, { id: "film-suite-aspect", size: "sm", children: jsx162(SelectValue, {}) }),
-                    jsx162(SelectContent, {
+                    jsx167(SelectTrigger, { id: "film-suite-aspect", size: "sm", children: jsx167(SelectValue, {}) }),
+                    jsx167(SelectContent, {
                       children: ASPECT_RATIOS.map(
-                        (value) => jsx162(SelectItem, { value, children: value === "auto" ? "Auto" : value }, value)
+                        (value) => jsx167(SelectItem, { value, children: value === "auto" ? "Auto" : value }, value)
                       )
                     })
                   ]
@@ -124941,14 +127000,14 @@ function renderClassicCreate(ctx) {
               // Length is a slider because it is a range you feel out, not
               // a number you know in advance — and because the keyframe
               // track should not have to double as a duration control.
-              jsx162(Field, {
+              jsx167(Field, {
                 id: "film-suite-duration",
                 label: "Duration",
                 className: "flex-1",
-                children: jsxs140("div", {
+                children: jsxs145("div", {
                   className: "flex items-center gap-2",
                   children: [
-                    jsx162(Slider, {
+                    jsx167(Slider, {
                       id: "film-suite-duration",
                       min: DURATION_MIN,
                       max: ctx.durationCap,
@@ -124959,12 +127018,12 @@ function renderClassicCreate(ctx) {
                     // Auto is a real choice everywhere except keyframes,
                     // where a pinned index needs a length the service has
                     // already committed to.
-                    ctx.mode === "keyframes_to_video" ? jsx162("span", {
+                    ctx.mode === "keyframes_to_video" ? jsx167("span", {
                       className: "w-10 shrink-0 text-right text-[0.6875rem] tabular-nums text-(--ui-text-tertiary)",
                       children: `${ctx.durationSeconds === null ? DURATION_MIN : ctx.durationSeconds}s`
-                    }) : jsx162(Tip7, {
+                    }) : jsx167(Tip10, {
                       label: ctx.durationRaw ? "Hand the length back to the model" : "The model picks the length",
-                      children: jsx162("button", {
+                      children: jsx167("button", {
                         type: "button",
                         onClick: () => ctx.setDurationText(ctx.durationRaw ? "" : String(DURATION_MIN)),
                         className: "w-10 shrink-0 text-right text-[0.6875rem] tabular-nums text-(--ui-text-tertiary) hover:text-(--ui-text-secondary)",
@@ -124977,31 +127036,31 @@ function renderClassicCreate(ctx) {
             ]
           }),
           // -- output -------------------------------------------------
-          jsxs140("div", {
+          jsxs145("div", {
             className: "flex flex-col gap-1.5",
             children: [
               // Lane p13-prj item 2a (PRJ-001, VID-061): in a project the output folder is the project's (Project
               // settings), shown read-only here; Video keeps no folder field or Browse of its own. Without a project
               // (Loose work) the classic pane keeps its folder as before.
-              ctx.wb && ctx.wb.activeProject ? jsx162(GroupLabel, { label: "Output" }) : jsx162(GroupLabel, {
+              ctx.wb && ctx.wb.activeProject ? jsx167(GroupLabel, { label: "Output" }) : jsx167(GroupLabel, {
                 label: "Output",
-                action: jsxs140(Button8, {
+                action: jsxs145(Button8, {
                   type: "button",
                   variant: "text",
                   size: "micro",
                   onClick: ctx.browseFolder,
-                  children: [jsx162(icons5.FolderOpen, {}), "Folder"]
+                  children: [jsx167(icons5.FolderOpen, {}), "Folder"]
                 })
               }),
-              ctx.wb && ctx.wb.activeProject ? jsx162(ProjectOutputValue, {
+              ctx.wb && ctx.wb.activeProject ? jsx167(ProjectOutputValue, {
                 project: ctx.wb.activeProject,
                 out: ctx.wb.projectOutput,
                 testid: "film-suite-project-output",
                 className: "truncate text-[0.6875rem] text-(--ui-text-secondary)"
-              }) : jsxs140("div", {
+              }) : jsxs145("div", {
                 className: "flex gap-2",
                 children: [
-                  jsx162(Input4, {
+                  jsx167(Input6, {
                     id: "film-suite-folder",
                     size: "sm",
                     value: ctx.outputFolder,
@@ -125010,7 +127069,7 @@ function renderClassicCreate(ctx) {
                     "aria-label": "Output folder",
                     containerClassName: "min-w-0 flex-1"
                   }),
-                  jsx162(Input4, {
+                  jsx167(Input6, {
                     id: "film-suite-filename",
                     size: "sm",
                     value: ctx.filename,
@@ -125021,35 +127080,35 @@ function renderClassicCreate(ctx) {
                   })
                 ]
               }),
-              ctx.wb && ctx.wb.activeProject ? null : jsx162("p", {
+              ctx.wb && ctx.wb.activeProject ? null : jsx167("p", {
                 className: "truncate text-[0.6875rem] text-(--ui-text-quaternary)",
                 children: ctx.outputPath || "Saved to Downloads when no folder is set."
               })
             ]
           }),
           // -- advanced ------------------------------------------------
-          !ctx.targetIsCatalog && jsxs140("div", {
+          !ctx.targetIsCatalog && jsxs145("div", {
             className: "flex flex-col gap-2 border-t border-(--fw-line) pt-2",
             children: [
-              jsxs140(Button8, {
+              jsxs145(Button8, {
                 type: "button",
                 variant: "ghost",
                 size: "micro",
                 onClick: () => ctx.setAdvanced((open) => !open),
                 className: "self-start",
-                children: [jsx162(ctx.advanced ? icons5.ChevronDown : icons5.ChevronRight, {}), "Advanced"]
+                children: [jsx167(ctx.advanced ? icons5.ChevronDown : icons5.ChevronRight, {}), "Advanced"]
               }),
-              ctx.advanced ? jsxs140("div", {
+              ctx.advanced ? jsxs145("div", {
                 className: "flex flex-col gap-3",
                 children: [
-                  jsxs140("div", {
+                  jsxs145("div", {
                     className: "grid grid-cols-2 gap-2",
                     children: [
-                      jsx162(Field, {
+                      jsx167(Field, {
                         id: "film-suite-seed",
                         label: "Seed",
                         hint: "Blank is random.",
-                        children: jsx162(Input4, {
+                        children: jsx167(Input6, {
                           id: "film-suite-seed",
                           type: "number",
                           size: "sm",
@@ -125061,11 +127120,11 @@ function renderClassicCreate(ctx) {
                           placeholder: "Random"
                         })
                       }),
-                      ctx.selectedTarget?.capabilities?.version && jsx162(Field, {
+                      ctx.selectedTarget?.capabilities?.version && jsx167(Field, {
                         id: "film-suite-version",
                         label: "Model version",
                         hint: "Blank is latest.",
-                        children: jsx162(Input4, {
+                        children: jsx167(Input6, {
                           id: "film-suite-version",
                           size: "sm",
                           value: ctx.version,
@@ -125075,21 +127134,21 @@ function renderClassicCreate(ctx) {
                       })
                     ]
                   }),
-                  ctx.selectedTarget?.capabilities?.generated_audio && jsx162(ToggleRow, {
+                  ctx.selectedTarget?.capabilities?.generated_audio && jsx167(ToggleRow, {
                     id: "film-suite-audio",
                     label: "Synchronized audio",
                     hint: "Generate sound with the clip.",
                     checked: ctx.audio,
                     onChange: ctx.setAudio
                   }),
-                  ctx.selectedTarget?.capabilities?.grounding && jsx162(ToggleRow, {
+                  ctx.selectedTarget?.capabilities?.grounding && jsx167(ToggleRow, {
                     id: "film-suite-grounding",
                     label: "Grounding pass",
                     hint: "Allow the managed research pass.",
                     checked: ctx.grounding,
                     onChange: ctx.setGrounding
                   }),
-                  jsx162("p", {
+                  jsx167("p", {
                     className: "text-[0.6875rem] text-(--ui-text-quaternary)",
                     children: "Resolution is fixed at 720p by the service."
                   })
@@ -125100,21 +127159,21 @@ function renderClassicCreate(ctx) {
         ]
       }),
       // -- footer: one status line and the only paid action ------------
-      jsxs140("footer", {
+      jsxs145("footer", {
         className: "flex shrink-0 items-center gap-2 border-t border-(--fw-line) px-2.5 py-2",
         children: [
-          ctx.preparingSource || ctx.submitting ? jsx162(GlyphSpinner17, {
+          ctx.preparingSource || ctx.submitting ? jsx167(GlyphSpinner17, {
             ariaLabel: ctx.preparingSource ? "Preparing continuation source" : "Submitting",
             className: "shrink-0 text-[0.6875rem]"
           }) : null,
-          jsx162("p", {
+          jsx167("p", {
             // Wraps to two lines instead of truncating: a refusal like
             // the one-per-minute submission limit is unreadable cut off
             // mid-sentence, and it is exactly what the user must read.
             className: cn58("line-clamp-2 min-w-0 flex-1 text-[0.6875rem] leading-snug", ctx.footerTone),
             children: ctx.targetUnavailable ? "Target unavailable" : ctx.footerText
           }),
-          ctx.continuationPreflight ? jsx162(Button8, {
+          ctx.continuationPreflight ? jsx167(Button8, {
             type: "button",
             variant: "ghost",
             size: "sm",
@@ -125122,13 +127181,13 @@ function renderClassicCreate(ctx) {
             onClick: () => void ctx.prepareContinuation(),
             children: ctx.preparingContinuation ? "Preparing…" : "Trim last 15 s"
           }) : null,
-          jsxs140(Button8, {
+          jsxs145(Button8, {
             type: "submit",
             size: "sm",
             // Queueing is the point: a submission already going out is
             // no reason to refuse the next one.
             disabled: ctx.generateDisabled,
-            children: ["Generate", jsx162(KbdGroup, { keys: SUBMIT_KEYS, size: "sm", variant: "inverted" })]
+            children: ["Generate", jsx167(KbdGroup, { keys: SUBMIT_KEYS, size: "sm", variant: "inverted" })]
           })
         ]
       })
@@ -125137,36 +127196,36 @@ function renderClassicCreate(ctx) {
 }
 
 // desktop/film-suite/src/shoot/cards/pending-row.js
-import { Badge as Badge2, Button as Button9, Codicon, CopyButton as CopyButton3, GlyphSpinner as GlyphSpinner18, Tip as Tip8, cn as cn59, icons as icons6, relativeTime as relativeTime6 } from "@hermes/plugin-sdk";
-import { jsx as jsx163, jsxs as jsxs141 } from "react/jsx-runtime";
+import { Badge as Badge2, Button as Button9, Codicon, CopyButton as CopyButton3, GlyphSpinner as GlyphSpinner18, Tip as Tip11, cn as cn59, icons as icons6, relativeTime as relativeTime6 } from "@hermes/plugin-sdk";
+import { jsx as jsx168, jsxs as jsxs146 } from "react/jsx-runtime";
 function PendingRow({ entry: entry2, glyph, badge, badgeVariant, meta: meta3, action }) {
-  return jsx163("article", {
+  return jsx168("article", {
     className: cn59("rounded-[4px] px-2 py-1.5", action && "transition-colors hover:bg-(--chrome-action-hover)"),
-    children: jsxs141("div", {
+    children: jsxs146("div", {
       className: "flex items-start gap-2.5",
       children: [
-        jsx163("div", {
+        jsx168("div", {
           className: cn59(TILE_FRAME, "border border-dashed border-(--fw-line)"),
           children: glyph
         }),
-        jsxs141("div", {
+        jsxs146("div", {
           className: "flex min-w-0 flex-1 flex-col gap-1",
           children: [
-            jsxs141("div", {
+            jsxs146("div", {
               className: "flex items-center gap-2",
               children: [
-                jsx163("span", { className: "min-w-0 flex-1 truncate text-xs font-medium", children: entry2.name }),
-                jsx163(Badge2, { size: "xs", variant: badgeVariant, children: badge }),
+                jsx168("span", { className: "min-w-0 flex-1 truncate text-xs font-medium", children: entry2.name }),
+                jsx168(Badge2, { size: "xs", variant: badgeVariant, children: badge }),
                 action
               ]
             }),
-            jsx163("div", {
+            jsx168("div", {
               className: "flex items-center gap-1 text-xs tabular-nums text-(--ui-text-quaternary)",
-              children: jsx163("span", { className: "truncate", children: meta3 })
+              children: jsx168("span", { className: "truncate", children: meta3 })
             }),
             // Always rendered, so the row keeps its height when the prompt is
             // short and when the entry has none at all.
-            jsx163("p", {
+            jsx168("p", {
               className: "line-clamp-2 min-h-3 text-xs leading-snug text-(--ui-text-tertiary)",
               children: entry2.args && entry2.args.prompt || ""
             })
@@ -125180,22 +127239,22 @@ function QueuedCard({ entry: entry2, waitMs, first, held, onDrop }) {
   const ModeIcon = MODES[entry2.mode] && MODES[entry2.mode].icon || icons6.MonitorPlay;
   const modeLabel = MODES[entry2.mode] ? MODES[entry2.mode].label : "";
   const when = !first ? "waiting" : held ? "after the current clip" : `next in ${elapsedClock(waitMs)}`;
-  return jsx163(PendingRow, {
+  return jsx168(PendingRow, {
     entry: entry2,
-    glyph: jsx163(ModeIcon, { className: "size-4 opacity-40" }),
+    glyph: jsx168(ModeIcon, { className: "size-4 opacity-40" }),
     badge: JOB_STATES.queued.word,
     // p13-vid GEM-058 (shared/jobs/job-state.js)
     badgeVariant: "muted",
     meta: [modeLabel, when].filter(Boolean).join(" · "),
-    action: jsx163(Tip8, {
+    action: jsx168(Tip11, {
       label: "Remove from queue",
-      children: jsx163(Button9, {
+      children: jsx168(Button9, {
         type: "button",
         variant: "ghost",
         size: "icon-xs",
         "aria-label": `Remove ${entry2.name} from the queue`,
         onClick: () => onDrop(entry2.key),
-        children: jsx163(icons6.XIcon, {})
+        children: jsx168(icons6.XIcon, {})
       })
     })
   });
@@ -125234,9 +127293,9 @@ function JobCard({ job, now, stale, onCheck, busy: busy2, onEdit, onCancel, canc
   }, []);
   const ModeIcon = job.mode && MODES[job.mode] && MODES[job.mode].icon || icons6.MonitorPlay;
   const frame = TILE_FRAME;
-  const tile = playable ? jsx163(Tip8, {
+  const tile = playable ? jsx168(Tip11, {
     label: open ? "Hide" : "Play",
-    children: jsxs141("button", {
+    children: jsxs146("button", {
       type: "button",
       onClick: () => setOpen(!open),
       "aria-label": `${open ? "Hide" : "Play"} ${title}`,
@@ -125247,7 +127306,7 @@ function JobCard({ job, now, stale, onCheck, busy: busy2, onEdit, onCancel, canc
       children: [
         // The `#t=` fragment asks the media pipeline for one frame at that
         // timestamp — metadata plus a single seek, not the whole file.
-        jsx163("video", {
+        jsx168("video", {
           src: `${mediaStreamUrl(job.savedPath)}#t=0.1`,
           preload: "metadata",
           muted: true,
@@ -125256,31 +127315,31 @@ function JobCard({ job, now, stale, onCheck, busy: busy2, onEdit, onCancel, canc
           className: "pointer-events-none size-full object-cover",
           onError: () => setFailedSrc(job.savedPath)
         }),
-        jsx163(open ? icons6.XIcon : icons6.Play, {
+        jsx168(open ? icons6.XIcon : icons6.Play, {
           className: "absolute size-4 text-white opacity-80 group-hover:opacity-100"
         })
       ]
     })
-  }) : jsx163("div", {
+  }) : jsx168("div", {
     className: cn59(frame, "border border-dashed border-(--fw-line)"),
-    children: active && !stale ? jsx163(GlyphSpinner18, { ariaLabel: job.status, className: "text-xs text-(--ui-accent)" }) : jsx163(ModeIcon, { className: cn59("size-4", failed2 ? "text-destructive opacity-60" : "opacity-40") })
+    children: active && !stale ? jsx168(GlyphSpinner18, { ariaLabel: job.status, className: "text-xs text-(--ui-accent)" }) : jsx168(ModeIcon, { className: cn59("size-4", failed2 ? "text-destructive opacity-60" : "opacity-40") })
   });
-  return jsxs141("article", {
+  return jsxs146("article", {
     className: "flex flex-col gap-1.5 rounded-[4px] px-2 py-1.5 transition-colors hover:bg-(--chrome-action-hover)",
     children: [
-      jsxs141("div", {
+      jsxs146("div", {
         className: "flex items-start gap-2.5",
         children: [
           tile,
-          jsxs141("div", {
+          jsxs146("div", {
             className: "flex min-w-0 flex-1 flex-col gap-1",
             children: [
-              jsxs141("div", {
+              jsxs146("div", {
                 className: "flex items-center gap-2",
                 children: [
-                  jsx163(Tip8, {
+                  jsx168(Tip11, {
                     label: job.savedPath || "",
-                    children: jsx163("span", {
+                    children: jsx168("span", {
                       className: "min-w-0 flex-1 truncate text-xs font-medium",
                       children: title
                     })
@@ -125290,7 +127349,7 @@ function JobCard({ job, now, stale, onCheck, busy: busy2, onEdit, onCancel, canc
                   // is unresolved. On a failure it carries the most useful
                   // normalized reason when the service supplied one, without
                   // exposing the service's tool-facing prose.
-                  job.savedPath && !failed2 ? null : jsx163(Badge2, {
+                  job.savedPath && !failed2 ? null : jsx168(Badge2, {
                     size: "xs",
                     variant: failed2 ? "destructive" : active && !stale ? "default" : "muted",
                     children: failureLabel
@@ -125301,65 +127360,65 @@ function JobCard({ job, now, stale, onCheck, busy: busy2, onEdit, onCancel, canc
               // read as a label someone forgot to fill in, sitting in the one
               // line the eye scans for what this clip actually is. It is a
               // thing you do, so it moved down to the things you do.
-              jsx163("div", {
+              jsx168("div", {
                 className: "flex items-center gap-1 text-xs tabular-nums text-(--ui-text-quaternary)",
-                children: jsx163("span", { className: "truncate", children: meta3.join(" · ") })
+                children: jsx168("span", { className: "truncate", children: meta3.join(" · ") })
               }),
               // The prompt is here on EVERY card, failures included — a refused
               // generation is exactly when the user wants their wording back.
-              job.prompt ? jsx163(CopyButton3, {
+              job.prompt ? jsx168(CopyButton3, {
                 appearance: "inline",
                 text: job.prompt,
                 label: "Copy prompt",
                 showLabel: true,
                 iconClassName: "hidden",
                 className: "block w-auto px-0 py-0 text-left text-xs leading-snug text-(--ui-text-tertiary)",
-                children: jsx163("span", { className: "line-clamp-2", children: job.prompt })
+                children: jsx168("span", { className: "line-clamp-2", children: job.prompt })
               }) : null,
-              job.id ? jsxs141("div", {
+              job.id ? jsxs146("div", {
                 className: "flex flex-wrap items-center gap-x-2 gap-y-0.5",
                 children: [
                   // Auto-polling runs itself, so there is no Refresh
                   // anywhere — except here, on the one card where it has
                   // given up and manual is the only way left.
-                  stale ? jsxs141(Button9, {
+                  stale ? jsxs146(Button9, {
                     type: "button",
                     variant: "text",
                     size: "micro",
                     disabled: busy2,
                     onClick: () => onCheck(job),
-                    children: [jsx163(icons6.RefreshCw, {}), busy2 ? "Checking" : "Check now"]
+                    children: [jsx168(icons6.RefreshCw, {}), busy2 ? "Checking" : "Check now"]
                   }) : null,
-                  job.savedPath ? jsxs141(Button9, {
+                  job.savedPath ? jsxs146(Button9, {
                     type: "button",
                     variant: "text",
                     size: "micro",
                     onClick: reveal,
-                    children: [jsx163(icons6.FolderOpen, {}), "Show in folder"]
+                    children: [jsx168(icons6.FolderOpen, {}), "Show in folder"]
                   }) : null,
-                  canCancelJob(job) ? jsxs141(Button9, {
+                  canCancelJob(job) ? jsxs146(Button9, {
                     type: "button",
                     variant: "text",
                     size: "micro",
                     disabled: busy2 || cancelling,
                     onClick: () => onCancel(job),
-                    children: [jsx163(icons6.XIcon, {}), cancelling ? "Cancelling…" : "Cancel"]
+                    children: [jsx168(icons6.XIcon, {}), cancelling ? "Cancelling…" : "Cancel"]
                   }) : null,
                   // Not "run again": a generation costs money, so the
                   // recipe goes back to the form and the user decides what
                   // to change before spending another one.
-                  job.entry ? jsxs141(Button9, {
+                  job.entry ? jsxs146(Button9, {
                     type: "button",
                     variant: "text",
                     size: "micro",
                     onClick: () => onEdit(job),
-                    children: [jsx163(icons6.Pencil, {}), "Edit in Create"]
+                    children: [jsx168(icons6.Pencil, {}), "Edit in Create"]
                   }) : null,
                   // The id itself is far too long to print, so it lives in
                   // the tooltip and the click copies it. Last, because it
                   // is the one thing here you reach for only when something
                   // has gone wrong enough to quote a job to someone.
-                  jsx163(CopyButton3, {
+                  jsx168(CopyButton3, {
                     appearance: "inline",
                     text: job.id,
                     label: "Job ID",
@@ -125371,7 +127430,7 @@ function JobCard({ job, now, stale, onCheck, busy: busy2, onEdit, onCancel, canc
                   // Raw vendor/backend prose is never rendered below the
                   // prompt; it lives only behind this explicit diagnostic
                   // copy action, for quoting a failure to someone.
-                  job.rawVendorDetail || job.rawMessage ? jsx163(CopyButton3, {
+                  job.rawVendorDetail || job.rawMessage ? jsx168(CopyButton3, {
                     appearance: "inline",
                     text: String(job.rawVendorDetail || job.rawMessage || ""),
                     label: "Diagnostic",
@@ -125389,7 +127448,7 @@ function JobCard({ job, now, stale, onCheck, busy: busy2, onEdit, onCancel, canc
       // Full card width, below the row — the content column is too narrow to
       // watch anything in. The tile stays put and doubles as the collapse
       // control, so no Hide button is needed in the action row.
-      open && playable ? jsx163("video", {
+      open && playable ? jsx168("video", {
         ref: fitFullscreen,
         src: mediaStreamUrl(job.savedPath),
         controls: true,
@@ -125416,60 +127475,60 @@ function MediaAssetCard({ asset, grid, onUseImage, onKeyframe, onContinuation, o
     };
   }, [asset.kind, asset.path]);
   const tileClass = grid ? "h-full w-full object-cover" : "size-16 rounded-[3px] object-cover";
-  const preview2 = asset.kind === "video" ? jsx163("video", {
+  const preview2 = asset.kind === "video" ? jsx168("video", {
     src: `${mediaStreamUrl(asset.path)}#t=0.1`,
     preload: "metadata",
     muted: true,
     className: tileClass
-  }) : thumb ? jsx163("img", {
+  }) : thumb ? jsx168("img", {
     src: thumb,
     alt: asset.name,
     className: tileClass
-  }) : jsx163("div", {
+  }) : jsx168("div", {
     className: cn59(
       grid ? "flex h-full w-full items-center justify-center" : "size-16 flex items-center justify-center",
       "rounded-[3px] bg-(--fw-track)"
     ),
-    children: jsx163(Codicon, { name: "file-media" })
+    children: jsx168(Codicon, { name: "file-media" })
   });
   if (grid) {
     const detail = `${asset.kind} · ${formatBytes(asset.bytes)}${asset.duration ? ` · ${asset.duration.toFixed(1)} s` : ""}`;
     const typeLabel = asset.kind === "video" ? "VID" : "IMG";
-    return jsxs141("article", {
+    return jsxs146("article", {
       className: "group relative w-1/3",
       children: [
-        jsx163("button", {
+        jsx168("button", {
           type: "button",
           className: "relative block aspect-square w-full overflow-hidden rounded-[4px]",
           "aria-label": `Preview ${asset.name}`,
           onClick: () => onPreview(asset),
           children: preview2
         }),
-        jsx163("span", {
+        jsx168("span", {
           className: "absolute top-1 right-1 flex items-center gap-1 rounded-full px-1 py-0.5 text-[10px]",
           style: { backgroundColor: "rgba(0, 0, 0, 0.65)", pointerEvents: "none" },
           title: asset.kind === "video" ? "Video" : "Image",
-          children: [jsx163(Codicon, { name: "file-media", size: "0.75rem" }), typeLabel]
+          children: [jsx168(Codicon, { name: "file-media", size: "0.75rem" }), typeLabel]
         }),
-        jsxs141("div", {
+        jsxs146("div", {
           className: "absolute inset-x-0 bottom-0 flex flex-col gap-1 px-1 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-150",
           style: { backgroundColor: "rgba(0, 0, 0, 0.70)", pointerEvents: "none" },
           children: [
-            jsx163("p", {
+            jsx168("p", {
               className: "truncate text-[11px] leading-tight text-(--ui-text-primary)",
               title: asset.name,
               children: asset.name
             }),
-            jsx163("p", {
+            jsx168("p", {
               className: "truncate text-[10px] leading-tight text-(--ui-text-secondary)",
               title: detail,
               children: detail
             }),
-            jsxs141("div", {
+            jsxs146("div", {
               className: "flex gap-1",
               style: { pointerEvents: "auto" },
               children: [
-                asset.kind === "image" ? jsx163(Button9, {
+                asset.kind === "image" ? jsx168(Button9, {
                   type: "button",
                   variant: "ghost",
                   size: "icon-xs",
@@ -125477,9 +127536,9 @@ function MediaAssetCard({ asset, grid, onUseImage, onKeyframe, onContinuation, o
                   title: "Use as opening image",
                   onClick: () => onUseImage(asset),
                   style: { pointerEvents: "auto" },
-                  children: jsx163(icons6.ImageIcon, {})
+                  children: jsx168(icons6.ImageIcon, {})
                 }) : null,
-                asset.kind === "image" ? jsx163(Button9, {
+                asset.kind === "image" ? jsx168(Button9, {
                   type: "button",
                   variant: "ghost",
                   size: "icon-xs",
@@ -125487,9 +127546,9 @@ function MediaAssetCard({ asset, grid, onUseImage, onKeyframe, onContinuation, o
                   title: "Add as keyframe",
                   onClick: () => onKeyframe(asset),
                   style: { pointerEvents: "auto" },
-                  children: jsx163(icons6.Layers3, {})
+                  children: jsx168(icons6.Layers3, {})
                 }) : null,
-                asset.kind === "video" ? jsx163(Button9, {
+                asset.kind === "video" ? jsx168(Button9, {
                   type: "button",
                   variant: "ghost",
                   size: "icon-xs",
@@ -125497,9 +127556,9 @@ function MediaAssetCard({ asset, grid, onUseImage, onKeyframe, onContinuation, o
                   title: "Prepare continuation",
                   onClick: () => onContinuation(asset),
                   style: { pointerEvents: "auto" },
-                  children: jsx163(icons6.MonitorPlay, {})
+                  children: jsx168(icons6.MonitorPlay, {})
                 }) : null,
-                jsx163(Button9, {
+                jsx168(Button9, {
                   type: "button",
                   variant: "ghost",
                   size: "icon-xs",
@@ -125507,7 +127566,7 @@ function MediaAssetCard({ asset, grid, onUseImage, onKeyframe, onContinuation, o
                   title: "Show in folder",
                   onClick: () => onReveal(asset),
                   style: { pointerEvents: "auto" },
-                  children: jsx163(icons6.FolderOpen, {})
+                  children: jsx168(icons6.FolderOpen, {})
                 })
               ]
             })
@@ -125516,22 +127575,22 @@ function MediaAssetCard({ asset, grid, onUseImage, onKeyframe, onContinuation, o
       ]
     });
   }
-  const clickablePreview = jsx163("button", {
+  const clickablePreview = jsx168("button", {
     type: "button",
     className: "cursor-pointer",
     "aria-label": `Preview ${asset.name}`,
     onClick: () => onPreview(asset),
     children: preview2
   });
-  return jsxs141("article", {
+  return jsxs146("article", {
     className: "flex gap-2 border-b border-(--fw-line) py-2 last:border-b-0",
     children: [
       clickablePreview,
-      jsxs141("div", {
+      jsxs146("div", {
         className: "min-w-0 flex-1",
         children: [
-          jsx163("p", { className: "truncate text-xs font-medium", children: asset.name }),
-          jsx163("p", {
+          jsx168("p", { className: "truncate text-xs font-medium", children: asset.name }),
+          jsx168("p", {
             className: "truncate text-xs text-(--ui-text-quaternary)",
             children: [
               asset.kind,
@@ -125540,36 +127599,36 @@ function MediaAssetCard({ asset, grid, onUseImage, onKeyframe, onContinuation, o
               asset.duration ? ` · ${asset.duration.toFixed(1)} s` : ""
             ]
           }),
-          jsxs141("div", {
+          jsxs146("div", {
             className: "mt-1 flex flex-wrap gap-x-2 gap-y-0.5",
             children: [
-              asset.kind === "image" ? jsx163(Button9, {
+              asset.kind === "image" ? jsx168(Button9, {
                 type: "button",
                 variant: "text",
                 size: "micro",
                 onClick: () => onUseImage(asset),
                 children: "Opening image"
               }) : null,
-              asset.kind === "image" ? jsx163(Button9, {
+              asset.kind === "image" ? jsx168(Button9, {
                 type: "button",
                 variant: "text",
                 size: "micro",
                 onClick: () => onKeyframe(asset),
                 children: "Keyframe"
               }) : null,
-              asset.kind === "video" ? jsx163(Button9, {
+              asset.kind === "video" ? jsx168(Button9, {
                 type: "button",
                 variant: "text",
                 size: "micro",
                 onClick: () => onContinuation(asset),
                 children: "Prepare continuation"
               }) : null,
-              jsx163(Button9, {
+              jsx168(Button9, {
                 type: "button",
                 variant: "text",
                 size: "micro",
                 onClick: () => onReveal(asset),
-                children: [jsx163(icons6.FolderOpen, {}), "Show in folder"]
+                children: [jsx168(icons6.FolderOpen, {}), "Show in folder"]
               })
             ]
           })
@@ -125591,47 +127650,47 @@ function MediaPreview({ asset, onClose }) {
       live2 = false;
     };
   }, [asset.kind, asset.path]);
-  const media = asset.kind === "video" ? jsx163("video", {
+  const media = asset.kind === "video" ? jsx168("video", {
     src: mediaStreamUrl(asset.path),
     controls: true,
     autoPlay: true,
     playsInline: true,
     preload: "metadata",
     className: "max-h-56 w-full rounded-[4px] bg-black object-contain"
-  }) : image ? jsx163("img", {
+  }) : image ? jsx168("img", {
     src: image,
     alt: asset.name,
     className: "max-h-56 w-full rounded-[4px] bg-black object-contain"
-  }) : jsx163("p", {
+  }) : jsx168("p", {
     className: "text-xs text-(--ui-text-quaternary)",
     children: "Loading preview…"
   });
-  return jsx163("div", {
+  return jsx168("div", {
     role: "dialog",
     "aria-modal": true,
     "aria-label": `Preview ${asset.name}`,
     className: "fixed inset-0 z-50 flex items-center justify-center p-4",
     onClick: onClose,
-    children: jsxs141("div", {
+    children: jsxs146("div", {
       className: "flex w-full flex-col gap-2 rounded-[4px] border border-(--fw-line) bg-(--ui-bg-elevated) p-4",
       onClick: (event) => event.stopPropagation(),
       children: [
-        jsxs141("div", {
+        jsxs146("div", {
           className: "flex items-center gap-2",
           children: [
-            jsx163("p", { className: "min-w-0 flex-1 truncate text-xs font-medium", children: asset.name }),
-            jsx163(Button9, {
+            jsx168("p", { className: "min-w-0 flex-1 truncate text-xs font-medium", children: asset.name }),
+            jsx168(Button9, {
               type: "button",
               variant: "ghost",
               size: "icon-xs",
               "aria-label": "Close preview",
               onClick: onClose,
-              children: jsx163(icons6.XIcon, {})
+              children: jsx168(icons6.XIcon, {})
             })
           ]
         }),
         media,
-        jsx163("p", {
+        jsx168("p", {
           className: "truncate text-xs text-(--ui-text-quaternary)",
           children: `${asset.kind} · ${formatBytes(asset.bytes)}${asset.duration ? ` · ${asset.duration.toFixed(1)} s` : ""}`
         })
@@ -125642,14 +127701,14 @@ function MediaPreview({ asset, onClose }) {
 
 // desktop/film-suite/src/shoot/classic/parts/render-classic-jobs.js
 import { Button as Button10, EmptyState as EmptyState2, GlyphSpinner as GlyphSpinner19, cn as cn60 } from "@hermes/plugin-sdk";
-import { jsx as jsx164, jsxs as jsxs142 } from "react/jsx-runtime";
+import { jsx as jsx169, jsxs as jsxs147 } from "react/jsx-runtime";
 function renderClassicJobs(ctx) {
-  return jsxs142("div", {
+  return jsxs147("div", {
     className: cn60("flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3", ctx.tab !== "jobs" && "hidden"),
     children: [
-      jsx164(GroupLabel, {
+      jsx169(GroupLabel, {
         label: "Jobs",
-        action: jsx164(Button10, {
+        action: jsx169(Button10, {
           type: "button",
           variant: "text",
           size: "micro",
@@ -125658,12 +127717,12 @@ function renderClassicJobs(ctx) {
           children: ctx.backfilling ? "Backfilling…" : "Backfill recipes"
         })
       }),
-      ctx.heldQueue.length ? jsxs142("div", {
+      ctx.heldQueue.length ? jsxs147("div", {
         className: cn60("flex flex-col gap-1", (ctx.outgoing || ctx.pending.length) && "mt-2"),
         children: [
-          jsx164(GroupLabel, {
+          jsx169(GroupLabel, {
             label: `Held for review · ${ctx.heldQueue.length}`,
-            action: jsx164(Button10, {
+            action: jsx169(Button10, {
               type: "button",
               variant: "text",
               size: "micro",
@@ -125671,18 +127730,18 @@ function renderClassicJobs(ctx) {
               children: "Discard held"
             })
           }),
-          jsx164("p", {
+          jsx169("p", {
             className: "text-[0.6875rem] leading-snug text-(--ui-text-quaternary)",
             children: "Submissions from before this console upgrade are held so they cannot auto-drain. Review each and resume or discard it."
           }),
-          jsx164("div", {
+          jsx169("div", {
             className: "flex flex-col",
             children: ctx.heldQueue.map((entry2, index) => {
               const dropHeld = ctx.discardHeld;
-              return jsxs142("div", {
+              return jsxs147("div", {
                 className: "flex flex-col",
                 children: [
-                  jsx164(
+                  jsx169(
                     QueuedCard,
                     {
                       entry: entry2,
@@ -125693,17 +127752,17 @@ function renderClassicJobs(ctx) {
                     },
                     entry2.key
                   ),
-                  jsxs142("div", {
+                  jsxs147("div", {
                     className: "flex items-center gap-1 px-2 pb-1",
                     children: [
-                      jsx164(Button10, {
+                      jsx169(Button10, {
                         type: "button",
                         variant: "ghost",
                         size: "micro",
                         onClick: () => ctx.resumeHeld(entry2.key),
                         children: "Resume"
                       }),
-                      jsx164(Button10, {
+                      jsx169(Button10, {
                         type: "button",
                         variant: "text",
                         size: "micro",
@@ -125718,9 +127777,9 @@ function renderClassicJobs(ctx) {
           })
         ]
       }) : null,
-      ctx.outgoing ? jsx164(PendingRow, {
+      ctx.outgoing ? jsx169(PendingRow, {
         entry: ctx.outgoing,
-        glyph: jsx164(GlyphSpinner19, {
+        glyph: jsx169(GlyphSpinner19, {
           ariaLabel: "Submitting",
           className: "text-[0.6875rem] text-(--ui-accent)"
         }),
@@ -125728,13 +127787,13 @@ function renderClassicJobs(ctx) {
         badgeVariant: "default",
         meta: [MODES[ctx.outgoing.mode] ? MODES[ctx.outgoing.mode].label : "", `Uploading to ${generationDestinationLabel(ctx.outgoing)}`].filter(Boolean).join(" · ")
       }) : null,
-      ctx.pending.length ? jsxs142("div", {
+      ctx.pending.length ? jsxs147("div", {
         className: cn60("flex flex-col gap-1", ctx.outgoing && "mt-2"),
         children: [
-          jsx164(GroupLabel, {
+          jsx169(GroupLabel, {
             label: `Waiting · ${ctx.pending.length}`,
             // p13-vid GEM-058
-            action: jsx164(Button10, {
+            action: jsx169(Button10, {
               type: "button",
               variant: "text",
               size: "micro",
@@ -125742,14 +127801,14 @@ function renderClassicJobs(ctx) {
               children: "Clear queue"
             })
           }),
-          jsx164("p", {
+          jsx169("p", {
             className: "text-[0.6875rem] leading-snug text-(--ui-text-quaternary)",
             children: ctx.heldByRun ? `${ctx.selectedTarget?.display_label || ctx.selectedTarget?.label || "The model"} renders one clip at a time. These go out in order, on their own.` : `${ctx.selectedTarget?.display_label || ctx.selectedTarget?.label || "The model"} accepts one submission per minute. These go out in order, on their own.`
           }),
-          jsx164("div", {
+          jsx169("div", {
             className: "flex flex-col",
             children: ctx.pending.map(
-              (entry2, index) => jsx164(
+              (entry2, index) => jsx169(
                 QueuedCard,
                 {
                   entry: entry2,
@@ -125767,10 +127826,10 @@ function renderClassicJobs(ctx) {
       // No heading and no Refresh: every running job polls itself, so a
       // manual button only ever repeated work the pane had already done.
       // It survives on the single card whose auto-polling has expired.
-      ctx.activeJobs.length ? jsx164("div", {
+      ctx.activeJobs.length ? jsx169("div", {
         className: cn60("flex flex-col", (ctx.pending.length || ctx.outgoing) && "mt-1"),
         children: ctx.activeJobs.map(
-          (job) => jsx164(
+          (job) => jsx169(
             JobCard,
             {
               job,
@@ -125786,21 +127845,21 @@ function renderClassicJobs(ctx) {
           )
         )
       }) : null,
-      !ctx.jobs.length && !ctx.pending.length && !ctx.outgoing ? jsx164(EmptyState2, {
+      !ctx.jobs.length && !ctx.pending.length && !ctx.outgoing ? jsx169(EmptyState2, {
         className: "min-h-32",
         title: "Nothing running",
         // p13-vid GEM-058
         description: "Submit a prompt and the job lands here. Running jobs survive a reload."
       }) : null,
-      ctx.doneJobs.length ? jsxs142("div", {
+      ctx.doneJobs.length ? jsxs147("div", {
         className: cn60(
           "flex flex-col gap-1",
           ctx.activeJobs.length && "mt-2 border-t border-(--fw-line) pt-3"
         ),
         children: [
-          jsx164(GroupLabel, {
+          jsx169(GroupLabel, {
             label: "Finished",
-            action: jsx164(Button10, {
+            action: jsx169(Button10, {
               type: "button",
               variant: "text",
               size: "micro",
@@ -125808,9 +127867,9 @@ function renderClassicJobs(ctx) {
               children: "Clear"
             })
           }),
-          jsx164("div", {
+          jsx169("div", {
             className: "flex flex-col",
-            children: ctx.doneJobs.map((job) => jsx164(JobCard, { job, now: ctx.now, onEdit: ctx.editInCreate }, job.id))
+            children: ctx.doneJobs.map((job) => jsx169(JobCard, { job, now: ctx.now, onEdit: ctx.editInCreate }, job.id))
           })
         ]
       }) : null
@@ -125819,8 +127878,8 @@ function renderClassicJobs(ctx) {
 }
 
 // desktop/film-suite/src/shoot/classic/shoot-workspace-view.js
-import { Button as Button11, EmptyState as EmptyState3, Input as Input5, SegmentedControl as SegmentedControl3, Select as Select2, SelectContent as SelectContent2, SelectItem as SelectItem2, SelectTrigger as SelectTrigger2, SelectValue as SelectValue2, StatusDot, Tip as Tip9, cn as cn61, icons as icons7 } from "@hermes/plugin-sdk";
-import { jsx as jsx165, jsxs as jsxs143 } from "react/jsx-runtime";
+import { Button as Button11, EmptyState as EmptyState3, Input as Input7, SegmentedControl as SegmentedControl3, Select as Select2, SelectContent as SelectContent2, SelectItem as SelectItem2, SelectTrigger as SelectTrigger2, SelectValue as SelectValue2, StatusDot, Tip as Tip12, cn as cn61, icons as icons7 } from "@hermes/plugin-sdk";
+import { jsx as jsx170, jsxs as jsxs148 } from "react/jsx-runtime";
 function ShootWorkspaceView({ wb }) {
   const {
     activeJobs,
@@ -125992,7 +128051,7 @@ function ShootWorkspaceView({ wb }) {
     video,
     visibleMediaAssets
   } = wb;
-  return jsxs143("form", {
+  return jsxs148("form", {
     onSubmit: (event) => {
       event.preventDefault();
       void runSubmit();
@@ -126001,22 +128060,22 @@ function ShootWorkspaceView({ wb }) {
     className: "flex h-full min-h-0 flex-col",
     children: [
       // -- header: identity, health, and the view switch, in one row ----------
-      jsxs143("header", {
+      jsxs148("header", {
         className: "flex shrink-0 items-center gap-2 border-b border-(--fw-line) px-2.5 py-1.5",
         children: [
-          jsx165(Tip9, {
+          jsx170(Tip12, {
             label: healthLabel,
-            children: jsxs143("span", {
+            children: jsxs148("span", {
               className: "flex min-w-0 items-center gap-1.5",
               children: [
-                jsx165(StatusDot, {
+                jsx170(StatusDot, {
                   tone: generationHealthTone(generationHealth, selectedProviderId, selectedTargetId)
                 }),
-                jsx165("span", { className: "truncate text-xs font-medium", children: "Video" })
+                jsx170("span", { className: "truncate text-xs font-medium", children: "Video" })
               ]
             })
           }),
-          jsx165(Button11, {
+          jsx170(Button11, {
             type: "button",
             variant: "ghost",
             className: "min-w-0 max-w-48 truncate px-1.5 text-xs",
@@ -126026,7 +128085,7 @@ function ShootWorkspaceView({ wb }) {
             title: contextSwitchBlocked(shootWorkState, heldQueue) ? "Finish active work before changing projects." : activeProject ? `Change project: ${activeProject.name}` : "Choose a project",
             children: activeProject ? `Project: ${activeProject.name}` : "No Project"
           }),
-          jsx165(SegmentedControl3, {
+          jsx170(SegmentedControl3, {
             className: "ml-auto",
             value: tab2,
             onChange: setTab,
@@ -126039,20 +128098,20 @@ function ShootWorkspaceView({ wb }) {
           })
         ]
       }),
-      projectSaveIssue ? jsxs143("div", {
+      projectSaveIssue ? jsxs148("div", {
         className: "flex shrink-0 items-center gap-2 border-b border-(--fw-line) px-2.5 py-2 text-xs",
         children: [
-          jsx165("p", {
+          jsx170("p", {
             className: projectSaveIssue.kind === "conflict" ? "text-amber-600 dark:text-amber-300" : "text-destructive",
             children: projectSaveIssue.kind === "conflict" ? "Project changed elsewhere. Your local changes are kept." : activeProject ? "Project save failed. Your local changes are kept." : "Video save failed. Your local changes are kept."
           }),
-          projectSaveIssue.kind === "conflict" ? jsxs143("div", {
+          projectSaveIssue.kind === "conflict" ? jsxs148("div", {
             className: "ml-auto flex shrink-0 gap-1",
             children: [
-              jsx165(Button11, { type: "button", variant: "ghost", size: "micro", onClick: reloadProjectState, children: "Reload" }),
-              jsx165(Button11, { type: "button", size: "micro", onClick: retryProjectSave, children: "Retry" })
+              jsx170(Button11, { type: "button", variant: "ghost", size: "micro", onClick: reloadProjectState, children: "Reload" }),
+              jsx170(Button11, { type: "button", size: "micro", onClick: retryProjectSave, children: "Retry" })
             ]
-          }) : jsx165(Button11, {
+          }) : jsx170(Button11, {
             className: "ml-auto",
             type: "button",
             size: "micro",
@@ -126065,14 +128124,14 @@ function ShootWorkspaceView({ wb }) {
       // Two selectors driven by the catalog: Provider then Workflow / Model.
       // The catalog's flattened targets each carry provider_id; the provider
       // list is derived from that, never hardcoded.
-      jsxs143("div", {
+      jsxs148("div", {
         className: "flex shrink-0 items-center gap-2 border-b border-(--fw-line) px-2.5 py-1.5",
         children: [
-          jsx165(Field, {
+          jsx170(Field, {
             id: "film-suite-provider",
             label: "Provider",
             className: "w-32 shrink-0",
-            children: jsxs143(Select2, {
+            children: jsxs148(Select2, {
               value: selectedProviderId,
               onValueChange: (value) => {
                 const providerTargets = (catalog || []).filter((target) => target.provider_id === value);
@@ -126090,10 +128149,10 @@ function ShootWorkspaceView({ wb }) {
                 }
               },
               children: [
-                jsx165(SelectTrigger2, { id: "film-suite-provider", size: "sm", children: jsx165(SelectValue2, {}) }),
-                jsx165(SelectContent2, {
+                jsx170(SelectTrigger2, { id: "film-suite-provider", size: "sm", children: jsx170(SelectValue2, {}) }),
+                jsx170(SelectContent2, {
                   children: [...new Set((catalog || []).map((target) => target.provider_id))].filter(Boolean).map(
-                    (providerId) => jsx165(
+                    (providerId) => jsx170(
                       SelectItem2,
                       { value: providerId, children: providerLabelFromCatalog(catalog, providerId) },
                       providerId
@@ -126103,27 +128162,27 @@ function ShootWorkspaceView({ wb }) {
               ]
             })
           }),
-          !targetIsCatalog ? jsx165(Field, {
+          !targetIsCatalog ? jsx170(Field, {
             id: "film-suite-model",
             label: targetSelectorLabel(selectedProviderId, catalog),
             className: "min-w-0 flex-1",
-            children: jsx165(Input5, {
+            children: jsx170(Input7, {
               id: "film-suite-model",
               size: "sm",
               value: selectedTarget?.display_label || selectedTarget?.label || "Model",
               readOnly: true
             })
-          }) : jsx165(Field, {
+          }) : jsx170(Field, {
             id: "film-suite-workflow",
             label: targetSelectorLabel(selectedProviderId, catalog),
             className: "min-w-0 flex-1",
-            children: jsxs143(Select2, {
+            children: jsxs148(Select2, {
               value: selectedTargetId,
               onValueChange: (value) => selectTarget(selectedProviderId, value),
               children: [
-                jsx165(SelectTrigger2, { id: "film-suite-workflow", size: "sm", children: jsx165(SelectValue2, {}) }),
-                jsx165(SelectContent2, {
-                  children: (catalog || []).filter((target) => target.provider_id === selectedProviderId).map((target) => jsx165(SelectItem2, { value: target.id, children: target.label }, target.id))
+                jsx170(SelectTrigger2, { id: "film-suite-workflow", size: "sm", children: jsx170(SelectValue2, {}) }),
+                jsx170(SelectContent2, {
+                  children: (catalog || []).filter((target) => target.provider_id === selectedProviderId).map((target) => jsx170(SelectItem2, { value: target.id, children: target.label }, target.id))
                 })
               ]
             })
@@ -126348,25 +128407,25 @@ function ShootWorkspaceView({ wb }) {
         }
       }),
       // -- music ------------------------------------------------------------
-      jsxs143("div", {
+      jsxs148("div", {
         className: cn61("flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3", tab2 !== "music" && "hidden"),
         children: [
           musicDirtyDecisionDialog,
-          jsx165(GroupLabel, { label: "Music timeline" }),
-          musicMapDiagnostic ? jsx165("div", {
+          jsx170(GroupLabel, { label: "Music timeline" }),
+          musicMapDiagnostic ? jsx170("div", {
             className: "text-[0.6875rem] text-(--ui-text-secondary)",
             children: musicMapDiagnostic
-          }) : musicMapIdentity ? jsx165("div", {
+          }) : musicMapIdentity ? jsx170("div", {
             className: "text-[0.6875rem] text-(--ui-text-secondary)",
             children: `Evidence ${musicMapIdentity.evidenceId.slice(0, 8)} · Interpretation ${musicMapIdentity.interpretation} · Map ${musicMapIdentity.mapId.slice(0, 8)}`
           }) : null,
-          jsx165(MusicGhost, {
+          jsx170(MusicGhost, {
             saved: musicMap,
             preview: musicMapPreview,
             draftBody: musicTimingDraft ? musicTimingDraft.draftBody : null,
             previewPending: musicPreviewPending
           }),
-          jsx165(MusicTimeline, {
+          jsx170(MusicTimeline, {
             source: musicTrack,
             analysis: musicAnalysis,
             peaks: musicPeaks,
@@ -126388,7 +128447,7 @@ function ShootWorkspaceView({ wb }) {
             activeTab: tab2,
             workspaceNotice: status
           }),
-          musicTimingDraft ? jsx165(MusicTimingInspector, {
+          musicTimingDraft ? jsx170(MusicTimingInspector, {
             draftBody: musicTimingDraft.draftBody,
             evidence: musicEvidence,
             trust: tempoTrust(musicAnalysis, musicEvidence),
@@ -126481,12 +128540,12 @@ function ShootWorkspaceView({ wb }) {
         }
       }),
       // -- media -------------------------------------------------------------
-      jsxs143("div", {
+      jsxs148("div", {
         className: cn61("flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3", tab2 !== "media" && "hidden"),
         children: [
-          jsx165(GroupLabel, {
+          jsx170(GroupLabel, {
             label: "Media folders",
-            action: jsx165(Button11, {
+            action: jsx170(Button11, {
               type: "button",
               variant: "text",
               size: "micro",
@@ -126498,41 +128557,41 @@ function ShootWorkspaceView({ wb }) {
                   if (yes) await addMediaRoots(result.ask);
                 }
               },
-              children: [jsx165(icons7.Plus, {}), "Add folder"]
+              children: [jsx170(icons7.Plus, {}), "Add folder"]
             })
           }),
-          jsx165("p", {
+          jsx170("p", {
             className: "text-[0.6875rem] leading-snug text-(--ui-text-quaternary)",
             children: "Only you can add folders, with the folder picker. Hermes cannot. Changes are listed here."
           }),
-          approvedRoots.length || removedMediaFolders.length ? jsxs143("div", {
+          approvedRoots.length || removedMediaFolders.length ? jsxs148("div", {
             className: "flex flex-col gap-1",
             children: [
               ...approvedRoots.map((root) => {
                 const addedAt = mediaFolderAddedAt.get(root);
-                return jsxs143(
+                return jsxs148(
                   "div",
                   {
                     className: "flex items-start gap-1 border-b border-(--fw-line) py-1",
                     children: [
-                      jsx165(icons7.FolderOpen, { className: "size-3 shrink-0 text-(--ui-text-quaternary)" }),
-                      jsxs143("div", {
+                      jsx170(icons7.FolderOpen, { className: "size-3 shrink-0 text-(--ui-text-quaternary)" }),
+                      jsxs148("div", {
                         className: "min-w-0 flex-1",
                         children: [
-                          jsx165("span", { className: "block truncate text-[0.6875rem]", children: root }),
-                          jsx165("span", {
+                          jsx170("span", { className: "block truncate text-[0.6875rem]", children: root }),
+                          jsx170("span", {
                             className: "block truncate text-[0.6875rem] text-(--ui-text-quaternary)",
                             children: addedAt ? `Added ${formatMediaAuditTime(addedAt)}` : "Added before activity logging."
                           })
                         ]
                       }),
-                      jsx165(Button11, {
+                      jsx170(Button11, {
                         type: "button",
                         variant: "ghost",
                         size: "icon-xs",
                         "aria-label": `Remove ${root}`,
                         onClick: () => removeMediaRoot(root),
-                        children: jsx165(icons7.XIcon, {})
+                        children: jsx170(icons7.XIcon, {})
                       })
                     ]
                   },
@@ -126541,7 +128600,7 @@ function ShootWorkspaceView({ wb }) {
               }),
               ...removedMediaFolders.map((entry2) => {
                 const removedAt = formatMediaAuditTime(entry2.at);
-                return jsx165(
+                return jsx170(
                   "p",
                   {
                     className: "truncate text-[0.6875rem] text-(--ui-text-quaternary)",
@@ -126552,34 +128611,34 @@ function ShootWorkspaceView({ wb }) {
                 );
               })
             ]
-          }) : jsx165(EmptyState3, {
+          }) : jsx170(EmptyState3, {
             className: "min-h-20",
             title: "No folders selected",
             description: ""
           }),
-          jsx165(GroupLabel, { label: "Media" }),
-          jsx165(SegmentedControl3, {
+          jsx170(GroupLabel, { label: "Media" }),
+          jsx170(SegmentedControl3, {
             className: "w-full",
             value: mediaView,
             onChange: setMediaView,
             options: MEDIA_VIEW_OPTIONS
           }),
-          jsx165(SegmentedControl3, {
+          jsx170(SegmentedControl3, {
             className: "w-full",
             value: mediaType,
             onChange: setMediaType,
             options: MEDIA_TYPE_OPTIONS
           }),
-          jsx165(SegmentedControl3, {
+          jsx170(SegmentedControl3, {
             className: "w-full",
             value: mediaContinuationFilter,
             onChange: setMediaContinuationFilter,
             options: MEDIA_CONTINUATION_OPTIONS
           }),
-          jsxs143("div", {
+          jsxs148("div", {
             className: "flex items-center gap-2",
             children: [
-              jsx165(Button11, {
+              jsx170(Button11, {
                 type: "button",
                 variant: "outline",
                 size: "sm",
@@ -126587,17 +128646,17 @@ function ShootWorkspaceView({ wb }) {
                 onClick: () => void refreshMedia(),
                 children: "Show files"
               }),
-              jsx165("p", {
+              jsx170("p", {
                 className: "text-[0.6875rem] text-(--ui-text-quaternary)",
                 children: `${Math.min(visibleMediaAssets.length, MEDIA_FILE_PAGE)} of ${mediaAssets.length} files shown · newest first`
               })
             ]
           }),
-          mediaError ? jsx165("p", { className: "text-xs text-destructive", children: mediaError }) : null,
-          mediaLoading ? jsx165("p", { className: "text-xs text-(--ui-text-tertiary)", title: "Large folders take a while", children: "Reading folders…" }) : visibleMediaAssets.length ? jsx165("div", {
+          mediaError ? jsx170("p", { className: "text-xs text-destructive", children: mediaError }) : null,
+          mediaLoading ? jsx170("p", { className: "text-xs text-(--ui-text-tertiary)", title: "Large folders take a while", children: "Reading folders…" }) : visibleMediaAssets.length ? jsx170("div", {
             className: mediaView === "grid" ? "flex flex-wrap" : "flex flex-col",
             children: visibleMediaAssets.slice(0, MEDIA_FILE_PAGE).map(
-              (asset) => jsx165(
+              (asset) => jsx170(
                 MediaAssetCard,
                 {
                   asset,
@@ -126611,24 +128670,24 @@ function ShootWorkspaceView({ wb }) {
                 asset.path
               )
             )
-          }) : jsx165(EmptyState3, {
+          }) : jsx170(EmptyState3, {
             className: "min-h-24",
             title: approvedRoots.length ? "No media matches" : "No folders",
             description: approvedRoots.length ? "Supported media: PNG, JPEG, WebP, and MP4." : ""
           })
         ]
       }),
-      previewAsset ? jsx165(MediaPreview, { asset: previewAsset, onClose: () => setPreviewAsset(null) }) : null
+      previewAsset ? jsx170(MediaPreview, { asset: previewAsset, onClose: () => setPreviewAsset(null) }) : null
     ]
   });
 }
 
 // desktop/film-suite/src/shoot/panel/shot-strip.js
-import { cn as cn63, useValue as useValue39 } from "@hermes/plugin-sdk";
+import { cn as cn63, useValue as useValue43 } from "@hermes/plugin-sdk";
 
 // desktop/film-suite/src/shoot/review/take-review.js
-import { atom as atom35, cn as cn62, useValue as useValue38 } from "@hermes/plugin-sdk";
-import { jsx as jsx166, jsxs as jsxs144 } from "react/jsx-runtime";
+import { atom as atom39, cn as cn62, useValue as useValue42 } from "@hermes/plugin-sdk";
+import { jsx as jsx171, jsxs as jsxs149 } from "react/jsx-runtime";
 
 // desktop/film-suite/src/shoot/review/compare-clock.js
 var DRIFT_NUDGE = 0.35;
@@ -126808,7 +128867,7 @@ function seekTo(video, time) {
 // desktop/film-suite/src/shoot/review/take-review.js
 var REVIEW_POLL_MS = 4e3;
 var OPEN3 = { cmp: null, pid: "" };
-var $reviewRequest = atom35(null);
+var $reviewRequest = atom39(null);
 var SHOT_TAG = /^shot:(sh-[0-9a-f]{8})$/;
 function reviewShotKey(takeIds, marks2) {
   for (const id of takeIds) {
@@ -126817,8 +128876,8 @@ function reviewShotKey(takeIds, marks2) {
   }
   return takeIds[0] || "shot";
 }
-var $reviewOpen = atom35(false);
-var $reviewCloseRequest = atom35(0);
+var $reviewOpen = atom39(false);
+var $reviewCloseRequest = atom39(0);
 var closeReview = () => {
   OPEN3.cmp = null;
   $reviewOpen.set(false);
@@ -126845,8 +128904,8 @@ async function reviewCall(path, body2) {
   return out || { error: { message: "No answer." } };
 }
 function FshReview({ wb, job }) {
-  const labels = useValue38($shootTakeLabels) || {};
-  const context = useValue38($shootContext);
+  const labels = useValue42($shootTakeLabels) || {};
+  const context = useValue42($shootContext);
   const ref = projectRefForContext(wb.activeProject || context && context.project || null);
   const pid = ref ? ref.project_id : "";
   const others = doneTakes(wb).filter((j) => j.id !== (job && job.id));
@@ -126870,7 +128929,7 @@ function FshReview({ wb, job }) {
   }, [pid]);
   const seen = useRef(/* @__PURE__ */ new Set());
   const anchor2 = useRef(null);
-  const closeAsk = useValue38($reviewCloseRequest);
+  const closeAsk = useValue42($reviewCloseRequest);
   const closeSeen = useRef(closeAsk);
   useEffect(() => {
     if (closeAsk === closeSeen.current) return;
@@ -126879,7 +128938,7 @@ function FshReview({ wb, job }) {
   }, [closeAsk]);
   const markItems = (useMediaMarks(imageOwnerScope(wb.activeProject || context && context.project || null)) || {}).items || {};
   const [seekTo2, setSeekTo] = useState(null);
-  const request = useValue38($reviewRequest);
+  const request = useValue42($reviewRequest);
   useEffect(() => {
     if (!request || !request.cmp) return;
     $reviewRequest.set(null);
@@ -126924,13 +128983,13 @@ function FshReview({ wb, job }) {
   };
   const why = !ref ? "Compare needs a project" : !others.length ? "Compare needs a second finished take" : "";
   const children = [
-    jsx166(FwButton, { "data-testid": "review-compare", disabled: Boolean(why), title: why || "Compare this take with another take of the shot: A|B on one clock (\\ switches)", onClick: () => {
+    jsx171(FwButton, { "data-testid": "review-compare", disabled: Boolean(why), title: why || "Compare this take with another take of the shot: A|B on one clock (\\ switches)", onClick: () => {
       setOther(others[0] ? others[0].id : "");
       setPicking((v) => !v);
     }, children: "Compare…" }, "c")
   ];
   const verdict = verdictFor(comparisons, job.id);
-  if (verdict && !active) children.push(jsx166("p", {
+  if (verdict && !active) children.push(jsx171("p", {
     className: "frv-verdict",
     "data-testid": "review-verdict",
     "data-slot": verdict.slot,
@@ -126938,37 +128997,37 @@ function FshReview({ wb, job }) {
     title: "The kept verdict of the last comparison of this take",
     children: `Preferred ${verdict.slot.toUpperCase()} · ${verdict.label}${verdict.cmp.blind ? " (blind)" : ""}`
   }, "v"));
-  if (pending && !active) children.push(jsxs144("div", { className: "frv-pending", "data-testid": "review-pending", children: [
-    jsx166("span", { children: "Hermes opened a comparison" }, "t"),
-    jsx166(FwButton, { variant: "secondary", "data-testid": "review-open-pending", title: "Open the comparison Hermes started", onClick: () => {
+  if (pending && !active) children.push(jsxs149("div", { className: "frv-pending", "data-testid": "review-pending", children: [
+    jsx171("span", { children: "Hermes opened a comparison" }, "t"),
+    jsx171(FwButton, { variant: "secondary", "data-testid": "review-open-pending", title: "Open the comparison Hermes started", onClick: () => {
       seen.current.add(pending.comparison_id);
       setActive(pending);
       setPending(null);
     }, children: "Open" }, "o")
   ] }, "p"));
-  if (picking) children.push(jsxs144("div", { className: "frv-pick", "data-testid": "review-pick", role: "group", "aria-label": "Compare", children: [
-    jsxs144("label", { className: "frv-row", children: [
-      jsx166("span", { className: "frv-k", children: "B" }, "k"),
-      jsx166("select", {
+  if (picking) children.push(jsxs149("div", { className: "frv-pick", "data-testid": "review-pick", role: "group", "aria-label": "Compare", children: [
+    jsxs149("label", { className: "frv-row", children: [
+      jsx171("span", { className: "frv-k", children: "B" }, "k"),
+      jsx171("select", {
         className: "fw-select",
         "data-testid": "review-other",
         "aria-label": "Take B",
         value: other,
         onChange: (e) => setOther(e.target.value),
-        children: others.map((o) => jsx166("option", { value: o.id, children: label2(o.id) }, o.id))
+        children: others.map((o) => jsx171("option", { value: o.id, children: label2(o.id) }, o.id))
       }, "s")
     ] }, "b"),
-    jsxs144("label", { className: "fsh-switch", title: "Hide the take names and shuffle A and B until you choose", children: [jsx166("input", { type: "checkbox", role: "switch", "data-testid": "review-blind", checked: blind, onChange: (e) => setBlind(e.target.checked) }, "i"), jsx166("span", { className: "fsh-switch-t", children: "Blind" }, "t")] }, "bl"),
-    jsxs144("div", { className: "fsh-actions", children: [
-      jsx166(FwButton, { "data-testid": "review-start", disabled: busy2 || !other, title: "Open A|B", onClick: () => void start(), children: busy2 ? "Opening…" : "Compare" }, "go"),
-      jsx166(FwButton, { variant: "ghost", "data-testid": "review-cancel", onClick: () => setPicking(false), children: "Cancel" }, "x")
+    jsxs149("label", { className: "fsh-switch", title: "Hide the take names and shuffle A and B until you choose", children: [jsx171("input", { type: "checkbox", role: "switch", "data-testid": "review-blind", checked: blind, onChange: (e) => setBlind(e.target.checked) }, "i"), jsx171("span", { className: "fsh-switch-t", children: "Blind" }, "t")] }, "bl"),
+    jsxs149("div", { className: "fsh-actions", children: [
+      jsx171(FwButton, { "data-testid": "review-start", disabled: busy2 || !other, title: "Open A|B", onClick: () => void start(), children: busy2 ? "Opening…" : "Compare" }, "go"),
+      jsx171(FwButton, { variant: "ghost", "data-testid": "review-cancel", onClick: () => setPicking(false), children: "Cancel" }, "x")
     ] }, "a"),
-    issue ? jsx166("p", { className: "fsh-why", role: "alert", "data-testid": "review-issue", children: issue }, "e") : null
+    issue ? jsx171("p", { className: "fsh-why", role: "alert", "data-testid": "review-issue", children: issue }, "e") : null
   ] }, "pick"));
   const onDecided = (cmp) => setComparisons((list) => [cmp, ...list.filter((c) => c.comparison_id !== cmp.comparison_id)]);
-  if (active) children.push(jsx166(ReviewView, { wb, cmp: active, anchor: anchor2, projectRef: ref, seekTo: seekTo2, onDecided, onClose: () => setActive(null) }, active.comparison_id));
-  children.push(jsx166("style", { children: REVIEW_CSS }, "css"));
-  return jsxs144("div", { ref: anchor2, className: "frv", "data-testid": "review", children });
+  if (active) children.push(jsx171(ReviewView, { wb, cmp: active, anchor: anchor2, projectRef: ref, seekTo: seekTo2, onDecided, onClose: () => setActive(null) }, active.comparison_id));
+  children.push(jsx171("style", { children: REVIEW_CSS }, "css"));
+  return jsxs149("div", { ref: anchor2, className: "frv", "data-testid": "review", children });
 }
 function useStageRect(anchor2) {
   const [rect, setRect] = useState(null);
@@ -127011,24 +129070,24 @@ function ReviewView({ wb, cmp: start, anchor: anchor2, projectRef, seekTo: seekT
   const decided = cmp.decision || null;
   const named = !cmp.blind || Boolean(decided);
   useEffect(() => {
-    const clock6 = new CompareClock({ fps, onFrame: setFrame, onPlaying: setPlaying });
-    clock6.loop = true;
-    clockRef.current = clock6;
-    clock6.attach(aRef.current, bRef.current, sRef.current);
+    const clock7 = new CompareClock({ fps, onFrame: setFrame, onPlaying: setPlaying });
+    clock7.loop = true;
+    clockRef.current = clock7;
+    clock7.attach(aRef.current, bRef.current, sRef.current);
     let ready = 0;
     const meta3 = () => {
       ready += 1;
       if (ready >= 2) {
-        setTotal(clock6.total);
-        void clock6.seek(seekTo2 && Number.isInteger(seekTo2.frame) ? seekTo2.frame : 0);
+        setTotal(clock7.total);
+        void clock7.seek(seekTo2 && Number.isInteger(seekTo2.frame) ? seekTo2.frame : 0);
       }
     };
     for (const v of [aRef.current, bRef.current]) {
       if (v.readyState >= 1) meta3();
       else v.addEventListener("loadedmetadata", meta3, { once: true });
     }
-    if (aRef.current) aRef.current.closest('[data-testid="review-view"]').__reviewClock = clock6;
-    return () => clock6.destroy();
+    if (aRef.current) aRef.current.closest('[data-testid="review-view"]').__reviewClock = clock7;
+    return () => clock7.destroy();
   }, []);
   useEffect(() => {
     if (clockRef.current) clockRef.current.loop = loop;
@@ -127110,9 +129169,9 @@ function ReviewView({ wb, cmp: start, anchor: anchor2, projectRef, seekTo: seekT
     if (onDecided) onDecided({ ...cmp, decision: out.decision });
   };
   const name2 = (slot) => named ? `${slot.toUpperCase()} · ${cmp[slot].label || "Take"}` : slot.toUpperCase();
-  const pane = (slot, ref, job) => jsxs144("figure", { className: cn62("frv-pane", mode === "toggle" && shown !== slot && "is-hidden"), "data-testid": `review-pane-${slot}`, "data-slot": slot, children: [
-    jsx166("video", { ref, src: job && job.savedPath ? mediaStreamUrl(job.savedPath) : void 0, muted: slot === "b" || Boolean(soundFile), playsInline: true, preload: "auto", "data-testid": `review-video-${slot}`, "aria-label": name2(slot) }, "v"),
-    jsx166("figcaption", { className: "frv-cap", "data-testid": `review-label-${slot}`, children: name2(slot) }, "c")
+  const pane = (slot, ref, job) => jsxs149("figure", { className: cn62("frv-pane", mode === "toggle" && shown !== slot && "is-hidden"), "data-testid": `review-pane-${slot}`, "data-slot": slot, children: [
+    jsx171("video", { ref, src: job && job.savedPath ? mediaStreamUrl(job.savedPath) : void 0, muted: slot === "b" || Boolean(soundFile), playsInline: true, preload: "auto", "data-testid": `review-video-${slot}`, "aria-label": name2(slot) }, "v"),
+    jsx171("figcaption", { className: "frv-cap", "data-testid": `review-label-${slot}`, children: name2(slot) }, "c")
   ] }, slot);
   const last2 = Math.max(1, total - 1);
   const pos2 = (f2) => `${Math.max(0, Math.min(last2, f2)) / last2 * 100}%`;
@@ -127124,37 +129183,37 @@ function ReviewView({ wb, cmp: start, anchor: anchor2, projectRef, seekTo: seekT
   };
   const chosenText = decided ? `Preferred ${decided.chosen_slot.toUpperCase()} · ${cmp[decided.chosen_slot].label || "Take"}${cmp.blind ? " (blind)" : ""}` : "";
   const style = rect ? { left: rect.left + "px", top: rect.top + "px", width: rect.width + "px", height: rect.height + "px" } : { inset: 0 };
-  return jsxs144("section", { className: "frv-view", style, "data-testid": "review-view", "data-mode": mode, "data-shown": shown, "data-frame": String(frame), "data-playing": playing ? "1" : "0", "data-blind": cmp.blind ? "1" : "0", "data-flicker": flicker ? "1" : "0", "aria-label": "Compare A|B", children: [
-    jsxs144("div", { className: "frv-head", children: [
+  return jsxs149("section", { className: "frv-view", style, "data-testid": "review-view", "data-mode": mode, "data-shown": shown, "data-frame": String(frame), "data-playing": playing ? "1" : "0", "data-blind": cmp.blind ? "1" : "0", "data-flicker": flicker ? "1" : "0", "aria-label": "Compare A|B", children: [
+    jsxs149("div", { className: "frv-head", children: [
       // Lane p13-vid (VID-035 5a; Resolve viewer compare / Frame.io: A, B and split are icon toggles, one pressed).
-      jsxs144("div", { className: "frv-views", role: "group", "aria-label": "View", children: [
-        jsx166("button", { type: "button", className: "frv-ic fw-b", "aria-pressed": mode === "toggle" && shown === "a", "data-testid": "review-mode-a", "aria-label": "Show A", title: "Show A (\\ switches, F flickers)", onClick: () => {
+      jsxs149("div", { className: "frv-views", role: "group", "aria-label": "View", children: [
+        jsx171("button", { type: "button", className: "frv-ic fw-b", "aria-pressed": mode === "toggle" && shown === "a", "data-testid": "review-mode-a", "aria-label": "Show A", title: "Show A (\\ switches, F flickers)", onClick: () => {
           setFlicker(false);
           setMode("toggle");
           setShown("a");
-        }, children: jsx166("span", { className: "frv-glyph", "aria-hidden": "true", children: "A" }) }, "a"),
-        jsx166("button", { type: "button", className: "frv-ic fw-b", "aria-pressed": mode === "toggle" && shown === "b", "data-testid": "review-mode-b", "aria-label": "Show B", title: "Show B (\\ switches, F flickers)", onClick: () => {
+        }, children: jsx171("span", { className: "frv-glyph", "aria-hidden": "true", children: "A" }) }, "a"),
+        jsx171("button", { type: "button", className: "frv-ic fw-b", "aria-pressed": mode === "toggle" && shown === "b", "data-testid": "review-mode-b", "aria-label": "Show B", title: "Show B (\\ switches, F flickers)", onClick: () => {
           setFlicker(false);
           setMode("toggle");
           setShown("b");
-        }, children: jsx166("span", { className: "frv-glyph", "aria-hidden": "true", children: "B" }) }, "b"),
-        jsx166("button", { type: "button", className: "frv-ic fw-b", "aria-pressed": mode === "split", "data-testid": "review-mode-split", "aria-label": "Split", title: "A and B side by side", onClick: () => {
+        }, children: jsx171("span", { className: "frv-glyph", "aria-hidden": "true", children: "B" }) }, "b"),
+        jsx171("button", { type: "button", className: "frv-ic fw-b", "aria-pressed": mode === "split", "data-testid": "review-mode-split", "aria-label": "Split", title: "A and B side by side", onClick: () => {
           setFlicker(false);
           setMode("split");
-        }, children: jsx166(FwIcon, { name: "compare" }) }, "s")
+        }, children: jsx171(FwIcon, { name: "compare" }) }, "s")
       ] }, "seg"),
-      jsx166("span", { className: "frv-sp" }, "sp"),
-      decided ? jsx166("span", { className: "frv-chosen", "data-testid": "review-chosen", children: chosenText }, "ch") : [
-        jsx166(FwButton, { "data-testid": "review-prefer-a", title: "Keep A as the preferred take of this comparison (Enter while A is shown)", onClick: () => void decide("a"), children: "Prefer A" }, "pa"),
-        jsx166(FwButton, { "data-testid": "review-prefer-b", title: "Keep B as the preferred take of this comparison (Enter)", onClick: () => void decide("b"), children: "Prefer B" }, "pb")
+      jsx171("span", { className: "frv-sp" }, "sp"),
+      decided ? jsx171("span", { className: "frv-chosen", "data-testid": "review-chosen", children: chosenText }, "ch") : [
+        jsx171(FwButton, { "data-testid": "review-prefer-a", title: "Keep A as the preferred take of this comparison (Enter while A is shown)", onClick: () => void decide("a"), children: "Prefer A" }, "pa"),
+        jsx171(FwButton, { "data-testid": "review-prefer-b", title: "Keep B as the preferred take of this comparison (Enter)", onClick: () => void decide("b"), children: "Prefer B" }, "pb")
       ],
-      jsx166(FwButton, { variant: "ghost", icon: "x", "data-testid": "review-close", "aria-label": "Close", title: "Close (Esc)", onClick: onClose }, "x")
+      jsx171(FwButton, { variant: "ghost", icon: "x", "data-testid": "review-close", "aria-label": "Close", title: "Close (Esc)", onClick: onClose }, "x")
     ] }, "h"),
-    jsxs144("div", { className: cn62("frv-panes", mode === "toggle" && "is-toggle"), children: [pane("a", aRef, ja), pane("b", bRef, jb)] }, "p"),
-    soundFile ? jsx166("audio", { ref: sRef, src: mediaStreamUrl(soundFile), preload: "auto", "data-testid": "review-sound" }, "snd") : null,
-    jsxs144("div", { className: "frv-track", "data-testid": "review-track", title: "Seek (click) · whole clip (double-click)", onClick: seekAt, onDoubleClick: resetLoop, children: [
-      marks2.in !== null || marks2.out !== null ? jsx166("span", { className: "frv-range", "data-testid": "review-range", style: { left: pos2(marks2.in ?? 0), width: `calc(${pos2(marks2.out ?? last2)} - ${pos2(marks2.in ?? 0)})` } }, "r") : null,
-      ...notes.map((n) => jsx166("span", {
+    jsxs149("div", { className: cn62("frv-panes", mode === "toggle" && "is-toggle"), children: [pane("a", aRef, ja), pane("b", bRef, jb)] }, "p"),
+    soundFile ? jsx171("audio", { ref: sRef, src: mediaStreamUrl(soundFile), preload: "auto", "data-testid": "review-sound" }, "snd") : null,
+    jsxs149("div", { className: "frv-track", "data-testid": "review-track", title: "Seek (click) · whole clip (double-click)", onClick: seekAt, onDoubleClick: resetLoop, children: [
+      marks2.in !== null || marks2.out !== null ? jsx171("span", { className: "frv-range", "data-testid": "review-range", style: { left: pos2(marks2.in ?? 0), width: `calc(${pos2(marks2.out ?? last2)} - ${pos2(marks2.in ?? 0)})` } }, "r") : null,
+      ...notes.map((n) => jsx171("span", {
         className: "frv-mark",
         "data-testid": "review-mark",
         "data-frame": String(n.frame),
@@ -127166,25 +129225,25 @@ function ReviewView({ wb, cmp: start, anchor: anchor2, projectRef, seekTo: seekT
           if (c) void c.seek(n.frame);
         }
       }, n.note_id || n.frame + n.text)),
-      jsx166("span", { className: "frv-head-line", style: { left: pos2(frame) } }, "ph")
+      jsx171("span", { className: "frv-head-line", style: { left: pos2(frame) } }, "ph")
     ] }, "t"),
-    jsxs144("div", { className: "frv-bar", children: [
-      jsx166(FwButton, { variant: "ghost", icon: "chev-l", "data-testid": "review-prev", "aria-label": "Previous frame", title: "Previous frame (←, Shift+← 12)", onClick: () => clockRef.current && void clockRef.current.step(-1) }, "pv"),
-      jsx166(FwButton, { variant: "ghost", icon: playing ? "pause" : "play", "data-testid": "review-play", "aria-label": playing ? "Pause" : "Play", "aria-pressed": playing, title: "Play or pause both (Space)", onClick: () => clockRef.current && clockRef.current.toggle() }, "pl"),
-      jsx166(FwButton, { variant: "ghost", icon: "chev-r", "data-testid": "review-next", "aria-label": "Next frame", title: "Next frame (→, Shift+→ 12)", onClick: () => clockRef.current && void clockRef.current.step(1) }, "nx"),
-      jsx166("span", { className: "frv-tc", "data-testid": "review-tc", title: `Current / last frame, hours:minutes:seconds:frames at ${fps} fps`, children: `${tc2(frame, fps)} / ${tc2(last2, fps)}` }, "tc"),
-      jsx166("button", { type: "button", className: "frv-ic fw-b", "data-testid": "review-in", "aria-label": "Mark IN", title: "IN at this frame (I)", onClick: () => mark("in"), children: jsx166("span", { className: "frv-glyph", "aria-hidden": "true", children: "I" }) }, "in"),
-      jsx166("button", { type: "button", className: "frv-ic fw-b", "data-testid": "review-out", "aria-label": "Mark OUT", title: "OUT at this frame (O)", onClick: () => mark("out"), children: jsx166("span", { className: "frv-glyph", "aria-hidden": "true", children: "O" }) }, "out"),
-      jsx166("button", { type: "button", className: "frv-ic fw-b", "data-testid": "review-loop", "aria-label": "Loop", "aria-pressed": loop, title: "Loop IN-OUT (L)", onClick: () => setLoop((v) => !v), children: jsx166(FwIcon, { name: "loop" }) }, "lp"),
-      jsx166("input", { className: "fw-input frv-note", "data-testid": "review-note-text", "aria-label": "Note on this frame", placeholder: `Note at ${tc2(frame, fps)}`, value: noteText, maxLength: 500, onChange: (e) => setNoteText(e.target.value), onKeyDown: (e) => {
+    jsxs149("div", { className: "frv-bar", children: [
+      jsx171(FwButton, { variant: "ghost", icon: "chev-l", "data-testid": "review-prev", "aria-label": "Previous frame", title: "Previous frame (←, Shift+← 12)", onClick: () => clockRef.current && void clockRef.current.step(-1) }, "pv"),
+      jsx171(FwButton, { variant: "ghost", icon: playing ? "pause" : "play", "data-testid": "review-play", "aria-label": playing ? "Pause" : "Play", "aria-pressed": playing, title: "Play or pause both (Space)", onClick: () => clockRef.current && clockRef.current.toggle() }, "pl"),
+      jsx171(FwButton, { variant: "ghost", icon: "chev-r", "data-testid": "review-next", "aria-label": "Next frame", title: "Next frame (→, Shift+→ 12)", onClick: () => clockRef.current && void clockRef.current.step(1) }, "nx"),
+      jsx171("span", { className: "frv-tc", "data-testid": "review-tc", title: `Current / last frame, hours:minutes:seconds:frames at ${fps} fps`, children: `${tc2(frame, fps)} / ${tc2(last2, fps)}` }, "tc"),
+      jsx171("button", { type: "button", className: "frv-ic fw-b", "data-testid": "review-in", "aria-label": "Mark IN", title: "IN at this frame (I)", onClick: () => mark("in"), children: jsx171("span", { className: "frv-glyph", "aria-hidden": "true", children: "I" }) }, "in"),
+      jsx171("button", { type: "button", className: "frv-ic fw-b", "data-testid": "review-out", "aria-label": "Mark OUT", title: "OUT at this frame (O)", onClick: () => mark("out"), children: jsx171("span", { className: "frv-glyph", "aria-hidden": "true", children: "O" }) }, "out"),
+      jsx171("button", { type: "button", className: "frv-ic fw-b", "data-testid": "review-loop", "aria-label": "Loop", "aria-pressed": loop, title: "Loop IN-OUT (L)", onClick: () => setLoop((v) => !v), children: jsx171(FwIcon, { name: "loop" }) }, "lp"),
+      jsx171("input", { className: "fw-input frv-note", "data-testid": "review-note-text", "aria-label": "Note on this frame", placeholder: `Note at ${tc2(frame, fps)}`, value: noteText, maxLength: 500, onChange: (e) => setNoteText(e.target.value), onKeyDown: (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
           void note();
         }
       } }, "nt"),
-      jsx166(FwButton, { "data-testid": "review-note-add", disabled: !noteText.trim(), disabledReason: noteText.trim() ? "" : "Add note · Write the note first", title: "Keep the note on this frame (Enter)", onClick: () => void note(), children: "Add note" }, "na")
+      jsx171(FwButton, { "data-testid": "review-note-add", disabled: !noteText.trim(), disabledReason: noteText.trim() ? "" : "Add note · Write the note first", title: "Keep the note on this frame (Enter)", onClick: () => void note(), children: "Add note" }, "na")
     ] }, "b"),
-    issue ? jsx166("p", { className: "fsh-why", role: "alert", "data-testid": "review-error", children: issue }, "e") : null
+    issue ? jsx171("p", { className: "fsh-why", role: "alert", "data-testid": "review-error", children: issue }, "e") : null
   ] });
 }
 var REVIEW_CSS = `
@@ -127224,7 +129283,7 @@ var REVIEW_CSS = `
 `;
 
 // desktop/film-suite/src/shoot/panel/shot-strip.js
-import { jsx as jsx167, jsxs as jsxs145 } from "react/jsx-runtime";
+import { jsx as jsx172, jsxs as jsxs150 } from "react/jsx-runtime";
 var takeNumber = (take) => String(take.label || "").replace(/^Take\s+/, "");
 function runProgress(take, now, etaSeconds) {
   const job = take && take.job;
@@ -127240,7 +129299,7 @@ function FshStripTake({ take, ownerScope, current: current2, onPick, now, etaSec
   const word = state === "done" ? "" : state === "queued" || pending ? fshTileLine(take) : fshStateWord(take);
   const since = !pending && (state === "running" || state === "sending") ? fshSubmittedAt(take) : null;
   const runWord = !pending && (state === "running" || state === "sending") ? since ? `${word} · ${elapsedClock(now - since)}` : word : "";
-  return jsxs145("button", {
+  return jsxs150("button", {
     type: "button",
     className: cn63("fsh-st-take fw-b", (state === "queued" || pending) && "is-wait", current2 && "is-current"),
     "data-testid": "fsh-take",
@@ -127255,9 +129314,9 @@ function FshStripTake({ take, ownerScope, current: current2, onPick, now, etaSec
     title: word ? `${take.label} · ${word}` : take.label,
     onClick: () => onPick(take.id),
     children: [
-      jsx167("span", { className: "fsh-st-pic", children: state === "done" ? jsx167(FshPoster, { ownerScope, id: take.id, alt: "", file: take.job && take.job.savedPath ? { path: take.job.savedPath, fps: take.job.args && take.job.args.fps, roots } : null }) : state === "queued" || pending ? jsx167("span", { className: "fsh-st-plus", "data-testid": "fsh-take-word", children: word }) : state === "failed" ? jsx167("span", { className: "fsh-st-glyph is-fail", "aria-hidden": "true", children: "✕" }) : jsxs145("span", { className: "fsh-st-run", children: [jsx167("span", { className: "fsh-st-glyph", "aria-hidden": "true", children: jsx167(Spinner, { label: word || "Running", size: "sm" }) }, "g"), runWord ? jsx167("span", { className: "fsh-st-word", "data-testid": "fsh-take-word", children: runWord }, "w") : null] }) }, "p"),
-      jsx167("span", { className: "fsh-st-n", "data-testid": "fsh-take-n", children: n }, "n"),
-      !pending && (state === "running" || state === "sending") ? jsx167("span", { className: "fsh-st-prog", "data-testid": "fsh-take-progress", "aria-hidden": "true", style: { "--p": p === null ? "0.35" : String(p) }, "data-known": p === null ? "false" : "true" }, "g") : null
+      jsx172("span", { className: "fsh-st-pic", children: state === "done" ? jsx172(FshPoster, { ownerScope, id: take.id, alt: "", file: take.job && take.job.savedPath ? { path: take.job.savedPath, fps: take.job.args && take.job.args.fps, roots } : null }) : state === "queued" || pending ? jsx172("span", { className: "fsh-st-plus", "data-testid": "fsh-take-word", children: word }) : state === "failed" ? jsx172("span", { className: "fsh-st-glyph is-fail", "aria-hidden": "true", children: "✕" }) : jsxs150("span", { className: "fsh-st-run", children: [jsx172("span", { className: "fsh-st-glyph", "aria-hidden": "true", children: jsx172(Spinner, { label: word || "Running", size: "sm" }) }, "g"), runWord ? jsx172("span", { className: "fsh-st-word", "data-testid": "fsh-take-word", children: runWord }, "w") : null] }) }, "p"),
+      jsx172("span", { className: "fsh-st-n", "data-testid": "fsh-take-n", children: n }, "n"),
+      !pending && (state === "running" || state === "sending") ? jsx172("span", { className: "fsh-st-prog", "data-testid": "fsh-take-progress", "aria-hidden": "true", style: { "--p": p === null ? "0.35" : String(p) }, "data-known": p === null ? "false" : "true" }, "g") : null
     ]
   });
 }
@@ -127267,7 +129326,7 @@ var tcOf = (f2, fps) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}:${String(f2 % fps).padStart(2, "0")}`;
 };
 function useShotNotes(wb, takeIds) {
-  const context = useValue39($shootContext);
+  const context = useValue43($shootContext);
   const ref = projectRefForContext(wb.activeProject || context && context.project || null);
   const pid = ref ? ref.project_id : "";
   const [list, setList] = useState([]);
@@ -127337,49 +129396,49 @@ function FshShotStrip({ wb, takes, stage, onPick, ownerScope, now, tools, kfHint
   const lastFrame = Number(wb.catalogMaxFrame || wb.shotLastFrame || wb.maxFrame) || 0;
   const roleOf3 = (row2, i2) => wb.selectedTarget && wb.selectedTarget.mode === "keyframes_to_video" && wb.keyframesControl ? Number(row2.frame) === 0 ? "Opening frame" : Number(row2.frame) === lastFrame ? "Closing frame" : `Keyframe ${i2 + 1}` : wb.keyframesControl && wb.selectedTarget && wb.selectedTarget.mode === "references_to_video" ? `Guide ${i2 + 1}` : `Keyframe ${i2 + 1}`;
   const kfLane = wb.keyframesControl || wb.selectedTarget && wb.selectedTarget.capabilities && wb.selectedTarget.capabilities.keyframes;
-  const idle = (testid, icon, title) => jsx167("button", { type: "button", className: "fw-btn fw-btn-ghost fw-btn-icon fsh-tbtn", "data-testid": testid, title: `${title} · No take to play`, "aria-label": title, "aria-disabled": "true", children: fshGlyph(icon) }, testid);
-  const transport = idleTransport ? jsxs145("div", { className: "fsh-bar fsh-bar-idle", "data-testid": "fsh-transport", children: [
-    jsx167("span", { className: "fsh-tc", "data-testid": "fsh-timecode", title: `Hours:minutes:seconds:frames at ${fps} fps`, children: [jsx167("span", { className: "fsh-tc-now", children: fshSmpte(0, fps) }, "n"), " / ", jsx167("span", { className: "fsh-tc-len", "data-testid": "fsh-tc-len", "data-frames": lastFrame + 1, children: durationText(lastFrame + 1, { num: Number(fps) || 24, den: 1 }) }, "l")] }, "tc"),
-    jsxs145("div", { className: "fsh-tgrp", role: "group", "aria-label": "Transport", children: [
+  const idle = (testid, icon, title) => jsx172("button", { type: "button", className: "fw-btn fw-btn-ghost fw-btn-icon fsh-tbtn", "data-testid": testid, title: `${title} · No take to play`, "aria-label": title, "aria-disabled": "true", children: fshGlyph(icon) }, testid);
+  const transport = idleTransport ? jsxs150("div", { className: "fsh-bar fsh-bar-idle", "data-testid": "fsh-transport", children: [
+    jsx172("span", { className: "fsh-tc", "data-testid": "fsh-timecode", title: `Hours:minutes:seconds:frames at ${fps} fps`, children: [jsx172("span", { className: "fsh-tc-now", children: fshSmpte(0, fps) }, "n"), " / ", jsx172("span", { className: "fsh-tc-len", "data-testid": "fsh-tc-len", "data-frames": lastFrame + 1, children: durationText(lastFrame + 1, { num: Number(fps) || 24, den: 1 }) }, "l")] }, "tc"),
+    jsxs150("div", { className: "fsh-tgrp", role: "group", "aria-label": "Transport", children: [
       idle("fsh-idle-start", "stepb", "Go to start (Home)"),
       idle("fsh-idle-back", "chev-l", "Back 1 frame (←)"),
       idle("fsh-idle-play", "play", "Play (Space)"),
       idle("fsh-idle-fwd", "chev-r", "Forward 1 frame (→)"),
       idle("fsh-idle-end", "stepf", "Go to end (End)")
     ] }, "grp"),
-    jsx167("input", { type: "range", className: "fsh-scrub", "data-testid": "fsh-scrub", "aria-label": "Position", title: "Position · No take to play", min: 0, max: 0, value: 0, "aria-disabled": "true", readOnly: true }, "s"),
+    jsx172("input", { type: "range", className: "fsh-scrub", "data-testid": "fsh-scrub", "aria-label": "Position", title: "Position · No take to play", min: 0, max: 0, value: 0, "aria-disabled": "true", readOnly: true }, "s"),
     idle("fsh-idle-full", "fit", "Fullscreen (F)")
   ] }, "tr") : null;
-  return jsxs145("div", { className: "fsh-strip", "data-testid": "fsh-strip", children: [
+  return jsxs150("div", { className: "fsh-strip", "data-testid": "fsh-strip", children: [
     transport,
-    jsxs145("div", { className: "fsh-st-tools", role: "toolbar", "aria-label": "Tools", "data-testid": "fsh-tools", children: tools.filter(Boolean).map((tool) => jsx167(FwButton, { icon: tool.icon, variant: "ghost", "data-testid": tool.testid, "aria-label": tool.label, title: tool.title || tool.label, "aria-pressed": tool.pressed === void 0 ? void 0 : Boolean(tool.pressed), disabled: Boolean(tool.disabled), disabledReason: tool.disabled ? tool.title : "", onClick: tool.run }, tool.testid)) }, "t"),
+    jsxs150("div", { className: "fsh-st-tools", role: "toolbar", "aria-label": "Tools", "data-testid": "fsh-tools", children: tools.filter(Boolean).map((tool) => jsx172(FwButton, { icon: tool.icon, variant: "ghost", "data-testid": tool.testid, "aria-label": tool.label, title: tool.title || tool.label, "aria-pressed": tool.pressed === void 0 ? void 0 : Boolean(tool.pressed), disabled: Boolean(tool.disabled), disabledReason: tool.disabled ? tool.title : "", onClick: tool.run }, tool.testid)) }, "t"),
     // Lane p6-vid (VID-092): the overview row goes while the keyframe editor is open (the editor is the lane then).
-    kfLane && !editorOpen ? jsxs145("div", { className: "fsh-st-lane", "data-testid": "fsh-lane-keys", title: kfHint || void 0, children: [
-      jsx167("span", { className: "fsh-st-name", children: wb.selectedTarget && wb.selectedTarget.mode === "references_to_video" ? "Guides" : "Keyframes" }, "l"),
-      jsx167("span", { className: "fsh-st-row", children: keyframes.length ? keyframes.map((row2, i2) => jsx167("span", { className: "fsh-st-kf", "data-testid": "fsh-lane-kf", "data-frame": row2.frame, title: `${roleOf3(row2, i2)} · frame ${row2.frame}`, style: { "--x": lastFrame ? String(Math.max(0, Math.min(1, Number(row2.frame) / lastFrame))) : "0" }, children: jsx167(MediaThumb, { source: row2.source, label: basename(row2.source), imgClassName: "object-cover" }) }, row2.id || i2)) : jsx167("span", { className: "fsh-st-empty", "data-testid": "fsh-drop-hint", title: kfHint || void 0 }, "e") }, "r")
+    kfLane && !editorOpen ? jsxs150("div", { className: "fsh-st-lane", "data-testid": "fsh-lane-keys", title: kfHint || void 0, children: [
+      jsx172("span", { className: "fsh-st-name", children: wb.selectedTarget && wb.selectedTarget.mode === "references_to_video" ? "Guides" : "Keyframes" }, "l"),
+      jsx172("span", { className: "fsh-st-row", children: keyframes.length ? keyframes.map((row2, i2) => jsx172("span", { className: "fsh-st-kf", "data-testid": "fsh-lane-kf", "data-frame": row2.frame, title: `${roleOf3(row2, i2)} · frame ${row2.frame}`, style: { "--x": lastFrame ? String(Math.max(0, Math.min(1, Number(row2.frame) / lastFrame))) : "0" }, children: jsx172(MediaThumb, { source: row2.source, label: basename(row2.source), imgClassName: "object-cover" }) }, row2.id || i2)) : jsx172("span", { className: "fsh-st-empty", "data-testid": "fsh-drop-hint", title: kfHint || void 0 }, "e") }, "r")
     ] }, "k") : null,
     middle,
     // Lane p5e-vid (charter Video 11): the Take and Audio lanes exist only with content.
-    takeShown ? jsxs145("div", { className: "fsh-st-lane", "data-testid": "fsh-lane-take", children: [
-      jsx167("span", { className: "fsh-st-name", children: takeShown && stage ? stage.label : "Take" }, "l"),
-      jsx167("span", { className: "fsh-st-row", children: jsx167("span", { className: "fsh-st-film", title: stage ? stage.label : "Take", children: jsx167(FshPoster, { ownerScope, id: takeShown.id, alt: "" }) }, "f") }, "r")
+    takeShown ? jsxs150("div", { className: "fsh-st-lane", "data-testid": "fsh-lane-take", children: [
+      jsx172("span", { className: "fsh-st-name", children: takeShown && stage ? stage.label : "Take" }, "l"),
+      jsx172("span", { className: "fsh-st-row", children: jsx172("span", { className: "fsh-st-film", title: stage ? stage.label : "Take", children: jsx172(FshPoster, { ownerScope, id: takeShown.id, alt: "" }) }, "f") }, "r")
     ] }, "tk-lane") : null,
-    soundTrack ? jsxs145("div", { className: "fsh-st-lane", "data-testid": "fsh-lane-audio", children: [
-      jsx167("span", { className: "fsh-st-name", children: "Audio" }, "l"),
-      jsxs145("span", { className: "fsh-st-audio", title: `${basename(soundTrack.source)} · locked at frame 0`, children: [
-        jsx167("span", { className: "fsh-st-lock", "data-testid": "fsh-lane-lock", role: "img", "aria-label": "Locked at frame 0", children: "🔒︎" }, "k"),
-        jsx167("span", { className: "fsh-st-an", "data-testid": "fsh-lane-audio-name", children: basename(soundTrack.source).replace(/\.[a-z0-9]+$/i, "") }, "n")
+    soundTrack ? jsxs150("div", { className: "fsh-st-lane", "data-testid": "fsh-lane-audio", children: [
+      jsx172("span", { className: "fsh-st-name", children: "Audio" }, "l"),
+      jsxs150("span", { className: "fsh-st-audio", title: `${basename(soundTrack.source)} · locked at frame 0`, children: [
+        jsx172("span", { className: "fsh-st-lock", "data-testid": "fsh-lane-lock", role: "img", "aria-label": "Locked at frame 0", children: "🔒︎" }, "k"),
+        jsx172("span", { className: "fsh-st-an", "data-testid": "fsh-lane-audio-name", children: basename(soundTrack.source).replace(/\.[a-z0-9]+$/i, "") }, "n")
       ] }, "a")
     ] }, "a") : null,
-    reviews.length ? jsxs145("div", { className: "fsh-st-lane", "data-testid": "fsh-lane-notes", children: [
-      jsx167("span", { className: "fsh-st-name", children: "Notes" }, "l"),
-      jsx167("span", { className: "fsh-st-row", children: reviews.flatMap((cmp) => cmp.notes.map((note) => {
+    reviews.length ? jsxs150("div", { className: "fsh-st-lane", "data-testid": "fsh-lane-notes", children: [
+      jsx172("span", { className: "fsh-st-name", children: "Notes" }, "l"),
+      jsx172("span", { className: "fsh-st-row", children: reviews.flatMap((cmp) => cmp.notes.map((note) => {
         const job = (wb.jobs || []).find((j) => j && j.id === cmp.a.id);
         const fps2 = Number(job && job.entry && job.entry.args && job.entry.args.fps) > 0 ? Number(job.entry.args.fps) : 24;
         const secs = Number(job && job.entry && job.entry.args && job.entry.args.duration_seconds) || 0;
         const last2 = Math.max(1, Math.round(secs * fps2) - 1 || lastFrame || 1);
         const text2 = `${tcOf(note.frame, fps2)} · ${note.text}${note.by === "hermes" ? " (Hermes)" : ""}`;
-        return jsx167("button", {
+        return jsx172("button", {
           type: "button",
           className: "fsh-st-note fw-b",
           "data-testid": "fsh-lane-note",
@@ -127395,9 +129454,9 @@ function FshShotStrip({ wb, takes, stage, onPick, ownerScope, now, tools, kfHint
         }, cmp.comparison_id + ":" + (note.note_id || note.frame));
       })) }, "r")
     ] }, "n") : null,
-    jsxs145("div", { ref: takesRef, className: "fsh-st-takes", "data-testid": "fsh-takes", "data-layout": "strip", "data-focus": focusId || void 0, "data-fade": fade, onScroll: measureFade, "aria-label": `Takes · ${takes.length}`, children: [
-      ...shown.map((take) => jsx167(FshStripTake, { take, ownerScope, current: take === stage, onPick, now, etaSeconds, roots: wb.approvedRoots }, take.id)),
-      waiting ? jsxs145("button", {
+    jsxs150("div", { ref: takesRef, className: "fsh-st-takes", "data-testid": "fsh-takes", "data-layout": "strip", "data-focus": focusId || void 0, "data-fade": fade, onScroll: measureFade, "aria-label": `Takes · ${takes.length}`, children: [
+      ...shown.map((take) => jsx172(FshStripTake, { take, ownerScope, current: take === stage, onPick, now, etaSeconds, roots: wb.approvedRoots }, take.id)),
+      waiting ? jsxs150("button", {
         type: "button",
         className: "fsh-st-take is-wait fw-b",
         "data-testid": "fsh-take-waiting",
@@ -127407,7 +129466,7 @@ function FshShotStrip({ wb, takes, stage, onPick, ownerScope, now, tools, kfHint
         onClick: () => {
           if (queued[0]) onPick(queued[0].id);
         },
-        children: [jsx167("span", { className: "fsh-st-pic", children: jsx167("span", { className: "fsh-st-plus", children: `+${waiting}` }) }, "p")]
+        children: [jsx172("span", { className: "fsh-st-pic", children: jsx172("span", { className: "fsh-st-plus", children: `+${waiting}` }) }, "p")]
       }, "w") : null
     ] }, "tk")
   ] });
@@ -127471,11 +129530,11 @@ var FSH_STRIP_CSS = `
 
 // desktop/film-suite/src/shoot/panel/take-panel.js
 import { cn as cn64 } from "@hermes/plugin-sdk";
-import { jsx as jsx170, jsxs as jsxs148 } from "react/jsx-runtime";
+import { jsx as jsx175, jsxs as jsxs153 } from "react/jsx-runtime";
 
 // desktop/film-suite/src/shoot/panel/take-sync.js
-import { useValue as useValue40 } from "@hermes/plugin-sdk";
-import { jsx as jsx168, jsxs as jsxs146 } from "react/jsx-runtime";
+import { useValue as useValue44 } from "@hermes/plugin-sdk";
+import { jsx as jsx173, jsxs as jsxs151 } from "react/jsx-runtime";
 var REASON = { music: "song: confidence is not usable, only the offset", foreign: "the sound does not match the mouth", drift_not_measurable: "too little speech to measure drift" };
 var UNAVAILABLE2 = { no_face: "No face", no_sound: "No sound", no_comfyui: "No ComfyUI" };
 function syncSummary(map) {
@@ -127489,8 +129548,8 @@ function syncSummary(map) {
   else if (s.offset_only) extra.push("Offset only");
   if (s.drift && s.drift.found) extra.push(`drift ${s.drift.frames > 0 ? "+" : ""}${Number(s.drift.frames).toFixed(1).replace(/\.0$/, "")} f`);
   if (s.frozen && s.frozen.length) extra.push(`still mouth ×${s.frozen.length}`);
-  const tip = ["Sound vs picture, + = sound late", s.offset_only && REASON[s.offset_only_reason] ? `Offset only: ${REASON[s.offset_only_reason]}` : ""].filter(Boolean).join(" · ");
-  return { state: s.foreign ? "foreign" : s.offset_only ? "offset_only" : "ok", text: [s.text, ...extra].join(" · "), tip };
+  const tip3 = ["Sound vs picture, + = sound late", s.offset_only && REASON[s.offset_only_reason] ? `Offset only: ${REASON[s.offset_only_reason]}` : ""].filter(Boolean).join(" · ");
+  return { state: s.foreign ? "foreign" : s.offset_only ? "offset_only" : "ok", text: [s.text, ...extra].join(" · "), tip: tip3 };
 }
 function syncMarks(map) {
   const s = map && map.sync;
@@ -127548,7 +129607,7 @@ function FshTakeSync({ wb, job }) {
   const [map, setMap] = useState(null);
   const [busy2, setBusy] = useState(false);
   const [issue, setIssue2] = useState("");
-  const context = useValue40($shootContext);
+  const context = useValue44($shootContext);
   const ref = projectRefForContext(wb.activeProject || context && context.project || null);
   const id = job && job.id;
   useEffect(() => {
@@ -127598,13 +129657,13 @@ function FshTakeSync({ wb, job }) {
     }
   };
   const sum2 = syncSummary(map);
-  return jsxs146("div", { ref: rowRef, className: "fsh-sync", "data-testid": "fsh-take-sync", "data-state": busy2 ? "measuring" : sum2.state, children: [
-    jsxs146("dl", { className: "fw-meta fsh-sync-row", children: [
-      jsx168("dt", { className: "fsh-sync-k", children: "Sync" }, "k"),
-      jsx168("dd", { className: "fsh-sync-v", "data-testid": "fsh-take-sync-value", title: sum2.tip, children: busy2 ? "Measuring…" : sum2.text }, "v")
+  return jsxs151("div", { ref: rowRef, className: "fsh-sync", "data-testid": "fsh-take-sync", "data-state": busy2 ? "measuring" : sum2.state, children: [
+    jsxs151("dl", { className: "fw-meta fsh-sync-row", children: [
+      jsx173("dt", { className: "fsh-sync-k", children: "Sync" }, "k"),
+      jsx173("dd", { className: "fsh-sync-v", "data-testid": "fsh-take-sync-value", title: sum2.tip, children: busy2 ? "Measuring…" : sum2.text }, "v")
     ] }, "kv"),
-    sum2.state === "not_installed" ? null : jsx168(FwButton, { "data-testid": "fsh-take-sync-measure", disabled: busy2, title: "Measure sound vs picture with the scene engine", onClick: () => void measure(), children: "Measure sync" }, "b"),
-    issue ? jsx168("span", { className: "fsh-why", role: "alert", "data-testid": "fsh-take-sync-issue", children: issue }, "e") : null
+    sum2.state === "not_installed" ? null : jsx173(FwButton, { "data-testid": "fsh-take-sync-measure", disabled: busy2, title: "Measure sound vs picture with the scene engine", onClick: () => void measure(), children: "Measure sync" }, "b"),
+    issue ? jsx173("span", { className: "fsh-why", role: "alert", "data-testid": "fsh-take-sync-issue", children: issue }, "e") : null
   ] });
 }
 var FSH_SYNC_CSS = `
@@ -127619,7 +129678,7 @@ var FSH_SYNC_CSS = `
 `;
 
 // desktop/film-suite/src/shoot/panel/take-upscale.js
-import { jsx as jsx169, jsxs as jsxs147 } from "react/jsx-runtime";
+import { jsx as jsx174, jsxs as jsxs152 } from "react/jsx-runtime";
 var MODEL_LABELS = { auto: "Auto", x2: "2×", x4: "4×" };
 var SIZE_LABELS = { auto: "Auto", native: "As computed", "1080p": "1080p", "1440p": "1440p", "2160p": "2160p", custom: "Custom" };
 var FILTER_LABELS = { lanczos: "Lanczos", bicubic: "Bicubic", bilinear: "Bilinear", area: "Area", "nearest-exact": "Nearest" };
@@ -127720,7 +129779,7 @@ function FshUpscaleBox({ wb, job }) {
       setBusy(false);
     }
   };
-  if (!open) return jsx169(FwButton, { "data-testid": "fsh-upscale", title: "Upscale this take into a new take (RelayVSR)", onClick: () => {
+  if (!open) return jsx174(FwButton, { "data-testid": "fsh-upscale", title: "Upscale this take into a new take (RelayVSR)", onClick: () => {
     setS(null);
     setInfo(null);
     setIssue2("");
@@ -127729,14 +129788,14 @@ function FshUpscaleBox({ wb, job }) {
   const o = info && info.options || null;
   const plan = info && info.plan;
   const mem = info && info.memory;
-  const row2 = (label2, control, key) => jsxs147("label", { className: "fsh-up-row", children: [jsx169("span", { className: "fsh-up-l", children: label2 }, "l"), jsx169("span", { className: "fsh-up-c", children: control }, "c")] }, key);
+  const row2 = (label2, control, key) => jsxs152("label", { className: "fsh-up-row", children: [jsx174("span", { className: "fsh-up-l", children: label2 }, "l"), jsx174("span", { className: "fsh-up-c", children: control }, "c")] }, key);
   const fields = s && o ? [
-    row2("Model", jsx169(FwSelect, { label: "Model", value: s.model, options: o.model, labels: MODEL_LABELS, onChange: (v) => set({ model: v }) }), "m"),
-    row2("Detail", jsxs147("span", { className: "fsh-up-detail", "data-testid": "fsh-upscale-detail", children: [
-      jsx169(FwSlider, { label: "Detail", value: s.detail, min: o.detail.min, max: o.detail.max, step: o.detail.step, onChange: (v) => set({ detail: Math.round(v * 100) / 100 }) }, "s"),
+    row2("Model", jsx174(FwSelect, { label: "Model", value: s.model, options: o.model, labels: MODEL_LABELS, onChange: (v) => set({ model: v }) }), "m"),
+    row2("Detail", jsxs152("span", { className: "fsh-up-detail", "data-testid": "fsh-upscale-detail", children: [
+      jsx174(FwSlider, { label: "Detail", value: s.detail, min: o.detail.min, max: o.detail.max, step: o.detail.step, onChange: (v) => set({ detail: Math.round(v * 100) / 100 }) }, "s"),
       // w28-fix item 4b (VID-157; Resolve's number fields take the typed text until Enter or focus leaves): a text field that
       // keeps what is typed while focused ("0." is no 0.00) and reads either decimal separator ("0,3" = 0.30).
-      jsx169("input", {
+      jsx174("input", {
         type: "text",
         inputMode: "decimal",
         className: "fw-input fsh-up-num",
@@ -127757,27 +129816,27 @@ function FshUpscaleBox({ wb, job }) {
         }
       }, "n")
     ] }), "d"),
-    row2("Size", jsx169(FwSelect, { label: "Size", value: s.size, options: o.size, labels: SIZE_LABELS, onChange: (v) => set({ size: v }) }), "z"),
-    s.size === "custom" ? row2("W × H", jsxs147("span", { className: "fsh-up-wh", children: [
-      jsx169("input", { type: "number", className: "fw-input fsh-up-num", "aria-label": "Width", "data-testid": "fsh-upscale-width", min: o.custom.min, max: o.custom.max, step: 2, value: s.width, onChange: (event) => set({ width: Number(event.target.value) }) }, "w"),
-      jsx169("span", { className: "fw-faint", children: "×" }, "x"),
-      jsx169("input", { type: "number", className: "fw-input fsh-up-num", "aria-label": "Height", "data-testid": "fsh-upscale-height", min: o.custom.min, max: o.custom.max, step: 2, value: s.height, onChange: (event) => set({ height: Number(event.target.value) }) }, "h")
+    row2("Size", jsx174(FwSelect, { label: "Size", value: s.size, options: o.size, labels: SIZE_LABELS, onChange: (v) => set({ size: v }) }), "z"),
+    s.size === "custom" ? row2("W × H", jsxs152("span", { className: "fsh-up-wh", children: [
+      jsx174("input", { type: "number", className: "fw-input fsh-up-num", "aria-label": "Width", "data-testid": "fsh-upscale-width", min: o.custom.min, max: o.custom.max, step: 2, value: s.width, onChange: (event) => set({ width: Number(event.target.value) }) }, "w"),
+      jsx174("span", { className: "fw-faint", children: "×" }, "x"),
+      jsx174("input", { type: "number", className: "fw-input fsh-up-num", "aria-label": "Height", "data-testid": "fsh-upscale-height", min: o.custom.min, max: o.custom.max, step: 2, value: s.height, onChange: (event) => set({ height: Number(event.target.value) }) }, "h")
     ] }), "wh") : null,
-    row2("Resize", jsx169(FwSelect, { label: "Filter", value: s.filter, options: o.filter, labels: FILTER_LABELS, onChange: (v) => set({ filter: v }) }), "f"),
-    row2("Seed", jsx169("input", { type: "number", className: "fw-input fsh-up-num", "aria-label": "Seed", "data-testid": "fsh-upscale-seed", min: 0, max: o.seed.max, step: 1, value: s.seed, onChange: (event) => set({ seed: Math.max(0, Math.floor(Number(event.target.value) || 0)) }) }), "sd")
+    row2("Resize", jsx174(FwSelect, { label: "Filter", value: s.filter, options: o.filter, labels: FILTER_LABELS, onChange: (v) => set({ filter: v }) }), "f"),
+    row2("Seed", jsx174("input", { type: "number", className: "fw-input fsh-up-num", "aria-label": "Seed", "data-testid": "fsh-upscale-seed", min: 0, max: o.seed.max, step: 1, value: s.seed, onChange: (event) => set({ seed: Math.max(0, Math.floor(Number(event.target.value) || 0)) }) }), "sd")
   ] : [];
   const readout = plan ? `${MODEL_LABELS[plan.model]} → ${plan.canvas.width}×${plan.canvas.height} · ${plan.frames} frames` : "";
   const memLine = mem ? `Memory ${gb(mem.need_bytes)}${mem.free_bytes != null ? ` · ${gb(mem.free_bytes)} free` : ""}` : "";
-  return jsxs147("div", { className: "fsh-finish fsh-upscale", "data-testid": "fsh-upscale-box", role: "group", "aria-label": "Upscale", children: [
-    jsx169("div", { className: "fsh-up-h", children: "Upscale · RelayVSR" }, "h"),
-    jsx169("div", { className: "fsh-up-fields", children: fields.filter(Boolean) }, "fields"),
-    readout ? jsx169("p", { className: "fsh-up-out", "data-testid": "fsh-upscale-plan", title: "Output size keeps the take's aspect", children: readout }, "p") : null,
-    memLine ? jsx169("p", { className: "fsh-up-out", "data-testid": "fsh-upscale-memory", "data-fits": mem && mem.fits === false ? "false" : "true", children: memLine }, "m") : null,
-    jsxs147("div", { className: "fsh-actions", children: [
-      jsx169(FwButton, { "data-testid": "fsh-upscale-run", disabled: busy2 || !s, title: "Make a new take from this one; this take stays as it is", onClick: () => void run(), children: busy2 ? "Sending…" : "Upscale" }, "go"),
-      jsx169(FwButton, { variant: "ghost", "data-testid": "fsh-upscale-cancel", onClick: () => setOpen(false), children: "Cancel" }, "x")
+  return jsxs152("div", { className: "fsh-finish fsh-upscale", "data-testid": "fsh-upscale-box", role: "group", "aria-label": "Upscale", children: [
+    jsx174("div", { className: "fsh-up-h", children: "Upscale · RelayVSR" }, "h"),
+    jsx174("div", { className: "fsh-up-fields", children: fields.filter(Boolean) }, "fields"),
+    readout ? jsx174("p", { className: "fsh-up-out", "data-testid": "fsh-upscale-plan", title: "Output size keeps the take's aspect", children: readout }, "p") : null,
+    memLine ? jsx174("p", { className: "fsh-up-out", "data-testid": "fsh-upscale-memory", "data-fits": mem && mem.fits === false ? "false" : "true", children: memLine }, "m") : null,
+    jsxs152("div", { className: "fsh-actions", children: [
+      jsx174(FwButton, { "data-testid": "fsh-upscale-run", disabled: busy2 || !s, title: "Make a new take from this one; this take stays as it is", onClick: () => void run(), children: busy2 ? "Sending…" : "Upscale" }, "go"),
+      jsx174(FwButton, { variant: "ghost", "data-testid": "fsh-upscale-cancel", onClick: () => setOpen(false), children: "Cancel" }, "x")
     ] }, "a"),
-    issue ? jsx169("p", { className: "fsh-why", role: "alert", "data-testid": "fsh-upscale-issue", children: issue }, "e") : null
+    issue ? jsx174("p", { className: "fsh-why", role: "alert", "data-testid": "fsh-upscale-issue", children: issue }, "e") : null
   ] });
 }
 var FSH_UPSCALE_CSS = `
@@ -127812,7 +129871,7 @@ function FshTakeMarks({ scope, id }) {
   const write2 = (change) => {
     if (ready) void writeMediaMarks(scope, [{ item_id: id, ...change }]);
   };
-  return jsxs148("div", {
+  return jsxs153("div", {
     className: "fsh-marks",
     "data-testid": "fsh-take-marks",
     onKeyDown: (event) => {
@@ -127822,7 +129881,7 @@ function FshTakeMarks({ scope, id }) {
       }
     },
     children: [
-      jsx170(FimKeepToggle, {
+      jsx175(FimKeepToggle, {
         keptAs: mark.kept ? "this take" : "",
         what: "take",
         small: true,
@@ -127831,15 +129890,15 @@ function FshTakeMarks({ scope, id }) {
         onKeep: () => write2({ kept: true }),
         onUnkeep: () => write2({ kept: false })
       }, "k"),
-      jsx170("span", { className: "fsh-stars", role: "group", "aria-label": "Rating", "data-testid": "fsh-take-rating", "data-rating": rating, children: [1, 2, 3, 4, 5].map((n) => jsx170("button", { type: "button", className: cn64("fsh-star fw-b", n <= rating && "is-on"), "aria-label": `${n} star${n > 1 ? "s" : ""}`, "aria-pressed": n <= rating, "aria-disabled": ready ? void 0 : "true", title: !ready ? `Rate ${n} of 5 · ${marks2.state === "unknown" ? "Marks are loading" : "Marks are unavailable"}` : n === rating ? "Clear rating" : `Rate ${n} of 5`, onClick: () => write2({ rating: n === rating ? 0 : n }), children: "★" }, n)) }, "s"),
-      marks2.issue ? jsx170("span", { className: "fsh-why", role: "alert", children: marks2.issue }, "i") : null
+      jsx175("span", { className: "fsh-stars", role: "group", "aria-label": "Rating", "data-testid": "fsh-take-rating", "data-rating": rating, children: [1, 2, 3, 4, 5].map((n) => jsx175("button", { type: "button", className: cn64("fsh-star fw-b", n <= rating && "is-on"), "aria-label": `${n} star${n > 1 ? "s" : ""}`, "aria-pressed": n <= rating, "aria-disabled": ready ? void 0 : "true", title: !ready ? `Rate ${n} of 5 · ${marks2.state === "unknown" ? "Marks are loading" : "Marks are unavailable"}` : n === rating ? "Clear rating" : `Rate ${n} of 5`, onClick: () => write2({ rating: n === rating ? 0 : n }), children: "★" }, n)) }, "s"),
+      marks2.issue ? jsx175("span", { className: "fsh-why", role: "alert", children: marks2.issue }, "i") : null
     ]
   });
 }
 function FshFinish({ wb, job }) {
-  return jsxs148("div", { className: "fsh-tk-more", children: [
-    jsxs148("div", { className: "fsh-tk-row", role: "group", "aria-label": "Take tools", children: [jsx170(FshReview, { wb, job }, "rv"), jsx170(FshUpscaleBox, { wb, job }, "up"), jsx170(FshFinishBox, { wb, job }, "fin")] }, "row-b"),
-    jsx170(FshTakeSync, { wb, job }, "sync")
+  return jsxs153("div", { className: "fsh-tk-more", children: [
+    jsxs153("div", { className: "fsh-tk-row", role: "group", "aria-label": "Take tools", children: [jsx175(FshReview, { wb, job }, "rv"), jsx175(FshUpscaleBox, { wb, job }, "up"), jsx175(FshFinishBox, { wb, job }, "fin")] }, "row-b"),
+    jsx175(FshTakeSync, { wb, job }, "sync")
   ] });
 }
 function FshFinishBox({ wb, job }) {
@@ -127897,19 +129956,19 @@ function FshFinishBox({ wb, job }) {
       setBusy(false);
     }
   };
-  if (!open) return jsx170(FwButton, { "data-testid": "fsh-finish", title: "Finish this take into a new take: upscale and frame interpolation", onClick: () => {
+  if (!open) return jsx175(FwButton, { "data-testid": "fsh-finish", title: "Finish this take into a new take: upscale and frame interpolation", onClick: () => {
     setUpscale(fin.upscale);
     setRife(fin.rife);
     setOpen(true);
   }, children: "Finish…" });
-  return jsxs148("div", { className: "fsh-finish", "data-testid": "fsh-finish-box", role: "group", "aria-label": "Finish", children: [
-    jsxs148("label", { className: "fsh-switch", children: [jsx170("input", { type: "checkbox", role: "switch", "data-testid": "fsh-finish-upscale", checked: upscale, onChange: (event) => setUpscale(event.target.checked) }, "i"), jsx170("span", { className: "fsh-switch-t", children: "Upscale · LBH · 1.5 MP" }, "t")] }, "u"),
-    jsxs148("label", { className: "fsh-switch", children: [jsx170("input", { type: "checkbox", role: "switch", "data-testid": "fsh-finish-rife", checked: rife, onChange: (event) => setRife(event.target.checked) }, "i"), jsx170("span", { className: "fsh-switch-t", children: "RIFE · 48 fps" }, "t")] }, "r"),
-    jsxs148("div", { className: "fsh-actions", children: [
-      jsx170(FwButton, { "data-testid": "fsh-finish-run", disabled: busy2 || !upscale && !rife, title: !upscale && !rife ? "Choose upscale, RIFE or both" : "Make a new take from this one; this take stays as it is", onClick: () => void run(), children: busy2 ? "Sending…" : "Finish" }, "go"),
-      jsx170(FwButton, { variant: "ghost", "data-testid": "fsh-finish-cancel", onClick: () => setOpen(false), children: "Cancel" }, "x")
+  return jsxs153("div", { className: "fsh-finish", "data-testid": "fsh-finish-box", role: "group", "aria-label": "Finish", children: [
+    jsxs153("label", { className: "fsh-switch", children: [jsx175("input", { type: "checkbox", role: "switch", "data-testid": "fsh-finish-upscale", checked: upscale, onChange: (event) => setUpscale(event.target.checked) }, "i"), jsx175("span", { className: "fsh-switch-t", children: "Upscale · LBH · 1.5 MP" }, "t")] }, "u"),
+    jsxs153("label", { className: "fsh-switch", children: [jsx175("input", { type: "checkbox", role: "switch", "data-testid": "fsh-finish-rife", checked: rife, onChange: (event) => setRife(event.target.checked) }, "i"), jsx175("span", { className: "fsh-switch-t", children: "RIFE · 48 fps" }, "t")] }, "r"),
+    jsxs153("div", { className: "fsh-actions", children: [
+      jsx175(FwButton, { "data-testid": "fsh-finish-run", disabled: busy2 || !upscale && !rife, title: !upscale && !rife ? "Choose upscale, RIFE or both" : "Make a new take from this one; this take stays as it is", onClick: () => void run(), children: busy2 ? "Sending…" : "Finish" }, "go"),
+      jsx175(FwButton, { variant: "ghost", "data-testid": "fsh-finish-cancel", onClick: () => setOpen(false), children: "Cancel" }, "x")
     ] }, "a"),
-    issue ? jsx170("p", { className: "fsh-why", role: "alert", "data-testid": "fsh-finish-issue", children: issue }, "e") : null
+    issue ? jsx175("p", { className: "fsh-why", role: "alert", "data-testid": "fsh-finish-issue", children: issue }, "e") : null
   ] });
 }
 function FshHistory({ takes, ledger = [], changes = [], onUndo = null, ownIds = null, since = 0, catalog = [] }) {
@@ -127927,16 +129986,16 @@ function FshHistory({ takes, ledger = [], changes = [], onUndo = null, ownIds = 
   }
   for (const change of changes) rows.push({ id: change.id, who: change.who === "hermes" ? "Hermes" : change.who === "elsewhere" ? "Elsewhere" : "You", what: change.what, at: change.at, change });
   rows.sort((a, b) => b.at - a.at);
-  if (!rows.length) return jsx170(EmptyWell, { icon: "history", testid: "fsh-history-empty" });
-  const clock6 = (ms) => {
+  if (!rows.length) return jsx175(EmptyWell, { icon: "history", testid: "fsh-history-empty" });
+  const clock7 = (ms) => {
     const d = new Date(ms);
     return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   };
-  return jsx170("ol", { className: "fsh-history fw-hist", "data-testid": "fsh-history", children: rows.map((row2) => jsx170(HistoryRow, {
+  return jsx175("ol", { className: "fsh-history fw-hist", "data-testid": "fsh-history", children: rows.map((row2) => jsx175(HistoryRow, {
     by: row2.who === "Hermes" ? "hermes" : "artist",
     whoWord: row2.who === "Elsewhere" ? "Elsewhere" : "",
     what: row2.what,
-    at: row2.at ? clock6(row2.at) : "",
+    at: row2.at ? clock7(row2.at) : "",
     tip: row2.change && row2.change.detail ? row2.change.detail : row2.what,
     testid: "fsh-history-row",
     whatClass: "fsh-hwhat",
@@ -127980,7 +130039,7 @@ var FSH_TAKE_CSS = FSH_SYNC_CSS + FSH_UPSCALE_CSS + HISTORY_ROW_CSS + `
 `;
 
 // desktop/film-suite/src/shoot/panel/model-files.js
-import { jsx as jsx171, jsxs as jsxs149 } from "react/jsx-runtime";
+import { jsx as jsx176, jsxs as jsxs154 } from "react/jsx-runtime";
 var FAMILY_OF = (target) => target && typeof target.model_family === "string" ? target.model_family : "";
 function FshModelFiles({ target }) {
   const family = FAMILY_OF(target);
@@ -127994,13 +130053,13 @@ function FshModelFiles({ target }) {
   const fam = answer && answer.families ? answer.families.find((item) => item.id === family) : null;
   const variant2 = fam && Array.isArray(fam.variants) ? fam.variants[0] : null;
   const roles = variant2 && variant2.files && typeof variant2.files === "object" ? Object.entries(variant2.files) : [];
-  return jsxs149("span", { className: "fsh-mfiles", children: [
-    jsx171(FwButton, { icon: "layers", variant: "ghost", "data-testid": "fsh-model-files", "aria-label": "Model files", "aria-expanded": open, title: "Model files", onClick: () => setOpen(!open) }, "b"),
-    open ? jsx171("div", { className: "fsh-mfiles-pop", role: "dialog", "aria-label": "Model files", "data-testid": "fsh-model-files-pop", children: !answer ? jsx171("p", { className: "fw-faint", children: "Loading…" }) : answer.error || !variant2 ? jsx171("p", { className: "fw-faint", children: "Model files are unavailable." }) : jsx171("dl", { className: "fw-meta", children: roles.flatMap(([role, files2]) => {
+  return jsxs154("span", { className: "fsh-mfiles", children: [
+    jsx176(FwButton, { icon: "layers", variant: "ghost", "data-testid": "fsh-model-files", "aria-label": "Model files", "aria-expanded": open, title: "Model files", onClick: () => setOpen(!open) }, "b"),
+    open ? jsx176("div", { className: "fsh-mfiles-pop", role: "dialog", "aria-label": "Model files", "data-testid": "fsh-model-files-pop", children: !answer ? jsx176("p", { className: "fw-faint", children: "Loading…" }) : answer.error || !variant2 ? jsx176("p", { className: "fw-faint", children: "Model files are unavailable." }) : jsx176("dl", { className: "fw-meta", children: roles.flatMap(([role, files2]) => {
       const list = Array.isArray(files2) ? files2 : [];
       const present = list.filter((file) => file && file.present);
       const text2 = present.length ? present.map((file) => file.name).join(", ") : `Missing (${list.length} known)`;
-      return [jsx171("dt", { children: role.replace(/_/g, " ") }, role + "t"), jsx171("dd", { title: list.map((file) => `${file.name}${file.present ? "" : " · missing"}`).join("\n"), "data-present": present.length ? "true" : "false", children: text2 }, role + "d")];
+      return [jsx176("dt", { children: role.replace(/_/g, " ") }, role + "t"), jsx176("dd", { title: list.map((file) => `${file.name}${file.present ? "" : " · missing"}`).join("\n"), "data-present": present.length ? "true" : "false", children: text2 }, role + "d")];
     }) }) }, "p") : null
   ] });
 }
@@ -128011,7 +130070,7 @@ var FSH_MFILES_CSS = `
 `;
 
 // desktop/film-suite/src/shoot/continuation/take-continuation.js
-import { jsx as jsx172, jsxs as jsxs150 } from "react/jsx-runtime";
+import { jsx as jsx177, jsxs as jsxs155 } from "react/jsx-runtime";
 var ROLE_WORD = { extend: "Extend", prepend: "Prepend", bridge: "Fill gap to…" };
 var ROLE_TITLE = {
   extend: "Continue after this take: picture and sound run on from its end",
@@ -128077,7 +130136,7 @@ function continuationActions({ wb, job, takes, state, onBridge, open = false }) 
   const others = bridgeTargets(job, takes);
   return ["extend", "prepend", "bridge"].filter((role) => byRole[role]).map((role) => {
     const blocked = role === "bridge" && !others.length ? "Needs a second take of the same size" : "";
-    return jsx172(ToolbarButton, {
+    return jsx177(ToolbarButton, {
       type: "button",
       className: "fim-btn fsh-cont-btn",
       "data-testid": `fsh-cont-${role}`,
@@ -128092,9 +130151,9 @@ function continuationActions({ wb, job, takes, state, onBridge, open = false }) 
 function BridgeChooser({ wb, job, takes, onDone }) {
   const others = bridgeTargets(job, takes);
   if (!others.length) return null;
-  return jsxs150("div", { className: "fsh-bridge", "data-testid": "fsh-bridge", role: "group", "aria-label": "Fill gap to", children: [
-    jsx172("p", { className: "fw-info-title", children: "Fill gap to" }, "h"),
-    ...others.map((take) => jsx172(ToolbarButton, {
+  return jsxs155("div", { className: "fsh-bridge", "data-testid": "fsh-bridge", role: "group", "aria-label": "Fill gap to", children: [
+    jsx177("p", { className: "fw-info-title", children: "Fill gap to" }, "h"),
+    ...others.map((take) => jsx177(ToolbarButton, {
       type: "button",
       className: "fim-btn fsh-cont-btn",
       "data-testid": "fsh-bridge-to",
@@ -128106,7 +130165,7 @@ function BridgeChooser({ wb, job, takes, onDone }) {
       },
       children: take.label
     }, take.id)),
-    jsx172(ToolbarButton, { type: "button", className: "fim-btn fsh-cont-btn", "data-testid": "fsh-bridge-cancel", title: "Close (Esc)", onClick: onDone, children: "Cancel" }, "x")
+    jsx177(ToolbarButton, { type: "button", className: "fim-btn fsh-cont-btn", "data-testid": "fsh-bridge-cancel", title: "Close (Esc)", onClick: onDone, children: "Cancel" }, "x")
   ] });
 }
 function placeRequest(job, takes) {
@@ -128123,7 +130182,7 @@ function PlaceWithParent({ job, takes, state, onPlace }) {
   if (state !== "done" || !paired(job) || !RELATION_WORD2[job.mctx.relation]) return null;
   const { request, why } = placeRequest(job, takes);
   const blocked = !onPlace ? "No project open" : why;
-  return jsx172(ToolbarButton, {
+  return jsx177(ToolbarButton, {
     type: "button",
     className: "fim-btn fsh-cont-btn",
     "data-testid": "fsh-cont-place",
@@ -128140,9 +130199,9 @@ function TakeContinuation({ wb, job, takes, state, open, onOpen, onClose, onPlac
   const place2 = PlaceWithParent({ job, takes, state, onPlace });
   if (place2) actions.unshift(place2);
   if (!actions.length) return null;
-  return jsxs150("div", { className: "fsh-cont", "data-testid": "fsh-cont", children: [
-    jsx172("div", { className: "fsh-cont-row", role: "group", "aria-label": "Continue this take", children: actions }, "a"),
-    open ? jsx172(BridgeChooser, { wb, job, takes, onDone: onClose }, "b") : null
+  return jsxs155("div", { className: "fsh-cont", "data-testid": "fsh-cont", children: [
+    jsx177("div", { className: "fsh-cont-row", role: "group", "aria-label": "Continue this take", children: actions }, "a"),
+    open ? jsx177(BridgeChooser, { wb, job, takes, onDone: onClose }, "b") : null
   ] });
 }
 var TAKE_CONTINUATION_CSS = `
@@ -128198,7 +130257,7 @@ function windowBound(facts, side) {
 }
 
 // desktop/film-suite/src/shoot/continuation/take-in-window.js
-import { jsx as jsx173, jsxs as jsxs151 } from "react/jsx-runtime";
+import { jsx as jsx178, jsxs as jsxs156 } from "react/jsx-runtime";
 function continueUsedFrame(mctx, role, frame, frames) {
   const f2 = windowFacts(mctx, frames);
   return usedFrameAt(f2.head, f2.tail, f2.delivered, role === "extend" ? "tail" : "head", frame);
@@ -128291,11 +130350,11 @@ function TakeInWindow({ path, label: label2, fps = 24, frames, role, outFrame = 
     }
   };
   const tc3 = (frame) => formatFrameTimecode(frame, fps);
-  const btn = (testid, icon, title, onClick, extra = {}) => jsx173("button", { type: "button", className: "fsh-pbtn fw-b", "data-testid": testid, title, "aria-label": title, onClick, ...extra, children: fshGlyph(icon) }, testid);
+  const btn = (testid, icon, title, onClick, extra = {}) => jsx178("button", { type: "button", className: "fsh-pbtn fw-b", "data-testid": testid, title, "aria-label": title, onClick, ...extra, children: fshGlyph(icon) }, testid);
   const shownOut = Number.isInteger(used) ? used : out;
-  return jsxs151("div", { className: "fsh-in", "data-testid": "fsh-in", "data-path": path, "data-pos": pos2, "data-out": out, "data-used": Number.isInteger(used) ? used : "", role: "group", "aria-label": `IN · ${label2}`, tabIndex: 0, onKeyDown: onKey, children: [
-    jsx173("style", { children: TAKE_IN_CSS }, "css"),
-    jsx173("div", { className: "fsh-in-pic", children: jsx173("video", {
+  return jsxs156("div", { className: "fsh-in", "data-testid": "fsh-in", "data-path": path, "data-pos": pos2, "data-out": out, "data-used": Number.isInteger(used) ? used : "", role: "group", "aria-label": `IN · ${label2}`, tabIndex: 0, onKeyDown: onKey, children: [
+    jsx178("style", { children: TAKE_IN_CSS }, "css"),
+    jsx178("div", { className: "fsh-in-pic", children: jsx178("video", {
       ref: videoRef,
       key: path,
       src: mediaStreamUrl(path),
@@ -128315,16 +130374,16 @@ function TakeInWindow({ path, label: label2, fps = 24, frames, role, outFrame = 
       },
       onClick: toggle
     }) }, "pic"),
-    jsxs151("div", { className: "fsh-bar fsh-in-bar", children: [
-      jsx173("span", { className: "fsh-in-name", title: label2, children: label2 }, "n"),
+    jsxs156("div", { className: "fsh-bar fsh-in-bar", children: [
+      jsx178("span", { className: "fsh-in-name", title: label2, children: label2 }, "n"),
       btn("fsh-in-play", playing ? "pause" : "play", playing ? "Pause (Space)" : "Play (Space)", toggle, { "aria-pressed": playing }),
       btn("fsh-in-back", "chev-l", "Back 1 frame (←)", () => step2(-1)),
       btn("fsh-in-fwd", "chev-r", "Forward 1 frame (→)", () => step2(1)),
-      jsx173("span", { className: "fsh-tc", "data-testid": "fsh-in-tc", title: `Hours:minutes:seconds:frames at ${fps} fps`, children: `${tc3(pos2)} / ${tc3(last2)}` }, "tc"),
+      jsx178("span", { className: "fsh-tc", "data-testid": "fsh-in-tc", title: `Hours:minutes:seconds:frames at ${fps} fps`, children: `${tc3(pos2)} / ${tc3(last2)}` }, "tc"),
       // Lane p9-vid (VID-112): the held window (the frames OUT cannot sit at) is marked on the bar, so the artist sees
       // where OUT may go before Generate.
-      jsxs151("span", { className: "fsh-in-track", children: [
-        jsx173("input", {
+      jsxs156("span", { className: "fsh-in-track", children: [
+        jsx178("input", {
           type: "range",
           className: "fsh-scrub",
           "data-testid": "fsh-in-scrub",
@@ -128341,7 +130400,7 @@ function TakeInWindow({ path, label: label2, fps = 24, frames, role, outFrame = 
             go(Number(event.target.value));
           }
         }, "s"),
-        held ? jsx173("span", {
+        held ? jsx178("span", {
           className: "fsh-in-held",
           "data-testid": "fsh-in-held",
           "data-first": held.from,
@@ -128351,7 +130410,7 @@ function TakeInWindow({ path, label: label2, fps = 24, frames, role, outFrame = 
         }, "h") : null
       ] }, "track"),
       onOut && role !== "bridge" ? btn("fsh-in-set-out", "place", "Set IN at the playhead (I)", setOut, { disabled: pos2 === out }) : null,
-      jsx173("span", { className: "fsh-tc fsh-in-out", "data-testid": "fsh-in-out", title: used === null && onOut && role !== "bridge" ? "Too close to the take's start: no room to continue from this frame" : role === "prepend" ? "The new take leads into this frame" : "The new take continues from this frame", children: `IN ${tc3(shownOut)}` }, "o")
+      jsx178("span", { className: "fsh-tc fsh-in-out", "data-testid": "fsh-in-out", title: used === null && onOut && role !== "bridge" ? "Too close to the take's start: no room to continue from this frame" : role === "prepend" ? "The new take leads into this frame" : "The new take continues from this frame", children: `IN ${tc3(shownOut)}` }, "o")
     ] }, "bar")
   ] });
 }
@@ -128402,7 +130461,7 @@ function takeInWindowNode(wb, takes, fps, argsOf) {
   const f2 = continueFacts(wb, takes, fps, argsOf);
   if (!f2) return null;
   const onOut = typeof wb.setContinueOut === "function" ? (frame) => wb.setContinueOut(f2.path, frame) : null;
-  return jsx173(TakeInWindow, { path: f2.path, label: f2.label, fps, role: f2.role, frames: f2.frames, outFrame: f2.picked, used: f2.used, onOut, held: f2.held }, "in");
+  return jsx178(TakeInWindow, { path: f2.path, label: f2.label, fps, role: f2.role, frames: f2.frames, outFrame: f2.picked, used: f2.used, onOut, held: f2.held }, "in");
 }
 function footFacts(wb, takes, fps, argsOf, isCat, countable) {
   const contLine = continueLine(continueFacts(wb, takes, fps, argsOf), fps, isCat ? wb.catalogValue("duration_seconds") : "");
@@ -128914,7 +130973,7 @@ function useFieldFocusLanding(frameRef, setDockTab, setSheet) {
 }
 
 // desktop/film-suite/src/shoot/view/fsh-model-head.js
-import { jsx as jsx174, jsxs as jsxs152 } from "react/jsx-runtime";
+import { jsx as jsx179, jsxs as jsxs157 } from "react/jsx-runtime";
 import { cn as cn65 } from "@hermes/plugin-sdk";
 var MODEL_NAMES_KEY = "filmSuite.shoot.modelNames";
 function rememberModelNames(groups2) {
@@ -128950,10 +131009,10 @@ function fshModelHead({ wb, model, modelGroups, pickProvider, healthTone, health
   if (modelGroups.length) rememberModelNames(modelGroups);
   return [
     // Model head: the model, whether it answers, and where it runs.
-    jsxs152("div", { className: "fsh-model", "data-testid": "fsh-model", children: [
-      jsxs152("div", { className: "fsh-model-top", children: [
+    jsxs157("div", { className: "fsh-model", "data-testid": "fsh-model", children: [
+      jsxs157("div", { className: "fsh-model-top", children: [
         // Board E10 (lane w4-video): one Model list for every model, FLUX (directed) included.
-        jsx174("select", {
+        jsx179("select", {
           className: "fw-select fsh-model-sel",
           "aria-label": "Model",
           "data-testid": "fsh-target",
@@ -128967,19 +131026,19 @@ function fshModelHead({ wb, model, modelGroups, pickProvider, healthTone, health
             else wb.selectTarget(other.provider_id, v);
           },
           // Board E10: names only, grouped Local / Cloud · paid; the group says where it runs.
-          children: modelGroups.length ? modelGroups.map(([group, list]) => jsx174("optgroup", { label: group, children: list.map((m) => jsx174("option", { value: m.value, "data-model": m.key, "data-provider": m.providerId, "data-targets": m.targets.map((t2) => t2.id).join(" "), title: `${m.name} · ${m.where}`, children: m.label }, m.key)) }, group)) : wb.selectedTargetId ? jsx174("option", { value: wb.selectedTargetId, "data-pending": "true", children: storedModelName(wb.selectedTargetId) }, "stored") : null
+          children: modelGroups.length ? modelGroups.map(([group, list]) => jsx179("optgroup", { label: group, children: list.map((m) => jsx179("option", { value: m.value, "data-model": m.key, "data-provider": m.providerId, "data-targets": m.targets.map((t2) => t2.id).join(" "), title: `${m.name} · ${m.where}`, children: m.label }, m.key)) }, group)) : wb.selectedTargetId ? jsx179("option", { value: wb.selectedTargetId, "data-pending": "true", children: storedModelName(wb.selectedTargetId) }, "stored") : null
         }, "t"),
-        model ? jsx174("span", { className: "fsh-model-where", "data-testid": "fsh-model-where", title: `Runs on ${model.where}`, children: model.group === "Local" ? "Local" : model.where }, "w") : null,
-        jsx174(FshModelFiles, { target: wb.selectedTarget }, "mf"),
-        healthTone === "good" ? jsx174("span", { className: "fsh-health", "data-testid": "fsh-health", "data-tone": healthTone, title: healthTitle }, "h") : jsxs152("span", { className: "fsh-health", "data-testid": "fsh-health", "data-tone": healthTone, title: healthTitle, children: [jsx174("span", { "aria-hidden": "true", children: healthTone === "bad" ? "✕ " : "… " }, "g"), healthText] }, "h")
+        model ? jsx179("span", { className: "fsh-model-where", "data-testid": "fsh-model-where", title: `Runs on ${model.where}`, children: model.group === "Local" ? "Local" : model.where }, "w") : null,
+        jsx179(FshModelFiles, { target: wb.selectedTarget }, "mf"),
+        healthTone === "good" ? jsx179("span", { className: "fsh-health", "data-testid": "fsh-health", "data-tone": healthTone, title: healthTitle }, "h") : jsxs157("span", { className: "fsh-health", "data-testid": "fsh-health", "data-tone": healthTone, title: healthTitle, children: [jsx179("span", { "aria-hidden": "true", children: healthTone === "bad" ? "✕ " : "… " }, "g"), healthText] }, "h")
         // p0-fix item 2: no bare "Ready"; only a problem is named
       ] }, "top"),
-      runtimeNote ? jsx174("p", { className: "fsh-runtime-note", "data-testid": "fsh-runtime-note", children: runtimeNote }, "rt") : null
+      runtimeNote ? jsx179("p", { className: "fsh-runtime-note", "data-testid": "fsh-runtime-note", children: runtimeNote }, "rt") : null
     ] }, "model"),
     // Lane p5b-vid (VID-058/VID-016, charter Video decision 1): ONE Mode switch from what the model's catalog targets
     // declare (catalog/video-modes.js): Text · Picture · Keyframes · References · Continue; Sampling is not a mode (its
     // section holds the sampling variant). Inside Continue a smaller Direction switch: Extend · Prepend · Fill gap.
-    modes.length > 1 && modeNow ? jsx174("div", { className: "fsh-cmode", children: jsx174(FwSeg, {
+    modes.length > 1 && modeNow ? jsx179("div", { className: "fsh-cmode", children: jsx179(FwSeg, {
       label: "Mode",
       testid: "fsh-mode-switch",
       className: "fsh-mode-switch",
@@ -128988,7 +131047,7 @@ function fshModelHead({ wb, model, modelGroups, pickProvider, healthTone, health
       onChange: pickMode,
       options: modes.map((m) => ({ id: m.id, label: m.label, title: `${m.label} · ${(m === modeNow && wb.selectedTarget ? wb.selectedTarget : m.target).label}`, attrs: { "data-mode": m.id, "data-target": m.target.id, "data-targets": m.targets.map((t2) => t2.id).join(" ") } }))
     }) }, "cmode") : null,
-    modeNow && modeNow.id === "continue" && directions.length ? jsx174("div", { className: "fsh-cmode fsh-cdir", children: jsx174(FwSeg, {
+    modeNow && modeNow.id === "continue" && directions.length ? jsx179("div", { className: "fsh-cmode fsh-cdir", children: jsx179(FwSeg, {
       label: "Direction",
       testid: "fsh-direction",
       className: "fsh-direction",
@@ -128998,7 +131057,7 @@ function fshModelHead({ wb, model, modelGroups, pickProvider, healthTone, health
       options: directions.map((d) => ({ id: d.id, label: d.label, title: `${d.label} · ${d.target.label}`, attrs: { "data-direction": d.id, "data-target": d.target.id } }))
     }) }, "cdir") : null,
     // Board E10 (lane w4-video): FLUX (directed) reads the same Model + Mode way: Text | Picture | Keyframes | Continue.
-    !isCat && modeOptions.length ? jsx174("div", { className: "fsh-cmode", "data-testid": "fsh-flux-mode", children: jsx174(FwSeg, {
+    !isCat && modeOptions.length ? jsx179("div", { className: "fsh-cmode", "data-testid": "fsh-flux-mode", children: jsx179(FwSeg, {
       label: "Mode",
       testid: "fsh-mode",
       className: "fsh-modes",
@@ -129039,11 +131098,11 @@ function FshNextLine({ where, price, priceTitle, eta, etaTitle, next, lock }) {
       if (ro) ro.disconnect();
     };
   }, [left, next, lock]);
-  const pieces2 = (text2, testid, join) => jsx174("span", { className: "fsh-nl-g", "data-testid": testid, children: String(text2 || "").split(" · ").filter(Boolean).map((part, i2) => jsxs152("span", { className: cn65("fsh-nl-a", i2 === 0 && join && "is-join"), children: [i2 === 0 ? null : jsx174("span", { className: "fsh-nl-d", children: " · " }, "d"), part] }, i2)) }, testid);
-  return jsxs152("p", { ref: lineRef, className: "fw-meta-line fsh-next-line", "data-testid": "fsh-foot-line", title: [where, price ? priceTitle || price : "", etaTitle, next].filter(Boolean).join(" · "), children: [
+  const pieces2 = (text2, testid, join) => jsx179("span", { className: "fsh-nl-g", "data-testid": testid, children: String(text2 || "").split(" · ").filter(Boolean).map((part, i2) => jsxs157("span", { className: cn65("fsh-nl-a", i2 === 0 && join && "is-join"), children: [i2 === 0 ? null : jsx179("span", { className: "fsh-nl-d", children: " · " }, "d"), part] }, i2)) }, testid);
+  return jsxs157("p", { ref: lineRef, className: "fw-meta-line fsh-next-line", "data-testid": "fsh-foot-line", title: [where, price ? priceTitle || price : "", etaTitle, next].filter(Boolean).join(" · "), children: [
     pieces2(left, "fsh-foot-where"),
-    lock ? jsxs152("span", { className: "fw-meta-lock", title: lock, children: [jsx174(FwIcon, { name: "lock" }, "i"), jsx174("span", { className: "fw-sr", "data-testid": "fsh-no-cancel", "aria-label": lock, children: "Can’t be stopped once started" }, "t")] }, "k") : null,
-    left && next ? jsx174("span", { className: "fsh-nl-s", "aria-hidden": "true", children: " · " }, "s") : null,
+    lock ? jsxs157("span", { className: "fw-meta-lock", title: lock, children: [jsx179(FwIcon, { name: "lock" }, "i"), jsx179("span", { className: "fw-sr", "data-testid": "fsh-no-cancel", "aria-label": lock, children: "Can’t be stopped once started" }, "t")] }, "k") : null,
+    left && next ? jsx179("span", { className: "fsh-nl-s", "aria-hidden": "true", children: " · " }, "s") : null,
     pieces2(next, "fsh-foot-next", Boolean(left))
   ] });
 }
@@ -129080,7 +131139,7 @@ function useKeyframeFolders(wb) {
 
 // desktop/film-suite/src/shoot/sound/fsh-sound-section.js
 import { cn as cn66 } from "@hermes/plugin-sdk";
-import { jsx as jsx175, jsxs as jsxs153 } from "react/jsx-runtime";
+import { jsx as jsx180, jsxs as jsxs158 } from "react/jsx-runtime";
 var SOUND_LINES = {
   voice_of: "The voice is taken, not the words. Loudness and room sound follow the file; lip sync gets a little looser.",
   music_bed: "This recording plays from the first frame under the dialogue. Only the first part as long as the shot is used.",
@@ -129093,7 +131152,7 @@ var SOUND_REFUSAL_MS = 2e3;
 var lenText = (value) => Number.isFinite(Number(value)) ? `${(Math.round(Number(value) * 10) / 10).toFixed(1)} s` : "";
 var endText = (seconds2) => Number.isFinite(Number(seconds2)) && Number(seconds2) > 0 ? (Math.round(Number(seconds2) * 10) / 10).toFixed(1) : "";
 function SoundSpan({ item, label: label2, fileSeconds, onChange }) {
-  const field = (key, aria) => jsx175("input", {
+  const field = (key, aria) => jsx180("input", {
     type: "number",
     className: "fw-input fss-sec",
     min: 0,
@@ -129106,18 +131165,18 @@ function SoundSpan({ item, label: label2, fileSeconds, onChange }) {
     onDoubleClick: () => onChange({ [key]: null }),
     onChange: (event) => onChange({ [key]: event.target.value === "" ? null : Number(event.target.value) })
   }, key);
-  return jsxs153("span", { className: "fss-span", children: [field("start", "Start"), jsx175("span", { className: "fss-dash", "aria-hidden": "true", children: "–" }, "d"), field("end", "End")] });
+  return jsxs158("span", { className: "fss-span", children: [field("start", "Start"), jsx180("span", { className: "fss-dash", "aria-hidden": "true", children: "–" }, "d"), field("end", "End")] });
 }
 function SoundRow({ wb, item, index, measured, dupVoice, onRole, onSpan, onRemove }) {
   const name2 = basename(item.source);
   const value = item.role === "voice_of" ? `voice:${item.subject}` : "music_bed";
-  return jsxs153("div", { className: "fss-row", role: "group", "aria-label": `Sound ${index + 1}: ${name2}`, "data-testid": "fsh-sound-item", "data-role": item.role, "data-path": item.source, title: item.source, children: [
-    jsx175(FwIcon, { name: "wave" }, "i"),
-    jsx175("span", { className: "fss-name", children: name2 }, "n"),
-    jsx175("span", { className: "fss-len", "data-testid": "fsh-sound-len", title: "Length of the part that is used", children: measured && measured.used_seconds !== void 0 ? lenText(measured.used_seconds) : "" }, "l"),
-    jsx175("button", { type: "button", className: "fsm-x fss-x", "data-testid": "fsh-sound-remove", title: `Remove ${name2}`, "aria-label": `Remove ${name2} from Voice & sound`, onClick: onRemove, children: "✕" }, "x"),
-    jsxs153("div", { className: "fss-ctl", children: [
-      jsx175("select", {
+  return jsxs158("div", { className: "fss-row", role: "group", "aria-label": `Sound ${index + 1}: ${name2}`, "data-testid": "fsh-sound-item", "data-role": item.role, "data-path": item.source, title: item.source, children: [
+    jsx180(FwIcon, { name: "wave" }, "i"),
+    jsx180("span", { className: "fss-name", children: name2 }, "n"),
+    jsx180("span", { className: "fss-len", "data-testid": "fsh-sound-len", title: "Length of the part that is used", children: measured && measured.used_seconds !== void 0 ? lenText(measured.used_seconds) : "" }, "l"),
+    jsx180("button", { type: "button", className: "fsm-x fss-x", "data-testid": "fsh-sound-remove", title: `Remove ${name2}`, "aria-label": `Remove ${name2} from Voice & sound`, onClick: onRemove, children: "✕" }, "x"),
+    jsxs158("div", { className: "fss-ctl", children: [
+      jsx180("select", {
         className: "fw-select fss-role",
         "data-testid": "fsh-sound-role",
         "aria-label": `Use ${name2} as`,
@@ -129125,13 +131184,13 @@ function SoundRow({ wb, item, index, measured, dupVoice, onRole, onSpan, onRemov
         value,
         onChange: (event) => onRole(event.target.value),
         children: [
-          ...SUBJECTS.map((n) => jsx175("option", { value: `voice:${n}`, children: `Voice of S${n}` }, n)),
-          jsx175("option", { value: "music_bed", children: "Music & background" }, "m")
+          ...SUBJECTS.map((n) => jsx180("option", { value: `voice:${n}`, children: `Voice of S${n}` }, n)),
+          jsx180("option", { value: "music_bed", children: "Music & background" }, "m")
         ]
       }, "r"),
-      jsx175(SoundSpan, { item, label: name2, fileSeconds: measured && measured.seconds, onChange: onSpan }, "s")
+      jsx180(SoundSpan, { item, label: name2, fileSeconds: measured && measured.seconds, onChange: onSpan }, "s")
     ] }, "c"),
-    dupVoice ? jsx175("span", { className: "fss-dup", "data-testid": "fsh-sound-dup", children: `S${item.subject} already has a voice` }, "w") : null
+    dupVoice ? jsx180("span", { className: "fss-dup", "data-testid": "fsh-sound-dup", children: `S${item.subject} already has a voice` }, "w") : null
   ] });
 }
 function FshSoundSection({ wb, target }) {
@@ -129234,24 +131293,24 @@ function FshSoundSection({ wb, target }) {
     void addAudios([value]);
     setTyped("");
   };
-  const refsBlock = refs ? jsxs153("div", { className: cn66("fss-block", over === "refs" && "is-over"), "data-testid": "fsh-sound-refs", "data-count": sound2.audios.length, ...drop2("refs", addAudios), children: [
-    jsxs153("div", { className: "fss-head", children: [
-      jsx175("span", { className: "fsh-slot-name fss-t", title: `${SOUND_LINES.voice_of} ${SOUND_LINES.music_bed}`, children: "Voice & music" }, "t"),
-      jsx175("span", {
+  const refsBlock = refs ? jsxs158("div", { className: cn66("fss-block", over === "refs" && "is-over"), "data-testid": "fsh-sound-refs", "data-count": sound2.audios.length, ...drop2("refs", addAudios), children: [
+    jsxs158("div", { className: "fss-head", children: [
+      jsx180("span", { className: "fsh-slot-name fss-t", title: `${SOUND_LINES.voice_of} ${SOUND_LINES.music_bed}`, children: "Voice & music" }, "t"),
+      jsx180("span", {
         className: cn66("fss-total", total !== null && total > 15 && "is-over"),
         "data-testid": "fsh-sound-total",
         title: "Each file 2 to 15 s, all together at most 15 s",
         children: sound2.audios.length ? total === null ? "… of 15 s" : soundTotalText(total) : `0 of ${SOUND_MAX_FILES} files`
       }, "n"),
-      overBy ? jsx175("span", { className: "fss-total is-over", "data-testid": "fsh-sound-over", children: overBy }, "o") : null,
-      jsx175("span", { className: "fw-grow" }, "g"),
-      music2 ? jsx175("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-sound-from-music", disabled: full, title: `Add the Music selection: ${musicTitle}`, onClick: () => void addAudios([music2.path], musicSpan, "music_bed"), children: "From Music" }, "m") : null,
-      jsx175("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-sound-add", disabled: full, title: full ? `At most ${SOUND_MAX_FILES} files` : "Add voice or music files (WAV, MP3, FLAC, M4A, OGG, Opus)", onClick: async () => {
+      overBy ? jsx180("span", { className: "fss-total is-over", "data-testid": "fsh-sound-over", children: overBy }, "o") : null,
+      jsx180("span", { className: "fw-grow" }, "g"),
+      music2 ? jsx180("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-sound-from-music", disabled: full, title: `Add the Music selection: ${musicTitle}`, onClick: () => void addAudios([music2.path], musicSpan, "music_bed"), children: "From Music" }, "m") : null,
+      jsx180("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-sound-add", disabled: full, title: full ? `At most ${SOUND_MAX_FILES} files` : "Add voice or music files (WAV, MP3, FLAC, M4A, OGG, Opus)", onClick: async () => {
         const paths = await pick(true);
         if (paths && paths.length) await addAudios(paths);
       }, children: "Add…" }, "a")
     ] }, "h"),
-    sound2.audios.length ? jsx175("div", { className: "fss-list", children: sound2.audios.map((item, index) => jsx175(SoundRow, {
+    sound2.audios.length ? jsx180("div", { className: "fss-list", children: sound2.audios.map((item, index) => jsx180(SoundRow, {
       wb,
       item,
       index,
@@ -129261,8 +131320,8 @@ function FshSoundSection({ wb, target }) {
       onSpan: (change) => wb.setCatalogSound((current2) => ({ ...current2, audios: current2.audios.map((one, at2) => at2 === index ? { ...one, ...change } : one) })),
       onRemove: () => wb.setCatalogSound((current2) => ({ ...current2, audios: current2.audios.filter((_, at2) => at2 !== index) }))
     }, item.source + "|" + index)) }, "list") : null,
-    jsxs153("div", { className: "fss-path", children: [
-      jsx175("input", {
+    jsxs158("div", { className: "fss-path", children: [
+      jsx180("input", {
         type: "text",
         className: "fw-input",
         "data-testid": "fsh-sound-path",
@@ -129279,22 +131338,22 @@ function FshSoundSection({ wb, target }) {
           }
         }
       }, "i"),
-      typed.trim() ? jsx175("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-sound-path-add", onClick: addTyped, children: "Use" }, "u") : null
+      typed.trim() ? jsx180("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-sound-path-add", onClick: addTyped, children: "Use" }, "u") : null
     ] }, "p"),
-    refused && refused.zone === "refs" ? jsx175("p", { className: "fss-refused", role: "status", "data-testid": "fsh-sound-refused", "data-zone": "refs", title: refused.text, children: refused.text }, "refused" + refused.at) : null
+    refused && refused.zone === "refs" ? jsx180("p", { className: "fss-refused", role: "status", "data-testid": "fsh-sound-refused", "data-zone": "refs", title: refused.text, children: refused.text }, "refused" + refused.at) : null
   ] }, "refs") : null;
-  const clipsBlock = clipSound && clips.length ? jsxs153("div", { className: "fss-block", "data-testid": "fsh-sound-clips", children: [
-    jsx175("div", { className: "fss-head", children: jsx175("span", { className: "fsh-slot-name fss-t", title: SOUND_LINES.clip, children: "Clip sound" }) }, "h"),
-    jsx175("div", { className: "fss-list", children: clips.map((path, index) => {
+  const clipsBlock = clipSound && clips.length ? jsxs158("div", { className: "fss-block", "data-testid": "fsh-sound-clips", children: [
+    jsx180("div", { className: "fss-head", children: jsx180("span", { className: "fsh-slot-name fss-t", title: SOUND_LINES.clip, children: "Clip sound" }) }, "h"),
+    jsx180("div", { className: "fss-list", children: clips.map((path, index) => {
       const on = sound2.clipSound.includes(path);
       const measured = on ? measuredOf(`reference_videos/${index}`) : null;
       const name2 = basename(path);
-      return jsxs153("div", { className: "fss-row is-clip", role: "group", "aria-label": `Clip ${index + 1}: ${name2}`, "data-testid": "fsh-sound-clip", "data-path": path, title: path, children: [
-        jsx175(FwIcon, { name: "film" }, "i"),
-        jsx175("span", { className: "fss-name", children: name2 }, "n"),
-        measured && measured.has_sound === false ? jsx175("span", { className: "fss-warn", children: "no sound" }, "w") : jsx175("span", {}, "w"),
-        jsx175("div", { className: "fss-ctl", children: jsxs153("label", { className: "fsh-switch fss-clip", title: SOUND_LINES.clip, children: [
-          jsx175("input", {
+      return jsxs158("div", { className: "fss-row is-clip", role: "group", "aria-label": `Clip ${index + 1}: ${name2}`, "data-testid": "fsh-sound-clip", "data-path": path, title: path, children: [
+        jsx180(FwIcon, { name: "film" }, "i"),
+        jsx180("span", { className: "fss-name", children: name2 }, "n"),
+        measured && measured.has_sound === false ? jsx180("span", { className: "fss-warn", children: "no sound" }, "w") : jsx180("span", {}, "w"),
+        jsx180("div", { className: "fss-ctl", children: jsxs158("label", { className: "fsh-switch fss-clip", title: SOUND_LINES.clip, children: [
+          jsx180("input", {
             type: "checkbox",
             role: "switch",
             "aria-label": `Use this clip's sound: ${name2}`,
@@ -129302,47 +131361,47 @@ function FshSoundSection({ wb, target }) {
             checked: on,
             onChange: (event) => wb.setCatalogSound((current2) => ({ ...current2, clipSound: event.target.checked ? [...current2.clipSound, path] : current2.clipSound.filter((one) => one !== path) }))
           }, "i"),
-          jsx175("span", { className: "fsh-switch-t", children: "Use this clip's sound" }, "t")
+          jsx180("span", { className: "fsh-switch-t", children: "Use this clip's sound" }, "t")
         ] }) }, "c")
       ] }, path);
     }) }, "l")
   ] }, "clips") : null;
   const trackItem = sound2.track;
-  const trackBlock = track ? jsxs153("div", { className: cn66("fss-block", over === "track" && "is-over"), "data-testid": "fsh-sound-track", ...drop2("track", (paths) => setTrack(paths[0])), children: [
-    jsxs153("div", { className: "fss-head", children: [
-      jsx175("span", { className: "fsh-slot-name fss-t", title: SOUND_LINES.track, children: "Sound track" }, "t"),
-      jsx175("span", { className: "fw-grow" }, "g"),
-      music2 && !trackItem ? jsx175("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-track-from-music", title: `Use the Music selection: ${musicTitle}`, onClick: () => void setTrack(music2.path, musicSpan), children: "From Music" }, "m") : null,
-      jsx175("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-track-add", title: "Choose the sound track (plays from the first frame)", onClick: async () => {
+  const trackBlock = track ? jsxs158("div", { className: cn66("fss-block", over === "track" && "is-over"), "data-testid": "fsh-sound-track", ...drop2("track", (paths) => setTrack(paths[0])), children: [
+    jsxs158("div", { className: "fss-head", children: [
+      jsx180("span", { className: "fsh-slot-name fss-t", title: SOUND_LINES.track, children: "Sound track" }, "t"),
+      jsx180("span", { className: "fw-grow" }, "g"),
+      music2 && !trackItem ? jsx180("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-track-from-music", title: `Use the Music selection: ${musicTitle}`, onClick: () => void setTrack(music2.path, musicSpan), children: "From Music" }, "m") : null,
+      jsx180("button", { type: "button", className: "fw-btn fw-btn-secondary fss-add", "data-testid": "fsh-track-add", title: "Choose the sound track (plays from the first frame)", onClick: async () => {
         const [path] = await pick(false) || [];
         if (path) await setTrack(path);
       }, children: trackItem ? "Replace…" : "Add…" }, "a")
     ] }, "h"),
-    jsxs153("div", { className: "fss-meta", title: SOUND_LINES.track, children: [
+    jsxs158("div", { className: "fss-meta", title: SOUND_LINES.track, children: [
       // Lane w10-video item 7: label + value, the rule is the tooltip (SOUND_LINES.track).
-      jsx175("span", { "data-testid": "fsh-sound-track-at", children: `From frame 0 · ${lenText(shot)}` }, "f")
+      jsx180("span", { "data-testid": "fsh-sound-track-at", children: `From frame 0 · ${lenText(shot)}` }, "f")
     ] }, "m"),
-    trackItem ? jsxs153("div", { className: "fss-row", role: "group", "aria-label": `Sound track: ${basename(trackItem.source)}`, "data-testid": "fsh-sound-track-item", "data-path": trackItem.source, title: trackItem.source, children: [
-      jsx175(FwIcon, { name: "wave" }, "i"),
-      jsx175("span", { className: "fss-name", children: basename(trackItem.source) }, "n"),
-      jsx175("span", { className: "fss-len", "data-testid": "fsh-sound-len", title: "Length that plays (cut to the shot)", children: measuredOf("sound_track/0") ? lenText(measuredOf("sound_track/0").used_seconds) : "" }, "l"),
-      jsx175("button", { type: "button", className: "fsm-x fss-x", "data-testid": "fsh-sound-track-remove", title: "Remove the sound track", "aria-label": "Remove the sound track", onClick: () => wb.setCatalogSound((current2) => ({ ...current2, track: null })), children: "✕" }, "x"),
-      jsx175("div", { className: "fss-ctl", children: jsx175(SoundSpan, { item: trackItem, label: "the sound track", fileSeconds: measuredOf("sound_track/0") && measuredOf("sound_track/0").seconds, onChange: (change) => wb.setCatalogSound((current2) => ({ ...current2, track: { ...current2.track, ...change } })) }) }, "c")
+    trackItem ? jsxs158("div", { className: "fss-row", role: "group", "aria-label": `Sound track: ${basename(trackItem.source)}`, "data-testid": "fsh-sound-track-item", "data-path": trackItem.source, title: trackItem.source, children: [
+      jsx180(FwIcon, { name: "wave" }, "i"),
+      jsx180("span", { className: "fss-name", children: basename(trackItem.source) }, "n"),
+      jsx180("span", { className: "fss-len", "data-testid": "fsh-sound-len", title: "Length that plays (cut to the shot)", children: measuredOf("sound_track/0") ? lenText(measuredOf("sound_track/0").used_seconds) : "" }, "l"),
+      jsx180("button", { type: "button", className: "fsm-x fss-x", "data-testid": "fsh-sound-track-remove", title: "Remove the sound track", "aria-label": "Remove the sound track", onClick: () => wb.setCatalogSound((current2) => ({ ...current2, track: null })), children: "✕" }, "x"),
+      jsx180("div", { className: "fss-ctl", children: jsx180(SoundSpan, { item: trackItem, label: "the sound track", fileSeconds: measuredOf("sound_track/0") && measuredOf("sound_track/0").seconds, onChange: (change) => wb.setCatalogSound((current2) => ({ ...current2, track: { ...current2.track, ...change } })) }) }, "c")
     ] }, "it") : null,
-    refused && refused.zone === "track" ? jsx175("p", { className: "fss-refused", role: "status", "data-testid": "fsh-sound-refused", "data-zone": "track", title: refused.text, children: refused.text }, "refused" + refused.at) : null
+    refused && refused.zone === "track" ? jsx180("p", { className: "fss-refused", role: "status", "data-testid": "fsh-sound-refused", "data-zone": "track", title: refused.text, children: refused.text }, "refused" + refused.at) : null
   ] }, "track") : null;
-  return jsxs153("section", { className: "fw-sec fsh-sound", "data-blk": "sound", "data-testid": "fsh-sound", children: [
-    jsxs153("div", { className: "fw-sec-h is-fixed", children: [
-      jsx175(FwIcon, { name: "wave", className: "fw-sec-ic" }, "i"),
-      jsx175("span", { className: "fw-sec-t", children: "Voice & sound" }, "t")
+  return jsxs158("section", { className: "fw-sec fsh-sound", "data-blk": "sound", "data-testid": "fsh-sound", children: [
+    jsxs158("div", { className: "fw-sec-h is-fixed", children: [
+      jsx180(FwIcon, { name: "wave", className: "fw-sec-ic" }, "i"),
+      jsx180("span", { className: "fw-sec-t", children: "Voice & sound" }, "t")
     ] }, "h"),
-    jsxs153("div", { className: "fw-sec-b fss-body", children: [
+    jsxs158("div", { className: "fw-sec-b fss-body", children: [
       refsBlock,
       // The refusal sits under the part it is about (voice/music), else under the section's last part.
-      problem && refs ? jsx175("p", { className: "fss-problem", role: "status", "data-testid": "fsh-sound-problem", children: problem }, "pb") : null,
+      problem && refs ? jsx180("p", { className: "fss-problem", role: "status", "data-testid": "fsh-sound-problem", children: problem }, "pb") : null,
       trackBlock,
       clipsBlock,
-      problem && !refs ? jsx175("p", { className: "fss-problem", role: "status", "data-testid": "fsh-sound-problem", children: problem }, "pb") : null
+      problem && !refs ? jsx180("p", { className: "fss-problem", role: "status", "data-testid": "fsh-sound-problem", children: problem }, "pb") : null
     ] }, "b")
   ] });
 }
@@ -129514,7 +131573,7 @@ function useLedgerTakes(wb, listedJobs, projectId, focusId) {
 }
 
 // desktop/film-suite/src/shoot/chain/chain-view.js
-import { jsx as jsx176, jsxs as jsxs154 } from "react/jsx-runtime";
+import { jsx as jsx181, jsxs as jsxs159 } from "react/jsx-runtime";
 function ChainShootButton({ chain, short }) {
   const takes = chain.chain && Array.isArray(chain.chain.takes) ? chain.chain.takes.length : 0;
   const n = chain.why.length;
@@ -129523,7 +131582,7 @@ function ChainShootButton({ chain, short }) {
   const text2 = chain.busy === "shoot" ? "Sending…" : again && short ? `Again · ${n}` : full;
   const title = !chain.ready ? chain.reason || "Not ready" : again ? `${full}:
 ${chain.why.join("\n")}` : takes ? "Generate: nothing changed since the last take" : "Generate: the pictures at their marks, the guide as motion";
-  return jsx176("button", {
+  return jsx181("button", {
     type: "button",
     className: "fw-btn fw-btn-primary fw-btn-lg fw-generate fsh-chain-shoot",
     "data-testid": "fsh-chain-shoot",
@@ -129532,7 +131591,7 @@ ${chain.why.join("\n")}` : takes ? "Generate: nothing changed since the last tak
     disabled: !chain.ready || Boolean(chain.busy),
     title,
     onClick: () => void chain.shoot(),
-    children: jsx176("span", { className: "fsh-ch-shoot-t", children: text2 })
+    children: jsx181("span", { className: "fsh-ch-shoot-t", children: text2 })
   });
 }
 var AXES = [["zoom", "Zoom", (v) => `${v.toFixed(2)}×`], ["tx", "Pan", (v) => `${v >= 0 ? "+" : ""}${Math.round(v)}`], ["ty", "Tilt", (v) => `${v >= 0 ? "+" : ""}${Math.round(v)}`], ["rot_deg", "Roll", (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}°`]];
@@ -129541,12 +131600,12 @@ function ChainTakeCamera({ chain, jobId, done }) {
   const take = chain.takeOf(jobId);
   if (!take) return null;
   const cam = take.camera;
-  return jsxs154("div", { className: "fsh-ch-cam", "data-testid": "fsh-chain-camera", children: [
-    cam ? jsx176("p", { className: "fsh-ch-note", "data-testid": "fsh-chain-camera-note", title: "Camera transfer, measured on the guide and the take", children: cam.note }, "n") : jsx176(FwButton, { variant: "secondary", "data-testid": "fsh-chain-measure", disabled: !done || Boolean(chain.busy), title: done ? "Measure how much of the guide’s camera the take keeps" : "Only a finished take is measured", onClick: () => void chain.measure(jobId), children: chain.busy === "measure" ? "Measuring…" : "Measure camera" }, "m"),
-    cam ? jsx176("div", { className: "fsh-ch-axes", "data-testid": "fsh-chain-axes", children: AXES.map(([key, label2, fmt2]) => {
+  return jsxs159("div", { className: "fsh-ch-cam", "data-testid": "fsh-chain-camera", children: [
+    cam ? jsx181("p", { className: "fsh-ch-note", "data-testid": "fsh-chain-camera-note", title: "Camera transfer, measured on the guide and the take", children: cam.note }, "n") : jsx181(FwButton, { variant: "secondary", "data-testid": "fsh-chain-measure", disabled: !done || Boolean(chain.busy), title: done ? "Measure how much of the guide’s camera the take keeps" : "Only a finished take is measured", onClick: () => void chain.measure(jobId), children: chain.busy === "measure" ? "Measuring…" : "Measure camera" }, "m"),
+    cam ? jsx181("div", { className: "fsh-ch-axes", "data-testid": "fsh-chain-axes", children: AXES.map(([key, label2, fmt2]) => {
       const g = cam.guide && num4(cam.guide[key]) ? fmt2(cam.guide[key]) : "–", t2 = cam.take && num4(cam.take[key]) ? fmt2(cam.take[key]) : "–";
       const kept = cam.transfer && num4(cam.transfer[key]) ? ` · keeps ${Math.round(cam.transfer[key] * 100)} %` : "";
-      return jsxs154("span", { className: "fsh-ch-ax", "data-testid": "fsh-chain-axis", "data-axis": key, title: `${label2}: guide ${g} → take ${t2}${kept}`, children: [jsx176("span", { className: "fsh-ch-axl", children: label2 }, "l"), jsx176("span", { className: "fsh-ch-axv", children: `${g} → ${t2}` }, "v")] }, key);
+      return jsxs159("span", { className: "fsh-ch-ax", "data-testid": "fsh-chain-axis", "data-axis": key, title: `${label2}: guide ${g} → take ${t2}${kept}`, children: [jsx181("span", { className: "fsh-ch-axl", children: label2 }, "l"), jsx181("span", { className: "fsh-ch-axv", children: `${g} → ${t2}` }, "v")] }, key);
     }) }, "a") : null
   ] });
 }
@@ -129593,12 +131652,12 @@ var CHAIN_VIEW_CSS = `
 `;
 
 // desktop/film-suite/src/shoot/view/film-suite-shoot-view.js
-import { cn as cn67, useQuery as useQuery16, useValue as useValue41 } from "@hermes/plugin-sdk";
-import { jsx as jsx177, jsxs as jsxs155 } from "react/jsx-runtime";
+import { cn as cn67, useQuery as useQuery16, useValue as useValue45 } from "@hermes/plugin-sdk";
+import { jsx as jsx182, jsxs as jsxs160 } from "react/jsx-runtime";
 var FSH_INSP_W_KEY = "filmSuite.shoot.inspectorWidth";
 var FSH_DOCK_W_KEY = "filmSuite.shoot.dockWidth";
 function FilmSuiteShootView({ wb, suite }) {
-  const pageContext = useValue41($shootContext);
+  const pageContext = useValue45($shootContext);
   const project = wb.activeProject || pageContext && pageContext.project || null;
   const ownerScope = imageOwnerScope(project);
   const now = wb.now;
@@ -129678,7 +131737,7 @@ function FilmSuiteShootView({ wb, suite }) {
   const ratio = fshRatio(stage ? stageArgs.aspect_ratio || stageArgs.ratio : isH3 ? wb.h3Aspect : isCat ? wb.catalogValue("ratio") || wb.catalogValue("aspect_ratio") : wb.aspectRatio);
   const stageJob = stage && stage.kind === "job" ? stage.job : null;
   const modelFps = Math.round(Number(wb.selectedTarget && wb.selectedTarget.output && wb.selectedTarget.output.fps) || 24);
-  const shotCtx = useValue41($shootShotContext);
+  const shotCtx = useValue45($shootShotContext);
   const canPlay = Boolean(stageJob && stageJob.savedPath && desktopShell()) && videoFailed !== stageJob.savedPath;
   const posterSrc = useFshPoster(ownerScope, stageJob && stageJob.savedPath ? stageJob.id : "");
   const shownTakes = takes.slice(0, FSH_TAKES_LIMIT);
@@ -129735,7 +131794,7 @@ function FilmSuiteShootView({ wb, suite }) {
   };
   const modelGroups = shootModelGroups(wb);
   const model = selectedModel(modelGroups);
-  const reviewOpen = useValue41($reviewOpen);
+  const reviewOpen = useValue45($reviewOpen);
   const catSummary = () => {
     const parts = [];
     for (const control of catalogControls(wb.selectedTarget)) {
@@ -129820,15 +131879,15 @@ function FilmSuiteShootView({ wb, suite }) {
     const result = await wb.backfillRecipes();
     if (result) setBackfillLine(result);
   };
-  const moreBody = jsxs155("div", { className: "fsh-stack fsh-more-body", children: [
+  const moreBody = jsxs160("div", { className: "fsh-stack fsh-more-body", children: [
     // Lane p5c-frm (VID-057/061, Project charter decision 2): no Output folder / Browse… / File name here: every page writes
     // into the project's one output folder (Project settings); a project-less take goes to Downloads as before.
-    wb.selectedTarget?.capabilities?.version ? jsxs155("div", { className: "fsh-more-grp", "data-testid": "fsh-more-version", children: [
-      jsx177(FshField, { label: "Model version", children: jsx177("input", { type: "text", "aria-label": "Model version", "data-testid": "fsh-version", value: wb.version, placeholder: "Latest", spellCheck: false, onChange: (event) => wb.setVersion(event.target.value) }) }, "v")
+    wb.selectedTarget?.capabilities?.version ? jsxs160("div", { className: "fsh-more-grp", "data-testid": "fsh-more-version", children: [
+      jsx182(FshField, { label: "Model version", children: jsx182("input", { type: "text", "aria-label": "Model version", "data-testid": "fsh-version", value: wb.version, placeholder: "Latest", spellCheck: false, onChange: (event) => wb.setVersion(event.target.value) }) }, "v")
     ] }, "ver") : null,
-    !isCat ? jsxs155("div", { className: "fsh-more-grp", "data-testid": "fsh-more-recipe", children: [
-      jsx177("div", { className: "fim-label", children: "Settings from a video" }, "l"),
-      jsxs155("div", {
+    !isCat ? jsxs160("div", { className: "fsh-more-grp", "data-testid": "fsh-more-recipe", children: [
+      jsx182("div", { className: "fim-label", children: "Settings from a video" }, "l"),
+      jsxs160("div", {
         role: "button",
         tabIndex: 0,
         "aria-label": "Settings from a video",
@@ -129850,32 +131909,32 @@ function FilmSuiteShootView({ wb, suite }) {
         },
         children: [wb.recipeDropOver ? "Release to use its settings" : ""]
       }, "drop"),
-      jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-recipe-pick", title: "Read the prompt and settings a video was made with and put them back into the controls", onClick: () => void wb.restoreFromFile(), children: "Use settings from a file…" }, "pick")
+      jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-recipe-pick", title: "Read the prompt and settings a video was made with and put them back into the controls", onClick: () => void wb.restoreFromFile(), children: "Use settings from a file…" }, "pick")
     ] }, "rec") : null,
-    heldN ? jsxs155("div", { className: "fsh-more-grp", "data-testid": "fsh-more-held", children: [
-      jsxs155("div", { className: "fsh-more-h", children: [
-        jsx177("span", { className: "fim-label", title: "From before the update · not sent automatically", children: `Needs your OK · ${heldN}` }, "l"),
-        heldN > 1 ? jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-held-discard-all", title: "Remove all of them without sending any", onClick: () => wb.discardHeld(), children: "Remove all" }, "d") : null
+    heldN ? jsxs160("div", { className: "fsh-more-grp", "data-testid": "fsh-more-held", children: [
+      jsxs160("div", { className: "fsh-more-h", children: [
+        jsx182("span", { className: "fim-label", title: "From before the update · not sent automatically", children: `Needs your OK · ${heldN}` }, "l"),
+        heldN > 1 ? jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-held-discard-all", title: "Remove all of them without sending any", onClick: () => wb.discardHeld(), children: "Remove all" }, "d") : null
       ] }, "h"),
-      ...wb.heldQueue.map((entry2) => jsxs155(FshQueueRow, { entry: entry2, kind: "held", children: [
-        jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-held-resume", "aria-label": `Send: ${entry2.args && entry2.args.prompt || "this take"}`, onClick: () => wb.resumeHeld(entry2.key), children: "Send" }, "r"),
-        jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-held-discard", "aria-label": `Remove: ${entry2.args && entry2.args.prompt || "this take"}`, onClick: () => wb.discardHeld(entry2.key), children: "Remove" }, "x")
+      ...wb.heldQueue.map((entry2) => jsxs160(FshQueueRow, { entry: entry2, kind: "held", children: [
+        jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-held-resume", "aria-label": `Send: ${entry2.args && entry2.args.prompt || "this take"}`, onClick: () => wb.resumeHeld(entry2.key), children: "Send" }, "r"),
+        jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-held-discard", "aria-label": `Remove: ${entry2.args && entry2.args.prompt || "this take"}`, onClick: () => wb.discardHeld(entry2.key), children: "Remove" }, "x")
       ] }, entry2.key))
     ] }, "held") : null,
-    queuedN ? jsxs155("div", { className: "fsh-more-grp", "data-testid": "fsh-more-queue", children: [
-      jsxs155("div", { className: "fsh-more-h", children: [
-        jsx177("span", { className: "fim-label", children: `Waiting · ${queuedN}` }, "l"),
-        jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-queue-clear", title: "Remove every waiting take without sending it", onClick: () => wb.setPending([]), children: "Remove all" }, "c")
+    queuedN ? jsxs160("div", { className: "fsh-more-grp", "data-testid": "fsh-more-queue", children: [
+      jsxs160("div", { className: "fsh-more-h", children: [
+        jsx182("span", { className: "fim-label", children: `Waiting · ${queuedN}` }, "l"),
+        jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-queue-clear", title: "Remove every waiting take without sending it", onClick: () => wb.setPending([]), children: "Remove all" }, "c")
       ] }, "h"),
-      ...wb.pending.map((entry2, index) => jsxs155(FshQueueRow, { entry: entry2, kind: "queued", label: takeLabelOf(entry2.key), children: [
-        queuedN > 1 ? jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-queue-up", "aria-label": `Send ${takeLabelOf(entry2.key) || "this take"} earlier`, disabled: index === 0, onClick: () => moveQueued(entry2.key, -1), children: "↑ Earlier" }, "u") : null,
-        queuedN > 1 ? jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-queue-down", "aria-label": `Send ${takeLabelOf(entry2.key) || "this take"} later`, disabled: index === queuedN - 1, onClick: () => moveQueued(entry2.key, 1), children: "↓ Later" }, "d") : null,
-        jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-queue-remove", "aria-label": `Remove ${takeLabelOf(entry2.key) || "this take"} from the waiting list`, onClick: () => dropQueued(entry2.key), children: "Remove" }, "x")
+      ...wb.pending.map((entry2, index) => jsxs160(FshQueueRow, { entry: entry2, kind: "queued", label: takeLabelOf(entry2.key), children: [
+        queuedN > 1 ? jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-queue-up", "aria-label": `Send ${takeLabelOf(entry2.key) || "this take"} earlier`, disabled: index === 0, onClick: () => moveQueued(entry2.key, -1), children: "↑ Earlier" }, "u") : null,
+        queuedN > 1 ? jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-queue-down", "aria-label": `Send ${takeLabelOf(entry2.key) || "this take"} later`, disabled: index === queuedN - 1, onClick: () => moveQueued(entry2.key, 1), children: "↓ Later" }, "d") : null,
+        jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-queue-remove", "aria-label": `Remove ${takeLabelOf(entry2.key) || "this take"} from the waiting list`, onClick: () => dropQueued(entry2.key), children: "Remove" }, "x")
       ] }, entry2.key))
     ] }, "queue") : null,
-    wb.jobs.length ? jsxs155("div", { className: "fsh-more-grp", "data-testid": "fsh-more-backfill", children: [
-      jsx177("div", { className: "fim-label", children: "Older videos" }, "l"),
-      jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-backfill", title: backfillLine ? backfillLine.text : "Write the prompt and settings into earlier finished videos that do not carry them", "data-result": backfillLine ? backfillLine.tone : void 0, disabled: wb.backfilling, onClick: () => void runBackfill(), children: wb.backfilling ? "Adding settings…" : "Add settings to older videos" }, "b")
+    wb.jobs.length ? jsxs160("div", { className: "fsh-more-grp", "data-testid": "fsh-more-backfill", children: [
+      jsx182("div", { className: "fim-label", children: "Older videos" }, "l"),
+      jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-backfill", title: backfillLine ? backfillLine.text : "Write the prompt and settings into earlier finished videos that do not carry them", "data-result": backfillLine ? backfillLine.tone : void 0, disabled: wb.backfilling, onClick: () => void runBackfill(), children: wb.backfilling ? "Adding settings…" : "Add settings to older videos" }, "b")
       // Lane p5b-vid (VID-056): the result is a fact in the button's tooltip, not a status line.
     ] }, "bf") : null
   ] });
@@ -129884,8 +131943,8 @@ function FilmSuiteShootView({ wb, suite }) {
   const kfDuration = catalogControls(wb.selectedTarget).find((control) => control.id === "duration_seconds");
   const binScope = suite.openingFrame && suite.openingFrame.ownerScope || ownerScope;
   const binDropHint = binDropHintFor(wb, catMedia, isCat);
-  const keyframePane = jsxs155("div", { className: "fsh-work-in", children: [
-    jsx177(KeyframeEditor, kfControl ? {
+  const keyframePane = jsxs160("div", { className: "fsh-work-in", children: [
+    jsx182(KeyframeEditor, kfControl ? {
       value: wb.keyframes,
       onChange: setKeyframesByHand,
       maxFrame: wb.catalogMaxFrame,
@@ -129915,9 +131974,9 @@ function FilmSuiteShootView({ wb, suite }) {
       hint: binDropHint
     }, "kf")
   ] });
-  const continuePane = jsxs155("div", { className: "fsh-work-in is-continue", children: [
-    jsx177("p", { className: "fsh-wnote", children: MODES.video_continuation.detail }, "n"),
-    wb.video ? jsx177(ContinuationTimeline, { source: wb.video, approvedRoots: wb.approvedRoots, preparing: wb.preparingSelection, playing: wb.preparingPlayback, onPrepare: (range) => void wb.prepareSelectedContinuation(range), onPlay: (range) => void wb.playContinuationSelection(range), onRangeChange: wb.setContinuationRange }, "tl") : jsx177("p", { className: "fsh-wnote", "data-testid": "fsh-cont-empty", children: "No source clip" }, "e")
+  const continuePane = jsxs160("div", { className: "fsh-work-in is-continue", children: [
+    jsx182("p", { className: "fsh-wnote", children: MODES.video_continuation.detail }, "n"),
+    wb.video ? jsx182(ContinuationTimeline, { source: wb.video, approvedRoots: wb.approvedRoots, preparing: wb.preparingSelection, playing: wb.preparingPlayback, onPrepare: (range) => void wb.prepareSelectedContinuation(range), onPlay: (range) => void wb.playContinuationSelection(range), onRangeChange: wb.setContinuationRange }, "tl") : jsx182("p", { className: "fsh-wnote", "data-testid": "fsh-cont-empty", children: "No source clip" }, "e")
   ] });
   const workPane = wb.selectedTarget?.capabilities?.keyframes ? keyframePane : wb.selectedTarget?.capabilities?.continuation ? continuePane : null;
   const continueFrom = (job) => {
@@ -129934,56 +131993,56 @@ function FilmSuiteShootView({ wb, suite }) {
   };
   const stageBox = (() => {
     if (state === "empty") {
-      return jsx177("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": state, children: jsx177(EmptySurface, { skin: "result", className: "fim-rbox-empty", children: null }) });
+      return jsx182("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": state, children: jsx182(EmptySurface, { skin: "result", className: "fim-rbox-empty", children: null }) });
     }
     if (state === "media") {
-      return jsx177("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": state, children: jsxs155("div", { className: "fsh-media", children: [
-        jsx177(FshPoster, { ownerScope, id: foreign.id, alt: foreign.label }, "p"),
-        jsx177("span", { className: "fsh-note", "data-testid": "fsh-foreign-note", children: "This clip was made outside this Video history, so only its poster frame is shown." }, "n")
+      return jsx182("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": state, children: jsxs160("div", { className: "fsh-media", children: [
+        jsx182(FshPoster, { ownerScope, id: foreign.id, alt: foreign.label }, "p"),
+        jsx182("span", { className: "fsh-note", "data-testid": "fsh-foreign-note", children: "This clip was made outside this Video history, so only its poster frame is shown." }, "n")
       ] }) });
     }
     if (state === "queued" || state === "sending" || state === "running") {
-      return jsx177("div", { className: cn67("fim-rbox fsh-box", state !== "queued" && "is-running"), "data-testid": "fsh-box", "data-state": state, children: jsxs155("div", { className: "fim-wait fsh-wait", role: "status", children: [
-        state === "queued" ? jsx177("span", { className: "fsh-glyph", "data-glyph": "clock", "aria-hidden": true, children: "◷" }, "g") : jsx177("span", { className: "fsh-glyph", "data-glyph": "spinner", "aria-hidden": true, children: jsx177(Spinner, { label: "Running", size: "lg" }) }, "g"),
-        jsx177("span", { "data-testid": "fsh-stage-line", "data-surface": "stage-line", title: state === "queued" && stageJob ? "Place in the shared line" : "The clock runs from when Generate was pressed.", children: fshTakeLine(stage, now, wb, aheadOf(stage)) }, "t")
+      return jsx182("div", { className: cn67("fim-rbox fsh-box", state !== "queued" && "is-running"), "data-testid": "fsh-box", "data-state": state, children: jsxs160("div", { className: "fim-wait fsh-wait", role: "status", children: [
+        state === "queued" ? jsx182("span", { className: "fsh-glyph", "data-glyph": "clock", "aria-hidden": true, children: "◷" }, "g") : jsx182("span", { className: "fsh-glyph", "data-glyph": "spinner", "aria-hidden": true, children: jsx182(Spinner, { label: "Running", size: "lg" }) }, "g"),
+        jsx182("span", { "data-testid": "fsh-stage-line", "data-surface": "stage-line", title: state === "queued" && stageJob ? "Place in the shared line" : "The clock runs from when Generate was pressed.", children: fshTakeLine(stage, now, wb, aheadOf(stage)) }, "t")
       ] }) });
     }
     if (state === "failed") {
-      return jsx177("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": state, children: jsxs155("div", { className: "fsh-failed", role: "alert", children: [
-        jsx177("b", { className: "fim-fail", children: `✕ ${REASON_LABELS[stageJob.outcome] || "Generation failed"}` }, "b"),
-        jsx177("p", { className: "fsh-reason", "data-testid": "fsh-fail-plain", children: stageJob.reasonText ? stageJob.reasonText : failNamed || (failRaw ? plainFailure(failRaw) : "No reason was given.") }, "r"),
-        failReason ? jsxs155("details", { className: "fsh-fail-details", "data-diagnostic": "true", children: [jsx177("summary", { children: "Details" }, "s"), jsx177("p", { className: "fsh-reason select-text", "data-testid": "fsh-fail-reason", children: failReason }, "r")] }, "det") : null,
-        oom ? jsxs155("p", { className: "fsh-hint", "data-testid": "fsh-oom-hint", children: [
+      return jsx182("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": state, children: jsxs160("div", { className: "fsh-failed", role: "alert", children: [
+        jsx182("b", { className: "fim-fail", children: `✕ ${REASON_LABELS[stageJob.outcome] || "Generation failed"}` }, "b"),
+        jsx182("p", { className: "fsh-reason", "data-testid": "fsh-fail-plain", children: stageJob.reasonText ? stageJob.reasonText : failNamed || (failRaw ? plainFailure(failRaw) : "No reason was given.") }, "r"),
+        failReason ? jsxs160("details", { className: "fsh-fail-details", "data-diagnostic": "true", children: [jsx182("summary", { children: "Details" }, "s"), jsx182("p", { className: "fsh-reason select-text", "data-testid": "fsh-fail-reason", children: failReason }, "r")] }, "det") : null,
+        oom ? jsxs160("p", { className: "fsh-hint", "data-testid": "fsh-oom-hint", children: [
           "What to try: ",
-          concurrent.length ? jsx177("span", { "data-testid": "fsh-oom-concurrent", children: `The Jobs list records ${concurrent.length === 1 ? "another job" : `${concurrent.length} other jobs`} running while this take ran: ${concurrent.map((other) => `${JOB_MODULE_LABEL[other.module] || other.module} “${fshClip(other.label, 40)}”`).join(", ")}. They share the video memory. ` }, "c") : null,
+          concurrent.length ? jsx182("span", { "data-testid": "fsh-oom-concurrent", children: `The Jobs list records ${concurrent.length === 1 ? "another job" : `${concurrent.length} other jobs`} running while this take ran: ${concurrent.map((other) => `${JOB_MODULE_LABEL[other.module] || other.module} “${fshClip(other.label, 40)}”`).join(", ")}. They share the video memory. ` }, "c") : null,
           levers.length ? `A lower ${levers.join(" or a lower ")} needs less memory.` : ""
         ] }, "h") : null,
-        jsxs155("div", { className: "fsh-fail-actions", children: [
-          replayable && sameTarget ? jsx177("button", { type: "button", className: "fim-generate fsh-retry", "data-testid": "fsh-retry", disabled: Boolean(retryBlocked), title: retryBlocked || "Retry as a new take", onClick: () => void retry(), children: "Retry" }, "retry") : stageJob.entry ? jsx177("button", { type: "button", className: "fim-generate fsh-retry", "data-testid": "fsh-load-retry", title: replayable ? "Load settings (the take used another model)" : "Load settings (the take cannot be resent as it was)", onClick: loadAndFocus, children: "Load settings" }, "load") : null,
-          jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-diagnostic": "true", "data-testid": "fsh-copy-error", title: "Copy the full error text", onClick: () => void copyError(), children: "Copy error" }, "copy"),
-          retryBlocked ? jsx177("span", { className: "fsh-why", children: retryBlocked }, "why") : null,
-          copyNote ? jsx177("span", { className: "fsh-why", role: "status", "data-testid": "fsh-copy-note", children: copyNote }, "cn") : null
+        jsxs160("div", { className: "fsh-fail-actions", children: [
+          replayable && sameTarget ? jsx182("button", { type: "button", className: "fim-generate fsh-retry", "data-testid": "fsh-retry", disabled: Boolean(retryBlocked), title: retryBlocked || "Retry as a new take", onClick: () => void retry(), children: "Retry" }, "retry") : stageJob.entry ? jsx182("button", { type: "button", className: "fim-generate fsh-retry", "data-testid": "fsh-load-retry", title: replayable ? "Load settings (the take used another model)" : "Load settings (the take cannot be resent as it was)", onClick: loadAndFocus, children: "Load settings" }, "load") : null,
+          jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-diagnostic": "true", "data-testid": "fsh-copy-error", title: "Copy the full error text", onClick: () => void copyError(), children: "Copy error" }, "copy"),
+          retryBlocked ? jsx182("span", { className: "fsh-why", children: retryBlocked }, "why") : null,
+          copyNote ? jsx182("span", { className: "fsh-why", role: "status", "data-testid": "fsh-copy-note", children: copyNote }, "cn") : null
         ] }, "a")
       ] }) });
     }
     if (canPlay) {
-      return jsx177(FshPlayer, { src: mediaStreamUrl(stageJob.savedPath), poster: posterSrc, label: stagePrompt || "Clip", fps: fshMs(Number(stageArgs.fps)), frames: stageJob.mctx && Number.isInteger(stageJob.mctx.delivered_frames) ? stageJob.mctx.delivered_frames : null, onError: () => setVideoFailed(stageJob.savedPath) });
+      return jsx182(FshPlayer, { src: mediaStreamUrl(stageJob.savedPath), poster: posterSrc, label: stagePrompt || "Clip", fps: fshMs(Number(stageArgs.fps)), frames: stageJob.mctx && Number.isInteger(stageJob.mctx.delivered_frames) ? stageJob.mctx.delivered_frames : null, onError: () => setVideoFailed(stageJob.savedPath) });
     }
-    return jsx177("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": state, children: jsxs155("div", { className: "fsh-media", children: [
-      jsx177(FshPoster, { ownerScope, id: stageJob.id, alt: stagePrompt }, "p"),
-      jsx177("span", { className: "fsh-note", "data-testid": "fsh-noplay", children: desktopShell() ? "The clip file could not be opened here. Show it in its folder instead." : "Playback needs the Hermes desktop app." }, "n")
+    return jsx182("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": state, children: jsxs160("div", { className: "fsh-media", children: [
+      jsx182(FshPoster, { ownerScope, id: stageJob.id, alt: stagePrompt }, "p"),
+      jsx182("span", { className: "fsh-note", "data-testid": "fsh-noplay", children: desktopShell() ? "The clip file could not be opened here. Show it in its folder instead." : "Playback needs the Hermes desktop app." }, "n")
     ] }) });
   })();
   const stageActions = stageJob ? [
-    (state === "running" || state === "queued") && canCancelJob(stageJob) ? jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-cancel", disabled: wb.cancellingIds.includes(stageJob.id), onClick: () => void wb.cancelJob(stageJob), children: wb.cancellingIds.includes(stageJob.id) ? "Cancelling…" : "Cancel" }, "cancel") : null
+    (state === "running" || state === "queued") && canCancelJob(stageJob) ? jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-cancel", disabled: wb.cancellingIds.includes(stageJob.id), onClick: () => void wb.cancelJob(stageJob), children: wb.cancellingIds.includes(stageJob.id) ? "Cancelling…" : "Cancel" }, "cancel") : null
   ].filter(Boolean) : [];
   const takeActions = stageJob ? [
-    stageJob.entry && matches2 ? jsx177("span", { className: "fsh-match", "data-testid": "fsh-matches", children: "The controls hold these settings" }, "match") : null,
-    stageJob.entry && !matches2 || state === "done" && stageJob.savedPath && continueOffered ? jsx177("div", { className: "fsh-tk-row", role: "group", "aria-label": "Take settings", children: [
-      stageJob.entry && !matches2 ? jsx177(FwButton, { "data-testid": "fsh-reuse", title: "Put this take’s prompt and settings back into the controls", onClick: () => useSettings2(stageJob), children: "Use these settings" }, "reuse") : null,
-      state === "done" && stageJob.savedPath && continueOffered ? jsx177(FwButton, { "data-testid": "fsh-continue-take", title: "Continue from this take", onClick: () => continueFrom(stageJob), children: "Continue from this take" }, "cont") : null
+    stageJob.entry && matches2 ? jsx182("span", { className: "fsh-match", "data-testid": "fsh-matches", children: "The controls hold these settings" }, "match") : null,
+    stageJob.entry && !matches2 || state === "done" && stageJob.savedPath && continueOffered ? jsx182("div", { className: "fsh-tk-row", role: "group", "aria-label": "Take settings", children: [
+      stageJob.entry && !matches2 ? jsx182(FwButton, { "data-testid": "fsh-reuse", title: "Put this take’s prompt and settings back into the controls", onClick: () => useSettings2(stageJob), children: "Use these settings" }, "reuse") : null,
+      state === "done" && stageJob.savedPath && continueOffered ? jsx182(FwButton, { "data-testid": "fsh-continue-take", title: "Continue from this take", onClick: () => continueFrom(stageJob), children: "Continue from this take" }, "cont") : null
     ] }, "row-a") : null,
-    state === "done" ? jsx177(FshFinish, { wb, job: stageJob }, "finish") : null
+    state === "done" ? jsx182(FshFinish, { wb, job: stageJob }, "finish") : null
   ].filter(Boolean) : [];
   const kfLaneOn = Boolean(wb.keyframesControl || wb.selectedTarget?.capabilities?.keyframes);
   const [kfBusy, setKfBusy] = useState(false);
@@ -130071,24 +132130,24 @@ function FilmSuiteShootView({ wb, suite }) {
     stageJob && generationDurationMilliseconds(stageJob) !== null ? `took ${elapsedClock(generationDurationMilliseconds(stageJob))}` : ""
   ].filter(Boolean).join(" · ");
   const capFull = Boolean(stageActions.length);
-  const caption = state !== "empty" ? jsx177("div", { className: "fsh-caption", "data-testid": "fsh-caption", children: [stageActions.length ? jsx177("div", { className: "fsh-actions", children: stageActions }, "a") : null] }, "cap") : null;
-  const numOr = (v, unit2) => v !== "" && v !== null && v !== void 0 && Number(v) > 0 ? `${Number(v)} ${unit2}` : "";
+  const caption = state !== "empty" ? jsx182("div", { className: "fsh-caption", "data-testid": "fsh-caption", children: [stageActions.length ? jsx182("div", { className: "fsh-actions", children: stageActions }, "a") : null] }, "cap") : null;
+  const numOr = (v, unit3) => v !== "" && v !== null && v !== void 0 && Number(v) > 0 ? `${Number(v)} ${unit3}` : "";
   const shotSpec = [wb.takeLength ? `${secondsText(wb.takeLength.seconds)} s` : numOr(isCat ? wb.catalogValue("duration_seconds") : wb.durationRaw ? wb.durationSeconds : "", "s"), String((isCat ? wb.catalogValue("aspect_ratio") || wb.catalogValue("ratio") : wb.aspectRatio !== "auto" && wb.aspectRatio) || "").replace(/\s*\(.*\)$/, ""), numOr(isCat ? wb.catalogValue("megapixels") : "", "MP")].filter(Boolean).join(" · ");
-  const shotHead = state === "empty" ? jsxs155("span", { className: "fsh-vtitle", "data-testid": "fsh-vhead", "data-doc-title": "", children: [
-    jsx177("span", { className: "fsh-showing", "data-testid": "fsh-vhead-shot", title: shotCtx && shotCtx.label || "Shot", children: shotCtx && shotCtx.label || "Shot" }, "s"),
-    shotSpec ? jsx177("span", { className: "fsh-recorded", "data-testid": "fsh-vhead-spec", title: `${shotSpec} · ${modelFps} fps${wb.takeLength ? ` · ${wb.takeLength.frames} frames${wb.takeLength.note ? ". " + wb.takeLength.note : ""}` : ""}`, children: shotSpec }, "p") : null
+  const shotHead = state === "empty" ? jsxs160("span", { className: "fsh-vtitle", "data-testid": "fsh-vhead", "data-doc-title": "", children: [
+    jsx182("span", { className: "fsh-showing", "data-testid": "fsh-vhead-shot", title: shotCtx && shotCtx.label || "Shot", children: shotCtx && shotCtx.label || "Shot" }, "s"),
+    shotSpec ? jsx182("span", { className: "fsh-recorded", "data-testid": "fsh-vhead-spec", title: `${shotSpec} · ${modelFps} fps${wb.takeLength ? ` · ${wb.takeLength.frames} frames${wb.takeLength.note ? ". " + wb.takeLength.note : ""}` : ""}`, children: shotSpec }, "p") : null
   ] }) : null;
   const showName = foreign ? "Video from Media" : stage && stage.label;
-  const showing = state !== "empty" && (stage || foreign) ? jsxs155("span", { className: "fsh-vtitle", "data-doc-title": "", children: [
-    jsx177("span", { className: "fsh-showing", "data-testid": "fsh-showing", "data-job-id": foreign ? void 0 : stage.id, "data-take": foreign ? void 0 : stage.label, "data-surface": "stage", "data-recorded": recorded || void 0, title: recorded ? `${showName} · ${recorded}` : showName, children: showName }, "l")
+  const showing = state !== "empty" && (stage || foreign) ? jsxs160("span", { className: "fsh-vtitle", "data-doc-title": "", children: [
+    jsx182("span", { className: "fsh-showing", "data-testid": "fsh-showing", "data-job-id": foreign ? void 0 : stage.id, "data-take": foreign ? void 0 : stage.label, "data-surface": "stage", "data-recorded": recorded || void 0, title: recorded ? `${showName} · ${recorded}` : showName, children: showName }, "l")
   ] }) : null;
   const nextLabel = `Take ${takes.length + 1}`;
   const nextPlace = wb.pending.length + (wb.outgoing ? 1 : 0) + (wb.activeJobs.length ? 1 : 0);
   const nextShown = canGenerate && Boolean(String(typed || "").trim());
   const nextWhen = nextPlace ? `waits · ${fshOrdinal(nextPlace)} in line` : "next";
-  const nextCard = nextShown ? jsxs155("div", { className: "fim-take fsh-take is-next", "data-testid": "fsh-next-card", "aria-label": `${nextLabel}: made by Generate`, title: `${nextLabel} is made when you press Generate`, children: [
-    jsx177("span", { className: "fsh-take-pic", children: jsx177("span", { className: "fsh-take-state", children: jsx177("span", { className: "fsh-take-word", children: nextWhen }) }) }, "pic"),
-    jsx177("span", { className: "fsh-take-cap", children: jsx177("span", { className: "fsh-take-label", children: nextLabel }) }, "cap")
+  const nextCard = nextShown ? jsxs160("div", { className: "fim-take fsh-take is-next", "data-testid": "fsh-next-card", "aria-label": `${nextLabel}: made by Generate`, title: `${nextLabel} is made when you press Generate`, children: [
+    jsx182("span", { className: "fsh-take-pic", children: jsx182("span", { className: "fsh-take-state", children: jsx182("span", { className: "fsh-take-word", children: nextWhen }) }) }, "pic"),
+    jsx182("span", { className: "fsh-take-cap", children: jsx182("span", { className: "fsh-take-label", children: nextLabel }) }, "cap")
   ] }, "next") : null;
   const ctlFocus = (testid) => setTimeout(() => {
     const frame = frameRef.current, node = frame && (frame.closest(".fsp-slot") || frame).querySelector(`[data-testid="${testid}"]`);
@@ -130154,7 +132213,7 @@ function FilmSuiteShootView({ wb, suite }) {
     }
   };
   const takeFoot = bodyTab === "take" && Boolean(stageJob);
-  const sheetHead = (prefix) => jsx177(SideSheetHeader, { prefix, options: [["controls", "Shot"], ["take", "Take"], ["history", "History"]].map(([id, label2]) => ({ id, label: label2 })), value: sheetValue, onChange: pickSheet, onClose: () => setSheet("") });
+  const sheetHead = (prefix) => jsx182(SideSheetHeader, { prefix, options: [["controls", "Shot"], ["take", "Take"], ["history", "History"]].map(([id, label2]) => ({ id, label: label2 })), value: sheetValue, onChange: pickSheet, onClose: () => setSheet("") });
   const stateWord2 = { queued: "Waiting", sending: "Sending", running: "Running", failed: "Failed", done: "Done", media: "From Media" };
   const metaRows = foreign ? [["Made", mediaSubline(foreign)]] : stage ? [
     ["State", state === "media" ? stateWord2.media : fshStateWord(stage) || stateWord2[state] || ""],
@@ -130169,35 +132228,35 @@ function FilmSuiteShootView({ wb, suite }) {
   ].filter((row2) => row2 && row2[1]) : [];
   const panes = usePaneWidths({ fwW: frameW, dockOpen: false, keys: { insp: FSH_INSP_W_KEY, dock: FSH_DOCK_W_KEY }, defaults: (width) => ({ insp: width >= 1800 ? 340 : 320, dock: 200 }) });
   const nextModel = wb.selectedTarget && (wb.selectedTarget.display_label || wb.selectedTarget.label) || providerName || "";
-  const nextBlock = nextShown ? jsxs155("section", { className: "fsh-next", "data-testid": "fsh-next", "aria-label": "Next take", children: [
-    jsxs155("p", { className: "fsh-next-h", children: [jsx177("span", { children: `Next: ${nextLabel}` }, "l"), jsx177("span", { className: "fsh-next-w", children: nextPlace ? `${fshOrdinal(nextPlace)} in line` : "" }, "w")] }, "h"),
-    jsx177("p", { className: "fsh-next-p", title: String(typed || "").trim(), children: String(typed || "").trim() }, "p"),
-    jsx177("p", { className: "fsh-next-m", children: [nextModel, settingsSummary2, etaText].filter(Boolean).join(" · ") }, "m")
+  const nextBlock = nextShown ? jsxs160("section", { className: "fsh-next", "data-testid": "fsh-next", "aria-label": "Next take", children: [
+    jsxs160("p", { className: "fsh-next-h", children: [jsx182("span", { children: `Next: ${nextLabel}` }, "l"), jsx182("span", { className: "fsh-next-w", children: nextPlace ? `${fshOrdinal(nextPlace)} in line` : "" }, "w")] }, "h"),
+    jsx182("p", { className: "fsh-next-p", title: String(typed || "").trim(), children: String(typed || "").trim() }, "p"),
+    jsx182("p", { className: "fsh-next-m", children: [nextModel, settingsSummary2, etaText].filter(Boolean).join(" · ") }, "m")
   ] }, "next") : null;
-  const takePanel = jsxs155("div", { className: "fw-dbody fsh-dock-take", "data-testid": "fsh-dock-take", children: stage || foreign ? [
+  const takePanel = jsxs160("div", { className: "fw-dbody fsh-dock-take", "data-testid": "fsh-dock-take", children: stage || foreign ? [
     nextBlock,
-    nextBlock ? jsx177("p", { className: "fsh-next-sep", children: "Shown" }, "sep-l") : null,
-    jsx177("p", { className: "fw-info-title", children: foreign ? "Video from Media" : stage.label }, "t"),
-    stageJob && state === "done" ? jsx177(FshTakeMarks, { scope: ownerScope, id: stageJob.id }, "marks") : null,
-    stageJob && chain.active ? jsx177(ChainTakeCamera, { chain, jobId: stageJob.id, done: state === "done" }, "cam-chain") : null,
+    nextBlock ? jsx182("p", { className: "fsh-next-sep", children: "Shown" }, "sep-l") : null,
+    jsx182("p", { className: "fw-info-title", children: foreign ? "Video from Media" : stage.label }, "t"),
+    stageJob && state === "done" ? jsx182(FshTakeMarks, { scope: ownerScope, id: stageJob.id }, "marks") : null,
+    stageJob && chain.active ? jsx182(ChainTakeCamera, { chain, jobId: stageJob.id, done: state === "done" }, "cam-chain") : null,
     // w39-p2-video: the take's actions sit in whole rows that share one right edge (FSH_TAKE_CSS .fsh-tk-row).
-    takeActions.length ? jsx177("div", { className: "fsh-tk-acts", "data-testid": "fsh-take-actions", children: takeActions }, "acts") : null,
-    jsx177("dl", { className: "fw-meta", "data-testid": "fsh-take-meta", children: metaRows.flatMap(([k, v]) => [jsx177("dt", { children: k }, k + "-t"), jsx177("dd", { title: v, children: v }, k + "-d")]) }, "m"),
-    stagePrompt ? jsx177("p", { className: "fw-prompt-read", "data-testid": "fsh-take-prompt", children: stagePrompt }, "p") : null,
+    takeActions.length ? jsx182("div", { className: "fsh-tk-acts", "data-testid": "fsh-take-actions", children: takeActions }, "acts") : null,
+    jsx182("dl", { className: "fw-meta", "data-testid": "fsh-take-meta", children: metaRows.flatMap(([k, v]) => [jsx182("dt", { children: k }, k + "-t"), jsx182("dd", { title: v, children: v }, k + "-d")]) }, "m"),
+    stagePrompt ? jsx182("p", { className: "fw-prompt-read", "data-testid": "fsh-take-prompt", children: stagePrompt }, "p") : null,
     // Take continuation (lane fs-obvb): in the Take tab, beside the lineage, so the viewer row stays as it was.
-    stageJob ? jsx177(TakeContinuation, { wb, job: stageJob, takes, state, open: bridgeFor === stageJob.id, onOpen: () => setBridgeFor(stageJob.id), onClose: () => setBridgeFor(null), onPlace: suite.onPlaceWithParent || null }, "cont") : null,
-    isH3x(wb.selectedTarget) ? jsx177("div", { className: "fsh-chips fsh-tk-camera", children: jsx177(FshCameraField, { wb, target: wb.selectedTarget }) }, "cam") : null
-  ] : [nextBlock, jsx177("p", { className: "fw-faint", children: "No take." }, "e"), isH3x(wb.selectedTarget) ? jsx177("div", { className: "fsh-chips fsh-tk-camera", children: jsx177(FshCameraField, { wb, target: wb.selectedTarget }) }, "cam") : null] });
+    stageJob ? jsx182(TakeContinuation, { wb, job: stageJob, takes, state, open: bridgeFor === stageJob.id, onOpen: () => setBridgeFor(stageJob.id), onClose: () => setBridgeFor(null), onPlace: suite.onPlaceWithParent || null }, "cont") : null,
+    isH3x(wb.selectedTarget) ? jsx182("div", { className: "fsh-chips fsh-tk-camera", children: jsx182(FshCameraField, { wb, target: wb.selectedTarget }) }, "cam") : null
+  ] : [nextBlock, jsx182("p", { className: "fw-faint", children: "No take." }, "e"), isH3x(wb.selectedTarget) ? jsx182("div", { className: "fsh-chips fsh-tk-camera", children: jsx182(FshCameraField, { wb, target: wb.selectedTarget }) }, "cam") : null] });
   const etaSeconds = (() => {
     const m = String(wb.selectedTarget?.eta_label || "").match(/(\d+)(?:-(\d+))?\s*min/);
     return m ? Number(m[2] || m[1]) * 60 : providerDescriptor(wb.selectedProviderId, wb.catalog).location === "local" ? 120 : 0;
   })();
   const soundTrack = wb.catalogSound && wb.catalogSound.track ? wb.catalogSound.track : null;
   const idleTransport = !(canPlay && state === "done" && !showWork) && !viewTake;
-  const workNode = workMode ? jsx177("div", { className: "fsh-work", "data-testid": "fsh-work", "data-work": wb.mode, hidden: !showWork, children: workPane }, "work") : null;
+  const workNode = workMode ? jsx182("div", { className: "fsh-work", "data-testid": "fsh-work", "data-work": wb.mode, hidden: !showWork, children: workPane }, "work") : null;
   const inNode = takeInWindowNode(wb, takes, modelFps, fshArgs);
   const { contLine, genCount, batchWaiting } = footFacts(wb, takes, modelFps, fshArgs, isCat, isH3x(wb.selectedTarget));
-  const strip2 = jsx177(FshShotStrip, {
+  const strip2 = jsx182(FshShotStrip, {
     wb,
     takes,
     stage,
@@ -130218,8 +132277,8 @@ function FilmSuiteShootView({ wb, suite }) {
       if (workMode) setWorkView("take");
     }
   }, "strip");
-  const historyPanel = jsx177("div", { className: "fw-dbody fsh-dock-history", "data-testid": "fsh-dock-history", children: jsx177(FshHistory, { takes, ledger: listedJobs, changes: shotHistory.changes, onUndo: shotHistory.undo, ownIds: shotHistory.own, since: shotHistory.since, catalog: wb.catalog }) });
-  return jsx177("div", { className: "fim-host", children: jsxs155("div", {
+  const historyPanel = jsx182("div", { className: "fw-dbody fsh-dock-history", "data-testid": "fsh-dock-history", children: jsx182(FshHistory, { takes, ledger: listedJobs, changes: shotHistory.changes, onUndo: shotHistory.undo, ownIds: shotHistory.own, since: shotHistory.since, catalog: wb.catalog }) });
+  return jsx182("div", { className: "fim-host", children: jsxs160("div", {
     ref: frameRef,
     className: cn67("fw fsh", state === "empty" && !showWork && "is-empty", capFull && "has-cap", canPlay && state === "done" && "has-bar", showWork && "is-work", layout2 === "rail" && "has-rail", layout2 === "strip" && "has-strip", safeArea && "is-safe"),
     "data-testid": "fsh",
@@ -130243,23 +132302,23 @@ function FilmSuiteShootView({ wb, suite }) {
       }
     },
     children: [
-      jsx177("style", { children: FIM_CSS + FW_CSS + FSH_CSS + FSS_CSS + TAKE_CONTINUATION_CSS + FSH_STRIP_CSS + FSH_TAKE_CSS + FSH_MFILES_CSS + CHAIN_VIEW_CSS + UNDO_REDO_CSS }, "css"),
+      jsx182("style", { children: FIM_CSS + FW_CSS + FSH_CSS + FSS_CSS + TAKE_CONTINUATION_CSS + FSH_STRIP_CSS + FSH_TAKE_CSS + FSH_MFILES_CSS + CHAIN_VIEW_CSS + UNDO_REDO_CSS }, "css"),
       ...PaneSplitters({ panes, fwW: frameW, dockOpen: false, flip: true }),
       // ---- inspector ----
-      jsxs155("aside", { className: "fw-insp", "aria-label": "Shot, take and history", "data-testid": "fsh-controls", "data-tab": bodyTab, children: [
+      jsxs160("aside", { className: "fw-insp", "aria-label": "Shot, take and history", "data-testid": "fsh-controls", "data-tab": bodyTab, children: [
         sheetHead("fsh-sheet-insp"),
-        jsx177("div", { className: "fw-dtabs fsh-rtabs", children: jsx177(FwTabs, { label: "Panels", testid: "fsh-dock-tabs", tabs: [{ id: "shot", label: "Shot" }, { id: "take", label: "Take" }, { id: "history", label: "History" }], value: dockShown, onChange: setDockTab }) }, "tabs"),
+        jsx182("div", { className: "fw-dtabs fsh-rtabs", children: jsx182(FwTabs, { label: "Panels", testid: "fsh-dock-tabs", tabs: [{ id: "shot", label: "Shot" }, { id: "take", label: "Take" }, { id: "history", label: "History" }], value: dockShown, onChange: setDockTab }) }, "tabs"),
         bodyTab === "take" ? takePanel : bodyTab === "history" ? historyPanel : null,
         // Shoot P1b: the body scrolls with edge fades; the media section scrolls on its own first (CSS).
-        bodyTab !== "shot" ? null : jsx177(FshFadeScroll, { className: "fw-insp-b fim-ctl-scroll", testid: "fsh-body", wrapClass: "fsh-insp-fs", children: [
-          wb.projectSaveIssue ? jsxs155("div", { className: "fsh-banner", role: "alert", children: [
-            jsx177("span", { children: wb.projectSaveIssue.kind === "conflict" ? "Project changed elsewhere. Your local changes are kept." : "Saving Video failed. Your local changes are kept." }, "t"),
-            wb.projectSaveIssue.kind === "conflict" ? jsx177(ToolbarButton, { type: "button", className: "fim-btn", onClick: wb.reloadProjectState, children: "Reload" }, "r") : null,
-            jsx177(ToolbarButton, { type: "button", className: "fim-btn", onClick: wb.retryProjectSave, children: "Retry" }, "y")
+        bodyTab !== "shot" ? null : jsx182(FshFadeScroll, { className: "fw-insp-b fim-ctl-scroll", testid: "fsh-body", wrapClass: "fsh-insp-fs", children: [
+          wb.projectSaveIssue ? jsxs160("div", { className: "fsh-banner", role: "alert", children: [
+            jsx182("span", { children: wb.projectSaveIssue.kind === "conflict" ? "Project changed elsewhere. Your local changes are kept." : "Saving Video failed. Your local changes are kept." }, "t"),
+            wb.projectSaveIssue.kind === "conflict" ? jsx182(ToolbarButton, { type: "button", className: "fim-btn", onClick: wb.reloadProjectState, children: "Reload" }, "r") : null,
+            jsx182(ToolbarButton, { type: "button", className: "fim-btn", onClick: wb.retryProjectSave, children: "Retry" }, "y")
           ] }, "save") : null,
-          wb.heldQueue.length ? jsxs155("div", { className: "fsh-banner", role: "status", "data-testid": "fsh-held", children: [
-            jsx177("span", { children: `${wb.heldQueue.length} ${wb.heldQueue.length === 1 ? "take" : "takes"} from before the update ${wb.heldQueue.length === 1 ? "needs" : "need"} your OK; nothing is sent automatically.` }, "t"),
-            jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-held-review", onClick: () => {
+          wb.heldQueue.length ? jsxs160("div", { className: "fsh-banner", role: "status", "data-testid": "fsh-held", children: [
+            jsx182("span", { children: `${wb.heldQueue.length} ${wb.heldQueue.length === 1 ? "take" : "takes"} from before the update ${wb.heldQueue.length === 1 ? "needs" : "need"} your OK; nothing is sent automatically.` }, "t"),
+            jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-held-review", onClick: () => {
               setMoreOpen(true);
               setTimeout(() => {
                 if (moreRef.current) moreRef.current.scrollIntoView({ block: "nearest" });
@@ -130268,13 +132327,13 @@ function FilmSuiteShootView({ wb, suite }) {
           ] }, "held") : null,
           ...fshModelHead({ wb, model, modelGroups, pickProvider, healthTone, healthTitle, healthText, runtimeNote, isCat, modeOptions, continueShown: (target) => Boolean(mctxContinue && target && target.provider_id === stageJob.providerId && startContinuation(wb, target.continuation_role === "prepend" ? "prepend" : "extend", stageJob) && (setWorkView("take"), true)) }),
           // p8-vid VID-108
-          jsx177(FshPresetSeg, { wb, target: wb.selectedTarget }, "preset"),
+          jsx182(FshPresetSeg, { wb, target: wb.selectedTarget }, "preset"),
           // w35-ui GEM-224: Turbo | Raw under the model, as on Image
           // Composer: grows with the text (CSS field-sizing), at most 360 px.
-          jsxs155(FwSection, { id: "prompt", testid: "fsh-prompt", className: "fim-prompt", title: "Prompt", icon: "pencil", fixed: true, children: [
-            jsx177(FshShotContext, {}, "ctx"),
+          jsxs160(FwSection, { id: "prompt", testid: "fsh-prompt", className: "fim-prompt", title: "Prompt", icon: "pencil", fixed: true, children: [
+            jsx182(FshShotContext, {}, "ctx"),
             // P3S-4: the + Frame shot's context line
-            jsx177("div", { className: "fw-composer fsh-composer", children: jsx177("textarea", {
+            jsx182("div", { className: "fw-composer fsh-composer", children: jsx182("textarea", {
               ref: promptRef,
               rows: 4,
               value: typed,
@@ -130286,54 +132345,54 @@ function FilmSuiteShootView({ wb, suite }) {
               onChange: (event) => setTyped(event.target.value)
             }) }, "w"),
             // Shoot P1b: a rewrite is a real state and shows on the counter row; the literal promise is only a tooltip.
-            jsxs155(FieldRow, { className: "fw-row fsh-pmeta", "data-testid": "image-action-bar", children: [
-              isCat && wb.catalogValue("prompt_extend") === true ? jsx177("span", { className: "fw-faint fsh-literal is-rewrite", "data-testid": "fsh-literal", title: `${providerName || "The model"} may rewrite this prompt (Rewrite prompt for the model is on).`, children: `${providerName} may rewrite it` }, "lit") : null,
-              jsx177("span", { className: "fw-grow" }, "g"),
+            jsxs160(FieldRow, { className: "fw-row fsh-pmeta", "data-testid": "image-action-bar", children: [
+              isCat && wb.catalogValue("prompt_extend") === true ? jsx182("span", { className: "fw-faint fsh-literal is-rewrite", "data-testid": "fsh-literal", title: `${providerName || "The model"} may rewrite this prompt (Rewrite prompt for the model is on).`, children: `${providerName} may rewrite it` }, "lit") : null,
+              jsx182("span", { className: "fw-grow" }, "g"),
               // F3b correction 4: the word-for-word promise is the counter's tooltip, not copy.
-              counter ? jsx177("span", { className: "fw-faint fsh-count", "data-testid": "fsh-count", title: isCat && wb.catalogValue("prompt_extend") === true ? void 0 : "Sent word for word", children: counter }, "c") : null
+              counter ? jsx182("span", { className: "fw-faint fsh-count", "data-testid": "fsh-count", title: isCat && wb.catalogValue("prompt_extend") === true ? void 0 : "Sent word for word", children: counter }, "c") : null
             ] }, "meta")
           ] }, "prompt"),
-          catMedia.length ? jsx177(FshMediaSlots, { wb, target: wb.selectedTarget, providerLabel: providerName, ownerScope: suite.openingFrame && suite.openingFrame.ownerScope || ownerScope, takeOf: (path) => {
+          catMedia.length ? jsx182(FshMediaSlots, { wb, target: wb.selectedTarget, providerLabel: providerName, ownerScope: suite.openingFrame && suite.openingFrame.ownerScope || ownerScope, takeOf: (path) => {
             const t2 = takes.find((x) => x.kind === "job" && x.job && x.job.savedPath === path);
             const m = t2 && t2.job.mctx;
             return t2 ? { label: t2.label, id: t2.job.id, aspect: m && Number(m.width) > 0 && Number(m.height) > 0 ? `${Number(m.width)} / ${Number(m.height)}` : "" } : null;
           } }, "media") : null,
-          isCat && !isH3 ? jsx177(FshSoundSection, { wb, target: wb.selectedTarget }, "sound") : null,
+          isCat && !isH3 ? jsx182(FshSoundSection, { wb, target: wb.selectedTarget }, "sound") : null,
           // Board E11: the collapsible sections, fed from the catalog and /generation/h3/controls.
-          jsx177(FshShotSections, { wb, target: wb.selectedTarget, steps: chain.steps, chainActive: chain.active }, "sections"),
-          !isCat && wb.mode !== "text_to_video" ? jsxs155(FwSection, { id: "start", testid: "fsh-start", title: wb.mode === "image_to_video" ? "Picture" : wb.mode === "keyframes_to_video" ? "Keyframes" : "Source clip", icon: wb.mode === "image_to_video" ? "image" : wb.mode === "keyframes_to_video" ? "kf" : "film", fixed: true, children: [
-            wb.mode === "image_to_video" ? jsx177(AssetField, { id: "fsh-image", label: "Opening frame", hint: "PNG · JPEG · WebP · 10 MB", kind: "image", value: wb.image, onChange: wb.setImage, onNotice: (text2) => wb.note(text2, "warn") }, "img") : null,
-            wb.mode === "keyframes_to_video" ? jsxs155("p", { className: "fim-hint fsh-more", "data-testid": "fsh-kf-line", children: [
+          jsx182(FshShotSections, { wb, target: wb.selectedTarget, steps: chain.steps, chainActive: chain.active }, "sections"),
+          !isCat && wb.mode !== "text_to_video" ? jsxs160(FwSection, { id: "start", testid: "fsh-start", title: wb.mode === "image_to_video" ? "Picture" : wb.mode === "keyframes_to_video" ? "Keyframes" : "Source clip", icon: wb.mode === "image_to_video" ? "image" : wb.mode === "keyframes_to_video" ? "kf" : "film", fixed: true, children: [
+            wb.mode === "image_to_video" ? jsx182(AssetField, { id: "fsh-image", label: "Opening frame", hint: "PNG · JPEG · WebP · 10 MB", kind: "image", value: wb.image, onChange: wb.setImage, onNotice: (text2) => wb.note(text2, "warn") }, "img") : null,
+            wb.mode === "keyframes_to_video" ? jsxs160("p", { className: "fim-hint fsh-more", "data-testid": "fsh-kf-line", children: [
               keyframeCount + " of " + MAX_KEYFRAMES + " keyframes have an image." + (showWork ? "" : " "),
-              showWork ? null : jsx177("button", { type: "button", className: "fim-link", "data-testid": "fsh-kf-edit", onClick: () => setWorkView("editor"), children: "Edit keyframes" }, "e")
+              showWork ? null : jsx182("button", { type: "button", className: "fim-link", "data-testid": "fsh-kf-edit", onClick: () => setWorkView("editor"), children: "Edit keyframes" }, "e")
             ] }, "kf") : null,
-            wb.mode === "video_continuation" ? jsxs155("div", { className: "fsh-stack", "data-testid": "fsh-cont-src", children: [
-              jsx177(AssetField, { id: "fsh-video", label: "Source clip", hint: "MP4 · 50 MB · 15 s", kind: "video", value: wb.video, onChange: (value) => {
+            wb.mode === "video_continuation" ? jsxs160("div", { className: "fsh-stack", "data-testid": "fsh-cont-src", children: [
+              jsx182(AssetField, { id: "fsh-video", label: "Source clip", hint: "MP4 · 50 MB · 15 s", kind: "video", value: wb.video, onChange: (value) => {
                 wb.setContinuationVideo(value);
                 wb.setContinuationRange(null);
                 wb.setParent(null);
                 wb.setContinuationPreflight(null);
                 wb.setPreviewAsset(null);
               }, onNotice: (text2) => wb.note(text2, "warn") }, "vid"),
-              wb.continuationPreflight ? jsxs155("div", { className: "fsh-banner", role: "status", "data-testid": "fsh-preflight", children: [jsx177("span", { children: continuationPreflightMessage(wb.continuationPreflight) }, "t"), jsx177(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-trim-last", disabled: wb.preparingContinuation, onClick: () => void wb.prepareContinuation(), children: wb.preparingContinuation ? "Preparing…" : "Trim last 15 s" }, "b")] }, "pf") : null,
-              jsx177("p", { className: "fim-hint fsh-more", children: wb.video ? "Range in the editor" : "No source clip" }, "h")
+              wb.continuationPreflight ? jsxs160("div", { className: "fsh-banner", role: "status", "data-testid": "fsh-preflight", children: [jsx182("span", { children: continuationPreflightMessage(wb.continuationPreflight) }, "t"), jsx182(ToolbarButton, { type: "button", className: "fim-btn", "data-testid": "fsh-trim-last", disabled: wb.preparingContinuation, onClick: () => void wb.prepareContinuation(), children: wb.preparingContinuation ? "Preparing…" : "Trim last 15 s" }, "b")] }, "pf") : null,
+              jsx182("p", { className: "fim-hint fsh-more", children: wb.video ? "Range in the editor" : "No source clip" }, "h")
             ] }, "cont") : null
           ] }, "start") : null,
-          jsx177("div", { ref: moreRef, className: "fsh-more-wrap", children: jsx177(FimBlock, { id: "more", testid: "fsh-more", title: "More", summary: moreSummary || "Output folder, recipes, queue", open: moreOpen, onToggle: () => setMoreOpen(!moreOpen), children: moreBody }) }, "more")
+          jsx182("div", { ref: moreRef, className: "fsh-more-wrap", children: jsx182(FimBlock, { id: "more", testid: "fsh-more", title: "More", summary: moreSummary || "Output folder, recipes, queue", open: moreOpen, onToggle: () => setMoreOpen(!moreOpen), children: moreBody }) }, "more")
         ] }, "body"),
-        jsxs155(InspectorFooter, { skin: "shoot", className: "fw-insp-f fsh-foot", "data-testid": "fsh-foot", children: [
-          jsx177("div", { className: "fw-sheetbtns", role: "group", "aria-label": "Open a side sheet", children: [["controls", "sliders", "Shot"], ["take", "film", "Take"], ["history", "history", "History"]].map(([id, icon, label2]) => jsx177(FwButton, { icon, "aria-label": label2, title: label2, "data-testid": `fsh-sheet-btn-${id}`, "aria-pressed": sheetValue === id, onClick: () => sheetValue === id ? setSheet("") : pickSheet(id) }, id)) }, "sb"),
-          issue ? jsx177("div", { className: "fim-issue fsh-issue", role: "alert", "data-testid": "fsh-issue", children: issue }, "issue") : null,
-          doneNote2 ? jsx177("div", { className: "fw-faint fsh-done-note", role: "status", "data-testid": "fsh-done-note", title: doneNote2.text, children: doneNote2.text }, "done") : null,
+        jsxs160(InspectorFooter, { skin: "shoot", className: "fw-insp-f fsh-foot", "data-testid": "fsh-foot", children: [
+          jsx182("div", { className: "fw-sheetbtns", role: "group", "aria-label": "Open a side sheet", children: [["controls", "sliders", "Shot"], ["take", "film", "Take"], ["history", "history", "History"]].map(([id, icon, label2]) => jsx182(FwButton, { icon, "aria-label": label2, title: label2, "data-testid": `fsh-sheet-btn-${id}`, "aria-pressed": sheetValue === id, onClick: () => sheetValue === id ? setSheet("") : pickSheet(id) }, id)) }, "sb"),
+          issue ? jsx182("div", { className: "fim-issue fsh-issue", role: "alert", "data-testid": "fsh-issue", children: issue }, "issue") : null,
+          doneNote2 ? jsx182("div", { className: "fw-faint fsh-done-note", role: "status", "data-testid": "fsh-done-note", title: doneNote2.text, children: doneNote2.text }, "done") : null,
           // Lane p5b-vid (VID-056, charter Video decision 4): the footer holds only Generate × N; the reason is a fact in
           // Generate's tooltip, and this row is its screen-reader description only (aria-describedby), never on screen.
-          jsxs155("div", { className: cn67("fsh-why-row fw-sr", !why && "is-empty"), "data-testid": "fsh-why-row", children: [
+          jsxs160("div", { className: cn67("fsh-why-row fw-sr", !why && "is-empty"), "data-testid": "fsh-why-row", children: [
             // A missing input (no prompt / picture) is no sentence: Generate is just disabled (p0-fix item 2).
-            jsx177("span", { className: "fim-why fw-why", id: "fsh-generate-why", "data-testid": "fsh-generate-why", role: "status", title: whyShown || void 0, children: whyShown }, "why"),
-            fix ? jsx177(FwButton, { variant: "ghost", className: "fsh-fix", "data-testid": "fsh-fix", title: fix.label, onClick: fix.run, children: fix.label }, "fix") : null
+            jsx182("span", { className: "fim-why fw-why", id: "fsh-generate-why", "data-testid": "fsh-generate-why", role: "status", title: whyShown || void 0, children: whyShown }, "why"),
+            fix ? jsx182(FwButton, { variant: "ghost", className: "fsh-fix", "data-testid": "fsh-fix", title: fix.label, onClick: fix.run, children: fix.label }, "fix") : null
           ] }, "whyrow"),
           // G-B: one fixed meta line above Generate (cost shortens; time and the no-stop lock keep their width).
-          takeFoot ? jsx177(FwButton, {
+          takeFoot ? jsx182(FwButton, {
             variant: "primary",
             large: true,
             className: "fsh-cut",
@@ -130344,15 +132403,15 @@ function FilmSuiteShootView({ wb, suite }) {
             onClick: () => void addToCut(),
             children: cutBusy ? "Adding…" : chainTake ? "Use in cut" : "Add to cut"
           }, "cut") : null,
-          takeFoot && cutWhy ? jsx177("span", { className: "fim-why fw-why fsh-cut-why", id: "fsh-cut-why", "data-testid": "fsh-cut-why", children: cutWhy }, "cutwhy") : null,
-          chain.active && !takeFoot ? jsx177(ChainShootButton, { chain, short: frameW > 0 && frameW < 600 }, "chain-shoot") : jsxs155(GenerateButton, { ref: generateRef, type: "button", className: takeFoot ? "fw-btn fw-btn-secondary fw-generate is-quiet" : "fw-btn fw-btn-primary fw-btn-lg fw-generate", "data-testid": "fsh-generate", disabled: !canGenerate, disabledReason: why ? `Generate · ${why}` : void 0, title: whyShown || (busyNow ? "Generate: this take waits and starts when the current one is done" : genCount > 1 ? `Generate ${genCount} takes, seeds n to n+${genCount - 1} (Ctrl+Enter)` : "Generate (Ctrl+Enter)"), "aria-describedby": whyShown ? "fsh-generate-why" : void 0, onClick: generate, children: [
-            jsx177("span", { children: wb.submitting ? "Sending…" : "Generate" }, "l"),
-            jsx177("span", { className: "fw-kbd fim-kbd", "aria-hidden": "true", children: SUBMIT_KEYS.join(" ") }, "k")
+          takeFoot && cutWhy ? jsx182("span", { className: "fim-why fw-why fsh-cut-why", id: "fsh-cut-why", "data-testid": "fsh-cut-why", children: cutWhy }, "cutwhy") : null,
+          chain.active && !takeFoot ? jsx182(ChainShootButton, { chain, short: frameW > 0 && frameW < 600 }, "chain-shoot") : jsxs160(GenerateButton, { ref: generateRef, type: "button", className: takeFoot ? "fw-btn fw-btn-secondary fw-generate is-quiet" : "fw-btn fw-btn-primary fw-btn-lg fw-generate", "data-testid": "fsh-generate", disabled: !canGenerate, disabledReason: why ? `Generate · ${why}` : void 0, title: whyShown || (busyNow ? "Generate: this take waits and starts when the current one is done" : genCount > 1 ? `Generate ${genCount} takes, seeds n to n+${genCount - 1} (Ctrl+Enter)` : "Generate (Ctrl+Enter)"), "aria-describedby": whyShown ? "fsh-generate-why" : void 0, onClick: generate, children: [
+            jsx182("span", { children: wb.submitting ? "Sending…" : "Generate" }, "l"),
+            jsx182("span", { className: "fw-kbd fim-kbd", "aria-hidden": "true", children: SUBMIT_KEYS.join(" ") }, "k")
           ] }, "g"),
-          jsx177(FshCount, { wb, target: wb.selectedTarget }, "n"),
+          jsx182(FshCount, { wb, target: wb.selectedTarget }, "n"),
           // Lane w10-video item 5 (board E12): under Generate × N one line "Local · about 2 min · Take 7"
           // (where it runs, the usual time, the next take number); what is unknown is left out.
-          takeFoot ? null : jsx177(FshNextLine, {
+          takeFoot ? null : jsx182(FshNextLine, {
             where: model ? model.group === "Local" ? "Local" : model.where : providerName,
             price: runsLocal ? "" : cost.kind !== "free" && !/\bfree\b/i.test(costText) ? costText : "",
             priceTitle: costFull,
@@ -130364,13 +132423,13 @@ function FilmSuiteShootView({ wb, suite }) {
         ] }, "foot")
       ] }, "insp"),
       // ---- viewer bar ----
-      jsxs155("div", { className: "fw-bar fsh-vbar", "data-testid": "fsh-vbar", children: [
+      jsxs160("div", { className: "fw-bar fsh-vbar", "data-testid": "fsh-vbar", children: [
         showing || shotHead,
         // w33-design GEM-201 point 2: Undo / Redo directly after the document name (the shared pair; Video's settings history)
-        jsx177(UndoRedoPair, { undo: { can: Boolean(lastOwn), what: lastOwn ? lastOwn.what || "the last change" : "", run: () => shotHistory.undo(lastOwn), testid: "fsh-tool-undo" }, redo: { can: false, testid: "fsh-tool-redo" } }, "undo"),
-        jsx177("span", { className: "fw-faint fsh-live", "data-testid": "fsh-live", children: fshLiveLine(wb) }, "live"),
-        jsx177("span", { className: "fw-grow" }, "g"),
-        workMode && takes.length ? jsx177(FwSeg, {
+        jsx182(UndoRedoPair, { undo: { can: Boolean(lastOwn), what: lastOwn ? lastOwn.what || "the last change" : "", run: () => shotHistory.undo(lastOwn), testid: "fsh-tool-undo" }, redo: { can: false, testid: "fsh-tool-redo" } }, "undo"),
+        jsx182("span", { className: "fw-faint fsh-live", "data-testid": "fsh-live", children: fshLiveLine(wb) }, "live"),
+        jsx182("span", { className: "fw-grow" }, "g"),
+        workMode && takes.length ? jsx182(FwSeg, {
           label: "Show",
           testid: "fsh-work-toggle",
           value: showWork ? "editor" : "take",
@@ -130380,7 +132439,7 @@ function FilmSuiteShootView({ wb, suite }) {
           },
           options: [["editor", wb.mode === "video_continuation" ? "Source & range" : "Editor"], ["take", "Latest take"]].map(([id, label2]) => ({ id, label: label2, attrs: { "data-view": id } }))
         }, "tog") : null,
-        jsx177(FwSeg, { label: "View", testid: "fsh-view", value: reviewOpen ? "compare" : "player", onChange: (id) => {
+        jsx182(FwSeg, { label: "View", testid: "fsh-view", value: reviewOpen ? "compare" : "player", onChange: (id) => {
           if (id === "player" && reviewOpen) closeReview();
         }, options: [
           { id: "player", label: "Player", icon: "player" },
@@ -130389,13 +132448,13 @@ function FilmSuiteShootView({ wb, suite }) {
         ] }, "view")
       ] }, "bar"),
       // ---- canvas: the take, its transport, caption and takes strip (unchanged) ----
-      jsx177("div", { className: "fw-canvas fsh-canvas", "data-testid": "fsh-canvas", children: jsx177("div", { className: "fsh-stage", "data-testid": "fsh-stage", children: jsxs155("div", { className: "fsh-stage-in", children: [
-        jsxs155("div", { className: "fsh-main", children: [
-          jsx177("div", { className: cn67("fsh-playarea", showWork && !viewTake && "is-idle"), children: jsxs155("div", { className: "fsh-frame", children: [showWork && !viewTake ? jsx177("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": "empty", children: takes.length === 0 ? jsx177(EmptySurface, { skin: "result", className: "fim-rbox-empty", children: null }) : null }) : stageBox, showWork ? null : caption] }) }, "play"),
+      jsx182("div", { className: "fw-canvas fsh-canvas", "data-testid": "fsh-canvas", children: jsx182("div", { className: "fsh-stage", "data-testid": "fsh-stage", children: jsxs160("div", { className: "fsh-stage-in", children: [
+        jsxs160("div", { className: "fsh-main", children: [
+          jsx182("div", { className: cn67("fsh-playarea", showWork && !viewTake && "is-idle"), children: jsxs160("div", { className: "fsh-frame", children: [showWork && !viewTake ? jsx182("div", { className: "fim-rbox fsh-box", "data-testid": "fsh-box", "data-state": "empty", children: takes.length === 0 ? jsx182(EmptySurface, { skin: "result", className: "fim-rbox-empty", children: null }) : null }) : stageBox, showWork ? null : caption] }) }, "play"),
           strip2
         ] }, "main")
       ] }) }) }, "canvas"),
-      wb.previewAsset ? jsx177(MediaPreview, { asset: wb.previewAsset, onClose: () => wb.setPreviewAsset(null) }, "preview") : null
+      wb.previewAsset ? jsx182(MediaPreview, { asset: wb.previewAsset, onClose: () => wb.setPreviewAsset(null) }, "preview") : null
     ]
   }) });
 }
@@ -130404,15 +132463,15 @@ var FSH_MORE_OPEN_KEY = "filmSuite.shoot.moreOpen";
 
 // desktop/film-suite/src/shoot/workspace/shoot-workspace.js
 import React10 from "react";
-import { jsx as jsx178, jsxs as jsxs156 } from "react/jsx-runtime";
+import { jsx as jsx183, jsxs as jsxs161 } from "react/jsx-runtime";
 function ShootWorkspace(props) {
   const wb = useShootWorkbench(props);
   const suite = props.suite;
-  if (!suite) return jsx178(ShootWorkspaceView, { wb });
+  if (!suite) return jsx183(ShootWorkspaceView, { wb });
   const musicOn = suite.module === "music";
-  return jsxs156(React10.Fragment, { children: [
-    jsx178("div", { className: "fsh-side", hidden: !musicOn, "data-side": "music", children: jsx178(FilmSuiteMusicView, { wb, suite }) }, "music"),
-    jsx178("div", { className: "fsh-side", hidden: musicOn, "data-side": "shoot", children: jsx178(FilmSuiteShootView, { wb, suite }) }, "shoot")
+  return jsxs161(React10.Fragment, { children: [
+    jsx183("div", { className: "fsh-side", hidden: !musicOn, "data-side": "music", children: jsx183(FilmSuiteMusicView, { wb, suite }) }, "music"),
+    jsx183("div", { className: "fsh-side", hidden: musicOn, "data-side": "shoot", children: jsx183(FilmSuiteShootView, { wb, suite }) }, "shoot")
   ] });
 }
 
@@ -130774,12 +132833,12 @@ var FILM_SUITE_PAGE_CSS = FW_SPIN_CSS + `
 var FILM_SUITE_PAGE_CSS_ALL = FILM_SUITE_PAGE_CSS + EMPTY_WELL_CSS;
 
 // desktop/film-suite/src/page/frame/frame-bar.js
-import { cn as cn69, Tip as Tip10, useValue as useValue42 } from "@hermes/plugin-sdk";
-import { jsx as jsx180, jsxs as jsxs158 } from "react/jsx-runtime";
+import { cn as cn69, Tip as Tip13, useValue as useValue46 } from "@hermes/plugin-sdk";
+import { jsx as jsx185, jsxs as jsxs163 } from "react/jsx-runtime";
 
 // desktop/film-suite/src/project/settings/project-menu.js
 import { cn as cn68 } from "@hermes/plugin-sdk";
-import { jsx as jsx179, jsxs as jsxs157 } from "react/jsx-runtime";
+import { jsx as jsx184, jsxs as jsxs162 } from "react/jsx-runtime";
 var PROJECT_MENU_RECENT = 5;
 var guarded2 = (action) => () => {
   void refuseWhileBusy().then((busy2) => {
@@ -130846,7 +132905,7 @@ function ProjectMenu({ project, anchorRef, onClose, onAll, onSettings }) {
       items[next].focus();
     }
   };
-  const item = (key, label2, onClick, extra = {}) => jsxs157("button", {
+  const item = (key, label2, onClick, extra = {}) => jsxs162("button", {
     type: "button",
     role: extra.radio ? "menuitemradio" : "menuitem",
     className: cn68("fpm-i fw-b", extra.current && "is-current"),
@@ -130858,22 +132917,22 @@ function ProjectMenu({ project, anchorRef, onClose, onAll, onSettings }) {
     onClick: extra.disabled ? void 0 : onClick,
     tabIndex: -1,
     children: [
-      jsx179("span", { className: "fpm-ck", "aria-hidden": "true", children: extra.current ? jsx179("svg", { viewBox: "0 0 16 16", children: jsx179("path", { d: "M3.5 8.5l3 3 6-7" }) }) : null }, "ck"),
-      jsx179("span", { className: "fpm-t", "data-user-text": extra.user ? "1" : void 0, children: label2 }, "t"),
-      extra.meta ? jsx179("span", { className: "fpm-m", "data-testid": "project-menu-count", children: extra.meta }, "m") : null
+      jsx184("span", { className: "fpm-ck", "aria-hidden": "true", children: extra.current ? jsx184("svg", { viewBox: "0 0 16 16", children: jsx184("path", { d: "M3.5 8.5l3 3 6-7" }) }) : null }, "ck"),
+      jsx184("span", { className: "fpm-t", "data-user-text": extra.user ? "1" : void 0, children: label2 }, "t"),
+      extra.meta ? jsx184("span", { className: "fpm-m", "data-testid": "project-menu-count", children: extra.meta }, "m") : null
     ]
   }, key);
   const countText = (p) => Number.isInteger(p.item_count) ? `${p.item_count} ${p.item_count === 1 ? "item" : "items"}` : "";
-  return jsxs157("div", { ref, className: "fpm", role: "menu", "aria-label": "Project", "data-testid": "project-menu", "data-ready": recent === null ? "false" : "true", onKeyDown, children: [
+  return jsxs162("div", { ref, className: "fpm", role: "menu", "aria-label": "Project", "data-testid": "project-menu", "data-ready": recent === null ? "false" : "true", onKeyDown, children: [
     ...rows.map((p) => item("recent-" + p.project_id, p.name, run(guarded2(() => p.project_id === currentId ? null : openRecent(p))), { radio: true, current: p.project_id === currentId, user: true, meta: countText(p), disabled: p.available === false, title: p.project_id === currentId ? `${p.name} · open now` : `Open ${p.name}` })),
-    rows.length ? jsx179("div", { className: "fpm-sep", role: "separator" }, "sep") : null,
+    rows.length ? jsx184("div", { className: "fpm-sep", role: "separator" }, "sep") : null,
     item("new", "New project…", run(() => {
       onAll();
       guarded2(() => openDirectory(true))();
     }), { title: "Pick a folder for a new project" }),
     item("open", "Open folder…", run(guarded2(() => openDirectory(false))), { title: "Open a folder that holds a project" }),
     item("settings", "Project settings…", run(onSettings), { disabled: !project, title: project ? "Project settings" : "Loose work has no project settings" }),
-    jsx179("div", { className: "fpm-sep", role: "separator" }, "sep2"),
+    jsx184("div", { className: "fpm-sep", role: "separator" }, "sep2"),
     item("all", "All projects", run(onAll), { title: "Start" })
   ] });
 }
@@ -130896,8 +132955,8 @@ function relativeTo(root, path, name2) {
 }
 function FolderPath({ text: text2, root, name: name2, testid }) {
   const rel = relativeTo(root, text2, name2);
-  if (!rel) return jsx179(MidPath, { text: text2, testid });
-  return jsx179("span", { className: "fps-path is-rel", "data-testid": testid, "data-path": text2, "data-relative": "true", "data-user-text": "1", title: text2, children: rel });
+  if (!rel) return jsx184(MidPath, { text: text2, testid });
+  return jsx184("span", { className: "fps-path is-rel", "data-testid": testid, "data-path": text2, "data-relative": "true", "data-user-text": "1", title: text2, children: rel });
 }
 function ValueField({ value, onApply, testid, label: label2, title }) {
   const [draft, setDraft] = useState(value || "");
@@ -130906,7 +132965,7 @@ function ValueField({ value, onApply, testid, label: label2, title }) {
   }, [value]);
   const dirty = draft !== (value || "");
   const revert = () => setDraft(value || "");
-  return jsx179("input", {
+  return jsx184("input", {
     className: "fps-in",
     "data-testid": testid,
     "aria-label": label2,
@@ -130972,7 +133031,7 @@ function MidPath({ text: text2, testid, className }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, [text2]);
-  return jsx179("span", { ref, className: cn68("fps-path", className, !text2 && "is-none"), "data-testid": testid, "data-path": text2 || "", "data-user-text": "1", title: text2 || "", children: text2 ? shown : "—" });
+  return jsx184("span", { ref, className: cn68("fps-path", className, !text2 && "is-none"), "data-testid": testid, "data-path": text2 || "", "data-user-text": "1", title: text2 || "", children: text2 ? shown : "—" });
 }
 function NamingField({ read: read2, onApply }) {
   const template = read2.name_template || "";
@@ -130983,8 +133042,8 @@ function NamingField({ read: read2, onApply }) {
   const dirty = draft !== template;
   const example = dirty ? templateExample(draft, read2.name_tokens) : { text: read2.name_example || "", error: "" };
   const revert = () => setDraft(template);
-  return jsxs157("div", { className: "fps-stack", children: [
-    jsx179("input", {
+  return jsxs162("div", { className: "fps-stack", children: [
+    jsx184("input", {
       className: "fps-in",
       "data-testid": "project-settings-naming",
       "aria-label": "File name template",
@@ -131008,8 +133067,8 @@ function NamingField({ read: read2, onApply }) {
         if (dirty) void onApply(draft, revert);
       }
     }, "in"),
-    jsx179("span", { className: cn68("fps-ex", example.error && "is-error"), "data-testid": "project-settings-naming-example", "data-user-text": "1", title: example.error || example.text, children: example.error || example.text || "—" }, "ex"),
-    read2.name_template_default === false ? jsx179("div", { className: "fps-acts", children: jsx179("button", { type: "button", className: "fps-b fw-b", "data-testid": "project-settings-naming-reset", title: "Back to {project}_{page}_{scene}_{take}_{date}", onClick: () => void onApply(null), children: "Reset" }) }, "a") : null
+    jsx184("span", { className: cn68("fps-ex", example.error && "is-error"), "data-testid": "project-settings-naming-example", "data-user-text": "1", title: example.error || example.text, children: example.error || example.text || "—" }, "ex"),
+    read2.name_template_default === false ? jsx184("div", { className: "fps-acts", children: jsx184("button", { type: "button", className: "fps-b fw-b", "data-testid": "project-settings-naming-reset", title: "Back to {project}_{page}_{scene}_{take}_{date}", onClick: () => void onApply(null), children: "Reset" }) }, "a") : null
   ] });
 }
 function ProjectSettingsSheet({ project, anchorRef, onClose }) {
@@ -131081,8 +133140,8 @@ function ProjectSettingsSheet({ project, anchorRef, onClose }) {
   };
   const r = read2 || {};
   const roots = Array.isArray(r.approved_roots) ? r.approved_roots : [];
-  const row2 = (label2, control, key) => jsxs157("div", { className: "fps-row", "data-row": key, children: [jsx179("span", { className: "fps-l", children: label2 }, "l"), jsx179("div", { className: "fps-c", children: control }, "c")] }, key);
-  const act = (label2, onClick, testid, title, disabled = false) => jsx179("button", { type: "button", className: "fps-b fw-b", "data-testid": testid, title, disabled, onClick, children: label2 }, testid);
+  const row2 = (label2, control, key) => jsxs162("div", { className: "fps-row", "data-row": key, children: [jsx184("span", { className: "fps-l", children: label2 }, "l"), jsx184("div", { className: "fps-c", children: control }, "c")] }, key);
+  const act = (label2, onClick, testid, title, disabled = false) => jsx184("button", { type: "button", className: "fps-b fw-b", "data-testid": testid, title, disabled, onClick, children: label2 }, testid);
   const custom = r.output_folder_default === false;
   const name2 = project ? project.name : "";
   const rename = async (next, revert) => {
@@ -131111,32 +133170,32 @@ function ProjectSettingsSheet({ project, anchorRef, onClose }) {
     }
     await load();
   };
-  return jsx179("div", { ref: scrimRef, className: "fps-scrim", "data-testid": "project-settings-scrim", children: jsxs157("div", { ref, className: "fps", role: "dialog", "aria-modal": "true", "aria-label": "Project settings", "data-testid": "project-settings", "data-ready": read2 === null ? "false" : "true", onKeyDown, children: [
-    jsxs157("div", { className: "fps-h", children: [
-      jsx179("h2", { className: "fps-title", children: "Project settings" }, "t"),
-      jsx179("button", { type: "button", className: "fps-x fw-b", "aria-label": "Close", title: "Close (Esc)", "data-testid": "project-settings-close", onClick: () => onClose(true), children: jsx179("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: jsx179("path", { d: "M6 6l12 12M18 6L6 18" }) }) }, "x")
+  return jsx184("div", { ref: scrimRef, className: "fps-scrim", "data-testid": "project-settings-scrim", children: jsxs162("div", { ref, className: "fps", role: "dialog", "aria-modal": "true", "aria-label": "Project settings", "data-testid": "project-settings", "data-ready": read2 === null ? "false" : "true", onKeyDown, children: [
+    jsxs162("div", { className: "fps-h", children: [
+      jsx184("h2", { className: "fps-title", children: "Project settings" }, "t"),
+      jsx184("button", { type: "button", className: "fps-x fw-b", "aria-label": "Close", title: "Close (Esc)", "data-testid": "project-settings-close", onClick: () => onClose(true), children: jsx184("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: jsx184("path", { d: "M6 6l12 12M18 6L6 18" }) }) }, "x")
     ] }, "h"),
-    row2("Name", jsx179(ValueField, { value: name2, onApply: rename, testid: "project-settings-name", label: "Project name", title: "Rename the project (Enter applies, Esc reverts); the folder keeps its name" }), "name"),
-    row2("Project folder", jsxs157("div", { className: "fps-stack", children: [
-      jsx179(MidPath, { text: r.project_folder, testid: "project-settings-folder" }, "p"),
-      jsxs157("div", { className: "fps-acts", children: [
+    row2("Name", jsx184(ValueField, { value: name2, onApply: rename, testid: "project-settings-name", label: "Project name", title: "Rename the project (Enter applies, Esc reverts); the folder keeps its name" }), "name"),
+    row2("Project folder", jsxs162("div", { className: "fps-stack", children: [
+      jsx184(MidPath, { text: r.project_folder, testid: "project-settings-folder" }, "p"),
+      jsxs162("div", { className: "fps-acts", children: [
         act("Show in Explorer", () => reveal(r.project_folder), "project-settings-reveal", "Show the project folder in Explorer", !r.project_folder),
         act(copied === "folder" ? "Copied" : "Copy path", () => copy(r.project_folder, "folder"), "project-settings-folder-copy", "Copy the project folder path", !r.project_folder)
       ] }, "a")
     ] }), "folder"),
-    row2("Output folder", jsxs157("div", { className: "fps-stack", children: [
-      jsx179(FolderPath, { text: r.output_folder, root: r.project_folder, name: name2, testid: "project-settings-output" }, "p"),
-      jsxs157("div", { className: "fps-acts", children: [
+    row2("Output folder", jsxs162("div", { className: "fps-stack", children: [
+      jsx184(FolderPath, { text: r.output_folder, root: r.project_folder, name: name2, testid: "project-settings-output" }, "p"),
+      jsxs162("div", { className: "fps-acts", children: [
         act("Change…", () => void change(), "project-settings-output-change", "Choose the folder every page writes its results to"),
         act(copied === "output" ? "Copied" : "Copy path", () => copy(r.output_folder, "output"), "project-settings-output-copy", "Copy the output folder path", !r.output_folder),
         custom ? act("Reset", () => void write2(null), "project-settings-output-reset", "Back to the project’s output folder") : null
       ] }, "a"),
       // w34-fix item 3 (BCK-226): a folder this computer does not trust says why in one line and offers the picker.
-      jsx179(ProjectOutputRefusal, { reason: typeof r.output_folder_reason === "string" ? r.output_folder_reason : "", onChoose: () => void change(), testid: "project-settings-output-refused" }, "why")
+      jsx184(ProjectOutputRefusal, { reason: typeof r.output_folder_reason === "string" ? r.output_folder_reason : "", onChoose: () => void change(), testid: "project-settings-output-refused" }, "why")
     ] }), "output"),
-    row2("File names", jsx179(NamingField, { read: r, onApply: writeTemplate }), "naming"),
-    row2("Approved folders", jsx179("div", { className: "fps-roots", role: "list", "data-testid": "project-settings-roots", children: roots.length ? roots.map((root) => jsx179("div", { role: "listitem", className: "fps-li", children: jsx179(FolderPath, { text: root, root: r.project_folder, name: name2 }) }, root)) : jsx179("div", { className: "fps-path is-none", role: "listitem", children: "—" }, "none") }), "roots"),
-    note ? jsx179("p", { className: "fps-note", role: "alert", "data-testid": "project-settings-note", children: note }, "note") : null
+    row2("File names", jsx184(NamingField, { read: r, onApply: writeTemplate }), "naming"),
+    row2("Approved folders", jsx184("div", { className: "fps-roots", role: "list", "data-testid": "project-settings-roots", children: roots.length ? roots.map((root) => jsx184("div", { role: "listitem", className: "fps-li", children: jsx184(FolderPath, { text: root, root: r.project_folder, name: name2 }) }, root)) : jsx184("div", { className: "fps-path is-none", role: "listitem", children: "—" }, "none") }), "roots"),
+    note ? jsx184("p", { className: "fps-note", role: "alert", "data-testid": "project-settings-note", children: note }, "note") : null
   ] }) });
 }
 var PROJECT_MENU_CSS = PROJECT_OUTPUT_CSS + `
@@ -131190,7 +133249,7 @@ var clearLabel = (jobs) => {
 };
 var FRAME_JOB_MODULE = { image: "Image", shoot: "Video", music: "Audio", export: "Export", timeline: "Cut", voice: "Voice" };
 function FrameIcon({ name: name2 }) {
-  return jsx180("svg", { className: "fsb-ic", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", dangerouslySetInnerHTML: { __html: FRAME_ICONS[name2] || "" } });
+  return jsx185("svg", { className: "fsb-ic", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", dangerouslySetInnerHTML: { __html: FRAME_ICONS[name2] || "" } });
 }
 function jobsSummary(jobs, now) {
   const running = jobs.filter((j) => j.state === "running" && !j.resentBy && !j.cancelPending);
@@ -131233,7 +133292,7 @@ function JobsPopover({ jobs, sources, query, now, onClose, onCancel, canStop, an
   const ordered = sortJobs(jobs);
   const failed2 = ordered.filter((job) => FRAME_DISMISSABLE(job));
   const unavailable = Object.entries(sources || {}).filter(([, v]) => v !== "ok").map(([k]) => FRAME_JOB_MODULE[k] || k);
-  return jsxs158("div", {
+  return jsxs163("div", {
     ref,
     className: "fsb-pop fsp-jobs is-pop",
     role: "dialog",
@@ -131242,29 +133301,29 @@ function JobsPopover({ jobs, sources, query, now, onClose, onCancel, canStop, an
     "data-testid": "film-suite-jobs",
     "data-collapsed": "false",
     children: [
-      jsxs158("div", { className: "fsb-pop-head", children: [
-        jsx180("span", { className: "fsb-pop-title", children: "Jobs" }, "t"),
+      jsxs163("div", { className: "fsb-pop-head", children: [
+        jsx185("span", { className: "fsb-pop-title", children: "Jobs" }, "t"),
         // lane p5c-frm: Clear failed (Premiere/Resolve render queue "Clear"): every failure of this list at once.
         // w35-ui item 13 (critic run 2 #9): it clears cancelled rows too, so it says so (a cancel is not a failure).
-        failed2.length ? jsx180("button", { type: "button", className: "fsb-clear fsp-icon-btn", "data-testid": "film-suite-jobs-clear", title: clearLabel(failed2), onClick: () => onDismiss(failed2), children: clearLabel(failed2) }, "c") : null,
-        jsx180("button", { type: "button", className: "fsb-x fw-b", onClick: () => onClose(true), "aria-label": "Hide jobs", title: "Hide jobs (Esc)", children: "✕" }, "x")
+        failed2.length ? jsx185("button", { type: "button", className: "fsb-clear fsp-icon-btn", "data-testid": "film-suite-jobs-clear", title: clearLabel(failed2), onClick: () => onDismiss(failed2), children: clearLabel(failed2) }, "c") : null,
+        jsx185("button", { type: "button", className: "fsb-x fw-b", onClick: () => onClose(true), "aria-label": "Hide jobs", title: "Hide jobs (Esc)", children: "✕" }, "x")
       ] }, "h"),
-      jsxs158("div", { className: "fsb-pop-body", children: [
-        query.isError && !query.data ? jsx180("p", { className: "fsp-note is-error", children: "The jobs list could not be read." }, "e") : null,
-        !query.data && !query.isError ? jsx180("p", { className: "fsp-note", children: "Reading jobs…" }, "r") : null,
-        unavailable.length ? jsx180("p", { className: "fsp-note", children: `${unavailable.join(" and ")}: unavailable` }, "u") : null,
+      jsxs163("div", { className: "fsb-pop-body", children: [
+        query.isError && !query.data ? jsx185("p", { className: "fsp-note is-error", children: "The jobs list could not be read." }, "e") : null,
+        !query.data && !query.isError ? jsx185("p", { className: "fsp-note", children: "Reading jobs…" }, "r") : null,
+        unavailable.length ? jsx185("p", { className: "fsp-note", children: `${unavailable.join(" and ")}: unavailable` }, "u") : null,
         // An empty queue is an empty list (Resolve / Media Encoder render queue), no status sentence (GEM-001).
-        query.data && !ordered.length ? jsx180("div", { className: "fsb-jobs-rows is-empty", role: "list", "aria-label": "Jobs", "data-testid": "film-suite-jobs-empty", "data-count": "0" }, "n") : null,
+        query.data && !ordered.length ? jsx185("div", { className: "fsb-jobs-rows is-empty", role: "list", "aria-label": "Jobs", "data-testid": "film-suite-jobs-empty", "data-count": "0" }, "n") : null,
         // lane p5c-frm: a failed row carries Dismiss (frameless icon, tooltip "Dismiss") beside the shared row.
-        ordered.length ? jsx180("div", { className: "fsb-jobs-rows", children: ordered.map((job) => jsxs158("div", { className: "fsb-jobrow", children: [
-          jsx180("ul", { className: "fsp-jobs-list", children: jsx180(FilmSuiteJobRow, { job, now, onCancel, canStop, moduleLabel: FRAME_JOB_MODULE, onRemedy }) }, "r"),
-          FRAME_DISMISSABLE(job) ? jsx180("button", { type: "button", className: "fsb-dismiss fsp-icon-btn", "data-testid": "film-suite-job-dismiss", "data-job-id": job.jobId, "aria-label": `Dismiss ${job.label}`, title: "Dismiss", onClick: () => onDismiss([job]), children: jsx180(FrameIcon, { name: "dismiss" }) }, "d") : null
+        ordered.length ? jsx185("div", { className: "fsb-jobs-rows", children: ordered.map((job) => jsxs163("div", { className: "fsb-jobrow", children: [
+          jsx185("ul", { className: "fsp-jobs-list", children: jsx185(FilmSuiteJobRow, { job, now, onCancel, canStop, moduleLabel: FRAME_JOB_MODULE, onRemedy }) }, "r"),
+          FRAME_DISMISSABLE(job) ? jsx185("button", { type: "button", className: "fsb-dismiss fsp-icon-btn", "data-testid": "film-suite-job-dismiss", "data-job-id": job.jobId, "aria-label": `Dismiss ${job.label}`, title: "Dismiss", onClick: () => onDismiss([job]), children: jsx185(FrameIcon, { name: "dismiss" }) }, "d") : null
         ] }, job.module + ":" + job.jobId)) }, "l") : null
       ] }, "b"),
-      jsxs158("div", { className: "fsb-gpu", "data-testid": "frame-gpu", "data-state": lines ? "ok" : gpu2.isFetching && !gpu2.data ? "reading" : "none", children: [
-        jsx180(FrameIcon, { name: "gpu" }, "i"),
-        jsx180("span", { className: "fsb-gpu-k", children: "GPU" }, "k"),
-        lines ? lines.map((g, i2) => jsx180("span", { className: "fsb-gpu-v", title: g.name, "data-used": g.used, "data-total": g.total, children: g.text }, "g" + i2)) : jsx180("span", { className: "fsb-gpu-v is-none", children: gpu2.isFetching && !gpu2.data ? "…" : "Not available" }, "n")
+      jsxs163("div", { className: "fsb-gpu", "data-testid": "frame-gpu", "data-state": lines ? "ok" : gpu2.isFetching && !gpu2.data ? "reading" : "none", children: [
+        jsx185(FrameIcon, { name: "gpu" }, "i"),
+        jsx185("span", { className: "fsb-gpu-k", children: "GPU" }, "k"),
+        lines ? lines.map((g, i2) => jsx185("span", { className: "fsb-gpu-v", title: g.name, "data-used": g.used, "data-total": g.total, children: g.text }, "g" + i2)) : jsx185("span", { className: "fsb-gpu-v is-none", children: gpu2.isFetching && !gpu2.data ? "…" : "Not available" }, "n")
       ] }, "g")
     ]
   });
@@ -131272,7 +133331,7 @@ function JobsPopover({ jobs, sources, query, now, onClose, onCancel, canStop, an
 function ProjectSwitcher({ project, compact, disabled, open, onToggle, anchorRef }) {
   const name2 = project ? project.name : "Loose work";
   const title = disabled ? `Project: ${name2} · Locked while work runs` : `Project: ${name2} · Change project`;
-  return jsx180(Tip10, { label: title, children: jsxs158("button", {
+  return jsx185(Tip13, { label: title, children: jsxs163("button", {
     ref: anchorRef,
     type: "button",
     className: cn69("fsb-project fw-b", compact && "is-compact", open && "is-open"),
@@ -131290,11 +133349,11 @@ function ProjectSwitcher({ project, compact, disabled, open, onToggle, anchorRef
       }
       onToggle();
     },
-    children: [jsx180(FrameIcon, { name: "project" }, "i"), compact ? null : jsx180("span", { className: "fsb-project-name fsp-project-text", "data-user-text": "1", children: name2 }, "n"), jsx180(FwIcon, { name: "chev", className: "fsb-caret" }, "c")]
+    children: [jsx185(FrameIcon, { name: "project" }, "i"), compact ? null : jsx185("span", { className: "fsb-project-name fsp-project-text", "data-user-text": "1", children: name2 }, "n"), jsx185(FwIcon, { name: "chev", className: "fsb-caret" }, "c")]
   }) });
 }
 function FrameBar({ project, page, onPage, startOpen, onStart, onProject, switchBlocked, jobs: allJobs, jobsQuery, jobsOpen, onJobs, onCancelJob, canStop, media, column = null }) {
-  const dismissedHere = useValue42($frameDismissed);
+  const dismissedHere = useValue46($frameDismissed);
   const jobs = notDismissedHere(allJobs, dismissedHere);
   const ownerScope = imageOwnerScope(project);
   const refetchJobs = jobsQuery && jobsQuery.refetch;
@@ -131322,7 +133381,7 @@ function FrameBar({ project, page, onPage, startOpen, onStart, onProject, switch
     onJobs(false);
     setProjectPop("settings");
   }, [project, onJobs, onPage]);
-  const remedyRequest = useValue42($jobRemedyRequest);
+  const remedyRequest = useValue46($jobRemedyRequest);
   useEffect(() => {
     if (!remedyRequest) return;
     $jobRemedyRequest.set(null);
@@ -131354,12 +133413,12 @@ function FrameBar({ project, page, onPage, startOpen, onStart, onProject, switch
   const active = jobs.some((j) => j.state === "running" || j.state === "queued");
   const now = useClock(active);
   const sum2 = jobsSummary(jobs, now);
-  const takeLabels = useValue42($shootTakeLabels);
+  const takeLabels = useValue46($shootTakeLabels);
   const current2 = startOpen ? "start" : page;
   const tab2 = (id, label2, icon, extra = {}) => {
     const on = current2 === id;
     const showLabel = extra.label !== false && (!compact || on && !tight);
-    return jsxs158("button", {
+    return jsxs163("button", {
       type: "button",
       role: "tab",
       "aria-selected": on,
@@ -131373,7 +133432,7 @@ function FrameBar({ project, page, onPage, startOpen, onStart, onProject, switch
       title: extra.title || label2,
       disabled: extra.disabled,
       onClick: extra.onClick,
-      children: [jsx180(FrameIcon, { name: icon }, "i"), showLabel ? jsx180("span", { className: "fsb-tab-t", children: label2 }, "t") : null]
+      children: [jsx185(FrameIcon, { name: icon }, "i"), showLabel ? jsx185("span", { className: "fsb-tab-t", children: label2 }, "t") : null]
     }, id);
   };
   const onTabsKey = (event) => {
@@ -131391,7 +133450,7 @@ function FrameBar({ project, page, onPage, startOpen, onStart, onProject, switch
   const jobsLabel = sum2.running ? `${leadRun || (sum2.lead ? jobDisplayLabel(sum2.lead, takeLabels) : "")} · ${jobsTime}` : "";
   const leadNamed = Boolean(sum2.running && sum2.lead && sum2.lead.resultName && !leadRun);
   const jobsTitle = [sum2.running ? `${sum2.running} running` : "", sum2.waiting ? `${sum2.waiting} waiting` : "", sum2.failed ? `${sum2.failed} failed` : ""].filter(Boolean).join(" · ") || "No running jobs";
-  return jsxs158("nav", {
+  return jsxs163("nav", {
     ref: rootRef,
     className: cn69("fsb fsp-head", compact && "is-compact"),
     "aria-label": "Continuo",
@@ -131399,20 +133458,20 @@ function FrameBar({ project, page, onPage, startOpen, onStart, onProject, switch
     "data-compact": compact ? "true" : "false",
     "data-tight": tight ? "true" : "false",
     children: [
-      jsxs158("div", { className: "fsb-left", children: [
-        jsx180(ProjectSwitcher, { project, compact, disabled: switchBlocked, open: projectPop === "menu", anchorRef: projectRef, onToggle: () => setProjectPop(projectPop === "menu" ? null : "menu") }, "p"),
-        media ? jsx180("button", { type: "button", className: cn69("fsb-media fw-b", media.on && "is-on"), "aria-pressed": media.on, "data-testid": "film-suite-media-tab", "aria-label": "Media library", title: media.on ? "Back to the page (Esc)" : "Media library", onClick: media.onToggle, children: jsx180(FrameIcon, { name: "media" }) }, "m") : null,
+      jsxs163("div", { className: "fsb-left", children: [
+        jsx185(ProjectSwitcher, { project, compact, disabled: switchBlocked, open: projectPop === "menu", anchorRef: projectRef, onToggle: () => setProjectPop(projectPop === "menu" ? null : "menu") }, "p"),
+        media ? jsx185("button", { type: "button", className: cn69("fsb-media fw-b", media.on && "is-on"), "aria-pressed": media.on, "data-testid": "film-suite-media-tab", "aria-label": "Media library", title: media.on ? "Back to the page (Esc)" : "Media library", onClick: media.onToggle, children: jsx185(FrameIcon, { name: "media" }) }, "m") : null,
         // w39-p2-chrome (the artist's marks 1 and 2): ONE Media column toggle, present whether the column is shown or hidden,
         // always right of Media library (the same x on every page with the column); pressed while shown (the look of
         // .fsb-media.is-on). Its glyph is a side panel, never the library's tiles.
-        column ? jsx180("button", { type: "button", className: cn69("fsb-media fsb-col fw-b", column.on && "is-on"), "aria-pressed": column.on, "data-testid": "media-col-show", "aria-label": "Media column", title: column.on ? "Hide the Media column" : "Show the Media column", onClick: column.onToggle, children: jsx180(FrameIcon, { name: "column" }) }, "col") : null
+        column ? jsx185("button", { type: "button", className: cn69("fsb-media fsb-col fw-b", column.on && "is-on"), "aria-pressed": column.on, "data-testid": "media-col-show", "aria-label": "Media column", title: column.on ? "Hide the Media column" : "Show the Media column", onClick: column.onToggle, children: jsx185(FrameIcon, { name: "column" }) }, "col") : null
       ] }, "l"),
-      jsxs158("div", { className: "fsb-mid", role: "tablist", "aria-label": "Pages", onKeyDown: onTabsKey, children: [
+      jsxs163("div", { className: "fsb-mid", role: "tablist", "aria-label": "Pages", onKeyDown: onTabsKey, children: [
         tab2("start", "Start", "start", { onClick: onStart, title: "Start", label: false }),
-        jsx180("span", { className: "fsb-sep", "aria-hidden": "true" }, "sep"),
+        jsx185("span", { className: "fsb-sep", "aria-hidden": "true" }, "sep"),
         ...FRAME_PAGES.map((p) => tab2(p.id, p.label, p.icon, { onClick: () => onPage(p.id), title: p.title || p.label, seg: p.id }))
       ] }, "m"),
-      jsx180("div", { className: "fsb-right", children: jsxs158("button", {
+      jsx185("div", { className: "fsb-right", children: jsxs163("button", {
         ref: jobsRef,
         type: "button",
         className: cn69("fsb-jobs fw-b", jobsOpen && "is-open", sum2.failed && "has-failed"),
@@ -131427,22 +133486,22 @@ function FrameBar({ project, page, onPage, startOpen, onStart, onProject, switch
         onClick: () => onJobs(!jobsOpen),
         children: [
           // lane p5c-frm (frame decision 3): text + the Hermes status glyph, scoped ("Jobs · 1 waiting · 4 failed"); no dot, no fill.
-          !sum2.running && !compact ? jsx180("span", { className: "fsb-jobs-t", children: "Jobs" }, "idle") : null,
-          !sum2.running && compact && !sum2.waiting && !sum2.failed ? jsx180("span", { className: "fsb-jobs-t", children: "Jobs" }, "idle") : null,
-          sum2.running ? jsx180(Spinner, { label: "Running", size: "sm" }, "s") : null,
-          sum2.running ? jsx180("span", {
+          !sum2.running && !compact ? jsx185("span", { className: "fsb-jobs-t", children: "Jobs" }, "idle") : null,
+          !sum2.running && compact && !sum2.waiting && !sum2.failed ? jsx185("span", { className: "fsb-jobs-t", children: "Jobs" }, "idle") : null,
+          sum2.running ? jsx185(Spinner, { label: "Running", size: "sm" }, "s") : null,
+          sum2.running ? jsx185("span", {
             className: cn69("fsb-jobs-t", leadNamed && !compact && "is-named"),
             "data-testid": "frame-jobs-lead",
             "data-user-text": "1",
-            children: compact ? sum2.elapsed : leadNamed ? [jsx180(JobName, { job: sum2.lead, label: jobDisplayLabel(sum2.lead, takeLabels), testid: "frame-jobs-name" }, "n"), jsx180("span", { className: "fsb-jobs-time", children: ` · ${jobsTime}` }, "c")] : jobsLabel
+            children: compact ? sum2.elapsed : leadNamed ? [jsx185(JobName, { job: sum2.lead, label: jobDisplayLabel(sum2.lead, takeLabels), testid: "frame-jobs-name" }, "n"), jsx185("span", { className: "fsb-jobs-time", children: ` · ${jobsTime}` }, "c")] : jobsLabel
           }, "t") : null,
-          sum2.waiting ? jsx180("span", { className: "fsb-jobs-w", children: compact ? `+${sum2.waiting}` : `· ${sum2.waiting} waiting` }, "w") : null,
-          sum2.failed ? jsxs158("span", { className: "fsp-failed", "data-testid": "film-suite-failed", children: [compact ? null : jsx180("span", { className: "fsb-dot-sep", "aria-hidden": "true", children: "·" }, "s"), jsx180(FrameIcon, { name: "failed" }, "g"), compact ? String(sum2.failed) : `${sum2.failed} failed`] }, "f") : null
+          sum2.waiting ? jsx185("span", { className: "fsb-jobs-w", children: compact ? `+${sum2.waiting}` : `· ${sum2.waiting} waiting` }, "w") : null,
+          sum2.failed ? jsxs163("span", { className: "fsp-failed", "data-testid": "film-suite-failed", children: [compact ? null : jsx185("span", { className: "fsb-dot-sep", "aria-hidden": "true", children: "·" }, "s"), jsx185(FrameIcon, { name: "failed" }, "g"), compact ? String(sum2.failed) : `${sum2.failed} failed`] }, "f") : null
         ]
       }) }, "r"),
-      projectPop === "menu" ? jsx180(ProjectMenu, { project, anchorRef: projectRef, onClose: closeProjectPop, onAll: onProject, onSettings: () => setProjectPop("settings") }, "pmenu") : null,
-      projectPop === "settings" && project ? jsx180(ProjectSettingsSheet, { project, anchorRef: projectRef, onClose: closeProjectPop }, "psheet") : null,
-      jobsOpen ? jsx180(JobsPopover, { jobs, onDismiss, onRemedy, sources: jobsQuery.data ? jobsQuery.data.sources : {}, query: jobsQuery, now, onCancel: onCancelJob, canStop, anchorRef: jobsRef, onClose: (refocus) => {
+      projectPop === "menu" ? jsx185(ProjectMenu, { project, anchorRef: projectRef, onClose: closeProjectPop, onAll: onProject, onSettings: () => setProjectPop("settings") }, "pmenu") : null,
+      projectPop === "settings" && project ? jsx185(ProjectSettingsSheet, { project, anchorRef: projectRef, onClose: closeProjectPop }, "psheet") : null,
+      jobsOpen ? jsx185(JobsPopover, { jobs, onDismiss, onRemedy, sources: jobsQuery.data ? jobsQuery.data.sources : {}, query: jobsQuery, now, onCancel: onCancelJob, canStop, anchorRef: jobsRef, onClose: (refocus) => {
         onJobs(false);
         if (refocus && jobsRef.current) jobsRef.current.focus();
       } }, "pop") : null
@@ -131636,11 +133695,11 @@ function useSuiteBridge(snapshot, onAction, fixedId) {
 }
 
 // desktop/film-suite/src/page/context-shell.js
-import { Button as Button12, atom as atom36, cn as cn70, useValue as useValue43 } from "@hermes/plugin-sdk";
-import { jsx as jsx181, jsxs as jsxs159 } from "react/jsx-runtime";
+import { Button as Button12, atom as atom40, cn as cn70, useValue as useValue47 } from "@hermes/plugin-sdk";
+import { jsx as jsx186, jsxs as jsxs164 } from "react/jsx-runtime";
 function ShootPane({ tabRequest = null, suite = null } = {}) {
   const [leaseId] = useState(() => "shoot_" + Math.random().toString(36).slice(2));
-  const shootOwner = useValue43($shootOwner);
+  const shootOwner = useValue47($shootOwner);
   const ownsShoot = shootOwner === leaseId;
   useEffect(() => {
     if (!$shootOwner.get()) $shootOwner.set(leaseId);
@@ -131654,20 +133713,20 @@ function ShootPane({ tabRequest = null, suite = null } = {}) {
   const { decision, chooser } = useProjectSession();
   const dialogHost = useProjectDialogHost(!suite);
   const startShown = dialogHost && (!decision || chooser.open);
-  const start = startShown ? jsx181(ProjectStartScreen, {}, "project-start") : null;
+  const start = startShown ? jsx186(ProjectStartScreen, {}, "project-start") : null;
   if (!ownsShoot) {
     if (start) return start;
     const blocked = contextSwitchBlocked(shootWorkState, shootWorkState.heldQueue);
-    return jsxs159("div", {
+    return jsxs164("div", {
       className: "flex h-full min-h-0 flex-col items-center justify-center gap-2 p-6 text-center text-xs text-(--ui-text-secondary)",
       "data-testid": "shoot-elsewhere",
       children: [
-        jsx181("p", { children: "Video is open in another Continuo view." }),
-        jsx181("p", {
+        jsx186("p", { children: "Video is open in another Continuo view." }),
+        jsx186("p", {
           className: "max-w-72 text-(--ui-text-tertiary)",
           children: "One Video view at a time"
         }),
-        jsx181(Button12, {
+        jsx186(Button12, {
           type: "button",
           variant: "secondary",
           disabled: blocked,
@@ -131680,7 +133739,7 @@ function ShootPane({ tabRequest = null, suite = null } = {}) {
   }
   if (decision) {
     const contextKey = decision.project ? projectContextKey(decision.project) : "no-project";
-    const workspace = jsx181(ShootWorkspace, {
+    const workspace = jsx186(ShootWorkspace, {
       key: contextKey,
       project: decision.project || null,
       contextKey,
@@ -131689,16 +133748,16 @@ function ShootPane({ tabRequest = null, suite = null } = {}) {
       suite
     });
     if (!start) return workspace;
-    return [jsx181("div", { style: { display: "none" }, "data-testid": "shoot-behind-start", children: workspace }, "workspace"), start];
+    return [jsx186("div", { style: { display: "none" }, "data-testid": "shoot-behind-start", children: workspace }, "workspace"), start];
   }
-  return start || jsx181("div", { className: "fsp-shoot-wait", "data-testid": "shoot-wait", "aria-hidden": "true" });
+  return start || jsx186("div", { className: "fsp-shoot-wait", "data-testid": "shoot-wait", "aria-hidden": "true" });
 }
 var FILM_SUITE_OWNS_KEYS = { "data-terminal": "", "data-remote-screen": "" };
 function dropPayload(event) {
   const paths = pathsFromDrop(event).filter((path) => !/^https?:/i.test(path));
   return { paths, file: paths.length ? null : [...event.dataTransfer && event.dataTransfer.files || []][0] || null };
 }
-var $startDrop = atom36(null);
+var $startDrop = atom40(null);
 async function openDroppedFile({ paths, file }, ownerScope, wake, onOpened) {
   const name2 = paths[0] || file && file.name || "";
   if (!paths.length && !file) return "That drop carried no readable file.";
@@ -131791,28 +133850,28 @@ function FilmSuitePage() {
   const [windowId] = useState(newWindowId);
   const startOpen = !decision || chooser.open;
   if (!decision) {
-    return jsxs159("div", {
+    return jsxs164("div", {
       className: "fsp is-start",
       "data-testid": "film-suite-page",
       ...FILM_SUITE_OWNS_KEYS,
       "data-screen": "start",
-      children: [jsx181("style", { children: FILM_SUITE_PAGE_CSS_ALL }, "css"), jsx181(StartBridge, { chooser, windowId }, "bridge"), jsx181(ProjectStartScreen, { onDropFiles: dropBeforeDecision }, "project-start")]
+      children: [jsx186("style", { children: FILM_SUITE_PAGE_CSS_ALL }, "css"), jsx186(StartBridge, { chooser, windowId }, "bridge"), jsx186(ProjectStartScreen, { onDropFiles: dropBeforeDecision }, "project-start")]
     });
   }
-  return jsx181(FilmSuiteWorkspace, { startOpen, chooser, decision, windowId });
+  return jsx186(FilmSuiteWorkspace, { startOpen, chooser, decision, windowId });
 }
 function savedPage() {
   const saved = storageGet(FILM_SUITE_MODULE_KEY, "image");
   return FRAME_MODULE_IDS.includes(saved) ? saved : "image";
 }
 function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
-  const context = useValue43($shootContext);
+  const context = useValue47($shootContext);
   const project = context && context.project ? context.project : null;
   const ownerScope = imageOwnerScope(project);
   useExportEvents(project);
   const [module, setModuleState] = useState(savedPage);
   const deliverStores = useOwnDeliverStores();
-  const deliverState = useValue43(deliverStores.state);
+  const deliverState = useValue47(deliverStores.state);
   const page = module === "timeline" && deliverState.open ? "deliver" : module;
   const shootSideOf = (id) => id === "shoot" || id === "music";
   const [mounted, setMounted] = useState(() => ({ script: module === "script", image: module === "image", shoot: shootSideOf(module), timeline: module === "timeline" }));
@@ -131916,7 +133975,7 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
   useEffect(() => {
     if (screen === "media") wakeShoot();
   }, [screen]);
-  const controlRequest = useValue43($shootControlRequest);
+  const controlRequest = useValue47($shootControlRequest);
   useEffect(() => {
     if (controlRequest) frameOpened();
   }, [controlRequest]);
@@ -131946,7 +134005,7 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
   };
   usePluginEventsSession();
   const jobsQuery = useFilmSuiteJobs(ownerScope, { visible: !startOpen });
-  const frameJobs = useValue43($frameJobs) || {};
+  const frameJobs = useValue47($frameJobs) || {};
   const listedJobs = jobsQuery.data ? markResent(jobsQuery.data.jobs) : [];
   const ownExport = new Set(Object.values(frameJobs).filter((j) => j && j.module === "export").map((j) => j.jobId));
   const ownMusic = Object.values(frameJobs).filter((j) => j && j.module === "music");
@@ -132034,9 +134093,9 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
   }, [startOpen, setModule]);
   const scriptQuery = useScript(project, !startOpen && !inMedia && module === "script");
   useScriptLive();
-  const cutInsp = useValue43($cutInspector);
+  const cutInsp = useValue47($cutInspector);
   const cutBridge = { inspector_visible: cutInsp.visible, inspector_docked: cutInsp.docked, ...cutInsp.counts || {} };
-  const stageTake = useValue43($shootStageTake);
+  const stageTake = useValue47($shootStageTake);
   useSuiteBridge({
     page: startOpen ? "start" : page,
     screen: startOpen ? "start" : inMedia ? "media" : "page",
@@ -132094,7 +134153,7 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
     openPage(want);
     return { ok: true, reason_code: null, message: null, applied: { page: want, label: FRAME_PAGE_LABEL[want] || want } };
   }, windowId);
-  const pageRequest = useValue43($pageRequest);
+  const pageRequest = useValue47($pageRequest);
   useEffect(() => {
     if (!pageRequest) return;
     $pageRequest.set(null);
@@ -132109,7 +134168,7 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
     $startDrop.set(null);
     void openDroppedFile(pending, ownerScope, wakeShoot, () => openPage("image")).then((note) => setStartDropNote(note || ""));
   }, []);
-  return jsx181(DeliverScope, { stores: deliverStores, children: jsxs159("div", {
+  return jsx186(DeliverScope, { stores: deliverStores, children: jsxs164("div", {
     ref: rootRef,
     className: cn70("fsp", wide ? "is-wide" : "is-narrow", !dock && "is-drawer-col"),
     "data-testid": "film-suite-page",
@@ -132118,24 +134177,24 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
     "data-page": startOpen ? "start" : page,
     "data-screen": startOpen ? "start" : screen,
     children: [
-      jsx181("style", { children: FILM_SUITE_PAGE_CSS_ALL + FRAME_BAR_CSS }, "css"),
-      startOpen ? jsx181("div", { className: "fsp-startwrap", children: jsx181(ProjectStartScreen, { onDropFiles }) }, "project-start") : null,
-      jsxs159("div", { className: "fsp-work", hidden: startOpen, "data-testid": "film-suite-work", children: [
-        jsxs159("div", { className: "fsp-row", "data-testid": "film-suite-row", children: [
-          column.available && !inMedia && (!dock ? column.visible : true) ? jsx181("div", { className: "fsp-colwrap", hidden: !column.visible, children: jsx181(MediaColumn, { col: column, ownerScope, jobs, wake: wakeShoot, script: projectScript, assign: assignItem, onAssign: setAssignItem, onCloseAssign: () => setAssignItem(null) }) }, "column") : null,
-          column.available && !inMedia && !dock && column.visible ? jsx181("button", { type: "button", className: "fsp-scrim", tabIndex: -1, "aria-label": "Close Media", "data-testid": "media-col-scrim", onClick: () => column.setVisible(false) }, "scrim") : null,
-          jsxs159("div", {
+      jsx186("style", { children: FILM_SUITE_PAGE_CSS_ALL + FRAME_BAR_CSS }, "css"),
+      startOpen ? jsx186("div", { className: "fsp-startwrap", children: jsx186(ProjectStartScreen, { onDropFiles }) }, "project-start") : null,
+      jsxs164("div", { className: "fsp-work", hidden: startOpen, "data-testid": "film-suite-work", children: [
+        jsxs164("div", { className: "fsp-row", "data-testid": "film-suite-row", children: [
+          column.available && !inMedia && (!dock ? column.visible : true) ? jsx186("div", { className: "fsp-colwrap", hidden: !column.visible, children: jsx186(MediaColumn, { col: column, ownerScope, jobs, wake: wakeShoot, script: projectScript, assign: assignItem, onAssign: setAssignItem, onCloseAssign: () => setAssignItem(null) }) }, "column") : null,
+          column.available && !inMedia && !dock && column.visible ? jsx186("button", { type: "button", className: "fsp-scrim", tabIndex: -1, "aria-label": "Close Media", "data-testid": "media-col-scrim", onClick: () => column.setVisible(false) }, "scrim") : null,
+          jsxs164("div", {
             className: "fsp-module",
             "data-testid": "film-suite-module",
             children: [
-              mounted.script ? jsx181("div", { className: "fsp-slot", hidden: module !== "script", "data-slot": "script", children: jsx181(ScriptPage, { project, query: scriptQuery, onOpenProject: changeProject, visible: !startOpen && !inMedia && module === "script" }) }) : null,
-              mounted.image ? jsx181("div", { className: "fsp-slot", hidden: module !== "image", "data-slot": "image", children: jsx181(FilmSuiteImageModule, { visible: !startOpen && !inMedia && module === "image", onOpenLarge: openLarge, onUseInShoot: openingFrame, onOpenMedia: () => openMedia(null), onOpenJobs: () => setJobsOpen(true), onWakeShoot: wakeShoot }) }) : null,
-              mounted.shoot ? jsx181("div", { className: "fsp-slot", hidden: !shootSideOf(module), "data-slot": "shoot", children: jsx181(ShootPane, { tabRequest: shootTab, suite: shootSuite }) }) : null,
-              mounted.timeline ? jsx181("div", { className: "fsp-slot", hidden: module !== "timeline", "data-slot": "timeline", children: jsx181(FilmSuiteTimelineModule, { visible: !startOpen && !inMedia && module === "timeline", project, ownerScope, onOpenMedia: (id, opts) => openMedia(id || null, opts), onOpenProject: changeProject }, project ? project.project_id : "none") }) : null
+              mounted.script ? jsx186("div", { className: "fsp-slot", hidden: module !== "script", "data-slot": "script", children: jsx186(ScriptPage, { project, query: scriptQuery, onOpenProject: changeProject, visible: !startOpen && !inMedia && module === "script" }) }) : null,
+              mounted.image ? jsx186("div", { className: "fsp-slot", hidden: module !== "image", "data-slot": "image", children: jsx186(FilmSuiteImageModule, { visible: !startOpen && !inMedia && module === "image", onOpenLarge: openLarge, onUseInShoot: openingFrame, onOpenMedia: () => openMedia(null), onOpenJobs: () => setJobsOpen(true), onWakeShoot: wakeShoot }) }) : null,
+              mounted.shoot ? jsx186("div", { className: "fsp-slot", hidden: !shootSideOf(module), "data-slot": "shoot", children: jsx186(ShootPane, { tabRequest: shootTab, suite: shootSuite }) }) : null,
+              mounted.timeline ? jsx186("div", { className: "fsp-slot", hidden: module !== "timeline", "data-slot": "timeline", children: jsx186(FilmSuiteTimelineModule, { visible: !startOpen && !inMedia && module === "timeline", project, ownerScope, onOpenMedia: (id, opts) => openMedia(id || null, opts), onOpenProject: changeProject }, project ? project.project_id : "none") }) : null
             ]
           }, "module"),
           // The library (board E3-A) over the column and the page; the page stays mounted underneath.
-          inMedia ? jsx181("div", { className: "fsp-slot fsp-library", "data-slot": "media", children: jsx181(FilmSuiteMedia, {
+          inMedia ? jsx186("div", { className: "fsp-slot fsp-library", "data-slot": "media", children: jsx186(FilmSuiteMedia, {
             col: column,
             onOpenInImage: openInImage,
             ownerScope,
@@ -132164,11 +134223,11 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
             onAddToCut: project ? addToCut : null
           }) }, "library") : null
         ] }, "row"),
-        startDropNote ? jsx181("p", { className: "fsp-note is-error", role: "alert", "data-testid": "start-drop-note", children: startDropNote }, "drop-note") : null,
-        lightbox ? jsx181(FilmSuiteLightbox, { key: lightbox.n, ownerScope, feed, request: lightbox, onClose: () => setLightbox(null), onUseSettings: useSettingsInImage, onOpenShoot: openInShoot, openingFrame, onFile: useFile, cutPick: cutPick && inMedia && module === "timeline" ? { place: cutPick.place, onAdd: addToCut } : null }) : null
+        startDropNote ? jsx186("p", { className: "fsp-note is-error", role: "alert", "data-testid": "start-drop-note", children: startDropNote }, "drop-note") : null,
+        lightbox ? jsx186(FilmSuiteLightbox, { key: lightbox.n, ownerScope, feed, request: lightbox, onClose: () => setLightbox(null), onUseSettings: useSettingsInImage, onOpenShoot: openInShoot, openingFrame, onFile: useFile, cutPick: cutPick && inMedia && module === "timeline" ? { place: cutPick.place, onAdd: addToCut } : null }) : null
       ] }, "work"),
       // R2: the same bar on Start and on every page (full page, own tab, split tile).
-      jsx181(FrameBar, {
+      jsx186(FrameBar, {
         project,
         page: inMedia ? "" : page,
         startOpen,
@@ -132191,23 +134250,23 @@ function FilmSuiteWorkspace({ startOpen, chooser, decision, windowId }) {
 }
 
 // desktop/film-suite/src/shoot/classic/film-suite-status-item.js
-import { GlyphSpinner as GlyphSpinner20, cn as cn71, useValue as useValue44 } from "@hermes/plugin-sdk";
-import { jsx as jsx182, jsxs as jsxs160 } from "react/jsx-runtime";
+import { GlyphSpinner as GlyphSpinner20, cn as cn71, useValue as useValue48 } from "@hermes/plugin-sdk";
+import { jsx as jsx187, jsxs as jsxs165 } from "react/jsx-runtime";
 function FilmSuiteStatusItem() {
-  const active = useValue44($activeJobs);
+  const active = useValue48($activeJobs);
   if (!active) return null;
-  return jsxs160("span", {
+  return jsxs165("span", {
     className: cn71("flex h-full items-center gap-1 px-1.5 text-[0.6875rem] text-(--ui-text-secondary)"),
     children: [
-      jsx182(GlyphSpinner20, { ariaLabel: "Video running", className: "text-[0.6875rem]" }),
+      jsx187(GlyphSpinner20, { ariaLabel: "Video running", className: "text-[0.6875rem]" }),
       `Video · ${active}`
     ]
   });
 }
 
 // desktop/film-suite/src/settings/engine-settings-page.js
-import { Button as Button13, ConfirmDialog, Input as Input6, ListRow, host as host7 } from "@hermes/plugin-sdk";
-import { jsx as jsx183, jsxs as jsxs161 } from "react/jsx-runtime";
+import { Button as Button13, ConfirmDialog, Input as Input8, ListRow, host as host7 } from "@hermes/plugin-sdk";
+import { jsx as jsx188, jsxs as jsxs166 } from "react/jsx-runtime";
 var SETTINGS_EVENT = "plugin.film-suite.settings.changed";
 var LOCAL_PORTS = [8188, 8e3];
 var SIDE_BUTTON = { minWidth: "6rem" };
@@ -132269,25 +134328,25 @@ function otherFolders(field, shown = "") {
 }
 function folderList(testid, folders) {
   if (!folders.length) return null;
-  return jsx183("ul", {
+  return jsx188("ul", {
     "data-testid": testid,
     style: { listStyle: "none", margin: 0, padding: 0, overflowWrap: "anywhere" },
-    children: folders.map((f2) => jsx183("li", { title: f2.kinds && f2.kinds.length ? f2.kinds.join(", ") : void 0, children: f2.path }, f2.path))
+    children: folders.map((f2) => jsx188("li", { title: f2.kinds && f2.kinds.length ? f2.kinds.join(", ") : void 0, children: f2.path }, f2.path))
   });
 }
 function quietLine(testid, segments, failed2 = false) {
   const parts = segments.filter(Boolean);
   if (!parts.length) return void 0;
-  return jsx183("span", {
+  return jsx188("span", {
     "data-testid": testid,
     "data-failed": failed2 ? "true" : void 0,
     // a long folder path fills the line instead of leaving "In use:" alone; a failed Test colours the fact it confirms
     style: failed2 ? { overflowWrap: "anywhere", color: FAILED_COLOR } : { overflowWrap: "anywhere" },
-    children: parts.flatMap((text2, i2) => i2 === 0 ? [text2] : [" ", jsx183("span", { style: { whiteSpace: "nowrap" }, children: "· " + text2 }, i2)])
+    children: parts.flatMap((text2, i2) => i2 === 0 ? [text2] : [" ", jsx188("span", { style: { whiteSpace: "nowrap" }, children: "· " + text2 }, i2)])
   });
 }
 function saveButton(testid, why, onClick) {
-  return jsx183(Button13, {
+  return jsx188(Button13, {
     type: "button",
     variant: why ? "outline" : "default",
     "data-testid": testid,
@@ -132299,7 +134358,7 @@ function saveButton(testid, why, onClick) {
   });
 }
 function resultLine(testid, result) {
-  return jsx183("div", {
+  return jsx188("div", {
     "data-testid": testid,
     "data-ok": result ? String(result.ok) : "",
     "aria-live": "polite",
@@ -132389,16 +134448,16 @@ function AddressRow({ rest: rest2, field, epoch, onSettings }) {
   } catch {
     otherHost = value;
   }
-  return jsxs161("div", {
+  return jsxs166("div", {
     "data-testid": "continuo-settings-row-comfy_url",
     children: [
-      jsx183(ListRow, {
+      jsx188(ListRow, {
         title: "ComfyUI address",
         description: quietLine("continuo-settings-source", addressSegments(field, locked2 ? field.variable_value : draft), missed),
-        action: jsxs161("div", {
+        action: jsxs166("div", {
           style: { display: "flex", gap: "var(--fw-gap-sm, 6px)", alignItems: "center", width: "100%" },
           children: [
-            jsx183(Input6, {
+            jsx188(Input8, {
               "data-testid": "continuo-settings-address",
               "aria-label": "ComfyUI address",
               value: locked2 ? field.variable_value || "" : draft,
@@ -132416,7 +134475,7 @@ function AddressRow({ rest: rest2, field, epoch, onSettings }) {
                 if (event.key === "Enter" && !saveWhy) ask();
               }
             }),
-            jsx183(Button13, { type: "button", variant: "outline", "data-testid": "continuo-settings-test", style: SIDE_BUTTON, disabled: Boolean(testWhy), title: testWhy ? `Test · ${testWhy}` : "Test", onClick: () => {
+            jsx188(Button13, { type: "button", variant: "outline", "data-testid": "continuo-settings-test", style: SIDE_BUTTON, disabled: Boolean(testWhy), title: testWhy ? `Test · ${testWhy}` : "Test", onClick: () => {
               void test();
             }, children: "Test" }),
             saveButton("continuo-settings-save", saveWhy, ask)
@@ -132424,7 +134483,7 @@ function AddressRow({ rest: rest2, field, epoch, onSettings }) {
         }),
         below: resultLine("continuo-settings-result", result)
       }),
-      jsx183(ConfirmDialog, {
+      jsx188(ConfirmDialog, {
         open: confirm,
         onClose: () => setConfirm(false),
         onConfirm: async () => {
@@ -132484,23 +134543,23 @@ function FolderRow({ rest: rest2, name: name2, field, epoch, onSettings }) {
   useEffect(showEnd, [draft, field]);
   const saveWhy = !field ? "Loading" : locked2 ? `${variable} is set` : unchanged ? "No change" : busy2 ? "Busy" : "";
   const chooseWhy = !field ? "Loading" : locked2 ? `${variable} is set` : busy2 ? "Busy" : "";
-  return jsx183("div", {
+  return jsx188("div", {
     "data-testid": `continuo-settings-row-${name2}`,
     "data-source": field ? field.source : "loading",
     ref: rowRef,
     onBlur: showEnd,
-    children: jsx183(ListRow, {
+    children: jsx188(ListRow, {
       title: spec.title,
       description: (() => {
         const shown = locked2 ? field.variable_value : draft;
         const line = quietLine(id("source"), folderSegments(name2, field, shown));
         const list = folderList(id("folders"), otherFolders(field, shown));
-        return list ? jsxs161("div", { children: [line, list] }) : line;
+        return list ? jsxs166("div", { children: [line, list] }) : line;
       })(),
-      action: jsxs161("div", {
+      action: jsxs166("div", {
         style: { display: "flex", gap: "var(--fw-gap-sm, 6px)", alignItems: "center", width: "100%" },
         children: [
-          jsx183(Input6, {
+          jsx188(Input8, {
             "data-testid": id("path"),
             "aria-label": spec.title,
             value: locked2 ? field.variable_value || "" : draft,
@@ -132518,7 +134577,7 @@ function FolderRow({ rest: rest2, name: name2, field, epoch, onSettings }) {
               if (event.key === "Enter" && !saveWhy) void save();
             }
           }),
-          canRequestFolder() ? jsx183(Button13, { type: "button", variant: "outline", "data-testid": id("choose"), style: SIDE_BUTTON, disabled: Boolean(chooseWhy), title: chooseWhy ? `Choose · ${chooseWhy}` : "Choose a folder", onClick: () => {
+          canRequestFolder() ? jsx188(Button13, { type: "button", variant: "outline", "data-testid": id("choose"), style: SIDE_BUTTON, disabled: Boolean(chooseWhy), title: chooseWhy ? `Choose · ${chooseWhy}` : "Choose a folder", onClick: () => {
             void choose();
           }, children: "Choose…" }) : null,
           saveButton(id("save"), saveWhy, () => {
@@ -132561,15 +134620,15 @@ function MinutesRow({ rest: rest2, field, epoch, onSettings }) {
     }
   };
   const saveWhy = !field ? "Loading" : !valid ? `0 to ${MINUTES_MAX}` : value === saved ? "No change" : busy2 ? "Busy" : "";
-  return jsx183("div", {
+  return jsx188("div", {
     "data-testid": "continuo-settings-row-unload_after_minutes",
-    children: jsx183(ListRow, {
+    children: jsx188(ListRow, {
       title: "Free graphics memory after",
       description: quietLine("continuo-settings-minutes-source", ["Minutes · 0 = never"]),
-      action: jsxs161("div", {
+      action: jsxs166("div", {
         style: { display: "flex", gap: "var(--fw-gap-sm, 6px)", alignItems: "center", width: "100%" },
         children: [
-          jsx183(Input6, {
+          jsx188(Input8, {
             "data-testid": "continuo-settings-minutes",
             "aria-label": "Free graphics memory after (minutes)",
             type: "number",
@@ -132621,13 +134680,13 @@ function EngineSettingsPage({ rest: rest2 }) {
     };
   }, [read2]);
   const address = settings && settings.comfy_url;
-  return jsxs161("div", {
+  return jsxs166("div", {
     "data-testid": "continuo-settings",
     "data-source": address ? address.source : "loading",
     children: [
-      jsx183(AddressRow, { rest: rest2, field: address || null, epoch, onSettings: setSettings }),
-      ...Object.keys(FOLDERS).map((name2) => jsx183(FolderRow, { rest: rest2, name: name2, field: settings && settings[name2] || null, epoch, onSettings: setSettings }, name2)),
-      jsx183(MinutesRow, { rest: rest2, field: settings && settings.unload_after_minutes || null, epoch, onSettings: setSettings })
+      jsx188(AddressRow, { rest: rest2, field: address || null, epoch, onSettings: setSettings }),
+      ...Object.keys(FOLDERS).map((name2) => jsx188(FolderRow, { rest: rest2, name: name2, field: settings && settings[name2] || null, epoch, onSettings: setSettings }, name2)),
+      jsx188(MinutesRow, { rest: rest2, field: settings && settings.unload_after_minutes || null, epoch, onSettings: setSettings })
     ]
   });
 }
@@ -132638,13 +134697,13 @@ function registerEngineSettings(ctx) {
     id: "engine",
     title: "Continuo",
     icon: "device-camera-video",
-    render: () => jsx183(EngineSettingsPage, { rest: rest2 })
+    render: () => jsx188(EngineSettingsPage, { rest: rest2 })
   });
 }
 
 // desktop/film-suite/src/shared/api/runtime.js
 import { PALETTE_AREA as PALETTE_AREA3, ROUTES_AREA, SIDEBAR_NAV_AREA, host as host8 } from "@hermes/plugin-sdk";
-import { jsx as jsx184 } from "react/jsx-runtime";
+import { jsx as jsx189 } from "react/jsx-runtime";
 var rest = null;
 var store = null;
 var contributeFn = null;
@@ -132686,7 +134745,7 @@ var runtime_default = {
         // The Hermes panel tab reads the route title (frame decision 7); without it Hermes humanizes the path.
         title: "Continuo",
         data: { path: FILM_SUITE_PATH },
-        render: () => jsx184(FilmSuitePage, {})
+        render: () => jsx189(FilmSuitePage, {})
       },
       {
         id: "film-suite-nav",
@@ -132706,7 +134765,7 @@ var runtime_default = {
       },
       // R2 (B3 revised): Hermes' status bar shows only the running job; the project
       // lives in the suite's own bar at the bottom (page/frame/frame-bar.js).
-      { id: "status", area: "statusBar.right", order: 135, render: () => jsx184(FilmSuiteStatusItem, {}) }
+      { id: "status", area: "statusBar.right", order: 135, render: () => jsx189(FilmSuiteStatusItem, {}) }
     ]);
     registerEngineSettings(ctx);
   }

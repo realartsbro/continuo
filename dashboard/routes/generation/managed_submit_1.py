@@ -153,6 +153,8 @@ async def _v4_submit_route(request: SubmitRequest) -> dict[str, Any]:
         elif _h3x_is_continuation(request):
             try:
                 h3_prepared = await _h3x_prepare_fresh(request)
+            except _h3k_module.H3ControlError as exc:  # lane l130-video item 2: a sampler the live engine lacks
+                return {"error": exc.diagnostic["message"], "reason_code": exc.reason_code if exc.reason_code in generation.contract.REASON_CODES else "invalid_request"}
             except _h3x_module.H3ContinuationError as exc:
                 # lane p10-vid (VID-116): a refused OUT names its bound (path-free, built from frame numbers), before
                 # the ledger: no job row, nothing staged, nothing sent.
@@ -162,7 +164,13 @@ async def _v4_submit_route(request: SubmitRequest) -> dict[str, Any]:
             identity_args = h3_prepared["identity"]
             operational_args = dict(request.args)
         elif _h3f_is_finish(request):
-            h3_prepared = await _h3f_prepare_fresh(request)
+            try:
+                h3_prepared = await _h3f_prepare_fresh(request)
+            except _h3f_module.H3FinishError as exc:
+                if request.target_id != _h3u_module.TARGET_ID:
+                    raise
+                # lane l130-video item 6b: an LBH upscale's refusal names its fact (size, prompt), before the ledger
+                return {"error": f"Generation submission failed: {exc}", "reason_code": exc.reason_code}
             identity_args = h3_prepared["identity"]
             operational_args = dict(request.args)
         elif _vsr_is_upscale(request):  # lane w23-vsr: source, settings and the memory guard before the ledger
@@ -278,6 +286,8 @@ async def _v4_submit_route(request: SubmitRequest) -> dict[str, Any]:
                     facts_update.update(upscale=compiled["upscale"])
                 elif not (finish or continuation):
                     facts_update.update(_h3k_take_facts(request, h3_prepared.get("plan")))
+                if compiled.get("files"):  # lane l130-video item 5: the take records the file per role it rendered with
+                    facts_update.update(files=compiled["files"])
                 if finish:
                     facts_update.update(finish=compiled["finish"], staged=compiled["staged"])
                 if continuation:

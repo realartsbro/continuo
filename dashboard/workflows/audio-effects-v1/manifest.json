@@ -13,7 +13,8 @@
    "loudness": "/2/inputs/loudness",
    "target_lufs": "/2/inputs/target_lufs",
    "ceiling_dbtp": "/2/inputs/ceiling_dbtp",
-   "expected_revision": "/2/inputs/expected_revision"
+   "expected_revision": "/2/inputs/expected_revision",
+   "automation": "/2/inputs/automation"
   },
   "output": {
    "id": "result",

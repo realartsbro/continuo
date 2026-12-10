@@ -122,6 +122,12 @@ _h3f_profile: Any = None
 # lane w23-vsr (VID-153): RelayVSR video upscale on a finished take, the default video upscaler.
 _vsr_module = _load_h3_conditioning_module("video_upscale.py", "film_suite_video_upscale")
 _vsr_profile: Any = None
+# Lane l130-video item 6a (VID-226): SeedVR2 video upscale (core nodes, the 7B file on disk), RelayVSR's take rules.
+_sv2_module = _load_h3_conditioning_module("video_upscale_seedvr2.py", "film_suite_video_upscale_seedvr2")
+_sv2_profile: Any = None
+# Lane l130-video item 6b (VID-010): LBH at any size + the RC2 Refine pass, on the finish route.
+_h3u_module = _load_h3_conditioning_module("h3_upscale.py", "film_suite_h3_upscale")
+_h3u_profile: Any = None
 # Tests replace these; production stages through ComfyUI /upload/image (type output).
 _h3x_upload: Any = None
 _h3x_release: Any = None
@@ -245,7 +251,15 @@ def _comfy_assets(target_id: str = "minimax-h3-t2v") -> tuple[Any, dict[str, Any
     own graphs.  Any other id returns the v1 profile, so the callers'
     manifest-id check refuses it exactly as before.
     """
-    global _comfy_workflow_profile, _comfy_graph, _comfy_sampling_v2_profile, _h3f_profile, _vsr_profile
+    global _comfy_workflow_profile, _comfy_graph, _comfy_sampling_v2_profile, _h3f_profile, _vsr_profile, _sv2_profile, _h3u_profile
+    if target_id == _h3u_module.TARGET_ID:
+        if _h3u_profile is None:
+            _h3u_profile = _h3u_module.load_profile(_comfy_workflow_root())
+        return _h3u_profile, _h3u_profile.graph
+    if target_id == _sv2_module.TARGET_ID:
+        if _sv2_profile is None:
+            _sv2_profile = _sv2_module.load_profile(_comfy_workflow_root())
+        return _sv2_profile, _sv2_profile.graph
     if target_id == _vsr_module.TARGET_ID:
         if _vsr_profile is None:
             _vsr_profile = _vsr_module.load_profile(_comfy_workflow_root())
@@ -298,7 +312,7 @@ async def _comfy_static_health(*, client: Any, manifest: Any, graph: Any) -> Any
     tested = _h3_runtime_records()
     if isinstance(manifest, Mapping) and (manifest.get("id") in _h3c_module.TARGET_IDS
                                           or manifest.get("id") in _h3x_module.TARGET_IDS
-                                          or manifest.get("id") in (_h3f_module.TARGET_ID, _vsr_module.TARGET_ID)):
+                                          or manifest.get("id") in (_h3f_module.TARGET_ID, _vsr_module.TARGET_ID, _sv2_module.TARGET_ID, _h3u_module.TARGET_ID)):
         return await _h3c_module.conditioning_static_health(
             graph=graph,
             manifest=manifest,

@@ -11,6 +11,12 @@ class VideoUpscaleRequest(BaseModel):
 
     client_request_id: str = Field(min_length=1, max_length=200)
     studio_job_id: str = Field(pattern=r"^studio:[0-9a-f]{32}$")
+    # Lane l130-video item 6a (VID-226): the method; relayvsr (default, every earlier request unchanged) or seedvr2.
+    method: Literal["relayvsr", "seedvr2"] = "relayvsr"
+    scale: str | None = None
+    multiplier: float | None = None
+    megapixels: float | None = None
+    color: str | None = None
     model: Literal["auto", "x2", "x4"] | None = None
     detail: float | None = None
     size: Literal["auto", "native", "1080p", "1440p", "2160p", "custom"] | None = None
@@ -33,11 +39,19 @@ class VideoUpscaleRequest(BaseModel):
             raise ValueError("detail is a number from 0 to 1")
         return float(value) if isinstance(value, int) else value
 
+    @field_validator("multiplier", "megapixels", mode="before")
+    @classmethod
+    def _seedvr2_number(cls, value: Any) -> Any:
+        if isinstance(value, bool):
+            raise ValueError("multiplier and megapixels are numbers")
+        return float(value) if isinstance(value, int) else value
+
 
 class VideoUpscaleSettingsRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
     studio_job_id: str | None = Field(default=None, pattern=r"^studio:[0-9a-f]{32}$")
+    method: Literal["relayvsr", "seedvr2"] = "relayvsr"  # lane l130-video item 6a
     settings: dict[str, Any] = Field(default_factory=dict)
     remember: bool = False
     project_id: str | None = Field(default=None, pattern=r"^prj_[0-9a-f]{32}$")
@@ -45,10 +59,18 @@ class VideoUpscaleSettingsRequest(BaseModel):
 
 
 _VSR_SETTING_FIELDS = ("model", "detail", "size", "width", "height", "filter", "seed", "in_frame", "out_frame")
+# Lane l130-video item 6a (VID-226): SeedVR2's own settings; a setting of the other method is refused by name.
+_SV2_SETTING_FIELDS = ("scale", "multiplier", "megapixels", "color", "seed", "in_frame", "out_frame")
+_SV2_ONLY, _VSR_ONLY = ("scale", "multiplier", "megapixels", "color"), ("model", "detail", "size", "width", "height", "filter")
 
 
 def _vsr_is_upscale(request: SubmitRequest) -> bool:
-    return request.provider_id == "comfyui-local" and request.target_id == _vsr_module.TARGET_ID
+    return request.provider_id == "comfyui-local" and request.target_id in (_vsr_module.TARGET_ID, _sv2_module.TARGET_ID)
+
+
+def _vsr_method_module(target_id: str) -> Any:
+    """The planning module of the upscale target: RelayVSR (video_upscale.py) or SeedVR2 (video_upscale_seedvr2.py)."""
+    return _sv2_module if target_id == _sv2_module.TARGET_ID else _vsr_module
 
 
 def _vsr_project_directory(project_ref: Any) -> str | None:
@@ -93,14 +115,26 @@ def _vsr_prepare_request(request: SubmitRequest) -> dict[str, Any]:
         raise _vsr_module.VideoUpscaleError("take must be a finished take's studio job id")
     if "sha256" in args:  # a durable retry carries the identity it was made with
         args.pop("sha256")
-    remembered = _vsr_module.read_remembered(directory) if (directory := _vsr_project_directory(request.project_ref)) else {}
-    settings = _vsr_module.normalize_settings(args, remembered)
+    directory = _vsr_project_directory(request.project_ref)
+    method = _vsr_method_module(request.target_id)
+    if method is _sv2_module:  # lane l130-video item 6a: SeedVR2 plans its own settings (not remembered per project)
+        try:
+            settings = _sv2_module.normalize_settings(args)
+        except _sv2_module.SeedVR2Error as exc:
+            raise _vsr_module.VideoUpscaleError(str(exc), exc.reason_code) from None
+    else:
+        remembered = _vsr_module.read_remembered(directory) if directory else {}
+        settings = _vsr_module.normalize_settings(args, remembered)
     row, path = _vsr_source(take, request.project_id)
     source = _vsr_module.probe(path, FFPROBE_PATH)
-    plan = _vsr_module.plan(settings, source)
+    try:
+        plan = method.plan(settings, source)
+    except _sv2_module.SeedVR2Error as exc:
+        raise _vsr_module.VideoUpscaleError(str(exc), exc.reason_code) from None
     digest = _vsr_module.sha256_file(path)
     return {"settings": settings, "plan": plan, "path": path, "sha256": digest, "source_job": row.studio_job_id,
-            "identity": _vsr_module.identity_args(row.studio_job_id, digest, settings), "directory": directory}
+            "identity": method.identity_args(row.studio_job_id, digest, settings), "directory": directory,
+            "method": "seedvr2" if method is _sv2_module else "relayvsr"}
 
 
 async def _vsr_ram_free() -> int | None:
@@ -114,7 +148,8 @@ async def _vsr_ram_free() -> int | None:
 
 async def _vsr_prepare_fresh(request: SubmitRequest) -> dict[str, Any]:
     prepared = await asyncio.to_thread(_vsr_prepare_request, request)
-    _vsr_module.check_memory(prepared["plan"], ram_free=await _vsr_ram_free())
+    if prepared["method"] == "relayvsr":  # the RAM rule is RelayVSR's decoder (fp32 frames); SeedVR2 decodes tiled
+        _vsr_module.check_memory(prepared["plan"], ram_free=await _vsr_ram_free())
     return prepared
 
 
@@ -129,16 +164,28 @@ async def _vsr_upload_and_compile(manifest: Any, graph: Any, prepared: Mapping[s
 
     uploaded = await asyncio.to_thread(upload)
     plan = prepared["plan"]
-    compiled_graph = _vsr_module.compile_request(graph=graph, manifest=manifest, plan=plan, upload=uploaded)
+    method = _sv2_module if prepared.get("method") == "seedvr2" else _vsr_module
+    try:
+        compiled_graph = method.compile_request(graph=graph, manifest=manifest, plan=plan, upload=uploaded)
+    except _sv2_module.SeedVR2Error as exc:
+        raise _vsr_module.VideoUpscaleError(str(exc), exc.reason_code) from None
     return {"graph": compiled_graph, "effective_frames": plan["frames"], "canvas": dict(plan["canvas"]),
             "media": [{"role": "source", "key": "source/0", "sha256": prepared["sha256"]}], "prompt_sent": None,
-            "upscale": _vsr_module.take_facts(plan, prepared["source_job"], prepared["sha256"])}
+            "upscale": method.take_facts(plan, prepared["source_job"], prepared["sha256"])}
 
 
 @router.post("/generation/take/upscale")
 async def video_take_upscale(request: VideoUpscaleRequest) -> dict[str, Any]:
-    """Upscale one finished video take with RelayVSR into a new linked take; poll it like any take."""
-    settings = {name: getattr(request, name) for name in _VSR_SETTING_FIELDS if getattr(request, name) is not None}
+    """Upscale one finished video take with RelayVSR or SeedVR2 into a new linked take; poll it like any take."""
+    seedvr2 = request.method == "seedvr2"
+    other = [name for name in (_VSR_ONLY if seedvr2 else _SV2_ONLY) if getattr(request, name) is not None]
+    if other:  # lane l130-video item 6a: a setting of the other method is a named refusal, nothing is written
+        name = "RelayVSR" if seedvr2 else "SeedVR2"
+        return {"error": f"Generation submission failed: {other[0]} is a {name} setting; this upscale uses "
+                         f"{'SeedVR2' if seedvr2 else 'RelayVSR'}", "reason_code": "invalid_request"}
+    fields = _SV2_SETTING_FIELDS if seedvr2 else _VSR_SETTING_FIELDS
+    settings = {name: getattr(request, name) for name in fields if getattr(request, name) is not None}
+    target_id = _sv2_module.TARGET_ID if seedvr2 else _vsr_module.TARGET_ID
     # w28-fix item 4c (VID-159, HER parity): either half names the project, as the hand path does (the Video page never
     # names folders); a mismatched pair is refused by SubmitRequest. The folders are then the project's own.
     project_ref = request.project_ref
@@ -150,7 +197,7 @@ async def video_take_upscale(request: VideoUpscaleRequest) -> dict[str, Any]:
     except _FolderNotApproved as exc:
         return _folder_refusal(exc)
     submit_request = SubmitRequest(
-        schema="studio.generation-request/1", provider_id="comfyui-local", target_id=_vsr_module.TARGET_ID,
+        schema="studio.generation-request/1", provider_id="comfyui-local", target_id=target_id,
         client_request_id=request.client_request_id, args={"take": request.studio_job_id, **settings},
         save_to=request.save_to, requested_basename=request.requested_basename,
         approved_roots=roots,
@@ -158,7 +205,7 @@ async def video_take_upscale(request: VideoUpscaleRequest) -> dict[str, Any]:
     )
     answer = await submit(submit_request)
     details = answer.get("details") if isinstance(answer, Mapping) else None
-    if isinstance(details, Mapping) and details.get("id") and (directory := _vsr_project_directory(project_ref)):
+    if not seedvr2 and isinstance(details, Mapping) and details.get("id") and (directory := _vsr_project_directory(project_ref)):
         try:  # the project remembers the artist's (or Hermes') last choice
             remembered = _vsr_module.read_remembered(directory)
             _vsr_module.write_remembered(directory, _vsr_module.normalize_settings(settings, remembered))
@@ -170,6 +217,22 @@ async def video_take_upscale(request: VideoUpscaleRequest) -> dict[str, Any]:
 @router.post("/generation/take/upscale/settings")
 async def video_take_upscale_settings(request: VideoUpscaleSettingsRequest) -> dict[str, Any]:
     """Every choice, the defaults, the project's remembered settings and (for a take) what the job would be."""
+    if request.method == "seedvr2":  # lane l130-video item 6a: SeedVR2's options and plan (nothing is remembered)
+        try:
+            settings = _sv2_module.normalize_settings(request.settings)
+            answer = {"target_id": _sv2_module.TARGET_ID, "methods": ["relayvsr", "seedvr2"], "method": "seedvr2",
+                      "options": _sv2_module.settings_options(), "defaults": dict(_sv2_module.DEFAULTS), "remembered": {},
+                      "settings": settings}
+            if request.studio_job_id is not None:
+                _row, path = await asyncio.to_thread(_vsr_source, request.studio_job_id, request.project_id)
+                source = await asyncio.to_thread(_vsr_module.probe, path, FFPROBE_PATH)
+                plan = _sv2_module.plan(settings, source)
+                answer["source"] = source
+                answer["plan"] = {key: plan[key] for key in ("scale", "multiplier", "megapixels", "color", "seed", "canvas",
+                                                              "in_frame", "out_frame", "frames", "fps", "audio") if key in plan}
+            return answer
+        except (_sv2_module.SeedVR2Error, _vsr_module.VideoUpscaleError) as exc:
+            return {"error": str(exc), "reason_code": exc.reason_code}
     directory = _vsr_project_directory(request.project_ref)
     try:
         remembered = _vsr_module.read_remembered(directory) if directory else {}
@@ -178,7 +241,7 @@ async def video_take_upscale_settings(request: VideoUpscaleSettingsRequest) -> d
             if directory is None:
                 return {"error": "Settings are remembered per project; open a project first", "reason_code": "project_folder_missing"}
             remembered = await asyncio.to_thread(_vsr_module.write_remembered, directory, settings)
-        answer: dict[str, Any] = {"target_id": _vsr_module.TARGET_ID, "options": _vsr_module.settings_options(),
+        answer: dict[str, Any] = {"target_id": _vsr_module.TARGET_ID, "methods": ["relayvsr", "seedvr2"], "options": _vsr_module.settings_options(),
                                   "defaults": dict(_vsr_module.DEFAULTS), "remembered": remembered, "settings": settings}
         if request.studio_job_id is not None:
             _row, path = await asyncio.to_thread(_vsr_source, request.studio_job_id, request.project_id)

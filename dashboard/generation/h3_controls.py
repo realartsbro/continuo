@@ -31,12 +31,21 @@ from typing import Any, Iterable, Mapping
 
 TARGET_IDS = ("minimax-h3-frames-v1", "minimax-h3-references-v1")
 CONTROL_KEYS = frozenset({"turbo", "turbo_strength", "recipe", "passes", "sigmas", "sigma_shift_video", "sigma_shift_audio", "loras",
-                          "attention", "sparse", "sparsity", "cache", "engine"})
+                          "attention", "sparse", "sparsity", "cache", "engine", "turbo_split"})
 COUNT_MIN, COUNT_MAX = 1, 8
 BATCH_KEYS = frozenset({"count", "take_index"})  # take_index is set by the route's fan-out only
 SEED_MODULUS = 4294967296
-LORA_MAX = 8
+# Lane l130-video item 4 (VID-009): any number of LoRAs (the artist's RC2 Power Lora Loader has no limit; 64 keeps one
+# request bounded), each {file, strength, enabled?}; an off row is recorded on the take and never reaches the graph.
+LORA_MAX = 64
 LORA_STRENGTH = (0.0, 2.0)
+# Lane l130-video item 3 (VID-008): SPLIT LoRA (RC2 group "TURBO / SPLIT LoRA", nodes 1235-1244): the early, high-sigma
+# steps run on the model without the turbo LoRA, the last share of the steps on the turbo LoRA; one curve, no re-noising.
+# turbo_split is that share (SplitSigmasDenoise.denoise; RC2 value 0.33); both parts keep at least one step.
+TURBO_SPLIT = (0.0, 1.0, 0.33)
+# Its live classes (core ComfyUI; checked at submit like NEEDS, kept apart because the 0.41.0 capture predates them).
+SPLIT_NEEDS = (("SplitSigmasDenoise", None, None), ("DisableNoise", None, None), ("BasicGuider", None, None),
+               ("SamplerCustomAdvanced", None, None))
 TURBO_STRENGTH = (0.0, 2.0)
 SIGMA_SHIFT = (0.01, 100.0)
 RECIPES = ("native", "sandwich", "fast_0903", "custom")
@@ -77,7 +86,7 @@ PINNED_TURBO_LORAS = frozenset({"minimax_h3_turbo_v4_step600_ema_pruned_comfyui.
 H3_FAMILY = "MiniMax H3"
 DEFAULTS = {"turbo": True, "turbo_strength": 0.8, "recipe": "native", "passes": [], "sigmas": None, "sigma_shift_video": 12.0,
             "sigma_shift_audio": 3.0, "loras": [], "attention": None, "sparse": "off", "sparsity": None,
-            "cache": "none", "engine": "native"}
+            "cache": "none", "engine": "native", "turbo_split": None}
 
 # Pinned node ids (identical in both graphs).
 _UNET, _SHIFT, _TURBO = "1", "5", "6"
@@ -171,7 +180,8 @@ def _control_diagnostic(detail: str) -> dict[str, Any]:
         return {"control": "passes", "message": "The passes or their total steps are not valid", "detail": detail}
     # Engine facts (a node, sampler or LoRA the engine does not have) are already plain and name what to install or
     # choose; a generic sentence would hide the one fact the artist needs. Every other refusal keeps the generic text.
-    if detail.startswith(("Unavailable: ", "The engine ")) or re.search(r" is not a \S.* LoRA", detail):
+    # Lane l130-video item 5: a chosen model file's refusal names the file and its role ("Model files: ...").
+    if detail.startswith(("Unavailable: ", "The engine ", "Model files: ")) or re.search(r" is not a \S.* LoRA", detail):
         return {"control": None, "message": detail, "detail": detail}
     # The remaining refusals are fixed sentences; with their control names in plain words they tell artist and Hermes
     # the one thing to change ("Turbo strength needs turbo on"). Only a sentence that still carries a field-shaped token
@@ -257,8 +267,10 @@ def normalize_loras(value: Any) -> list[dict[str, Any]]:
         raise _fail(f"loras must be a list of at most {LORA_MAX}")
     out, seen = [], set()
     for index, item in enumerate(value):
-        if not isinstance(item, Mapping) or set(item) != {"file", "strength"}:
-            raise _fail(f"loras[{index}] must be {{file, strength}}")
+        if not isinstance(item, Mapping) or not {"file", "strength"} <= set(item) <= {"file", "strength", "enabled"}:
+            raise _fail(f"loras[{index}] must be {{file, strength, enabled?}}")
+        if "enabled" in item and type(item["enabled"]) is not bool:
+            raise _fail(f"loras[{index}].enabled must be true or false")
         name = item["file"]
         if (type(name) is not str or not name.endswith(".safetensors") or len(name) > 240 or name.startswith(("/", "."))
                 or "\\" in name or ".." in name.split("/") or any(c in name for c in ':*?"<>|') or name in seen):
@@ -267,8 +279,16 @@ def normalize_loras(value: Any) -> list[dict[str, Any]]:
             raise _fail("the turbo LoRA is set with turbo and turbo_strength, not as a user LoRA")
         seen.add(name)
         strength = _number(item["strength"], f"loras[{index}].strength", *LORA_STRENGTH)
-        out.append({"file": name, "strength": strength})
+        row = {"file": name, "strength": strength}
+        if item.get("enabled") is False:
+            row["enabled"] = False
+        out.append(row)
     return out
+
+
+def active_loras(loras: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """The rows that reach the graph (``enabled`` absent or true)."""
+    return [dict(item) for item in loras if item.get("enabled", True) is not False]
 
 
 _PASS_FORM = "{steps, sampler, noise, s_noise?, s_noise_end?}"
@@ -378,6 +398,19 @@ def validate_controls(target_id: str, args: Mapping[str, Any], steps: int) -> di
         c["sigmas"] = normalize_sigmas(given["sigmas"], steps)
     if c["engine"] == "shark" and steps < 2:
         raise _fail("the Shark engine needs at least 2 steps")
+    if "turbo_split" in given:
+        low, high, _ = TURBO_SPLIT
+        share = given["turbo_split"]
+        if not c["turbo"]:
+            raise _fail("turbo_split needs turbo on")
+        if c["engine"] != "native" or c["recipe"] != "native":
+            raise _fail("turbo_split runs on the Native engine with the native recipe only")
+        if isinstance(share, bool) or type(share) not in (int, float) or not math.isfinite(share) or not low < share < high:
+            raise _fail("turbo_split must be a share between 0 and 1 (exclusive)")
+        tail = round(steps * float(share))
+        if not 1 <= tail <= steps - 1:
+            raise _fail(f"turbo_split {share:g} of {steps} steps leaves no step on one side; each part needs at least one")
+        c["turbo_split"] = float(share)
     if "loras" in given:
         c["loras"] = normalize_loras(given["loras"])
     if "attention" in given:
@@ -409,8 +442,9 @@ def needs(controls: Mapping[str, Any]) -> list[tuple[str, str | None, str | None
     keys = [(k, controls[k]) for k in ("recipe", "sparse", "cache", "engine")]
     if controls["sparse"] == "off":
         keys.append(("attention", controls["attention"]))
-    if controls["loras"]:
+    if active_loras(controls["loras"]):
         keys.append(("loras", True))
+
     if controls.get("sigmas") is not None:
         keys.append(("sigmas", True))
     for key in keys:
@@ -419,6 +453,8 @@ def needs(controls: Mapping[str, Any]) -> list[tuple[str, str | None, str | None
                 need = ("H3SLAAttention", "dense_backend", _SLA_DENSE[controls["attention"]])
             if need not in out:
                 out.append(need)
+    if controls.get("turbo_split") is not None:
+        out.extend(need for need in SPLIT_NEEDS if need not in out)
     if controls["recipe"] == "custom":
         for row in controls["passes"]:
             need = (NOISE_NODES[row["sampler"]][0], None, None) if "s_noise" in row or "s_noise_end" in row \
@@ -463,7 +499,7 @@ def apply_controls(graph: Mapping[str, Any], controls: Mapping[str, Any], *, ste
     new = _Ids(g)
     # Model chain between UNET and SigmaShift: user LoRAs -> attention | sparse -> cache.
     tail: list[Any] = [_UNET, 0]
-    for item in controls["loras"]:
+    for item in active_loras(controls["loras"]):
         nid = new()
         g[nid] = {"class_type": "LoraLoaderModelOnly",
                   "inputs": {"model": list(tail), "lora_name": item["file"].replace("/", os.sep), "strength_model": item["strength"]}}
@@ -508,7 +544,7 @@ def apply_controls(graph: Mapping[str, Any], controls: Mapping[str, Any], *, ste
         _rewire(g, [_TURBO, 0], [_SHIFT, 0])
         del g[_TURBO]
         model = [_SHIFT, 0]
-    if controls["loras"]:
+    if active_loras(controls["loras"]):
         fix = new()
         _rewire(g, model, [fix, 0])
         g[fix] = {"class_type": "H3AdaLNLoRAFix", "inputs": {"model": list(model), "mode": "port"}}
@@ -527,8 +563,31 @@ def apply_controls(graph: Mapping[str, Any], controls: Mapping[str, Any], *, ste
         g[manual] = {"class_type": "ManualSigmas", "inputs": {"sigmas": curve_text(controls["sigmas"])}}
         _rewire(g, [_SCHEDULER, 0], [manual, 0])
         del g[_SCHEDULER]
+    if controls.get("turbo_split") is not None:
+        _split(g, new, controls, base=[_SHIFT, 0])
     _check_links(g)
     return g
+
+
+def _split(g: dict[str, Any], new: _Ids, controls: Mapping[str, Any], *, base: list[Any]) -> None:
+    """RC2 SPLIT LoRA (1235 SplitSigmasDenoise, 1236 BasicGuider on the model without turbo, 1237 DisableNoise,
+    1238 PASS 1 HEAD; switches 1239-1241): the head runs the high sigmas on ``base`` with the seed's noise, the pinned
+    run (node 14, turbo guider) continues on the low sigmas from the head's latent without new noise."""
+    run = g[_RUN]["inputs"]
+    split, guider, head, quiet = new(), new(), new(), new()
+    base_model = list(base)
+    if active_loras(controls["loras"]):  # the user LoRAs reach the head too, with their AdaLN fix (as on the tail)
+        fix = new()
+        g[fix] = {"class_type": "H3AdaLNLoRAFix", "inputs": {"model": list(base), "mode": "port"}}
+        base_model = [fix, 0]
+    g[split] = {"class_type": "SplitSigmasDenoise", "inputs": {"sigmas": list(run["sigmas"]), "denoise": controls["turbo_split"]}}
+    g[guider] = {"class_type": "BasicGuider", "inputs": {"model": base_model,
+                                                         "conditioning": list(g[run["guider"][0]]["inputs"]["conditioning"])}}
+    g[head] = {"class_type": "SamplerCustomAdvanced", "inputs": {
+        "noise": list(run["noise"]), "guider": [guider, 0], "sampler": list(run["sampler"]), "sigmas": [split, 0],
+        "latent_image": list(run["latent_image"])}}
+    g[quiet] = {"class_type": "DisableNoise", "inputs": {}}
+    run.update({"noise": [quiet, 0], "sigmas": [split, 1], "latent_image": [head, 0]})
 
 
 def _ksampler(g: dict[str, Any], new: _Ids, name: str) -> str:
@@ -802,6 +861,8 @@ _CONTROLS = (
     # id, section, kind, label, options or range, values that have an evidence entry
     ("turbo", "sampling", "boolean", "Turbo", None),
     ("turbo_strength", "sampling", "number", "Turbo LoRA strength", {"min": TURBO_STRENGTH[0], "max": TURBO_STRENGTH[1], "step": 0.05}),
+    ("turbo_split", "sampling", "number", "Split LoRA (turbo share of the steps)",
+     {"min": TURBO_SPLIT[0], "max": TURBO_SPLIT[1], "exclusive": True, "step": 0.01, "suggested": TURBO_SPLIT[2]}),
     ("recipe", "sampling", "select", "Recipe", list(RECIPES)),
     ("sigmas", "sampling", "sigma_curve", "Noise schedule", {"min": 0.0, "max": 1.0, "decimals": CURVE_DECIMALS, "schedulers": list(CURVE_SCHEDULERS)}),
     ("passes", "sampling", "pass_list", "Passes", {"max": PASS_MAX, "noise": {"min": PASS_NOISE[0], "max": PASS_NOISE[1], "default": PASS_NOISE[2]},
@@ -865,7 +926,7 @@ def descriptor(problems: Mapping[tuple[str, Any], str | None] | None, *, lora_na
             if samplers is not None:
                 row["samplers"] = list(samplers)
             row["evidence"] = evidence("passes", True)
-        elif cid in ("turbo", "turbo_strength", "sigma_shift_video", "sigma_shift_audio", "sparsity"):
+        elif cid in ("turbo", "turbo_strength", "sigma_shift_video", "sigma_shift_audio", "sparsity", "turbo_split"):
             row["state"] = "available" if problems is not None else "unchecked"
             row["evidence"] = evidence(cid, True)
         rendered = [o for o in row.get("options", ()) if o["evidence"]["state"] == "rendered" and o["value"] != DEFAULTS[cid]]
@@ -880,7 +941,7 @@ def option_needs() -> dict[tuple[str, Any], tuple[tuple[str, str | None, str | N
     return dict(NEEDS)
 
 
-__all__ = ["BATCH_KEYS", "batch_args", "batch_id", "take_client_request_id", "take_seed", "ATTENTIONS", "CACHES", "CONTROL_KEYS", "COUNT_MAX", "COUNT_MIN", "DEFAULTS", "ENGINES", "EVIDENCE", "H3ControlError",
+__all__ = ["TURBO_SPLIT", "active_loras", "BATCH_KEYS", "batch_args", "batch_id", "take_client_request_id", "take_seed", "ATTENTIONS", "CACHES", "CONTROL_KEYS", "COUNT_MAX", "COUNT_MIN", "DEFAULTS", "ENGINES", "EVIDENCE", "H3ControlError",
            "H3_FAMILY", "NEEDS", "RECIPES", "SPARSES", "TARGET_IDS", "admit_loras", "apply_controls", "canvas_after", "live_samplers", "normalize_passes", "normalize_sigmas", "sigma_curve", "curve_text", "NOISE_NODES", "PASS_MAX",
            "class_problem", "descriptor", "evidence", "has_controls", "lora_family", "needs", "normalize_loras",
            "option_needs", "requested", "split_args", "validate_controls"]

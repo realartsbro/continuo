@@ -1,0 +1,2786 @@
+{
+ "schema": "studio.controls-artist/1",
+ "workflows": [
+  "H3 workbench graph RC2",
+  "CE05 workbench graph"
+ ],
+ "counts_24_nov": {
+  "ok": 24,
+  "limited": 29,
+  "missing in graph": 23,
+  "missing on page": 2,
+  "not here": 3,
+  "remove": 2,
+  "rows": 83
+ },
+ "note_24_nov": "the comparison of 24 November 2026 (Continuo 1.2.0, 83 values, Video only; classes then ok/limited/missing in graph/missing on page/not here/remove)",
+ "values": [
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 832,
+   "label": "Model (FL2VA / REF2VA / AUTO)",
+   "value": "FL2VA",
+   "group": "00 — MODUS",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "105:6.unet_name"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "1.unet_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "1.unet_name"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "1.unet_name"
+    ]
+   },
+   "note": "one pinned file per target; the file per role is lane video item 5",
+   "plan": "MOD-021, MOD-059",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 883,
+   "label": "Text encoder file",
+   "value": "qwen3vl_32b_minimax_h3_nvfp4_awq",
+   "group": "10 — MODELS",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "105:13.clip_name"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "2.clip_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "2.clip_name"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "2.clip_name"
+    ]
+   },
+   "note": null,
+   "plan": "MOD-059",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 883,
+   "label": "Video VAE file",
+   "value": "minimax_h3_video_vae_int8_convrot",
+   "group": "10 — MODELS",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "105:11.vae_name"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "3.vae_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "3.vae_name"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "3.vae_name"
+    ]
+   },
+   "note": "Text uses the fp16 VAE, all others int8",
+   "plan": "MOD-059",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 883,
+   "label": "Audio VAE file",
+   "value": "minimax_h3_audio_vae_fp32",
+   "group": "10 — MODELS",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "105:24.vae_name"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "4.vae_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "4.vae_name"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "4.vae_name"
+    ]
+   },
+   "note": null,
+   "plan": "MOD-059",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 873,
+   "label": "Picture inputs (first / last frame)",
+   "value": "beide aus",
+   "group": "00 — MODUS",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "keyframes"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "keyframes"
+    ]
+   },
+   "note": "H3 has no picture target of its own: Keyframes covers I2V and FFLF",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 840,
+   "label": "First frame",
+   "value": "",
+   "group": "First Frame",
+   "page": "video",
+   "map": {
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "keyframes"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "keyframes"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 841,
+   "label": "Last frame",
+   "value": "",
+   "group": "Last Frame",
+   "page": "video",
+   "map": {
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "keyframes"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "keyframes"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 847,
+   "label": "Picture fit (lanczos, crop, center)",
+   "value": "crop center",
+   "group": "First Frame",
+   "page": "video",
+   "map": {
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "keyframes.fit"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "keyframes.fit"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1570,
+   "label": "Reference pictures",
+   "value": "[]",
+   "group": "References",
+   "page": "video",
+   "map": {
+    "references": [
+     "minimax-h3-references-v1",
+     "reference_images"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1570,
+   "label": "Reference clips",
+   "value": "[]",
+   "group": "References",
+   "page": "video",
+   "map": {
+    "references": [
+     "minimax-h3-references-v1",
+     "reference_videos"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1570,
+   "label": "Voice / music references",
+   "value": "[]",
+   "group": "References",
+   "page": "video",
+   "map": {
+    "references": [
+     "minimax-h3-references-v1",
+     "reference_audios"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1344,
+   "label": "Prompt",
+   "value": "integrated_multimodal_description …",
+   "group": "Single",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "prompt"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "prompt"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "prompt"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "prompt"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 881,
+   "label": "Aspect ratio",
+   "value": "2:3 (Portrait Photo)",
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "aspect_ratio"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "aspect_ratio"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "aspect_ratio"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "source.canvas"
+    ]
+   },
+   "note": "2:3 and 3:2 are not in Continuo; Continue keeps the size of the take",
+   "plan": "VID-007",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 881,
+   "label": "Megapixel",
+   "value": 1.0,
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "megapixels"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "megapixels"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "megapixels"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "source.canvas"
+    ]
+   },
+   "note": "Draft/Native only; free size is lane video item 1",
+   "plan": "VID-005, VID-007",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 881,
+   "label": "Size grid (multiple)",
+   "value": 32,
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "115.multiple"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "canvas.multiple"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "canvas.multiple"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 881,
+   "label": "Duration (s)",
+   "value": 8,
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "duration_seconds"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "duration_seconds"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "duration_seconds"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "duration_seconds"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 881,
+   "label": "Seed",
+   "value": 165805893839291,
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "seed"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "seed"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "seed"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "seed"
+    ]
+   },
+   "note": "his seed is above 4294967295; Continuo takes 0–4294967295",
+   "plan": "GEM-088",
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 882,
+   "label": "Sampler",
+   "value": "er_sde",
+   "group": "NATIVE",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "sampler_name"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sampler_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sampler_name"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "sampler_name"
+    ]
+   },
+   "note": "the Text target offers only res_multistep/euler",
+   "plan": "VID-005, VID-212",
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 882,
+   "label": "Scheduler",
+   "value": "beta",
+   "group": "NATIVE",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "scheduler"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "scheduler"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "scheduler"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "scheduler"
+    ]
+   },
+   "note": "2 of the 11 live schedulers",
+   "plan": "VID-005, VID-212",
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 882,
+   "label": "Steps",
+   "value": 25,
+   "group": "NATIVE",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "steps"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "steps"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "steps"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "steps"
+    ]
+   },
+   "note": null,
+   "plan": "VID-005",
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 805,
+   "label": "Denoise pass 1",
+   "value": 1,
+   "group": "TURBO",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "105:9.denoise"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "12.denoise"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "12.denoise"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "12.denoise"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 903,
+   "label": "Turbo on/off",
+   "value": "an",
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "turbo"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "turbo"
+    ],
+    "continue": null
+   },
+   "note": "the Text and Continue graphs have no Turbo LoRA",
+   "plan": "VID-008, VID-212",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 978,
+   "label": "Turbo LoRA strength",
+   "value": 0.8,
+   "group": "TURBO",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "turbo_strength"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "turbo_strength"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-008",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 978,
+   "label": "Turbo LoRA file",
+   "value": "minimax_h3_turbo_v4_step600_ema",
+   "group": "TURBO",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "6.lora_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "6.lora_name"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": "MOD-059",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1244,
+   "label": "Split LoRA (Turbo share of pass 1)",
+   "value": 0.33,
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": null,
+    "references": null,
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-008",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 968,
+   "label": "Sigma shift video",
+   "value": 12,
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sigma_shift_video"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sigma_shift_video"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "5.shift_video"
+    ]
+   },
+   "note": "the Text graph has no shift node",
+   "plan": "VID-008",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 968,
+   "label": "Sigma shift audio",
+   "value": 3,
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sigma_shift_audio"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sigma_shift_audio"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "5.shift_audio"
+    ]
+   },
+   "note": null,
+   "plan": "VID-008",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 892,
+   "label": "Engine (Native / Shark)",
+   "value": "Native",
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "engine"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "engine"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-008",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 818,
+   "label": "Shark stage 1 eta",
+   "value": 0.5,
+   "group": "SHARK",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "engine=shark:ClownsharKSampler_Beta.eta"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "engine=shark:ClownsharKSampler_Beta.eta"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 818,
+   "label": "Shark stage 1 sampler",
+   "value": "exponential/etdrk2_2s",
+   "group": "SHARK",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "engine=shark:ClownsharKSampler_Beta.sampler_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "engine=shark:ClownsharKSampler_Beta.sampler_name"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 821,
+   "label": "Shark stage 2 eta",
+   "value": 0.15,
+   "group": "SHARK",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "engine=shark:ClownsharkChainsampler_Beta.eta"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "engine=shark:ClownsharkChainsampler_Beta.eta"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 821,
+   "label": "Shark stage 2 sampler",
+   "value": "multistep/res_3m",
+   "group": "SHARK",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "engine=shark:ClownsharkChainsampler_Beta.sampler_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "engine=shark:ClownsharkChainsampler_Beta.sampler_name"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 819,
+   "label": "RES4LYF Extra Options",
+   "value": "default_dtype=float32 …",
+   "group": "SHARK",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "engine=shark:ClownOptions_ExtraOptions_Beta.extra_options"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "engine=shark:ClownOptions_ExtraOptions_Beta.extra_options"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1548,
+   "label": "Sampling recipe",
+   "value": "Native",
+   "group": "SAMPLING RECIPE",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "recipe"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "recipe"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-008, MOD-019",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1505,
+   "label": "Recipe A/C steps",
+   "value": 3,
+   "group": "RECIPE · SANDWICH",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "recipe=sandwich:SplitSigmas.step"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "recipe=sandwich:SplitSigmas.step"
+    ],
+    "continue": null
+   },
+   "note": "editable in his workflow (MOD-019: 3/19/3)",
+   "plan": "MOD-019",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1509,
+   "label": "Recipe sampler A/C",
+   "value": "dpmpp_3m_sde_gpu",
+   "group": "RECIPE · SANDWICH",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "recipe=sandwich:KSamplerSelect.sampler_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "recipe=sandwich:KSamplerSelect.sampler_name"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": "MOD-019",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1510,
+   "label": "Recipe sampler B",
+   "value": "er_sde",
+   "group": "RECIPE · SANDWICH",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sampler_name"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sampler_name"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1536,
+   "label": "Fast-0903 C sigmas",
+   "value": "0.9035, 0.6316, 0.3158, 0.0000",
+   "group": "RECIPE · FAST 0903",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "recipe=fast_0903:ManualSigmas.sigmas"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "recipe=fast_0903:ManualSigmas.sigmas"
+    ],
+    "continue": null
+   },
+   "note": "no manual list offered",
+   "plan": "VID-008",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1530,
+   "label": "Fast-0903 latent upscale factor",
+   "value": 2,
+   "group": "RECIPE · FAST 0903",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "recipe=fast_0903:MinimaxH3LatentUpscaler3D.mode.scale"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "recipe=fast_0903:MinimaxH3LatentUpscaler3D.mode.scale"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1544,
+   "label": "Own sigmas (Custom single)",
+   "value": "0.9035, 0.6316, 0.3158, 0.0000",
+   "group": "RECIPE · CUSTOM SINGLE",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sigmas"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sigmas"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1545,
+   "label": "Custom sampler",
+   "value": "er_sde",
+   "group": "RECIPE · CUSTOM SINGLE",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "passes"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "passes"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1364,
+   "label": "Own LoRAs",
+   "value": "leer",
+   "group": "USER LORAS",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "loras"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "loras"
+    ],
+    "continue": null
+   },
+   "note": "Text and Continue without LoRAs",
+   "plan": "VID-009",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1359,
+   "label": "AdaLN LoRA fix",
+   "value": "port",
+   "group": "-",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "loras=a LoRA:H3AdaLNLoRAFix.mode"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "loras=a LoRA:H3AdaLNLoRAFix.mode"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 974,
+   "label": "Attention backend",
+   "value": "Comfy Kitchen",
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "attention"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "attention"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 905,
+   "label": "Sparse (SLA / Native)",
+   "value": "SLA an",
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sparse"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sparse"
+    ],
+    "continue": null
+   },
+   "note": "SLA on in his workflow, off by default in Continuo",
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1358,
+   "label": "SLA sparsity",
+   "value": 0.85,
+   "group": "SLA",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sparsity"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sparsity"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1358,
+   "label": "SLA internals (block 64, min_seq 4096 …)",
+   "value": "64",
+   "group": "SLA",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sparse=sla:H3SLAAttention.block_size"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sparse=sla:H3SLAAttention.block_size"
+    ],
+    "continue": null
+   },
+   "note": "E11: internals stay in the workflow",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1360,
+   "label": "Native sparse tau",
+   "value": 1.3,
+   "group": "NATIVE SPARSE",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sparsity"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sparsity"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1360,
+   "label": "Native sparse internals (start 0.2 …)",
+   "value": 0.2,
+   "group": "NATIVE SPARSE",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "sparse=native:BlockSparseAttention.start_percent"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "sparse=native:BlockSparseAttention.start_percent"
+    ],
+    "continue": null
+   },
+   "note": "E11",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 898,
+   "label": "Cache (none / T8 / Spectrum)",
+   "value": "none",
+   "group": "03 — GLOBAL",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "cache"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "cache"
+    ],
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 501,
+   "label": "T8 internals (0.12, 0.08, 0.95 …)",
+   "value": 0.12,
+   "group": "T8",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "cache=t8:MiniMaxH3BlockCacheT8.residual_diff_threshold"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "cache=t8:MiniMaxH3BlockCacheT8.residual_diff_threshold"
+    ],
+    "continue": null
+   },
+   "note": "E11",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 503,
+   "label": "Spectrum internals",
+   "value": 0.5,
+   "group": "SPECTRUM",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "cache=spectrum:SpectrumApplyMiniMaxH3.blend_weight"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "cache=spectrum:SpectrumApplyMiniMaxH3.blend_weight"
+    ],
+    "continue": null
+   },
+   "note": "E11",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1342,
+   "label": "Upscale method (Off / LBH / LBH+Refine / Ref2V)",
+   "value": "alle aus",
+   "group": "04 — FINISHING",
+   "page": "video",
+   "map": {
+    "finish": [
+     "minimax-h3-finish-v1",
+     "upscale"
+    ]
+   },
+   "note": "LBH only, as a later take action; LBH + Refine and Ref2V are missing",
+   "plan": "VID-010, VID-226",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1063,
+   "label": "Upscale target megapixels",
+   "value": 1.5,
+   "group": "04 — FINISHING",
+   "page": "video",
+   "map": {
+    "finish": [
+     "minimax-h3-finish-v1",
+     "42.mode.megapixels"
+    ]
+   },
+   "note": "the node takes 0.1–16 MP",
+   "plan": "VID-010",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1332,
+   "label": "LBH grid (align)",
+   "value": 32,
+   "group": "-",
+   "page": "video",
+   "map": {
+    "finish": [
+     "minimax-h3-finish-v1",
+     "42.align"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1079,
+   "label": "Upscale anchor references",
+   "value": "aus",
+   "group": "04 — FINISHING",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-010",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1335,
+   "label": "LBH + Refine (simple 8 / Split 4)",
+   "value": "simple 8",
+   "group": "LBH + Refine",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-010",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1027,
+   "label": "Ref2V-Upscale (er_sde, beta 8 / 1.0)",
+   "value": "beta 8",
+   "group": "UPSCALE-ONLY ENGINE",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-010",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1046,
+   "label": "Upscale Turbo LoRA",
+   "value": 0.7,
+   "group": "UPSCALE · LoRAs",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-010",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1065,
+   "label": "Upscale LoRA FL2VA→REF2VA",
+   "value": 1.0,
+   "group": "UPSCALE · LoRAs",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-010",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1376,
+   "label": "Sharpen LMS pass 2 (beta 8 / 0.7, Turbo LoRA 0.8)",
+   "value": 0.7,
+   "group": "LMS PASS 2",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-010",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1215,
+   "label": "Finishing method (None / De-Rope / Simple Temporal)",
+   "value": "None",
+   "group": "FINISHING METHOD",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": "Temporal needs the padding fix",
+   "plan": "VID-015, VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1606,
+   "label": "Temporal factor",
+   "value": "2x",
+   "group": "FINISHING METHOD",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-015",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1599,
+   "label": "Temporal steps / denoise",
+   "value": "beta 5 / 0.45",
+   "group": "FINISHING METHOD",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-015",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1205,
+   "label": "De-Rope audio init",
+   "value": 0.5,
+   "group": "14 — DE-ROPE",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1216,
+   "label": "De-Rope inject curve (base 0.7 / Turbo 0.4)",
+   "value": 0.7,
+   "group": "14 — DE-ROPE",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1229,
+   "label": "De-Rope schedule/sampler override",
+   "value": "beta 18 / 0.7",
+   "group": "14 — DE-ROPE",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1233,
+   "label": "De-Rope Turbo LoRA in pass 2",
+   "value": "aus",
+   "group": "14 — DE-ROPE",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1575,
+   "label": "RIFE 48 fps on/off",
+   "value": "aus",
+   "group": "00 — MODUS",
+   "page": "video",
+   "map": {
+    "finish": [
+     "minimax-h3-finish-v1",
+     "rife"
+    ]
+   },
+   "note": "only as a take action",
+   "plan": "VID-015",
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1573,
+   "label": "RIFE factor",
+   "value": 2,
+   "group": "RIFE 48 FPS OUTPUT",
+   "page": "video",
+   "map": {
+    "finish": [
+     "minimax-h3-finish-v1",
+     "51.multiplier"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1577,
+   "label": "Audio Refine on/off",
+   "value": "aus",
+   "group": "04 — FINISHING · AUDIO REFINE",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1578,
+   "label": "Audio Refine steps / denoise",
+   "value": "20 / 0.3",
+   "group": "04 — FINISHING · AUDIO REFINE",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1580,
+   "label": "Audio Refine latent 192 × 128",
+   "value": "192 × 128",
+   "group": "04 — FINISHING · AUDIO REFINE",
+   "page": "video",
+   "map": {
+    "finish": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 991,
+   "label": "Trim / cut start",
+   "value": 0.5,
+   "group": "04 — FINISHING",
+   "page": "video",
+   "map": {
+    "text": null,
+    "keyframes": null,
+    "references": null,
+    "continue": null
+   },
+   "note": "E11: trim stays outside the suite",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1330,
+   "label": "Edit (Mask / Bridge)",
+   "value": "beide aus",
+   "group": "00 — MODUS",
+   "page": "video",
+   "map": {
+    "continue": [
+     "minimax-h3-bridge-mctx-v1",
+     "target"
+    ]
+   },
+   "note": "Bridge = Fill gap; no mask",
+   "plan": "VID-006",
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1320,
+   "label": "Bridge Clip A",
+   "value": "",
+   "group": "Bridge",
+   "page": "video",
+   "map": {
+    "continue": [
+     "minimax-h3-bridge-mctx-v1",
+     "source"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1321,
+   "label": "Bridge Clip B",
+   "value": "",
+   "group": "Bridge",
+   "page": "video",
+   "map": {
+    "continue": [
+     "minimax-h3-bridge-mctx-v1",
+     "target"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1322,
+   "label": "Bridge window (24 / 24 / 39 / center)",
+   "value": 39,
+   "group": "Bridge",
+   "page": "video",
+   "map": {
+    "continue": [
+     "minimax-h3-bridge-mctx-v1",
+     "50.window"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1354,
+   "label": "Bridge audio A/B (WAV)",
+   "value": "",
+   "group": "Bridge",
+   "page": "video",
+   "map": {
+    "continue": null
+   },
+   "note": "Continuo reads the sound from the continuation data",
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1302,
+   "label": "Mask retake (SAM prompt, threshold 0.35, grow 8)",
+   "value": "pants, leg, trousers",
+   "group": "Mask",
+   "page": "video",
+   "map": {
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1311,
+   "label": "Mask target: keep the source audio",
+   "value": "preserve source audio",
+   "group": "Mask",
+   "page": "video",
+   "map": {
+    "continue": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1349,
+   "label": "Source (Single / Chain)",
+   "value": "Chain",
+   "group": "00 — MODUS",
+   "page": "video",
+   "map": {
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "chain"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "chain"
+    ]
+   },
+   "note": "Chain = shot chain with a guide clip",
+   "plan": "VID-006",
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1289,
+   "label": "Chain plan (JSON: duration 4, steps 20 …)",
+   "value": "plan",
+   "group": "Sequence",
+   "page": "video",
+   "map": {
+    "keyframes": null,
+    "references": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1288,
+   "label": "Generation Profile (Visual continuity, Audio)",
+   "value": "Visual continuity",
+   "group": "Sequence",
+   "page": "video",
+   "map": {
+    "keyframes": null,
+    "references": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1296,
+   "label": "Trim context (0 / 24)",
+   "value": 24,
+   "group": "Sequence",
+   "page": "video",
+   "map": {
+    "keyframes": null,
+    "references": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1298,
+   "label": "Review Gate",
+   "value": "checkpointed",
+   "group": "Sequence",
+   "page": "video",
+   "map": {
+    "keyframes": null,
+    "references": null
+   },
+   "note": null,
+   "plan": "VID-006",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1037,
+   "label": "Output quality (CRF)",
+   "value": 16,
+   "group": "FINAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "92.crf"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "19.crf"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "19.crf"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "19.crf"
+    ]
+   },
+   "note": "fixed 19, his 16",
+   "plan": "GEM-070",
+   "for_lane": "video"
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1037,
+   "label": "Frame rate",
+   "value": 24,
+   "group": "FINAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "fps"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "fps"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "fps"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "fps"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1037,
+   "label": "Output name",
+   "value": "MiniMax_H3_CE_v0.2/…",
+   "group": "FINAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "requested_basename"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "requested_basename"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "requested_basename"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "requested_basename"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "H3 workbench graph RC2",
+   "node": 1037,
+   "label": "Output folder",
+   "value": "ComfyUI output",
+   "group": "FINAL",
+   "page": "video",
+   "map": {
+    "text": [
+     "minimax-h3-t2v-sampling-v2",
+     "save_to"
+    ],
+    "keyframes": [
+     "minimax-h3-frames-v1",
+     "save_to"
+    ],
+    "references": [
+     "minimax-h3-references-v1",
+     "save_to"
+    ],
+    "continue": [
+     "minimax-h3-extend-mctx-v1",
+     "save_to"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 216,
+   "label": "Krea 2 Prompt",
+   "value": "Close-up 2D anime …",
+   "group": "01 · CREATE · KREA 2",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "prompt"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 38,
+   "label": "Krea 2 Seed",
+   "value": 123456789,
+   "group": "KREA 2 · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "seed"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 38,
+   "label": "Krea 2 steps",
+   "value": 8,
+   "group": "KREA 2 · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "steps"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 38,
+   "label": "Krea 2 CFG",
+   "value": 1,
+   "group": "KREA 2 · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "cfg"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 38,
+   "label": "Krea 2 Sampler",
+   "value": "euler",
+   "group": "KREA 2 · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "sampler"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 38,
+   "label": "Krea 2 Scheduler",
+   "value": "simple",
+   "group": "KREA 2 · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "scheduler"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 38,
+   "label": "Krea 2 Denoise",
+   "value": 1,
+   "group": "KREA 2 · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "denoise"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 40,
+   "label": "Krea 2 size (1:1, 1 MP, grid 8)",
+   "value": "1:1",
+   "group": "01 · CREATE · KREA 2",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "width"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 191,
+   "label": "Krea 2 LoRA-Stack",
+   "value": "leer",
+   "group": "01 · CREATE · KREA 2",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "loras"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 234,
+   "label": "Krea model files",
+   "value": "krea2_turbo_int8_convrot",
+   "group": "00 — MODEL BANK",
+   "page": "image",
+   "map": {
+    "create": [
+     "krea2-turbo-t2i-create",
+     "files"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 680,
+   "label": "Shark sampler Krea Create",
+   "value": "res_2s beta57",
+   "group": "KREA 2 · CREATE · SAMPLER SHARK",
+   "page": "image",
+   "map": {
+    "create": null
+   },
+   "note": "no Shark engine for pictures",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 218,
+   "label": "Krea Edit prompt (image 1 / image 2)",
+   "value": "Reframe image 1 …",
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "prompt"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 50,
+   "label": "Krea Edit grounding px",
+   "value": 768,
+   "group": "BACKEND · KREA EDIT",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "grounding_px"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 52,
+   "label": "Krea Edit ref boost / fit",
+   "value": 1,
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "ref_boost"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 53,
+   "label": "Krea Edit seed",
+   "value": 123456789,
+   "group": "KREA · EDIT",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "seed"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 53,
+   "label": "Krea Edit steps",
+   "value": 8,
+   "group": "KREA · EDIT",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "steps"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 53,
+   "label": "Krea Edit CFG",
+   "value": 1,
+   "group": "KREA · EDIT",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "cfg"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 53,
+   "label": "Krea Edit sampler",
+   "value": "euler",
+   "group": "KREA · EDIT",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "sampler"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 53,
+   "label": "Krea Edit scheduler",
+   "value": "simple",
+   "group": "KREA · EDIT",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "scheduler"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 45,
+   "label": "Identity edit LoRA strength",
+   "value": 1,
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-identity-edit-v2",
+     "lora_strength"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 48,
+   "label": "Krea Edit target size (1:1, 1 MP)",
+   "value": 1,
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "megapixels"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 192,
+   "label": "Krea Edit extra LoRA stack",
+   "value": "leer",
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "loras"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 15,
+   "label": "Picture sources 1–8",
+   "value": "",
+   "group": "02 — IMAGE SOURCES",
+   "page": "image",
+   "map": {
+    "edit": [
+     "krea2-general-edit-v2",
+     "references"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 683,
+   "label": "Shark sampler Krea Edit",
+   "value": "res_2s beta57",
+   "group": "KREA · EDIT · SAMPLER SHARK",
+   "page": "image",
+   "map": {
+    "edit": null
+   },
+   "note": "no Shark engine for pictures",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 220,
+   "label": "FLUX.2 Prompt (image N)",
+   "value": "Keep the woman from image 1 …",
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "flux2-klein-9b-kv-edit-v1",
+     "instruction"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 84,
+   "label": "FLUX.2 Seed",
+   "value": 123456789,
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "flux2-klein-9b-kv-edit-v1",
+     "seed"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 86,
+   "label": "FLUX.2 steps",
+   "value": 4,
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "flux2-klein-9b-kv-edit-v1",
+     "137.steps"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 83,
+   "label": "FLUX.2 CFG",
+   "value": 1,
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "flux2-klein-9b-kv-edit-v1",
+     "138.cfg"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 85,
+   "label": "FLUX.2 Sampler",
+   "value": "euler",
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": [
+     "flux2-klein-9b-kv-edit-v1",
+     "122.sampler_name"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 94,
+   "label": "FLUX.2 pictures 2–4 as reference",
+   "value": "aus",
+   "group": "BACKEND · FLUX.2",
+   "page": "image",
+   "map": {
+    "edit": null
+   },
+   "note": "compose with several pictures has no workflow",
+   "plan": "IMG",
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 193,
+   "label": "FLUX.2 LoRA-Stack",
+   "value": "leer",
+   "group": "04 — CONTINUE / TRANSFORM",
+   "page": "image",
+   "map": {
+    "edit": null
+   },
+   "note": "the edit route takes no LoRAs",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 710,
+   "label": "Shark sampler FLUX.2",
+   "value": "res_2s beta57",
+   "group": "FLUX.2 · COMPOSE · SAMPLER SHARK",
+   "page": "image",
+   "map": {
+    "edit": null
+   },
+   "note": "no Shark engine for pictures",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 222,
+   "label": "Anima positive prompt",
+   "value": "masterpiece …",
+   "group": "02 · CREATE · ANIMA",
+   "page": "image",
+   "map": {
+    "create": [
+     "anima-turbo-create-v1",
+     "prompt"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 223,
+   "label": "Anima negative prompt",
+   "value": "worst quality …",
+   "group": "02 · CREATE · ANIMA",
+   "page": "image",
+   "map": {
+    "create": null
+   },
+   "note": "the Anima target has no negative field",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 106,
+   "label": "Anima Seed",
+   "value": 123456789,
+   "group": "ANIMA · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "anima-turbo-create-v1",
+     "seed"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 106,
+   "label": "Anima steps",
+   "value": 10,
+   "group": "ANIMA · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "anima-turbo-create-v1",
+     "steps"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 106,
+   "label": "Anima CFG",
+   "value": 1,
+   "group": "ANIMA · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "anima-turbo-create-v1",
+     "cfg"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 106,
+   "label": "Anima Sampler",
+   "value": "euler_ancestral",
+   "group": "ANIMA · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "anima-turbo-create-v1",
+     "sampler"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 106,
+   "label": "Anima Scheduler",
+   "value": "beta",
+   "group": "ANIMA · CREATE",
+   "page": "image",
+   "map": {
+    "create": [
+     "anima-turbo-create-v1",
+     "scheduler"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 628,
+   "label": "Anima size (1:1, 1 MP, 16)",
+   "value": "1:1 (Square)",
+   "group": "02 · CREATE · ANIMA",
+   "page": "image",
+   "map": {
+    "create": [
+     "anima-turbo-create-v1",
+     "aspect_ratio"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 194,
+   "label": "Anima LoRA-Stack",
+   "value": "leer",
+   "group": "02 · CREATE · ANIMA",
+   "page": "image",
+   "map": {
+    "create": [
+     "anima-turbo-create-v1",
+     "loras"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 235,
+   "label": "Anima base model (turbo / base)",
+   "value": "anima-turbo-v1.1",
+   "group": "00 — MODEL BANK",
+   "page": "image",
+   "map": {
+    "create": null
+   },
+   "note": "no model choice field",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 119,
+   "label": "Anima control (LLLite lineart)",
+   "value": "LineArtPreprocessor",
+   "group": "ANIMA · CONTROL",
+   "page": "image",
+   "map": {
+    "edit": null
+   },
+   "note": "no control workflow",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 132,
+   "label": "Anima inpaint (LLLite)",
+   "value": "30 / 4",
+   "group": "ANIMA · INPAINT",
+   "page": "image",
+   "map": {
+    "edit": null
+   },
+   "note": "no Anima inpaint workflow",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 663,
+   "label": "Anima I2I (denoise 0.55)",
+   "value": 0.55,
+   "group": "ANIMA · I2I",
+   "page": "image",
+   "map": {
+    "edit": null
+   },
+   "note": "no Anima I2I workflow",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 229,
+   "label": "Ideogram structured JSON prompt",
+   "value": "{high_level_description …}",
+   "group": "MANUAL JSON",
+   "page": "image",
+   "map": {
+    "create": [
+     "ideogram4-create-v1",
+     "prompt"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 149,
+   "label": "Ideogram steps",
+   "value": 20,
+   "group": "03 — CREATE A BASE IMAGE",
+   "page": "image",
+   "map": {
+    "create": [
+     "ideogram4-create-v1",
+     "steps"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 149,
+   "label": "Ideogram mu",
+   "value": 0,
+   "group": "03 — CREATE A BASE IMAGE",
+   "page": "image",
+   "map": {
+    "create": [
+     "ideogram4-create-v1",
+     "mu"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 149,
+   "label": "Ideogram std",
+   "value": 1.75,
+   "group": "03 — CREATE A BASE IMAGE",
+   "page": "image",
+   "map": {
+    "create": [
+     "ideogram4-create-v1",
+     "std"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 146,
+   "label": "Ideogram CFG",
+   "value": 7,
+   "group": "03 — CREATE A BASE IMAGE",
+   "page": "image",
+   "map": {
+    "create": [
+     "ideogram4-create-v1",
+     "cfg"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 147,
+   "label": "Ideogram Seed",
+   "value": 123456789,
+   "group": "03 — CREATE A BASE IMAGE",
+   "page": "image",
+   "map": {
+    "create": [
+     "ideogram4-create-v1",
+     "seed"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 142,
+   "label": "Ideogram size (1:1, 1 MP, 16)",
+   "value": "1:1 (Square)",
+   "group": "03 — CREATE A BASE IMAGE",
+   "page": "image",
+   "map": {
+    "create": [
+     "ideogram4-create-v1",
+     "aspect_ratio"
+    ]
+   },
+   "note": null,
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 141,
+   "label": "Ideogram CFG override (3 / 0.7 / 1)",
+   "value": 3,
+   "group": "BACKEND · IDEOGRAM",
+   "page": "image",
+   "map": {
+    "create": null
+   },
+   "note": "no field; not checked in the Continuo graph",
+   "plan": null,
+   "for_lane": null
+  },
+  {
+   "workflow": "CE05 workbench graph",
+   "node": 641,
+   "label": "Visual Director / bounding-box prompt builder",
+   "value": "…",
+   "group": "VISUAL DIRECTOR",
+   "page": "image",
+   "map": {
+    "create": null
+   },
+   "note": "no bounding-box builder",
+   "plan": null,
+   "for_lane": null
+  }
+ ]
+}

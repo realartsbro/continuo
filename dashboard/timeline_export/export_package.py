@@ -167,12 +167,35 @@ FRAME_WHY = {
 FRAME_FORMATS = {"film": (), "fcpxml": ("FCPXML", "EDL"), "fcp7": ("FCP7 XML", "EDL"), "otio": ("OTIO", "EDL"), "edl": ("EDL",)}
 
 
+FRAME2_NOTE = ("{format} does not carry Cut part 2 framing ({why}). It affects rotation, crop, opacity, shake or "
+               "keyframes on {count} clip(s) ({names}). Export a film separately to see the framing.")
+FRAME2_WHY = {
+    "FCPXML": "only a clip's own fit is written",
+    "FCP7 XML": "clip framing is not written",
+    "OTIO": "framing is stored only as custom metadata",
+    "EDL": "CMX 3600 has no picture transform",
+}
+
+
 def frame_warnings(plan: Plan, kind: str | None = None) -> list[str]:
+    """Part 1 (zoom, position, move) and lane l130-cut2's part 2 (rotation, crop, opacity, shake, keys): one note per
+    format of the package and per part that it drops, naming the clips."""
+    from .frame_chain import part2
+    out = frame_warnings1(plan, kind)
+    named = [c for c in plan.storyline if c.kind == "clip" and part2(c.frame)]
+    for f in [f for f in FRAME2_WHY if named and (kind is None or f in FRAME_FORMATS.get(kind, ()))]:
+        names = [str(c.label or c.id or "clip") for c in named]
+        listed = ", ".join(names[:5]) + (" …" if len(names) > 5 else "")
+        out.append(FRAME2_NOTE.format(format=f, why=FRAME2_WHY[f], count=len(named), names=listed))
+    return out
+
+
+def frame_warnings1(plan: Plan, kind: str | None = None) -> list[str]:
     """Lane w46-d (issue #4): one warning per format of the package that drops a clip's zoom, position or move, naming
     the clips (a clip with only its own fit is exact in FCPXML; the other formats name it too). ``kind`` None = every
     format (the agent's check)."""
-    from .frame_chain import moves
-    named = [c for c in plan.storyline if c.kind == "clip" and c.frame is not None]
+    from .frame_chain import moves1 as moves  # lane l130-cut2: part 2 values have their own note (frame_warnings)
+    named = [c for c in plan.storyline if c.kind == "clip" and c.frame is not None and (moves(c.frame) or c.frame.get("fit"))]
     if not named:
         return []
     formats = [f for f in FRAME_WHY if kind is None or f in FRAME_FORMATS.get(kind, ())]

@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .comfy_endpoint import process_client_id
 from .contract import COMFY_ENRICHMENT_KEYS
 from .comfy_failure import failure_reason as _comfy_failure_reason  # lane w24-rest (GEM-056)
 from .image_contract import (
@@ -99,8 +100,8 @@ class Krea2AdapterError(ValueError):
 
 # Live preview (masterplan 2.2): the websocket client id the plugin's single
 # preview reader connects with; equal to comfyui_preview.PREVIEW_CLIENT_ID
-# (pinned by tests/backend/test_comfyui_preview.py).
-LIVE_PREVIEW_CLIENT_ID = "filmsuite-image-preview"
+# (pinned by tests/backend/test_comfyui_preview.py). BCK-249: this process's own.
+LIVE_PREVIEW_CLIENT_ID = process_client_id()
 LIVE_PREVIEW_METHOD = "latent2rgb"
 
 # Live step preview like KJNodes' "Model Preview Override" (R2 part B).

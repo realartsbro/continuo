@@ -55,7 +55,7 @@ def _receipt_from_job(record: Any, *, operation: Any | None = None) -> dict[str,
     }
     if row_contract == 4:
         details.update({"row_contract": 4, "project_id": getattr(record, "project_id", None)})
-        if _h3_is_take(record) or getattr(record, "target_id", None) == _vsr_module.TARGET_ID:  # w23-vsr: upscale facts
+        if _h3_is_take(record) or getattr(record, "target_id", None) in (_vsr_module.TARGET_ID, _sv2_module.TARGET_ID, _h3u_module.TARGET_ID):  # w23-vsr / l130-video: upscale facts
             details.update(_h3_public_facts(record.studio_job_id) or {})
     receipt = {
         "result": None,

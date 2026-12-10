@@ -104,7 +104,122 @@ def settings(loudness: str, target_lufs: float | None, chain_row: Mapping[str, A
     return {"loudness": loudness, "target_lufs": target, "ceiling_dbtp": float(contract["ceiling_dbtp"])}
 
 
-def compile_graph(source_name: str, chain: str, effective: Mapping[str, Any], revision: str, root: Path | None = None) -> dict[str, Any]:
+# Automation: knobs that move over the song. A lane moves one knob of one chain stage (by its index in the chain and the
+# knob's key from that stage's knob list); its points are [seconds, position 0..1, shape], the shape saying how the
+# knob travels INTO the point (linear, smooth, hold). The pack reads the same document (comfyui-vst-chain 0.3+).
+AUTOMATION_SHAPES = ("linear", "smooth", "hold")
+AUTOMATION_MAX_LANES = 64
+AUTOMATION_MAX_POINTS = 5000        # per lane (a drawn curve is dense)
+AUTOMATION_MAX_TOTAL = 40000
+AUTOMATION_MAX_SECONDS = 3 * 3600.0
+AUTOMATION_MIN_PACK = (0, 3)
+
+
+def automation_doc(lanes: Any) -> dict[str, Any] | None:
+    """The lanes checked and in one canonical form (times to the millisecond, positions to 1/10000), or None without
+    any. The same drawing always gives the same document, so a repeat is the same render."""
+    if lanes in (None, []):
+        return None
+    if not isinstance(lanes, list) or len(lanes) > AUTOMATION_MAX_LANES:
+        raise EffectsError("effects_automation_refused", f"Automation is up to {AUTOMATION_MAX_LANES} lanes")
+    out, seen, total = [], set(), 0
+    for n, lane in enumerate(lanes, 1):
+        if not isinstance(lane, Mapping):
+            raise EffectsError("effects_automation_refused", f"Lane {n} is not a lane")
+        stage, param, points = lane.get("stage"), lane.get("param"), lane.get("points")
+        if isinstance(stage, bool) or not isinstance(stage, int) or not 0 <= stage <= 31:
+            raise EffectsError("effects_automation_refused", f"Lane {n}: the stage is its place in the chain, from 0")
+        if not isinstance(param, str) or not re.fullmatch(KNOB_KEY, param):
+            raise EffectsError("effects_automation_refused", f"Lane {n}: the knob is a key from the stage's knob list")
+        if (stage, param) in seen:
+            raise EffectsError("effects_automation_refused", f"Lane {n}: that knob already has a lane")
+        seen.add((stage, param))
+        if not isinstance(points, list) or not 1 <= len(points) <= AUTOMATION_MAX_POINTS:
+            raise EffectsError("effects_automation_refused", f"Lane {n}: 1 to {AUTOMATION_MAX_POINTS} points")
+        total += len(points)
+        if total > AUTOMATION_MAX_TOTAL:
+            raise EffectsError("effects_automation_refused", f"Automation is up to {AUTOMATION_MAX_TOTAL} points in all")
+        rows, last = [], 0.0
+        for point in points:
+            if not isinstance(point, (list, tuple)) or len(point) not in (2, 3):
+                raise EffectsError("effects_automation_refused", f"Lane {n}: a point is [seconds, position] or [seconds, position, shape]")
+            t, x = point[0], point[1]
+            shape = point[2] if len(point) == 3 else "linear"
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v != v or v in (float("inf"), float("-inf")) for v in (t, x)):
+                raise EffectsError("effects_automation_refused", f"Lane {n}: point values are numbers")
+            t, x = round(float(t), 3), round(float(x), 4)
+            if not 0.0 <= t <= AUTOMATION_MAX_SECONDS or t < last:
+                raise EffectsError("effects_automation_refused", f"Lane {n}: point times are in order, from 0 s")
+            if not 0.0 <= x <= 1.0:
+                raise EffectsError("effects_automation_refused", f"Lane {n}: a knob position is from 0 to 1")
+            if shape not in AUTOMATION_SHAPES:
+                raise EffectsError("effects_automation_refused", f"Lane {n}: a shape is linear, smooth or hold")
+            rows.append([t, x] if shape == "linear" else [t, x, shape])
+            last = t
+        out.append({"stage": stage, "param": param, "points": rows})
+    out.sort(key=lambda lane_: (lane_["stage"], lane_["param"]))
+    return {"lanes": out}
+
+
+def automation_facts(doc: Mapping[str, Any] | None) -> dict[str, Any] | None:
+    """What a render's settings record of its automation: how many lanes and the drawing's digest (never the points)."""
+    if not doc:
+        return None
+    blob = json.dumps(doc, sort_keys=True, separators=(",", ":"))
+    return {"lanes": len(doc["lanes"]), "digest": hashlib.sha256(blob.encode("utf-8")).hexdigest()}
+
+
+# Preview: only IN -> OUT of the song, with a short run-up before IN so reverb and delay tails are already sounding,
+# which is cut off the result. Loudness is off for a preview: a short piece matched to a target would not sound as the
+# whole song does.
+PREVIEW_MAX_SECONDS = 60.0
+PREVIEW_RUN_UP = 2.0
+
+
+def lane_position(points: list[list[Any]], t: float) -> float:
+    """A lane's knob position at time t, as the pack computes it (linear, smooth = raised cosine, hold)."""
+    import math
+    if t <= points[0][0]:
+        return float(points[0][1])
+    for i in range(1, len(points)):
+        t1, x1 = points[i][0], points[i][1]
+        if t < t1:
+            t0, x0 = points[i - 1][0], points[i - 1][1]
+            shape = points[i][2] if len(points[i]) > 2 else "linear"
+            f = (t - t0) / (t1 - t0) if t1 > t0 else 1.0
+            f = (1 - math.cos(math.pi * f)) / 2 if shape == "smooth" else (0.0 if shape == "hold" else f)
+            return float(x0 + (x1 - x0) * f)
+    return float(points[-1][1])
+
+
+def automation_window(doc: Mapping[str, Any] | None, start: float, seconds: float) -> dict[str, Any] | None:
+    """The lanes as they sound from `start` for `seconds`, on a clock that starts at 0 there: the knob position at the
+    window's start, the points inside it, and the position at its end (so the window plays exactly as the song does)."""
+    if not doc:
+        return None
+    end = start + seconds
+    lanes = []
+    for lane in doc["lanes"]:
+        pts = lane["points"]
+        rows = [[0.0, round(lane_position(pts, start), 4)]]
+        for p in pts:
+            if start < p[0] < end:
+                rows.append([round(p[0] - start, 3), p[1], *p[2:]])
+        rows.append([round(seconds, 3), round(lane_position(pts, end), 4)])
+        lanes.append({"stage": lane["stage"], "param": lane["param"], "points": rows})
+    return {"lanes": lanes}
+
+
+def pack_can_automate(pack_health: Mapping[str, Any] | None) -> bool:
+    version = str((pack_health or {}).get("pack_version") or "")
+    try:
+        return tuple(int(part) for part in version.split(".")[:2]) >= AUTOMATION_MIN_PACK
+    except ValueError:
+        return False
+
+
+def compile_graph(source_name: str, chain: str, effective: Mapping[str, Any], revision: str, root: Path | None = None,
+                  automation: Mapping[str, Any] | None = None) -> dict[str, Any]:
     entry, graph = load_apply(root)
 
     def put(pointer: str, value: Any) -> None:
@@ -119,6 +234,8 @@ def compile_graph(source_name: str, chain: str, effective: Mapping[str, Any], re
         put(pointers["target_lufs"], float(effective["target_lufs"]))
     put(pointers["ceiling_dbtp"], float(effective["ceiling_dbtp"]))
     put(pointers["expected_revision"], str(revision))
+    if automation:  # only with lanes: a render without automation sends the graph exactly as before
+        put(pointers["automation"], json.dumps(automation, separators=(",", ":")))
     for item in graph.values():
         item.pop("_meta", None)
     return graph
@@ -149,6 +266,88 @@ def chain_rows(answer: Any) -> list[dict[str, Any]]:
                      "revision": str(row.get("revision") or ""), "runnable": row.get("runnable") is True and bool(row.get("revision")),
                      "reason": (str(row.get("reason"))[:300] if row.get("reason") else None)})
     return rows
+
+
+# A plugin is named the way the pack names it (its installed bundle name): never a folder or a path.
+PLUGIN_NAME = r"[^/\\:\x00-\x1f]{1,120}"
+BUILTIN_NAME = r"[A-Za-z][A-Za-z0-9]{0,39}"
+PLUGIN_KINDS = ("effect", "instrument", "unknown")
+
+
+def plugin_list(answer: Any) -> dict[str, Any]:
+    """The pack's plugin list (GET /vst_chain/plugins, pack 0.3+), reduced to name, kind and vendor; anything that looks
+    like a path is dropped. Built-in effects are listed apart."""
+    if not isinstance(answer, Mapping) or not isinstance(answer.get("plugins"), list):
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.3: it cannot list plugins")
+    rows = []
+    for row in answer["plugins"]:
+        if not isinstance(row, Mapping) or not isinstance(row.get("name"), str) or not re.fullmatch(PLUGIN_NAME, row["name"]):
+            continue
+        vendor = row.get("vendor")
+        rows.append({"name": row["name"], "kind": row.get("kind") if row.get("kind") in PLUGIN_KINDS else "unknown",
+                     "vendor": vendor[:80] if isinstance(vendor, str) and re.fullmatch(PLUGIN_NAME, vendor) else None})
+    builtins = [b for b in (answer.get("builtins") or []) if isinstance(b, str) and re.fullmatch(BUILTIN_NAME, b)]
+    return {"plugins": rows[:5000], "builtins": builtins[:64]}
+
+
+def chain_detail(answer: Any) -> dict[str, Any]:
+    """One chain's stages as the chain builder shows them (GET /vst_chain/chain): kind, name, bypass, mix, a short text
+    of its kept settings; editable is false for a chain written by hand with paths."""
+    if not isinstance(answer, Mapping) or not isinstance(answer.get("stages"), list) or not isinstance(answer.get("name"), str):
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.3: it cannot read chains")
+    stages = []
+    for row in answer["stages"][:32]:
+        if not isinstance(row, Mapping):
+            continue
+        mix = row.get("stage_mix")
+        stages.append({"index": int(row.get("index", len(stages))) if isinstance(row.get("index"), int) else len(stages),
+                       "kind": "builtin" if row.get("kind") == "builtin" else "plugin", "name": str(row.get("name") or "?")[:120],
+                       "bypass": row.get("bypass") is True,
+                       "stage_mix": float(mix) if isinstance(mix, (int, float)) and not isinstance(mix, bool) else 1.0,
+                       "settings": str(row.get("settings") or "")[:120]})
+    return {"name": answer["name"], "revision": str(answer.get("revision") or "")[:80], "description": str(answer.get("description") or "")[:300],
+            "editable": answer.get("editable") is True, "example": answer.get("example") is True, "runnable": answer.get("runnable") is True,
+            "reason": str(answer["reason"])[:300] if answer.get("reason") else None, "stages": stages}
+
+
+KNOB_KEY = r"[A-Za-z_][A-Za-z0-9_]{0,99}"
+_KNOB_TEXT = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _knob_text(value: Any, limit: int) -> str:
+    return _KNOB_TEXT.sub("", str(value))[:limit]
+
+
+def stage_knobs(answer: Any) -> dict[str, Any]:
+    """One stage's knobs as the chain builder shows them (POST /vst_chain/stage_knobs, pack 0.4+): key, the plugin's own
+    label, position 0..1, its text now, and a table of its text per step or per percent; a built-in knob carries its
+    range and scale instead (the page computes its value)."""
+    if not isinstance(answer, Mapping) or not isinstance(answer.get("knobs"), list):
+        raise EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.4: it cannot list knobs")
+    knobs = []
+    for row in answer["knobs"][:2048]:
+        if not isinstance(row, Mapping) or not isinstance(row.get("param"), str) or not re.fullmatch(KNOB_KEY, row["param"]):
+            continue
+        pos = row.get("position")
+        if isinstance(pos, bool) or not isinstance(pos, (int, float)) or not 0.0 <= float(pos) <= 1.0:
+            continue
+        knob: dict[str, Any] = {"param": row["param"], "label": _knob_text(row.get("label") or row["param"], 80),
+                                "position": float(pos), "text": _knob_text(row.get("text") or "", 40)}
+        steps = row.get("steps")
+        if isinstance(steps, int) and not isinstance(steps, bool) and 1 < steps <= 64:
+            knob["steps"] = steps
+        table = row.get("table")
+        if isinstance(table, list) and len(table) == (knob.get("steps") or 101):
+            knob["table"] = [_knob_text(t, 24) for t in table]
+        rng, scale = row.get("range"), row.get("scale")
+        if (isinstance(rng, list) and len(rng) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in rng)
+                and scale in ("lin", "log", "int")):
+            knob["range"], knob["scale"] = [float(rng[0]), float(rng[1])], scale
+        if row.get("locked"):
+            knob["locked"] = _knob_text(row["locked"], 80)
+        knobs.append(knob)
+    return {"label": _knob_text(answer.get("label") or "", 120), "kind": "builtin" if answer.get("kind") == "builtin" else "plugin",
+            "count": int(answer["count"]) if isinstance(answer.get("count"), int) else len(knobs), "knobs": knobs}
 
 
 def readiness(*, reachable: bool, object_info: Mapping[str, Any] | None, pack_health: Mapping[str, Any] | None,
@@ -245,7 +444,7 @@ def _engine_error(done: Mapping[str, Any]) -> str:
 def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, chain: str, revision: str, effective: Mapping[str, Any], comfy: Any, out_dir: Path,
         ffmpeg: str | os.PathLike[str], on_progress: Callable[[float, str], None] = lambda _f, _s: None,
         should_stop: Callable[[], bool] = lambda: False, clock: Callable[[], float] = time.monotonic,
-        sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
+        sleep: Callable[[float], None] = time.sleep, automation: Mapping[str, Any] | None = None, trim_head: float = 0.0, keep_seconds: float | None = None) -> dict[str, Any]:
     """One chain on one file, blocking. Returns the kept result; on stop or error nothing is kept."""
     started = clock()
     entry, _graph = load_apply()
@@ -253,7 +452,7 @@ def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, cha
     name = hashlib.sha256(data).hexdigest() + source.suffix.lower()
     on_progress(0.02, "uploading")
     uploaded = comfy.upload(data, name)
-    graph = compile_graph(uploaded, chain, effective, revision)
+    graph = compile_graph(uploaded, chain, effective, revision, automation=automation)
     comfy.queue()  # read before the submit; we only ever append behind what is there
     prompt_id = comfy.submit(graph)
     on_progress(0.05, "waiting")
@@ -282,6 +481,14 @@ def run(*, source: Path, source_info: Mapping[str, Any], source_digest: str, cha
     try:
         result_file = staging / "result.flac"
         result_file.write_bytes(comfy.view(files[0]))
+        if trim_head > 0 or keep_seconds:  # a preview is exactly IN -> OUT: the run-up and the engine's tail are cut off, so it loops cleanly
+            cut = staging / "cut.flac"
+            length = ["-t", f"{keep_seconds:.3f}"] if keep_seconds else []
+            done_cut = subprocess.run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{trim_head:.3f}", "-i", str(result_file), *length, "-c:a", "flac", str(cut)],
+                                      capture_output=True, text=True, timeout=300, check=False, env=child_env())
+            if done_cut.returncode != 0:
+                raise EffectsError("effects_measure_failed", "The preview could not be cut to IN")
+            _win_io.replace(cut, result_file)
         measured = measure(result_file, source_info, effective, ffmpeg)
         digest = hashlib.sha256(result_file.read_bytes()).hexdigest()
         result = {"schema": SCHEMA, "result_id": out_dir.name, "source_sha256": source_digest, "chain": chain, "revision": revision,
@@ -313,4 +520,14 @@ def stored(out_dir: Path) -> dict[str, Any] | None:
 
 
 __all__ = ["CHAIN_NAME", "EffectsError", "LOUDNESS_MODES", "SCHEMA", "chain_rows", "check_chain_name", "check_source", "compile_graph",
-           "load_apply", "loudness_of", "manifest", "measure", "probe", "readiness", "render_key", "run", "settings", "stored"]
+           "load_apply", "loudness_of", "manifest", "measure", "probe", "readiness", "render_key", "run", "settings", "stored",
+           "automation_doc", "automation_facts", "automation_window", "lane_position", "pack_can_automate", "cut_source"]
+
+
+def cut_source(source: Path, start: float, seconds: float, out: Path, ffmpeg: str | os.PathLike[str]) -> Path:
+    """`seconds` of the source from `start`, as 24-bit WAV (a preview's input)."""
+    done = subprocess.run([str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{start:.3f}", "-t", f"{seconds:.3f}", "-i", str(source),
+                           "-c:a", "pcm_s24le", str(out)], capture_output=True, text=True, timeout=300, check=False, env=child_env())
+    if done.returncode != 0 or not out.is_file():
+        raise EffectsError("effects_decode_failed", "The sound file could not be cut for the preview")
+    return out

@@ -682,6 +682,30 @@
    "license_source": "model card of Comfy-Org/MiniMax-H3-Image (license_name; LICENSE of MiniMaxAI/MiniMax-H3-Image)",
    "gated": false,
    "reason": "bytes and sha256 are the remote LFS values of the official repack (Hugging Face API), not checked against a local file"
+  },
+  "diffusion_models/seedvr2_7b_int8_convrot.safetensors": {
+   "name": "seedvr2_7b_int8_convrot.safetensors",
+   "folder": "diffusion_models",
+   "bytes": 8334897976,
+   "sha256": "5aa0d25fc9d35e449b659d0c9a5dcb22e2a4fa04032101b95a39da42b32c1be6",
+   "url": null,
+   "reason": "Comfy-Org/SeedVR2 on Hugging Face (the same bytes and sha256 as the file there); the resolve commit was not recorded when the file was installed",
+   "repo": "Comfy-Org/SeedVR2",
+   "license_source": "model card of Comfy-Org/SeedVR2 (original ByteDance-Seed/SeedVR2-7B)",
+   "license": "apache-2.0",
+   "gated": false
+  },
+  "vae/seedvr2_ema_vae_fp16.safetensors": {
+   "name": "seedvr2_ema_vae_fp16.safetensors",
+   "folder": "vae",
+   "bytes": 501324814,
+   "sha256": "20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1",
+   "url": null,
+   "reason": "Comfy-Org/SeedVR2 on Hugging Face (the same bytes and sha256 as the file there); the resolve commit was not recorded when the file was installed",
+   "repo": "Comfy-Org/SeedVR2",
+   "license_source": "model card of Comfy-Org/SeedVR2 (original ByteDance-Seed/SeedVR2-7B)",
+   "license": "apache-2.0",
+   "gated": false
   }
  },
  "workflows": {
@@ -702,7 +726,7 @@
    "node_packages": [
     {
      "repo": "https://github.com/awknode/comfyui-vst-chain",
-     "commit": "8ee77ddf4ff86c230cbe52f2d84d063e932c9e98"
+     "commit": "d646fed9c58a979bffe89d066618b3be19474d40"
     }
    ]
   },
@@ -863,6 +887,37 @@
     }
    ]
   },
+  "lbh-video-upscale-v1": {
+   "models": [
+    "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+    "vae/minimax_h3_audio_vae_fp32.safetensors",
+    "loras/minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+    "latent_upscale_models/minimax_h3_latent_upscaler_3d_fp16.safetensors"
+   ],
+   "node_packages": [
+    {
+     "repo": "https://github.com/chanon/comfyui-obvpm-timeline",
+     "commit": "03a4b83f46c39fa07f7a002c6d85fe00004a29f2"
+    },
+    {
+     "repo": "https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler",
+     "commit": "40316cf008b2fd8663263270669eb4da23f89d2c",
+     "note": "the local checkout equals this commit (git status: only __pycache__ untracked, no source change; read by w24-rest BCK-028); MIT, LICENSE added in this commit"
+    },
+    {
+     "repo": "https://github.com/matlowai/ComfyUI-MAINodes",
+     "commit": "f4868b4a08e8a504ce86db54a17961d399ffa2bc",
+     "note": "H3V2VInit (motion.py); the local checkout is clean at this commit"
+    },
+    {
+     "repo": "https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes",
+     "commit": "a6244f969c6743dec989e6e67087f93b41d490ae",
+     "note": "H3AdaLNLoRAFix (ComfyUI-H3-AdaLN-LoRA-Fix); the local folder has no git checkout of its own, its four files equal this commit (git blob ids)"
+    }
+   ]
+  },
   "minimax-h3-frames-v1": {
    "models": [
     "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
@@ -1017,6 +1072,19 @@
      "repo": "https://github.com/comfyanonymous/ComfyUI",
      "commit": null,
      "reason": "native core nodes since ComfyUI 2f8943324 (RelayVSRConditioning, VSRDecode); no custom node pack"
+    }
+   ]
+  },
+  "seedvr2-video-upscale-v1": {
+   "models": [
+    "diffusion_models/seedvr2_7b_int8_convrot.safetensors",
+    "vae/seedvr2_ema_vae_fp16.safetensors"
+   ],
+   "node_packages": [
+    {
+     "repo": "https://github.com/comfyanonymous/ComfyUI",
+     "commit": null,
+     "reason": "native core nodes of ComfyUI 0.45.0 (comfy_extras/nodes_seedvr.py: SeedVR2Preprocess, SeedVR2Conditioning, SeedVR2PostProcessing); no custom node pack"
     }
    ]
   },

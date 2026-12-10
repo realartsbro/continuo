@@ -8,7 +8,7 @@ music and render the film. Hermes works in the same project, on the page you hav
 **Start without any model.** Open the Sample film, change the cut and render an MP4. Only ffmpeg is needed for that.
 Script, Cut, beat analysis and Deliver run on the CPU.
 
-**You and Hermes work on the same film.** Hermes gets 221 tools that cover every page, and the open page shows
+**You and Hermes work on the same film.** Hermes gets 226 tools that cover every page, and the open page shows
 what Hermes did. On Script and Cut you can undo each of its changes. Only you can approve a folder for Continuo.
 
 ```
@@ -89,7 +89,7 @@ you changed the scene or the cut since then, the edit is refused and nothing is 
 | ComfyUI | For generation | Generates pictures, video, music and voice. Without a setting Continuo asks this machine: `http://127.0.0.1:8188`, then `http://127.0.0.1:8000` (the ComfyUI desktop app). Another address: Hermes Settings › Plugins › Continuo › ComfyUI address (Test, then Save; it applies to the next request, no restart). The environment variable `FILM_SUITE_COMFY_URL` overrides the setting. An address on another machine sends your prompts and pictures to that machine. |
 | ComfyUI&nbsp;folders | For generation | Where ComfyUI is installed (its models and custom nodes) and, if you keep them elsewhere, your models: Hermes Settings › Plugins › Continuo › ComfyUI folder and Models folder (Choose… or type the path, then Save; it applies to the next request, no restart). Empty: the usual install, `Documents\ComfyUI-Easy-Install\ComfyUI` on Windows (macOS: see [macOS](#macos)), and that folder's `models`. A folder that is missing, relative or on the network is refused with the reason. The environment variables `FILM_SUITE_COMFY_ROOT` and `FILM_SUITE_COMFY_MODELS` override the settings. Only you set these folders; Hermes may read them. |
 | GPU | For generation | Script, Cut, Audio analysis and Deliver run on the CPU, so a GPU is optional for them. Generation uses your GPU. When Continuo has used ComfyUI and nothing has run there for 10 minutes, Continuo asks ComfyUI to free its graphics memory; change the minutes in Hermes Settings › Plugins › Continuo › Free graphics memory after (0 = never). |
-| Disk | 24&nbsp;MB&nbsp;+&nbsp;511&nbsp;MB | Measured: the plugin 24 MB; its Python packages 511 MB, set up by Hermes. Models need extra space, see [Models](#models-optional). |
+| Disk | 25&nbsp;MB&nbsp;+&nbsp;511&nbsp;MB | Measured: the plugin 25 MB; its Python packages 511 MB, set up by Hermes. Models need extra space, see [Models](#models-optional). |
 
 ### macOS
 
@@ -208,7 +208,7 @@ Each generation feature runs a ComfyUI workflow. Install only the models of the 
 |:---|---:|---:|
 | **Image › Create** | 10 | 5.6–37.8 GB |
 | **Image › Edit** | 9 | 11.0–31.2 GB |
-| **Video** | 8 | 4.5–45.6 GB |
+| **Video** | 10 | 4.5–45.6 GB |
 | **Audio** (5 in progress) | 8 | 0.0–40.1 GB |
 
 **All workflows and model sizes**
@@ -256,7 +256,9 @@ Face, custom nodes on GitHub.
 | minimax-h3-extend-mctx-v1 | Video: continue a take | 40.43 GB | 4 | Comfy-Org/MiniMax-H3; Kijai/MiniMax-H3-experimental; Nodes: chanon/comfyui-obvpm-timeline |
 | minimax-h3-bridge-mctx-v1 | Video: fill the gap between two takes | 40.43 GB | 4 | Comfy-Org/MiniMax-H3; Kijai/MiniMax-H3-experimental; Nodes: chanon/comfyui-obvpm-timeline |
 | minimax-h3-finish-v1 | Video: finishing pass (latent upscale, frame interpolation) | 4.49 GB | 4 | Comfy-Org/Frame-Interpolation; Comfy-Org/MiniMax-H3; KENIC-1/minimax_h3_latent_upscaler_3d_fp16_V2; Kijai/MiniMax-H3-experimental; Nodes: chanon/comfyui-obvpm-timeline, LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler |
+| lbh-video-upscale-v1 | Video: latent upscale to a size, optional refine pass (MiniMax H3) | 41.75 GB | 6 | Comfy-Org/MiniMax-H3; KENIC-1/minimax_h3_latent_upscaler_3d_fp16_V2; Kijai/MiniMax-H3-experimental; Momoking/MiniMax-H3-Turbo-Lora-ComfyUI; Nodes: chanon/comfyui-obvpm-timeline, LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler, matlowai/ComfyUI-MAINodes, PlagueKind/ComfyUI-PlagueKind-Nodes |
 | minimax-h3-prepend-mctx-v1 | Video: lead into a take | 40.43 GB | 4 | Comfy-Org/MiniMax-H3; Kijai/MiniMax-H3-experimental; Nodes: chanon/comfyui-obvpm-timeline |
+| seedvr2-video-upscale-v1 | Video: upscale by a factor or to a size (SeedVR2) | 8.84 GB | 2 | Comfy-Org/SeedVR2 |
 | relayvsr-video-upscale-v1 | Video: upscale ×2 or ×4 (RelayVSR) | 10.58 GB | 4 | Comfy-Org/RelayVSR |
 
 </details>
@@ -312,7 +314,7 @@ Thanks to @ShawnCRMer for reporting the missing installer (#1) and for the macOS
 
 ## Talk to Hermes
 
-Continuo gives Hermes 221 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
+Continuo gives Hermes 226 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
 sentence, and the page you have open shows the result live.
 
 | You say | Hermes uses |
@@ -446,7 +448,7 @@ agent. Open issues labelled `help wanted` name what to run, and each states what
 
 | Step | Downloads |
 |:---|:---|
-| Install, enable, export the Sample film | the plugin (24 MB) and its Python packages (511 MB), plus ffmpeg |
+| Install, enable, export the Sample film | the plugin (25 MB) and its Python packages (511 MB), plus ffmpeg |
 | Open Continuo in Hermes Desktop | nothing more |
 | An optional engine | up to 5 GB of model files and 1 to 5 GB for its Python environment; each size is under [Optional analysis engines](#optional-analysis-engines) |
 | A model through ComfyUI | 5 to 46 GB per workflow; each size is under [Models](#models-optional) |

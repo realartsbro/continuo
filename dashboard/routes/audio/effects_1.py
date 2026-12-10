@@ -40,6 +40,14 @@ class AudioEffectsChainsRequest(BaseModel):
     pass
 
 
+class AudioEffectsLane(BaseModel):
+    # One knob of one stage moving over the song: stage = its place in the chain (from 0), param = the knob's key from
+    # /audio/effects/stage/knobs, points = [seconds, position 0..1] or [seconds, position, "linear"|"smooth"|"hold"].
+    stage: int = Field(ge=0, le=31)
+    param: str = Field(pattern=r"^[A-Za-z_][A-Za-z0-9_]{0,99}$")
+    points: list[list[float | str]] = Field(min_length=1, max_length=5000)
+
+
 class AudioEffectsRequest(BaseModel):
     path: str = Field(min_length=1, max_length=4096)
     approved_roots: list[str] = Field(default_factory=list, max_length=32)
@@ -48,12 +56,21 @@ class AudioEffectsRequest(BaseModel):
     chain: str | None = Field(default=None, pattern=_AUDIO_EFFECTS_CHAIN)
     loudness: Literal["chain", "off", "target"] = "chain"
     target_lufs: float | None = None
+    # Knobs moving over the song (the Effects automation lanes); part of what a kept result answers for.
+    automation: list[AudioEffectsLane] | None = Field(default=None, max_length=64)
+
+
+class AudioEffectsPreview(BaseModel):
+    # Only IN -> OUT of the song (seconds in the song), up to a minute: a quick listen before the whole render.
+    start: float = Field(ge=0, le=3 * 3600)
+    end: float = Field(gt=0, le=3 * 3600)
 
 
 class AudioEffectsStartRequest(AudioEffectsRequest):
     chain: str = Field(pattern=_AUDIO_EFFECTS_CHAIN)
     # The revision the chain had when it was listed; a chain edited since is refused, not rendered unseen.
     revision: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9-]+$")
+    preview: AudioEffectsPreview | None = None
 
 
 class AudioEffectsJobRequest(BaseModel):
@@ -70,6 +87,63 @@ class AudioEffectsSoundRequest(AudioEffectsResultRequest):
 
 class AudioEffectsToMediaRequest(AudioEffectsResultRequest):
     project_ref: ProjectReference
+
+
+# --- Chain builder: the engine's installed plugins, one chain's stages, saving a chain by plugin NAMES -------------
+_AUDIO_EFFECTS_PLUGIN = r"^[^/\\:\x00-\x1f]{1,120}$"
+
+
+class AudioEffectsPluginsRequest(BaseModel):
+    pass
+
+
+class AudioEffectsChainRequest(BaseModel):
+    name: str = Field(pattern=_AUDIO_EFFECTS_CHAIN)
+
+
+class AudioEffectsStage(BaseModel):
+    # Exactly one of: an installed plugin by name, a built-in effect, or a stage of the chain being edited (by index,
+    # kept with every setting it has).
+    plugin: str | None = Field(default=None, pattern=_AUDIO_EFFECTS_PLUGIN)
+    builtin: str | None = Field(default=None, pattern=r"^[A-Za-z][A-Za-z0-9]{0,39}$")
+    keep: int | None = Field(default=None, ge=0, le=31)
+    bypass: bool | None = None
+    stage_mix: float | None = Field(default=None, ge=0.0, le=1.0)
+    # Knobs moved in the chain builder, by key from the stage's knob list: position 0..1 (a plugin's are saved on top
+    # of its state; a built-in's become its settings).
+    knobs: dict[str, float] | None = Field(default=None, max_length=512)
+
+    @field_validator("knobs")
+    @classmethod
+    def _knob_positions(cls, knobs: dict[str, float] | None) -> dict[str, float] | None:
+        import math
+        for key, pos in (knobs or {}).items():
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,99}", key):
+                raise ValueError("a knob is a key from the stage's knob list")
+            if not math.isfinite(pos) or not 0.0 <= pos <= 1.0:
+                raise ValueError(f"knob {key} is a position from 0 to 1")
+        return knobs
+
+
+class AudioEffectsStageKnobsRequest(BaseModel):
+    # Exactly one of: an installed plugin by name, a built-in effect, or stage `stage` of a saved chain.
+    plugin: str | None = Field(default=None, pattern=_AUDIO_EFFECTS_PLUGIN)
+    builtin: str | None = Field(default=None, pattern=r"^[A-Za-z][A-Za-z0-9]{0,39}$")
+    chain: str | None = Field(default=None, pattern=_AUDIO_EFFECTS_CHAIN)
+    stage: int | None = Field(default=None, ge=0, le=31)
+
+
+class AudioEffectsChainBase(BaseModel):
+    name: str = Field(pattern=_AUDIO_EFFECTS_CHAIN)
+    revision: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9-]+$")
+
+
+class AudioEffectsSaveRequest(BaseModel):
+    name: str = Field(pattern=_AUDIO_EFFECTS_CHAIN)
+    stages: list[AudioEffectsStage] = Field(min_length=1, max_length=32)
+    base: AudioEffectsChainBase | None = None
+    description: str | None = Field(default=None, max_length=300)
+    replace: bool = False
 
 
 class _AudioEffectsEngine:
@@ -111,6 +185,31 @@ class _AudioEffectsEngine:
     def chains(self) -> dict[str, Any] | None:
         code, answer = self._get("/vst_chain/chains")
         return answer if code == 200 and isinstance(answer, dict) else None
+
+    def plugins(self) -> dict[str, Any] | None:
+        code, answer = self._get("/vst_chain/plugins")
+        return answer if code == 200 and isinstance(answer, dict) else None
+
+    def chain(self, name: str) -> tuple[int, Any]:
+        from urllib.parse import quote
+        return self._get("/vst_chain/chain?name=" + quote(name, safe=""))
+
+    def save_chain(self, doc: Mapping[str, Any]) -> tuple[int, Any]:
+        return self._post("/vst_chain/chain", doc)
+
+    def stage_knobs(self, spec: Mapping[str, Any]) -> tuple[int, Any]:
+        return self._post("/vst_chain/stage_knobs", spec)
+
+    def _post(self, path: str, doc: Mapping[str, Any]) -> tuple[int, Any]:
+        import urllib.error
+        body = json.dumps(doc).encode("utf-8")
+        try:
+            return 200, self.http._json("POST", path, body, {"Content-Type": "application/json"})
+        except urllib.error.HTTPError as exc:
+            try:
+                return exc.code, json.loads(exc.read(1 << 20).decode("utf-8"))
+            except ValueError:
+                return exc.code, None
 
     def is_local(self) -> bool:
         return bool(_comfy_endpoint_module.is_loopback_host(urlparse(self.origin).hostname))
@@ -172,9 +271,19 @@ def _audio_effects_kept_for(request: AudioEffectsRequest, inspected: Mapping[str
     row = next((r for r in inspected["chains"] if r["name"] == request.chain and r["runnable"]), None)
     if row is None:
         return None
-    effective = _audio_effects_module.settings(request.loudness, request.target_lufs, row)
+    effective, _automation = _audio_effects_effective(request, row)
     key = _audio_effects_module.render_key(revision=row["revision"], source_digest=digest, effective=effective, engine=engine.origin)
     return _audio_effects_module.stored(_audio_effects_dir(key))
+
+
+def _audio_effects_effective(request: AudioEffectsRequest, row: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """The effective settings (loudness, ceiling and, with lanes, the automation's count and digest) and the checked
+    automation document the engine is sent."""
+    effective = _audio_effects_module.settings(request.loudness, request.target_lufs, row)
+    automation = _audio_effects_module.automation_doc([lane.model_dump() for lane in request.automation] if request.automation else None)
+    if automation:
+        effective["automation"] = _audio_effects_module.automation_facts(automation)
+    return effective, automation
 
 
 def _audio_effects_public(job: dict[str, Any]) -> dict[str, Any]:
@@ -189,10 +298,18 @@ def _audio_effects_public(job: dict[str, Any]) -> dict[str, Any]:
 def _audio_effects_run(job: dict[str, Any], engine: Any, source: Path, source_info: Mapping[str, Any], digest: str) -> None:
     def progress(fraction: float, stage: str) -> None:
         job["progress"], job["stage"] = max(job["progress"], min(0.99, float(fraction))), stage
+    window = job.get("window")
+    cut = None
     try:
+        if window:  # a preview: the engine gets only the run-up and IN -> OUT
+            out_dir = _audio_effects_dir(job["key"])
+            out_dir.parent.mkdir(parents=True, exist_ok=True)
+            cut = _audio_effects_module.cut_source(source, window["from"], window["seconds"], out_dir.with_name(f".{out_dir.name}.{uuid.uuid4().hex}.src.wav"), FFMPEG_PATH)
+            source, source_info = cut, _audio_effects_module.probe(cut, FFMPEG_PATH)
         result = _audio_effects_module.run(source=source, source_info=source_info, source_digest=digest, chain=job["chain"], revision=job["revision"],
                                            effective=job["settings"], comfy=engine, out_dir=_audio_effects_dir(job["key"]), ffmpeg=FFMPEG_PATH,
-                                           on_progress=progress, should_stop=lambda: job["stop"])
+                                           on_progress=progress, should_stop=lambda: job["stop"], automation=job.get("automation"),
+                                           trim_head=window["run_up"] if window else 0.0, keep_seconds=window["keep"] if window else None)
         job["result"] = result
         job["status"], job["progress"], job["stage"] = "done", 1.0, "done"
     except _audio_effects_module.EffectsError as exc:
@@ -202,6 +319,9 @@ def _audio_effects_run(job: dict[str, Any], engine: Any, source: Path, source_in
             job["status"], job["stage"], job["error"] = "error", "error", {"code": exc.code, "message": str(exc)}
     except Exception:  # noqa: BLE001 - the job reports a plain failure
         job["status"], job["stage"], job["error"] = "error", "error", {"code": "effects_failed", "message": "The chain could not be applied"}
+    finally:
+        if cut is not None:
+            cut.unlink(missing_ok=True)  # the preview's own cut input, made above
 
 
 def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, Any]:
@@ -215,7 +335,21 @@ def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, An
     row = next(r for r in inspected["chains"] if r["name"] == request.chain)
     if row["revision"] != request.revision:
         raise _audio_effects_module.EffectsError("effects_chain_changed", f"{request.chain} changed since it was listed: the listed revision is out of date")
-    effective = _audio_effects_module.settings(request.loudness, request.target_lufs, row)
+    effective, automation = _audio_effects_effective(request, row)
+    if automation and not _audio_effects_module.pack_can_automate(engine.pack_health()):
+        raise _audio_effects_module.EffectsError("effects_automation_refused", "Automation needs the VST chain pack 0.3 or later on the engine")
+    window = None
+    if request.preview is not None:
+        start, end = round(float(request.preview.start), 3), round(min(float(request.preview.end), float(source_info["seconds"])), 3)
+        if not 0.25 <= end - start <= _audio_effects_module.PREVIEW_MAX_SECONDS:
+            raise _audio_effects_module.EffectsError("effects_preview_refused", f"A preview is IN to OUT inside the song, from 0.25 to {int(_audio_effects_module.PREVIEW_MAX_SECONDS)} s")
+        run_up = min(_audio_effects_module.PREVIEW_RUN_UP, start)
+        effective = _audio_effects_module.settings("off", None, row)
+        if automation:
+            effective["automation"] = _audio_effects_module.automation_facts(automation)
+        effective["preview"] = {"start": start, "end": end}
+        automation = _audio_effects_module.automation_window(automation, start - run_up, end - start + run_up)
+        window = {"from": round(start - run_up, 3), "seconds": round(end - start + run_up, 3), "run_up": round(run_up, 3), "keep": round(end - start, 3)}
     key = _audio_effects_module.render_key(revision=row["revision"], source_digest=digest, effective=effective, engine=engine.origin)
     kept = _audio_effects_module.stored(_audio_effects_dir(key))
     if kept is not None:
@@ -224,7 +358,7 @@ def _audio_effects_start_sync(request: AudioEffectsStartRequest) -> dict[str, An
         for job in _AUDIO_EFFECTS_JOBS.values():
             if job["key"] == key and job["status"] == "running":
                 return _audio_effects_public(job)
-        job = {"job_id": f"fx_{uuid.uuid4().hex}", "key": key, "chain": request.chain, "revision": row["revision"], "settings": effective,
+        job = {"job_id": f"fx_{uuid.uuid4().hex}", "key": key, "chain": request.chain, "revision": row["revision"], "settings": effective, "automation": automation, "window": window,
                "status": "running", "progress": 0.0, "stage": "starting", "stop": False, "result": None, "error": None, "started": time.time(), "by": _film_caller()}
         _AUDIO_EFFECTS_JOBS[job["job_id"]] = job
         for old in sorted(_AUDIO_EFFECTS_JOBS.values(), key=lambda row_: row_["started"])[:-_AUDIO_EFFECTS_KEEP]:
@@ -245,18 +379,121 @@ async def audio_effects_chains(request: AudioEffectsChainsRequest):
         return _audio_effects_error(exc)
 
 
+def _audio_effects_engine_up() -> Any:
+    engine = _audio_effects_engine()
+    if not engine.reachable():
+        raise _audio_effects_module.EffectsError("effects_not_ready", "The engine is not reachable")
+    return engine
+
+
+def _audio_effects_engine_refusal(code: int, answer: Any, fallback: str) -> Any:
+    # The pack's own words for a refused chain (they never carry a path); a pack without these routes is older than 0.3.
+    if code == 404 and not (isinstance(answer, Mapping) and answer.get("error")):
+        return _audio_effects_module.EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.3: it cannot build chains")
+    message = str(answer.get("error"))[:300] if isinstance(answer, Mapping) and answer.get("error") else fallback
+    return _audio_effects_module.EffectsError("effects_chain_refused" if code in (400, 404, 413, 422) else "effects_not_ready", message)
+
+
+def _audio_effects_plugins_sync() -> dict[str, Any]:
+    return {"ok": True, **_audio_effects_module.plugin_list(_audio_effects_engine_up().plugins())}
+
+
+def _audio_effects_chain_sync(request: AudioEffectsChainRequest) -> dict[str, Any]:
+    code, answer = _audio_effects_engine_up().chain(request.name)
+    if code != 200:
+        raise _audio_effects_engine_refusal(code, answer, "That chain could not be read")
+    return {"ok": True, "chain": _audio_effects_module.chain_detail(answer)}
+
+
+def _audio_effects_save_sync(request: AudioEffectsSaveRequest) -> dict[str, Any]:
+    stages = []
+    for n, stage in enumerate(request.stages, 1):
+        kinds = [k for k in ("plugin", "builtin", "keep") if getattr(stage, k) is not None]
+        if len(kinds) != 1:
+            raise _audio_effects_module.EffectsError("effects_chain_refused", f"Stage {n} is one plugin, one built-in effect or one kept stage")
+        if kinds == ["keep"] and request.base is None:
+            raise _audio_effects_module.EffectsError("effects_chain_refused", f"Stage {n} keeps a stage, but no chain is being edited")
+        stages.append(stage.model_dump(exclude_none=True))
+    doc = {"name": request.name, "stages": stages, "replace": request.replace,
+           **({"base": request.base.model_dump()} if request.base else {}),
+           **({"description": request.description} if request.description is not None else {})}
+    code, answer = _audio_effects_engine_up().save_chain(doc)
+    if code != 200 or not isinstance(answer, Mapping) or answer.get("saved") != request.name:
+        raise _audio_effects_engine_refusal(code, answer, "The chain could not be saved")
+    row = _audio_effects_module.chain_rows({"chains": [answer.get("chain")]})
+    return {"ok": True, "saved": request.name, "replaced": answer.get("replaced") is True, "chain": row[0] if row else None}
+
+
+def _audio_effects_stage_knobs_sync(request: AudioEffectsStageKnobsRequest) -> dict[str, Any]:
+    given = {k: v for k, v in request.model_dump().items() if v is not None}
+    if not (set(given) in ({"plugin"}, {"builtin"}, {"chain", "stage"})):
+        raise _audio_effects_module.EffectsError("effects_chain_refused", "Knobs are read for one plugin, one built-in effect or one stage of a chain")
+    code, answer = _audio_effects_engine_up().stage_knobs(given)
+    if code == 404 and not (isinstance(answer, Mapping) and answer.get("error")):
+        raise _audio_effects_module.EffectsError("effects_browser_unavailable", "The engine's VST chain pack is older than 0.4: it cannot list knobs")
+    if code != 200:
+        raise _audio_effects_engine_refusal(code, answer, "That stage's knobs could not be read")
+    return {"ok": True, **_audio_effects_module.stage_knobs(answer)}
+
+
+@router.post("/audio/effects/stage/knobs")
+async def audio_effects_stage_knobs(request: AudioEffectsStageKnobsRequest):
+    """Every knob of one stage for the chain builder (plugin, builtin, or chain + stage of a saved chain, with its
+    state applied): key, the plugin's own label, position 0..1 and text, and a table of its text per step or percent.
+    The first read of a plugin loads it on the engine (seconds); the engine keeps the answer."""
+    try:
+        return await asyncio.to_thread(_audio_effects_stage_knobs_sync, request)
+    except Exception as exc:  # noqa: BLE001
+        return _audio_effects_error(exc)
+
+
+@router.post("/audio/effects/plugins")
+async def audio_effects_plugins(request: AudioEffectsPluginsRequest):
+    """The engine's installed VST3 plugins (name, effect / instrument / unknown, vendor; never a path) and its built-in
+    effects, for the chain builder. Read from the node pack's own route, never a queue job."""
+    try:
+        return await asyncio.to_thread(_audio_effects_plugins_sync)
+    except Exception as exc:  # noqa: BLE001 - finite boundary
+        return _audio_effects_error(exc)
+
+
+@router.post("/audio/effects/chain")
+async def audio_effects_chain(request: AudioEffectsChainRequest):
+    """One saved chain's stages for the chain builder: kind, name, bypass, mix and its kept settings in words, its
+    revision (a save that edits it sends that back) and whether it can be edited here."""
+    try:
+        return await asyncio.to_thread(_audio_effects_chain_sync, request)
+    except Exception as exc:  # noqa: BLE001
+        return _audio_effects_error(exc)
+
+
+@router.post("/audio/effects/chain/save")
+async def audio_effects_chain_save(request: AudioEffectsSaveRequest):
+    """Save a chain on the engine from installed plugins by NAME, built-in effects and kept stages of the chain being
+    edited (base: its name and the revision it was read at; a chain changed since is refused). A name in use needs
+    replace; the engine keeps the replaced chain. Only when the artist asks."""
+    try:
+        return await asyncio.to_thread(_audio_effects_save_sync, request)
+    except Exception as exc:  # noqa: BLE001
+        return _audio_effects_error(exc)
+
+
 @router.post("/audio/effects/read")
 async def audio_effects_read(request: AudioEffectsRequest):
     """The engine's readiness, the chain list, the fixed contract (loudness targets, true-peak ceiling) and the kept
     result of this file for the chosen chain and settings (null when not applied yet)."""
     try:
-        _source, digest = await asyncio.to_thread(_audio_effects_source, request)
+        source, digest = await asyncio.to_thread(_audio_effects_source, request)
+        try:  # the file's own length, for the automation lanes (a song need not be analysed)
+            seconds = float((await asyncio.to_thread(_audio_effects_module.probe, source, FFMPEG_PATH))["seconds"])
+        except Exception:  # noqa: BLE001 - the page then waits for the analysis' length
+            seconds = None
         engine = _audio_effects_engine()
         inspected = await asyncio.to_thread(_audio_effects_inspect, engine, request.chain)
         kept = await asyncio.to_thread(_audio_effects_kept_for, request, inspected, engine, digest) if inspected["readiness"]["ready"] else None
         contract = _audio_effects_module.manifest()["contract"]
         return {"ok": True, "engine": {"label": _audio_effects_module.manifest()["engine_label"], "local": inspected["local"]},
-                "readiness": inspected["readiness"], "chains": inspected["chains"], "result": kept,
+                "readiness": inspected["readiness"], "chains": inspected["chains"], "result": kept, "source": {"seconds": seconds},
                 "contract": {"loudness_targets": contract["loudness_targets"], "ceiling_dbtp": contract["ceiling_dbtp"], "max_channels": contract["max_channels"]}}
     except Exception as exc:  # noqa: BLE001
         return _audio_effects_error(exc)
@@ -331,16 +568,18 @@ async def audio_effects_sound(request: AudioEffectsSoundRequest):
 def _audio_effects_to_media_sync(request: AudioEffectsToMediaRequest) -> dict[str, Any]:
     source, _digest, folder, kept = _audio_effects_result(request)
     directory = _project_reference_directory(request.project_ref)
-    # A generated result: under the project's output folder, Effects/<song>/, where Media lists it as a sound.
-    target = _project_output_dir(directory, request.project_ref.project_id, create=True) / "Effects" / (_voice_runner_module.safe_name(source.stem, 48) or "song")
+    # A generated result: in the project's output folder, Effects/, where Media lists it as a sound. The song is named in
+    # the file, not as a folder of its own: Media reads folders two levels below an approved root (root/output/Effects).
+    target = _project_output_dir(directory, request.project_ref.project_id, create=True) / "Effects"
     target.mkdir(parents=True, exist_ok=True)
     data = _win_io.read_bytes(folder / "result.flac")
     chain = kept["chain"]
-    # The project naming rule, "<rule> · <chain>.flac"; the same bytes added again keep their file (nothing new is written).
-    out = next((p for p in sorted(target.glob(f"* · {chain}.flac")) if p.is_file() and _win_io.read_bytes(p) == data), None)
+    song = _voice_runner_module.safe_name(source.stem, 48) or "song"
+    # The project naming rule, "<rule> · <song> · <chain>.flac"; the same bytes added again keep their file.
+    out = next((p for p in sorted(target.glob(f"* · {song} · {chain}.flac")) if p.is_file() and _win_io.read_bytes(p) == data), None)
     if out is None:
         rule_stem = _project_result_name(directory, target, _voice_project_name(directory, request.project_ref.project_id), "audio", "")
-        out = target / f"{rule_stem} · {chain}.flac"
+        out = target / f"{rule_stem} · {song} · {chain}.flac"
         temporary = out.with_name(f".{out.name}.{uuid.uuid4().hex}.tmp")
         temporary.write_bytes(data)
         _win_io.replace(temporary, out)
@@ -348,13 +587,13 @@ def _audio_effects_to_media_sync(request: AudioEffectsToMediaRequest) -> dict[st
         film_events.media_changed(f"film_owner:{request.project_ref.project_id}")
     except Exception:  # noqa: BLE001
         pass
-    return {"ok": True, "folder": target.name, "added": {"name": out.name, "chain": chain, "result_id": kept["result_id"],
+    return {"ok": True, "folder": target.name, "added": {"name": out.name, "path": str(out), "chain": chain, "result_id": kept["result_id"],
                                                          "item_id": "file:" + hashlib.sha256(data).hexdigest()}}
 
 
 @router.post("/audio/effects/to-media")
 async def audio_effects_to_media(request: AudioEffectsToMediaRequest):
-    """Add the auditioned result to Media: copied into the project's output folder (Effects/<song>/)."""
+    """Add the auditioned result to Media: copied into the project's output folder (Effects/, the song in its name)."""
     try:
         return await asyncio.to_thread(_audio_effects_to_media_sync, request)
     except Exception as exc:  # noqa: BLE001

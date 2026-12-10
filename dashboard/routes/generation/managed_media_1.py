@@ -365,7 +365,8 @@ async def _h3_upload_and_compile(manifest: Any, graph: Any, request: SubmitReque
     """Upload the pre-fitted media to ComfyUI temp/ (right before submit), then compile."""
     upload = _h3_media_upload or _h3m_module.upload_temp
     media = await asyncio.to_thread(_h3m_module.upload_prefit, prepared["prefit"], upload)
-    return _h3c_module.compile_h3_conditioning_request(graph=graph, manifest=manifest, args=request.args, media=media)
+    compiled = _h3c_module.compile_h3_conditioning_request(graph=graph, manifest=manifest, args=request.args, media=media)
+    return _h3_files_apply(compiled, prepared["plan"])  # lane l130-video item 5: the chosen file per role
 
 
 def _h3_facts_root() -> Path:
@@ -490,6 +491,8 @@ def _h3x_prepare_request(request: SubmitRequest) -> tuple[dict[str, Any], dict[s
 async def _h3x_prepare_fresh(request: SubmitRequest) -> dict[str, Any]:
     """Every source must be a verified take pair, before the ledger (never fake a continuation)."""
     plan, identity, resolved = _h3x_prepare_request(request)
+    await _h3k_admit_sampling(plan)  # lane l130-video item 2: a sampler beyond the 1.2.6 three is checked live first
+    await _h3_files_admit(plan)  # lane l130-video item 5: a chosen file per role must fit its role
     facts = await asyncio.to_thread(_h3x_module.check_pairs, plan, resolved)
     source_motion = None
     try:
@@ -516,6 +519,7 @@ async def _h3x_stage_and_compile(manifest: Any, graph: Any, studio_job_id: str, 
         await asyncio.to_thread(stage)
         compiled = _h3x_module.compile_request(graph=graph, manifest=manifest, plan=prepared["plan"],
                                                facts=prepared["facts"], staged=staged)
+        compiled = _h3_files_apply(compiled, prepared["plan"])  # lane l130-video item 5
     except BaseException:
         await _h3x_release_paths(staged)
         raise
@@ -537,7 +541,7 @@ async def _h3x_release_after(result: Any) -> None:
     """Remove a finished continuation job's staged copies once (ready, failed or cancelled)."""
     details = result.get("details") if isinstance(result, Mapping) else None
     if not isinstance(details, Mapping) or (details.get("target_id") not in _h3x_module.TARGET_IDS
-                                             and details.get("target_id") != _h3f_module.TARGET_ID):
+                                             and details.get("target_id") not in (_h3f_module.TARGET_ID, _h3u_module.TARGET_ID)):
         return
     if details.get("status") not in ("ready", "failed", "cancelled", "moderated", "succeeded", "completed"):
         return

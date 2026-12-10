@@ -21,17 +21,18 @@ from typing import Any, Iterable, Mapping
 from .contract import ProviderCapabilities, public_reason
 
 
-def _load_h3_megapixels():
+def _load_h3_megapixels(filename: str = "h3_megapixels.py", prefix: str = "film_suite_h3_megapixels_"):
     """The one H3 megapixel table (``h3_megapixels.py`` next to this file; lane p13-vid VID-005).
 
-    Loaded by path so this module works both as a package member and when loaded alone by path."""
+    Loaded by path so this module works both as a package member and when loaded alone by path.
+    Lane l130-video item 2: the same loader reads the stored sampler / scheduler lists (h3_samplers.py)."""
     import hashlib as _hashlib
     import importlib.util as _importlib_util
     import sys as _sys
     from pathlib import Path as _Path
 
-    path = _Path(__file__).with_name("h3_megapixels.py")
-    name = "film_suite_h3_megapixels_" + _hashlib.sha256(str(path).encode("utf-8")).hexdigest()[:12]
+    path = _Path(__file__).with_name(filename)
+    name = prefix + _hashlib.sha256(str(path).encode("utf-8")).hexdigest()[:12]
     module = _sys.modules.get(name)
     if module is None:
         spec = _importlib_util.spec_from_file_location(name, path)
@@ -42,6 +43,7 @@ def _load_h3_megapixels():
 
 
 H3_MP = _load_h3_megapixels()
+_H3_SAMPLING = _load_h3_megapixels("h3_samplers.py", "film_suite_h3_samplers_")
 
 
 CATALOG_SCHEMA = "studio.generation-catalog/1"
@@ -827,6 +829,13 @@ def _register_flux3_managed(registry: ProviderRegistry) -> None:
         )
 
 
+def _h3_conditioning_aspect(control: Mapping[str, Any]) -> Mapping[str, Any]:
+    """Lane l130-video (VID-007): Frames / References also offer the RC2 size node's 3:2 and 2:3 (h3_conditioning)."""
+    if control.get("id") != "aspect_ratio":
+        return control
+    return {**control, "options": [*control["options"], "3:2 (Photo)", "2:3 (Portrait Photo)"]}
+
+
 def _register_local(registry: ProviderRegistry) -> None:
     h3_controls = (
         {"id": "prompt", "kind": "textarea", "required": True, "prompt_policy": "literal"},
@@ -888,8 +897,9 @@ def _register_local(registry: ProviderRegistry) -> None:
         *h3_controls[:-1],
         H3_MP.control("minimax-h3-frames-v1"),
         {"id": "steps", "kind": "integer", "min": 1, "max": 100, "step": 1, "default": 12},
-        {"id": "sampler_name", "kind": "select", "options": ["er_sde", "res_multistep", "euler"], "default": "er_sde"},
-        {"id": "scheduler", "kind": "select", "options": ["beta", "simple"], "default": "beta"},
+        # Lane l130-video item 2 (VID-005/VID-008): every sampler / scheduler of the installed engine (h3_samplers).
+        {"id": "sampler_name", "kind": "select", "options": list(_H3_SAMPLING.ordered(("er_sde", "res_multistep", "euler"))), "default": "er_sde"},
+        {"id": "scheduler", "kind": "select", "options": list(_H3_SAMPLING.ordered(("beta", "simple"), _H3_SAMPLING.SCHEDULERS)), "default": "beta"},
         {"id": "keyframes", "kind": "keyframes", "max": 10},
     )
     for target_id, label, mode, extra in (
@@ -913,7 +923,8 @@ def _register_local(registry: ProviderRegistry) -> None:
             _target(
                 target_id,
                 label,
-                controls=tuple(H3_MP.control(target_id) if c.get("id") == "megapixels" else c for c in (*h3_conditioning_controls, *extra)),
+                controls=tuple(H3_MP.control(target_id) if c.get("id") == "megapixels" else _h3_conditioning_aspect(c)
+                               for c in (*h3_conditioning_controls, *extra)),
                 descriptor=_h3_conditioning_descriptor(mode),
                 output={"kind": "video", "fps": 24, "audio": "required_generated"},
                 admission={"max_active_studio_jobs": 1, "min_submit_interval_seconds": 0},
@@ -930,8 +941,8 @@ def _register_local(registry: ProviderRegistry) -> None:
         {"id": "duration_seconds", "kind": "integer", "min": 2, "max": 14, "step": 1, "default": 6},
         {"id": "seed", "kind": "integer", "min": 0, "max": 4294967295, "default": 1},
         {"id": "steps", "kind": "integer", "min": 1, "max": 100, "step": 1, "default": 20},
-        {"id": "sampler_name", "kind": "select", "options": ["res_multistep", "er_sde", "euler"], "default": "res_multistep"},
-        {"id": "scheduler", "kind": "select", "options": ["simple", "beta"], "default": "simple"},
+        {"id": "sampler_name", "kind": "select", "options": list(_H3_SAMPLING.ordered(("res_multistep", "er_sde", "euler"))), "default": "res_multistep"},
+        {"id": "scheduler", "kind": "select", "options": list(_H3_SAMPLING.ordered(("simple", "beta"), _H3_SAMPLING.SCHEDULERS)), "default": "simple"},
         {"id": "source", "kind": "video", "required": True, "max": 1},
     )
     for target_id, label, extra in (
@@ -1010,6 +1021,19 @@ def _register_local_operations(registry: ProviderRegistry) -> None:
             input_kind="video_continuation",
         ),
     )
+    # H3 latent upscale at any size + Refine (lane l130-video item 6b, VID-010): RC2 1332 LBH and 1335-1340 Refine.
+    registry.register_operation(
+        "comfyui-local",
+        _target(
+            "lbh-video-upscale-v1",
+            "MiniMax H3 · Upscale",
+            controls=({"id": "refine", "kind": "boolean", "default": False},),
+            output={"kind": "video", "audio": "required_generated"},
+            admission={"max_active_studio_jobs": 1, "min_submit_interval_seconds": 0},
+            health_policy="static_only",
+            input_kind="video_continuation",
+        ),
+    )
     # Video upscale (lane w23-vsr, VID-153): RelayVSR on any finished video take, the default video upscaler.
     registry.register_operation(
         "comfyui-local",
@@ -1020,6 +1044,23 @@ def _register_local_operations(registry: ProviderRegistry) -> None:
                 {"id": "model", "kind": "select", "options": ["auto", "x2", "x4"], "default": "auto"},
                 {"id": "size", "kind": "select", "options": ["auto", "native", "1080p", "1440p", "2160p", "custom"], "default": "auto"},
                 {"id": "filter", "kind": "select", "options": ["lanczos", "bicubic", "bilinear", "area", "nearest-exact"], "default": "lanczos"},
+            ),
+            output={"kind": "video", "audio": "required_generated"},
+            admission={"max_active_studio_jobs": 1, "min_submit_interval_seconds": 0},
+            health_policy="static_only",
+            input_kind="video_continuation",
+        ),
+    )
+    # Video upscale with SeedVR2 (lane l130-video item 6a, VID-226): the artist's blueprint on the core nodes.
+    registry.register_operation(
+        "comfyui-local",
+        _target(
+            "seedvr2-video-upscale-v1",
+            "SeedVR2 · Video upscale",
+            controls=(
+                {"id": "scale", "kind": "select", "options": ["multiplier", "megapixels"], "default": "multiplier"},
+                # the numbers (multiplier 1-8, megapixels 0.1-16) are read from /generation/take/upscale/settings
+                {"id": "color", "kind": "select", "options": ["lab", "wavelet", "adain", "none"], "default": "none"},
             ),
             output={"kind": "video", "audio": "required_generated"},
             admission={"max_active_studio_jobs": 1, "min_submit_interval_seconds": 0},

@@ -21,6 +21,7 @@ from __future__ import annotations
 import ipaddress
 import json
 import os
+import secrets
 import sys
 import threading
 import time
@@ -52,6 +53,30 @@ if not hasattr(_STATE, "lock"):
     _STATE.missed_at = None  # monotonic time of the last probe in which nothing answered
     _STATE.candidates = LOCAL_CANDIDATES
     _STATE.blocked = frozenset()  # origins never asked (the test session blocks the artist's 8188 and 8000)
+
+# BCK-249: the client id this process sends with its prompts and listens under. ComfyUI sends a prompt's progress and
+# preview frames only to the websocket whose clientId is the prompt's client_id, and a second websocket with the same
+# id replaces the first; one fixed id let a second Continuo process on the same ComfyUI take the first one's live
+# picture and steps. One id per process, kept in the process-wide holder (every copy of this file agrees), with one
+# prefix for every process. A prompt of 1.2.x carries the bare prefix.
+CLIENT_ID_PREFIX = "filmsuite-image-preview"
+if not getattr(_STATE, "client_id", None):
+    _STATE.client_id = f"{CLIENT_ID_PREFIX}-{secrets.token_hex(8)}"
+
+
+def process_client_id() -> str:
+    """``filmsuite-image-preview-<16 hex>``: the same for every module of this process, another in every process."""
+    return _STATE.client_id
+
+
+def is_product_client_id(value: object) -> bool:
+    """A client id Continuo sends: the bare prefix (1.2.x) or the prefix with a process id."""
+    if type(value) is not str:
+        return False
+    if value == CLIENT_ID_PREFIX:
+        return True
+    tail = value[len(CLIENT_ID_PREFIX) + 1:] if value.startswith(CLIENT_ID_PREFIX + "-") else ""
+    return len(tail) == 16 and all(char in "0123456789abcdef" for char in tail)
 
 
 def normalize(value: str) -> str:
@@ -277,7 +302,8 @@ def forget() -> None:
 
 
 __all__ = [
-    "DEFAULT_ORIGIN", "DESKTOP_ORIGIN", "ENV", "LOCAL_CANDIDATES", "ask", "comfy_label", "comfy_origin", "comfy_ws_url",
+    "CLIENT_ID_PREFIX", "DEFAULT_ORIGIN", "DESKTOP_ORIGIN", "ENV", "LOCAL_CANDIDATES", "ask", "comfy_label", "comfy_origin", "comfy_ws_url",
+    "is_product_client_id", "process_client_id",
     "block", "configured_origin", "current_label", "engine_state", "forget", "invalid_reason", "is_engine_label", "is_loopback_host", "label_of", "normalize", "origin_source",
     "plugin_setting", "reachable", "setting_text", "tried_labels", "unreachable_reason",
 ]
