@@ -160,7 +160,8 @@ class TestH15Watcher(_V1):
             print('H15_WATCHER_ALONE:', 'ledger=', self.ledger_state(job), 'engine=', engine.read())
             self.assertTrue(stopped, 'no actor looked for the late copy')
             self.assertEqual(engine.read()['pending'], [])
-            self.assertIn('stopped', self.cause(job))
+            # The watcher stops the copy on the engine first and notes the cause after it: wait for the note.
+            self.assertTrue(self.wait_for(lambda: 'stopped' in self.cause(job), 10), self.cause(job))
             self.assertTrue(self.wait_for(lambda: self.watcher() is None, 10), 'the watcher ends with the last live tombstone')
 
     def test_never_more_than_one_watcher_per_process(self):
