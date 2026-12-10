@@ -2601,6 +2601,22 @@ PROJECT_LOCK_WAIT_SECONDS = 15.0
 PROJECT_BUSY = "project_busy"
 
 
+# A Windows named mutex belongs to the thread that took it, and that thread may take it again through any handle. A
+# POSIX flock belongs to one open file, so a second NamedProjectLock on the same lock file would wait for the first
+# even in the thread that holds it. This table gives POSIX the mutex's rule: per lock file (device and inode), the
+# holding thread, how often it holds the lock, and the descriptor that carries the flock. That descriptor is a
+# duplicate, so the lock outlives the close of the first holder's own file for as long as a later holder needs it.
+@dataclass
+class _PosixHeldLock:
+    thread: int
+    count: int
+    carrier: int
+
+
+_POSIX_HELD_LOCKS: dict[tuple[int, int], _PosixHeldLock] = {}
+_POSIX_HELD_GUARD = threading.Lock()
+
+
 class NamedProjectLock:
     """Cross-process lock named from the HMAC of canonical handle identity."""
 
@@ -2610,6 +2626,7 @@ class NamedProjectLock:
         self._preexisting = False
         self._handle: Any = None
         self._file: Any = None
+        self._posix_key: tuple[int, int] | None = None
         if os.name == "nt":
             ctypes.set_last_error(0)
             self._handle = _CreateMutexW(None, False, name)
@@ -2621,6 +2638,8 @@ class NamedProjectLock:
                 _raise("project_unavailable", "project lock unavailable")
             lock_file.parent.mkdir(parents=True, exist_ok=True)
             self._file = open(lock_file, "a+b")
+            info = os.fstat(self._file.fileno())
+            self._posix_key = (info.st_dev, info.st_ino)
 
     def acquire(self, blocking: bool = True) -> bool:
         # Lane w33-rel2 item 1 (BCK-227, review R5): a blocking acquire waits at most PROJECT_LOCK_WAIT_SECONDS (read
@@ -2642,18 +2661,52 @@ class NamedProjectLock:
         deadline = time.monotonic() + wait
         while True:
             try:
-                fcntl.flock(self._file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
+                if self._posix_take():
+                    break
             except OSError as exc:
                 if exc.errno not in (errno.EACCES, errno.EAGAIN):
                     _raise("project_unavailable", "project lock unavailable")
-                if not blocking:
-                    _raise("project_unavailable", "project lock is busy")
-                if time.monotonic() >= deadline:
-                    _raise(PROJECT_BUSY, "project lock is busy")
-                time.sleep(0.02)
+            if not blocking:
+                _raise("project_unavailable", "project lock is busy")
+            if time.monotonic() >= deadline:
+                _raise(PROJECT_BUSY, "project lock is busy")
+            time.sleep(0.02)
         self._owned = True
         return True
+
+    def _posix_take(self) -> bool:
+        """Take the lock for this thread now; False while another thread of this process holds it."""
+        me = threading.get_ident()
+        with _POSIX_HELD_GUARD:
+            held = _POSIX_HELD_LOCKS.get(self._posix_key)
+            if held is not None:
+                if held.thread != me:
+                    return False
+                held.count += 1
+                return True
+            carrier = os.dup(self._file.fileno())
+            try:
+                fcntl.flock(carrier, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                _POSIX_HELD_LOCKS[self._posix_key] = _PosixHeldLock(me, 1, carrier)
+            except BaseException:
+                # Closing the only descriptor of this open file description also drops a flock it already took.
+                os.close(carrier)
+                raise
+            return True
+
+    def _posix_give(self) -> None:
+        with _POSIX_HELD_GUARD:
+            held = _POSIX_HELD_LOCKS.get(self._posix_key)
+            if held is None:
+                return
+            held.count -= 1
+            if held.count > 0:
+                return
+            del _POSIX_HELD_LOCKS[self._posix_key]
+            try:
+                fcntl.flock(held.carrier, fcntl.LOCK_UN)
+            finally:
+                os.close(held.carrier)
 
     def release(self) -> None:
         if not self._owned:
@@ -2661,7 +2714,7 @@ class NamedProjectLock:
         if os.name == "nt":
             _ReleaseMutex(self._handle)
         else:
-            fcntl.flock(self._file.fileno(), fcntl.LOCK_UN)
+            self._posix_give()
         self._owned = False
 
     def close(self) -> None:

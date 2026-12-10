@@ -1020,7 +1020,9 @@ class PrivateOperations:
                     raise PrivateOperationError(
                         "partial cleanup failed", code="output_invalid"
                     ) from cleanup_exc
-                if isinstance(exc, DownloadError):
+                # Windows reports a name that is already taken as a plain OSError, which the sink turns into a
+                # DownloadError; POSIX raises FileExistsError, which the sink passes on unchanged.
+                if isinstance(exc, (DownloadError, FileExistsError)):
                     raise PrivateOperationError(
                         "partial could not be created exclusively", code="output_invalid"
                     ) from exc
@@ -1122,6 +1124,11 @@ class PrivateOperations:
                     marker.update({"phase": "published", "updated_at": _now(), "output_sha256": digest.sha256, "output_bytes": digest.bytes_written, "published_identity": digest.sha256})
                     self._replace_signed(state.marker_path, marker, limit=MAX_MARKER_BYTES)
                     state.phase = "published"
+                    # Windows deletes the partial when its handle closes (_publish_owned_partial sets the
+                    # disposition). POSIX has no such flag, so the partial is retired here, after the marker says
+                    # published: a stop in between leaves a partial that the published branch above retires.
+                    if os.name != "nt" and _partial_present(state.partial_path):
+                        self._retire_owned_partial(state, self._owned_partial_token(state, marker))
                 else:
                     raise PrivateOperationError("delivery marker phase is invalid", code="output_invalid")
                 return PublishedOutput(digest.sha256, digest.sha256, digest.bytes_written)
