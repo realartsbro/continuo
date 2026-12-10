@@ -92,6 +92,56 @@ function facts(page) {
     const insp = all(INSP).find(seen)
     F.insp = insp ? box(insp) : null
     F.splits = all('.fw-split').filter(vis).map(e => ({ testid: tid(e), ...box(e) }))
+    // r128ui (the Audio page's padding bands): the work container's box includes its padding, so line 5 passed while
+    // the Audio work sat 17 px in. F.edge reads the content edge: from the work container down through every wrapper
+    // that paints nothing (no fill, no border) and holds exactly one in-flow child, to the first level with content;
+    // that level's in-flow rows (not the side panel, not a grip, not an absolute overlay), cut to the work's box, span
+    // the content box. Where that span sits centred in its parent's content box on one axis (a letterboxed picture, a
+    // centred page of text), it counts from the parent's content box on that axis: centring is no band, padding is.
+    // Each gap is the containers' padding plus the first / last row's offset in one number: left against the Media
+    // column's right edge when it borders the work (else the work's left), top and bottom against the work's own box
+    // (the page bar and line B hold those edges), right against the side panel beside the work (else the work's right).
+    // Audio Create has no work container of its own (fmu-main is hidden): its edge is read on fmu-create.
+    F.edge = null
+    const edgeWork = work || all('[data-testid="fmu-create"]').find(vis)
+    if (edgeWork) {
+      const skip = INSP + ', .fw-split, [data-testid="fmu-aside"]'
+      const clear = c => !c || /rgba\(0, 0, 0, 0\)|transparent/.test(c)
+      const paints = e => { const cs = getComputedStyle(e); return !clear(cs.backgroundColor) || cs.backgroundImage !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].some(s => px(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none' && !clear(cs['border' + s + 'Color'])) }
+      const flat = n => { // in-flow rows; a host whose content is all positioned (the Image stage) gives those instead
+        const out = [], pos = []
+        for (const c of n.children) {
+          if (c.matches(skip)) continue
+          const cs = getComputedStyle(c)
+          if (cs.display === 'contents') { out.push(...flat(c)); continue }
+          if (cs.position === 'fixed' || !c.getClientRects().length || cs.visibility === 'hidden') continue
+          const b = c.getBoundingClientRect(); if (b.width < 2 || b.height < 2) continue
+          ;(cs.position === 'absolute' ? pos : out).push(c)
+        }
+        return out.length ? out : pos
+      }
+      const inner = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { l: r.left + px(cs.borderLeftWidth) + px(cs.paddingLeft), t: r.top + px(cs.borderTopWidth) + px(cs.paddingTop), r: r.right - px(cs.borderRightWidth) - px(cs.paddingRight), b: r.bottom - px(cs.borderBottomWidth) - px(cs.paddingBottom) } }
+      const wr = edgeWork.getBoundingClientRect()
+      let host = edgeWork, rows = flat(edgeWork); const path = []
+      while (rows.length === 1 && !paints(rows[0]) && flat(rows[0]).length) { host = rows[0]; path.push(cls(host).split(' ')[0] || host.tagName); rows = flat(host) }
+      if (rows.length) {
+        let u = null
+        for (const row of rows) { const q = row.getBoundingClientRect(); u = u ? { l: Math.min(u.l, q.left), t: Math.min(u.t, q.top), r: Math.max(u.r, q.right), b: Math.max(u.b, q.bottom) } : { l: q.left, t: q.top, r: q.right, b: q.bottom } }
+        u = { l: Math.max(u.l, wr.left), t: Math.max(u.t, wr.top), r: Math.min(u.r, wr.right), b: Math.min(u.b, wr.bottom) }
+        const pc = inner(host)
+        if (u.l - pc.l > 1 && Math.abs((u.l - pc.l) - (pc.r - u.r)) <= 1) { u.l = pc.l; u.r = pc.r }
+        if (u.t - pc.t > 1 && Math.abs((u.t - pc.t) - (pc.b - u.b)) <= 1) { u.t = pc.t; u.b = pc.b }
+        const W = box(edgeWork), c = { x: Math.round(u.l - pr.left), y: Math.round(u.t - pr.top), r: Math.round(u.r - pr.left), b: Math.round(u.b - pr.top) }
+        const cb = col ? box(col) : null, ib = insp ? box(insp) : null
+        const left = cb && cb.r <= W.x + 1 ? cb.r : W.x
+        const right = ib && ib.x >= W.r - 1 ? ib.x : W.r
+        // below 900 px the side panel stacks under the work inside the same container: the bottom edge is its top
+        const under = all(skip, edgeWork).filter(e => e.getClientRects().length).map(box).filter(b => b.y >= c.b - 1 && b.x < c.r && b.r > c.x).map(b => b.y)
+        const bottom = Math.min(W.b, ...under)
+        F.edge = { on: tid(edgeWork), content: c, left: c.x - left, top: c.y - W.y, right: right - c.r, bottom: bottom - c.b, against: { left, top: W.y, right, bottom }, path,
+          rows: rows.slice(0, 6).map(r => `${(cls(r).split(' ')[0] || r.tagName)}[${tid(r)}] ${box(r).x},${box(r).y} ${box(r).w}x${box(r).h}`) }
+      }
+    }
 
     // ---- line 6 + 7 (pending): players and scrub ----
     F.transports = all('.tlt, .fsh-bar, .frv-bar, .mus-tp, .fsp-ctl-transport, [data-testid="mpro-transport"], .aud-transport, [data-testid="fsh-transport"]').filter(seen).map(e => ({ cls: cls(e).slice(0, 40), tlt: e.classList.contains('tlt'), h: box(e).h, range: e.querySelectorAll('input[type=range]').length }))
@@ -156,6 +206,33 @@ function facts(page) {
 // The layout signature of a sample: what must not alternate between samples (the flicker GEM-203 had).
 const signature = F => JSON.stringify([F.bars.map(b => [b.x, b.y, b.w, b.h]), F.heads.map(h => [h.x, h.y, h.w, h.h]), F.col && [F.col.x, F.col.w], F.work && [F.work.x, F.work.y, F.work.w], F.insp && [F.insp.x, F.insp.y, F.insp.w], F.suite && [F.suite.y, F.suite.h]])
 
+// r128ui: pages whose content edge sits in by its own padding at base 0b3c3f8 (measured by line 5's content edge, the
+// same in dark and light). Named, not fixed here (the r128ui lane changes the Audio page only; the orchestrator decides):
+// each entry is the measured gap [left, top, right, bottom] in px at wide (>= 900) and narrow (496) size, and it is a
+// ceiling: a larger gap on these pages is red, a smaller one green. Every page not listed must be flush (<= 1 px).
+const EDGE_EXCEPTIONS = {
+  // Video: .fsh-stage-in padding (stage + strip inset), wide 16/12/16/10, 496 8/8/8/8 (base 0b3c3f8)
+  video: { wide: [16, 12, 16, 10], narrow: [8, 8, 8, 8] },
+  'video-empty': { wide: [16, 12, 16, 10], narrow: [8, 8, 8, 8] },
+  'video-compare': { wide: [16, 12, 16, 10], narrow: [8, 8, 8, 8] },
+  // Image with pictures: the grid's own 8 px padding around the tiles (.fw-grid), wide 8/8/8/8 (at 496 one picture, flush)
+  image: { wide: [8, 8, 8, 8], narrow: [0, 0, 0, 0] },
+  // Media library and its preview (the library's grid on the Image stage, the lightbox over it): the same .fw-grid 8 px,
+  // wide 8/8/8/8 (at 496 one picture, flush)
+  'media-library': { wide: [8, 8, 8, 8], narrow: [0, 0, 0, 0] },
+  'media-preview': { wide: [8, 8, 8, 8], narrow: [0, 0, 0, 0] },
+  // Image survey: .fsv padding 12 around the cells, wide 12/12/12/12
+  'image-survey': { wide: [12, 12, 12, 12], narrow: [12, 12, 12, 12] },
+  // Script: the sheet's top margin inside the editor (CodeMirror content starts 24 px under the page bar), 0/24/0/0
+  script: { wide: [0, 24, 0, 0], narrow: [0, 24, 0, 0] }
+}
+const EDGE_SIDES = ['left', 'top', 'right', 'bottom']
+// The sides of a measured content edge that sit in further than allowed: 1 px everywhere, the named ceiling on EDGE_EXCEPTIONS.
+function edgeExcept(E, page, narrow) {
+  const cap = (EDGE_EXCEPTIONS[page] || {})[narrow ? 'narrow' : 'wide'] || [0, 0, 0, 0]
+  return EDGE_SIDES.map((s, i) => [s, E[s], Math.max(1, cap[i])]).filter(([, v, c]) => v > c).map(([s, v]) => `${s} ${v}`)
+}
+
 function judge(F, ctx) {
   const out = [], put = (line, status, got) => out.push({ line, status, got })
   const narrow = ctx.size < 900
@@ -214,15 +291,20 @@ function judge(F, ctx) {
     put('4', bad.length ? 'fail' : 'ok', bad.join('; ') || `footer "${c.footer}"`)
   }
   // 5 grips + gutter (drag, range and persistence: page-live W32Fix5 2a/2b on Image, Video, Audio, MediaColumn on Cut)
-  if (narrow || !F.col || !F.work) put('5', 'na', narrow ? 'drawer at 496' : 'no Media column beside the work')
+  // r128ui: plus the content edge (F.edge): the work's content touches its four neighbours (<= 1 px), at every size.
+  if ((narrow || !F.col || !F.work) && !F.edge) put('5', 'na', narrow ? 'drawer at 496' : 'no Media column beside the work')
   else {
     const bad = []
-    const near = (x, edge) => Math.abs(x - edge) <= 8 || Math.abs(x + 4 - edge) <= 8
-    if (!F.splits.some(s => near(s.x, F.col.r))) bad.push('no Media grip')
-    if (F.insp && !F.splits.some(s => near(s.x, F.insp.x) || near(s.r, F.insp.x))) bad.push('no right panel grip')
-    const gap = F.work.x - F.col.r
-    if (gap > 1) bad.push(`gap ${gap}`)
-    put('5', bad.length ? 'fail' : 'ok', bad.join('; ') || `gap ${gap}, ${F.splits.length} grips`)
+    let gap = null
+    if (!narrow && F.col && F.work) {
+      const near = (x, edge) => Math.abs(x - edge) <= 8 || Math.abs(x + 4 - edge) <= 8
+      if (!F.splits.some(s => near(s.x, F.col.r))) bad.push('no Media grip')
+      if (F.insp && !F.splits.some(s => near(s.x, F.insp.x) || near(s.r, F.insp.x))) bad.push('no right panel grip')
+      gap = F.work.x - F.col.r
+      if (gap > 1) bad.push(`gap ${gap}`)
+    }
+    if (F.edge) { const off = edgeExcept(F.edge, ctx.page, narrow); if (off.length) bad.push(`content edge ${off.join(', ')} (content ${JSON.stringify(F.edge.content)} against ${JSON.stringify(F.edge.against)})`) }
+    put('5', bad.length ? 'fail' : 'ok', bad.join('; ') || `gap ${gap}, ${F.splits.length} grips, content edge ${F.edge ? EDGE_SIDES.map(s => F.edge[s]).join('/') : 'none'}`)
   }
   // 6, 7 pending: measured and listed
   const tr = F.transports.filter(t => !t.tlt || t.h !== 36 || t.range)
@@ -274,7 +356,7 @@ function judge(F, ctx) {
   return out
 }
 
-module.exports = { facts, judge, signature, LINES, PENDING, DOC_PAGES }
+module.exports = { facts, judge, signature, LINES, PENDING, DOC_PAGES, EDGE_EXCEPTIONS }
 
 // ---- self-test (run-gate runs every checks/*.cjs with the bundle as argument) ----
 if (require.main === module) {
@@ -282,6 +364,7 @@ if (require.main === module) {
     pageW: 1456, pageH: 757,
     bars: [{ cls: 'fw-bar', testid: 'fw-bar', x: 256, y: 0, w: 900, h: 36, r: 1156, b: 36, framed: [], gaps: [0, 12, 16], undo: 1, redo: 2, doc: 0, n: 5, first: [] }],
     work: { x: 256, y: 36, w: 900, h: 700, r: 1156, b: 736 },
+    edge: { content: { x: 256, y: 36, r: 1156, b: 736 }, left: 0, top: 0, right: 0, bottom: 0, against: { left: 255, top: 36, right: 1157, bottom: 736 } },
     heads: [{ cls: 'fmc-head', x: 0, y: 0, w: 255, h: 36 }, { cls: 'fw-dtabs', x: 1157, y: 0, w: 299, h: 36 }],
     col: { x: 0, y: 0, w: 255, h: 757, r: 255, b: 757, selects: 0, types: 0, funnels: 1, importInHead: false, footer: '7 results · 1 running', filterOn: false, filterLine: false },
     insp: { x: 1157, y: 0, w: 299, h: 757, r: 1456, b: 757 }, splits: [{ x: 251, r: 259 }, { x: 1153, r: 1161 }],
@@ -298,7 +381,7 @@ if (require.main === module) {
     ['1', F => { F.bars[0].h = 44 }], ['1', F => { F.bars[0].framed = ['Import…'] }], ['2', F => { F.bars[0].undo = 3; F.bars[0].redo = 4 }], ['2', F => { F.bars[0].docGap = 600 }],
     ['3', F => { F.heads[1].h = 40 }], ['3', F => { F.heads[1].y = 48 }], ['4', F => { F.col.selects = 1 }], ['4', F => { F.col.footer = 'Import…4 of 5 results' }],
     ['4', F => { F.col.footer = ''; F.empties = [{ testid: 'fmu-empty', buttons: 1, blank: 0, texts: [] }] }],
-    ['5', F => { F.work.x = 292 }], ['8', F => { F.suite.h = 34 }], ['8', F => { F.suite.tabs[0].w = 26 }], ['9', F => { F.video.tabs = [40] }],
+    ['5', F => { F.work.x = 292 }], ['5', F => { F.edge.left = 17; F.edge.top = 12 }], ['5', F => { F.edge.right = 16 + 1; F.edge.bottom = 12 }], ['8', F => { F.suite.h = 34 }], ['8', F => { F.suite.tabs[0].w = 26 }], ['9', F => { F.video.tabs = [40] }],
     ['11', F => { F.empties[0].texts = ['Nothing matches this filter.'] }], ['11', F => { F.empties[0].blank = 1 }], ['12', F => { F.disabled[0].opacity = 1 }], ['12', F => { F.disabled[0].tip = 'Undo (Ctrl+Z)' }],
     ['13', F => { F.unclassed = ['media-layer-filter'] }], ['H', F => { F.hmarks[0].w = 160; F.hmarks[0].h = 160 }], ['S', F => { F.samples = ['a', 'b'] }], ['B', F => { F.bottoms.insp = 742 }], ['B', F => { F.footCtl[0].h = 42 }]
   ]
@@ -312,10 +395,20 @@ if (require.main === module) {
     if (!ok) bad++
     console.log(`${ok ? 'ok' : 'FAIL'}: planted ${plant.toString().replace(/\s+/g, ' ').slice(6, 70)} -> red ${JSON.stringify(r)} (want ${line})`)
   }
+  // r128ui: the Audio page's bands at base (the artist's green marks) are red on line 5 at 1600 and 496, while the box
+  // gap stays 0 (the container touches the column; only its content sits in); flush content is green at 496 too.
+  for (const [size, E] of [[1600, [16, 12, 16, 12]], [496, [12, 10, 12, 10]]]) {
+    const F = clean(); Object.assign(F.edge, { left: E[0], top: E[1], right: E[2], bottom: E[3] })
+    const r = judge(F, { page: 'audio', size, mode: 'dark' }).filter(x => x.status === 'fail').map(x => x.line)
+    if (r.join() !== '5') { bad++; console.log(`FAIL Audio bands ${E} at ${size} judged red on ${JSON.stringify(r)} (want 5)`) } else console.log(`ok: Audio bands ${E.join('/')} at ${size} are red on line 5 (box gap ${F.work.x - F.col.r})`)
+  }
+  { const F = clean(); const r = judge(F, { page: 'audio', size: 496, mode: 'dark' }).filter(x => x.status === 'fail').map(x => x.line); if (r.length) { bad++; console.log(`FAIL flush Audio at 496 red on ${r}`) } else console.log('ok: flush Audio content at 496 is green on line 5') }
+  // the named exceptions are ceilings: Video at its measured 16/12/16/10 is green, one px more is red
+  { const F = clean(); Object.assign(F.edge, { left: 16, top: 12, right: 16, bottom: 10 }); const ok1 = !red(F).length; F.edge.top = 13; const ok2 = red(F).join() === '5'; if (!ok1 || !ok2) { bad++; console.log(`FAIL Video exception ceiling (at ${ok1}, over ${ok2})`) } else console.log('ok: Video at its named 16/12/16/10 is green, 13 on top is red') }
   // MED-041: the truly empty state (empty footer, the column's empty well shown) is green on line 4.
   { const F = clean(); F.col.footer = ''; const r = red(F); if (r.length) { bad++; console.log(`FAIL truly empty column (footer "", media-col-empty well) judged red on ${r}`) } else console.log('ok: the truly empty column (no count, the empty well) is green on line 4') }
   const pend = judge(clean(), ctx).filter(r => r.status === 'pending').map(r => r.line)
   if (pend.join() !== '6,7,10') { bad++; console.log(`FAIL pending lines ${pend}`) } else console.log('ok: lines 6, 7, 10 are reported pending (counted), never green')
-  console.log(`design-gate self-test: ${plants.length + 3} checks, ${bad ? bad + ' FAILED' : 'all passed'}`)
+  console.log(`design-gate self-test: ${plants.length + 7} checks, ${bad ? bad + ' FAILED' : 'all passed'}`)
   process.exit(bad ? 1 : 0)
 }

@@ -38,13 +38,16 @@ module.exports = PL => async () => {
     F.samples = [...new Set(all.map(G.signature))]
     return F
   }
-  const capture = async (pageId, size, note = '') => {
+  // r128ui: `lines` limits a state to the lines it was added for (the Audio states without inspector / without a song
+  // are measured on line 5, the content edge, only); every other state is judged on every line as before.
+  const capture = async (pageId, size, note = '', lines = null) => {
     if (ONLY && !ONLY.has(pageId)) return
     for (const mode of ['dark', 'light']) {
       await theme(page, mode); await plant(); await page.mouse.move(2, 2); await settle()
       const F = await sample()
-      const res = G.judge(F, { page: pageId, size, mode })
-      rows.push({ page: pageId, size, mode, note, res, hmarks: F.hmarks, disabled: F.disabled, unclassed: F.unclassed, empties: F.empties, bottoms: F.bottoms, footCtl: F.footCtl })
+      const res = G.judge(F, { page: pageId, size, mode }).filter(r => !lines || lines.includes(r.line))
+      rows.push({ page: pageId, size, mode, note, res, edge: F.edge, work: F.work, hmarks: F.hmarks, disabled: F.disabled, unclassed: F.unclassed, empties: F.empties, bottoms: F.bottoms, footCtl: F.footCtl })
+      console.log(`dg-edge ${pageId} ${size} ${mode}: ` + (F.edge ? `on ${F.edge.on} left ${F.edge.left} top ${F.edge.top} right ${F.edge.right} bottom ${F.edge.bottom} content ${JSON.stringify(F.edge.content)} against ${JSON.stringify(F.edge.against)} work ${JSON.stringify(F.work)} via ${JSON.stringify(F.edge.path)} rows ${JSON.stringify(F.edge.rows)}` : 'no work'))
       console.log(`dg ${pageId} ${size} ${mode}: ` + res.filter(r => r.status !== 'na').map(r => `${r.line}=${r.status === 'ok' ? 'ok' : r.status === 'pending' ? 'p' : 'FAIL'}`).join(' '))
     }
     await theme(page, 'dark')
@@ -92,7 +95,10 @@ module.exports = PL => async () => {
     await capture('script', size)
 
     await go('music'); await showMedia()
-    if (await sig(SH + '[data-testid="fmu-empty"]', 6000)) /* AUD-055: no Choose on empty Audio */ await require('./audio-edit-open-song.cjs')(page, SH)
+    if (await sig(SH + '[data-testid="fmu-empty"]', 6000)) {
+      await settle(); await capture('audio-empty', size, 'no song open', ['5']); await PL.shot(`dg-audio-empty-${size}`)
+      /* AUD-055: no Choose on empty Audio */ await require('./audio-edit-open-song.cjs')(page, SH)
+    }
     await sig(SH + '[data-testid="mpro-transport"]', 15000)
     await page.waitForFunction(s => { const e = document.querySelector(s + '[data-testid="mpro"]'); return e && e.dataset.analysis }, SH, { timeout: 9000 }).catch(() => {})
     await settle()
@@ -100,6 +106,16 @@ module.exports = PL => async () => {
     // w39-p2-wins item 1: Audio Create is measured too (its head was 45 px), and Create|Edit lands at the same x/y.
     const modeAt = () => page.evaluate(s => { const e = document.querySelector(s + '[data-testid="aud-mode"]'); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)] }, SH)
     const editAt = await modeAt(); await PL.shot(`dg-audio-edit-${size}`)
+    // r128ui: the inspector hidden (Ctrl+[): the work reaches the page's right edge, flush like Cut.
+    if (!narrow && (!ONLY || ONLY.has('audio-noinsp'))) {
+      await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur() })
+      await page.keyboard.press('Control+BracketLeft')
+      if (await page.waitForFunction(s => { const e = document.querySelector(s + '[data-testid="fmu-aside"]'); return !(e && e.getClientRects().length) && Boolean(document.querySelector(s + '[data-testid="aud-insp-show"]')) }, SH, { timeout: 4000 }).then(() => true, () => false)) {
+        await settle(); await capture('audio-noinsp', size, 'inspector hidden (Ctrl+[)', ['5']); await PL.shot(`dg-audio-noinsp-${size}`)
+      } else PL.step(false, `${at} ${size}: Ctrl+[ did not hide the Audio inspector`)
+      await page.keyboard.press('Control+BracketLeft')
+      await page.waitForFunction(s => { const e = document.querySelector(s + '[data-testid="fmu-aside"]'); return Boolean(e && e.getClientRects().length) }, SH, { timeout: 4000 }).catch(() => {}); await settle()
+    }
     if (await tap(SH + '[data-testid="aud-mode"] button:has-text("Create")')) {
       await sig(SH + '[data-testid="aud"]', 6000); await settle()
       const createAt = await modeAt()
