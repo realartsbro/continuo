@@ -41,7 +41,7 @@
     "plugin_manifest": {
       "repository_path": "backend/film-suite/plugin.yaml",
       "live_path_relative_to_hermes_home": "plugins/film-suite/plugin.yaml",
-      "sha256": "0d524d4a3195701afead3aa154d18096dbbb5222be5922e48ee5a596ec1ae172"
+      "sha256": "0c377d1bed35fa95b6267947ca7c4aa9f3df95424c519cc895b2ac37f48a9f6c"
     },
     "dashboard_manifest": {
       "repository_path": "backend/film-suite/dashboard/manifest.json",
@@ -907,7 +907,7 @@
         "image_core/image_context_owners.py": "58612606de9b75f14bb66fb5445c414d277962bfb2850305e117aeb741961cfd",
         "image_core/image_store.py": "9401f1051eb6a49609504eb81997114c72459d0b5b28326e535888989a13bf05",
         "image_core/preview_authority.py": "0a4d27f737b6ee37168535e15b7aa0001146c66a896c2c56fb2875cc404bc81a",
-        "image_core/receipt_key_enrollment.py": "99f0e4051a37de73ecb4e4a7c78be9b4c30ca89b3d64f3b057f1db89b4a29d85",
+        "image_core/receipt_key_enrollment.py": "f2a08868411d6de285eeeea390772daa4f4518a9b22c8b15cea3a1718e9a8f41",
         "legacy_plugin_migration.py": "6028985143566173295f4d707178c457d99d97f8218f7f7b9c1029f0a3b2ead1",
         "local_path.py": "aaec9a4845fb2e2395f8f3061f8519f6ea589c65a873fcae2fc0824f5cf20af1",
         "naming.py": "1f9073005e0786a440f2bb80e9e1d21d27051544a80b0b8dc373d5ddfa381449",
