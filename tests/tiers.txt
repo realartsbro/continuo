@@ -897,3 +897,4 @@ tests/backend/test_l130_cut2_preview.py | hermes | needs the Hermes Agent checko
 tests/backend/test_l130_cut2_render.py | media | needs ffmpeg and ffprobe
 tests/backend/test_l130_cut2_hermes.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_l130_controls_catalog.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_r128_fresh_profile_key.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
