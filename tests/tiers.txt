@@ -756,7 +756,7 @@ tests/backend/test_w45_s19_control_key_refusals.py | hermes | needs the Hermes A
 tests/backend/test_w45_s19_neutral_audio_faults.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w45_s19_readiness_inputs.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w45_s20_bridge_grant_binding.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
-tests/backend/test_w45_s20_grant_before_visible.py::GrantBeforeVisibleTests::test_an_action_without_jobs_writes_no_grant_and_is_sent | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w45_s20_grant_before_visible.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w45_s21_publication_thread.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w45_s24_old_selection.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w45_s24_overdue.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
@@ -830,6 +830,7 @@ tests/backend/test_w47_q4_refusal_words.py | hermes | needs the Hermes Agent che
 tests/backend/test_w47_r1_cancel_durable.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w47_r1_hung_starter.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w47_r1_strict_order.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
+tests/backend/test_w47_r2_cr22_independent.py::TestGrantFirst::test_other_page_operation_can_take_grant_first | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w47_r2_old_grants.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w47_r2_page_binding.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
 tests/backend/test_w47_s1_killed_starter.py | hermes | needs the Hermes Agent checkout (HERMES_AGENT_ROOT) or its Node packages
