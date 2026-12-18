@@ -1164,7 +1164,11 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Free space for the whole set: +1 _dl_space_short. 2153 -> 2154.
     # A folder the engine names is compared by its text: +3 _dl_key, _dl_local, _dl_our_names. 2154 -> 2157.
     # Delete a take (2109 -> 2184) and the model downloads (2109 -> 2157) on one head: 2109 + 75 + 48 = 2232.
-    assert len(declarations) == 2232
+    # A job stays with the engine that took it: +3, generation/lifecycle_1.py _comfy_job_engine and
+    # generation/video_line_engine_1.py _vq_tomb_engine, _vq_tomb_look. 2109 -> 2112.
+    # A cancel ends a take whose engine is gone (review #56): +1 generation/lifecycle_1.py _engine_gone_cause. 2112 -> 2113.
+    # dev (2232, with delete a take and the model downloads) and a job stays with its engine (+4) on one head: 2236.
+    assert len(declarations) == 2236
     # Lane p13c-safe item 1: body changed: recipe_stamp (_rebase_pending_refusal before the confinement; the
     # refusal answers reason_code project_rebase_pending), _stamp_v4_take (the published take at the old place).
     # 1445 unchanged; sha 42cbdc54.. -> 3cb8bcfb..
@@ -1678,8 +1682,19 @@ def test_extracted_declarations_are_ast_identical_to_generic_image_admission():
     # Delete a take and the model downloads on one head: 46840b15.. / ad97385d.. -> ea25e49c..
     # Follow-ups of #54: bodies changed _dl_target (the engine's local folder quoted as normpath reads it), _dl_answer (the
     # other file's sizes with amount(), in bytes when both read the same or lie within a thousandth). 2232 -> 2232; ea25e49c.. -> 445c1daa..
+    # A job stays with the engine that took it (comfy_endpoint.job_engine): +3 generation/lifecycle_1.py _comfy_job_engine,
+    # generation/video_line_engine_1.py _vq_tomb_engine, _vq_tomb_look (the late-copy pass looks on each take's own
+    # engine); bodies changed _v4_deliver_ready, _v4_poll_route, _cancel_route, _v4_recover_lost_submit, the first
+    # _v4_submit_route (the address is noted before the prompt is posted), _h3x_release_after, _h3_collect_sidecar,
+    # _vq_tomb_pass, image/edit_1.py _edit_history_facts and image_edit_result, image/box_1.py _image_box_move,
+    # media/control_1.py _control_service; values changed image/mask_1.py _IMAGE_MASK_JOBS, _IMAGE_GEOMETRY_JOBS and
+    # image/box_1.py _IMAGE_BOX_FIND (one job's client keeps its address). 2109 -> 2112; d39bfa22.. -> 51a9f5db..
+    # A cancel ends a take whose engine is gone (review #56): +1 generation/lifecycle_1.py _engine_gone_cause; body
+    # changed _cancel_route (Contract 3 and Contract 4: cancelled here, reason unreachable, with its cause).
+    # 2112 -> 2113; 51a9f5db.. -> 0671aa39..
+    # dev (445c1daa..) and a job stays with its engine (0671aa39..) on one head: -> 188491a3..
     assert hashlib.sha256(canonical.encode()).hexdigest() == (
-        '445c1daa54940ea78f2dbfc7e24e8004de5eed53f316b4ce1862ecd72862f1cc'
+        '188491a315e8d8c7d4b4e674352eed9ae564ea21b754e0c17eee051a70fa60e8'
     )
 
 
