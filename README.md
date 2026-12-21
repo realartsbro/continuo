@@ -8,7 +8,7 @@ music and render the film. Hermes works in the same project, on the page you hav
 **Start without any model.** Open the Sample film, change the cut and render an MP4. Only ffmpeg is needed for that.
 Script, Cut, beat analysis and Deliver run on the CPU.
 
-**You and Hermes work on the same film.** Hermes gets 226 tools that cover every page, and the open page shows
+**You and Hermes work on the same film.** Hermes gets 231 tools that cover every page, and the open page shows
 what Hermes did. On Script and Cut you can undo each of its changes. Only you can approve a folder for Continuo.
 
 ```
@@ -69,6 +69,11 @@ Play a song, set IN and OUT and analyse it. The built-in analysis finds beats, b
 optional song engine names them (Intro, Verse, Chorus). **Use in Cut** places the song or the IN-OUT range under the
 cut.
 
+With ACE Music V1 Flash, describe the sound and add lyrics or make an instrumental. You can also supply a plan
+or score. Use a ComfyUI build with native ACE Music Flash nodes and the matching checkpoint. Start ComfyUI
+without `--use-ck-attention` on **every** version. Continuo blocks Flash with that flag for sound quality:
+a run can finish but lose the sung words.
+
 ## Hermes works beside you
 
 ![A change Hermes made, shown on the page with Undo](docs/media/06-hermes.png)
@@ -76,6 +81,22 @@ cut.
 Hermes uses the same project and the same job list as you. When it rewrites a scene or moves a clip, the open page
 shows the change with before and after, and Undo takes it back. Each edit from Hermes names the revision it read. If
 you changed the scene or the cut since then, the edit is refused and nothing is saved.
+
+## Changes in 1.2.10
+
+- **Image (#44).** Image lists older jobs it cannot validate separately with the reason, without rewriting them.
+  A damaged job identity can still block Image.
+- **Model downloads (#49).** With ComfyUI on this computer, choose **Download** in the Image model picker for
+  missing files with a known source. Continuo checks the size and SHA-256 before placing each file. A stopped
+  download leaves a partial file for resuming. Hermes cannot start these downloads for you.
+- **Delete a take (#51).** A video take in use in a cut is protected. For an unused take, review the files in the
+  confirmation on the page, even when Hermes asks. Confirming moves the take and its eligible companion files to
+  the system trash. Undo in Cut does not restore those files.
+- **Audio.** Using an Effects result in Cut no longer replaces unrelated music just because the filenames match.
+- **Subtitles.** Quick changes to size and colour are saved in order. When you switch between copies of a project,
+  Continuo checks the open folder before saving subtitle edits or a new transcription.
+
+After updating, restart Hermes and the desktop app together so both use the same version of Continuo.
 
 ## Install
 
@@ -209,7 +230,7 @@ Each generation feature runs a ComfyUI workflow. Install only the models of the 
 | **Image › Create** | 10 | 5.6–37.8 GB |
 | **Image › Edit** | 9 | 11.0–31.2 GB |
 | **Video** | 10 | 4.5–45.6 GB |
-| **Audio** (5 in progress) | 8 | 0.0–40.1 GB |
+| **Audio** (5 in progress) | 9 | 0.0–40.1 GB |
 
 **All workflows and model sizes**
 
@@ -222,6 +243,7 @@ Face, custom nodes on GitHub.
 
 | Workflow | For | Size | Files | Hugging Face repos, custom nodes |
 |:---|:---|:---|:---|:---|
+| ace-music-flash-v1 | Audio: a song or an instrumental from a caption, with optional lyrics, score and plan (ACE Music V1 Flash) | 6.92 GB | 1 | Comfy-Org/ACE-Music-V1-Flash |
 | yue2-song-v1 | Audio: a song with lyrics (in progress) | 3.96 GB | 1 | Comfy-Org/YuE2 |
 | omnivoice-design-v1 | Audio: a voice from a description (in progress) | 2.45 GB | 1 | Bgeorge/OmniVoice; Nodes: Saganaki22/ComfyUI-OmniVoice-TTS |
 | drama3-clone-v1 | Audio: a voice from a reference recording (in progress) | 40.14 GB | 2 | PedroMarinhoDev/Drama-3-ComfyUI; Nodes: PedroMarinhoDev/ComfyUI-Drama3 |
@@ -274,7 +296,7 @@ Not installed by this plugin.
 | Part | Needed for, where, measured size |
 |:---|:---|
 | ffmpeg | required for Cut, Deliver and Audio; found through FFMPEG_PATH, then PATH, then C:\ffmpeg\bin. Tested with ffmpeg 7.1.1 (gyan.dev full build, 0.44 GB measured). |
-| ComfyUI | optional; only for generating images, video, music and voice. Root: FILM_SUITE_COMFY_ROOT when set, else the plugin setting comfy_root (Hermes Settings > Plugins > Continuo; an existing absolute local folder), otherwise the usual install (Documents\ComfyUI-Easy-Install\ComfyUI on Windows); models elsewhere: FILM_SUITE_COMFY_MODELS when set, else the plugin setting comfy_models; both folders are set by the artist only. Server: FILM_SUITE_COMFY_URL when set, else the plugin setting comfy_url (Hermes Settings > Plugins > Continuo; origin only: no credentials, path or query; another machine receives the prompts and pictures, and Continuo reads from it the node and model lists (/object_info) and, at most once in 30 seconds per address, its system (/system_stats) to spell model file paths the way that machine does), otherwise this machine only, http://127.0.0.1:8188 then http://127.0.0.1:8000 (the first that answers). The ComfyUI folder without models, custom nodes and outputs measured 0.27 GB; its Python environment, custom nodes and models need extra space (model sizes above). |
+| ComfyUI | optional; only for generating images, video, music and voice. Root: FILM_SUITE_COMFY_ROOT when set, else the plugin setting comfy_root (Hermes Settings > Plugins > Continuo; an existing absolute local folder), otherwise the usual install (Documents\ComfyUI-Easy-Install\ComfyUI on Windows); models elsewhere: FILM_SUITE_COMFY_MODELS when set, else the plugin setting comfy_models; both folders are set by the artist only. Server: FILM_SUITE_COMFY_URL when set, else the plugin setting comfy_url (Hermes Settings > Plugins > Continuo; origin only: no credentials, path or query; another machine receives the prompts and pictures, and Continuo reads from it the node and model lists (/object_info; the Image model picker also checks file names and sizes via /experiment/models/{folder} or names via /models/{folder}) and system information (/system_stats). The 30-second cache per address applies to path separators only. Music checks also read the engine’s startup arguments (system.argv) to detect incompatible attention settings), otherwise this machine only, http://127.0.0.1:8188 then http://127.0.0.1:8000 (the first that answers). The ComfyUI folder without models, custom nodes and outputs measured 0.27 GB; its Python environment, custom nodes and models need extra space (model sizes above). |
 | optional engines | beat tracking, song map, scene analysis, object removal (LaMa) and speech detection. Not installed with this plugin: each has its own installer, which downloads its Python environment and model files when you run it (sizes under Optional analysis engines). Features that need one show it as not installed. |
 
 ### Optional analysis engines
@@ -314,7 +336,7 @@ Thanks to @ShawnCRMer for reporting the missing installer (#1) and for the macOS
 
 ## Talk to Hermes
 
-Continuo gives Hermes 226 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
+Continuo gives Hermes 231 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
 sentence, and the page you have open shows the result live.
 
 | You say | Hermes uses |
@@ -346,13 +368,13 @@ Continuo calls only these hosts:
 
 | Host | Why |
 |:---|:---|
-| `127.0.0.1` | local ComfyUI (HTTP + websocket; /system_stats at most once in 30 seconds to learn its path separator) and the plugin's own loopback routes |
+| `127.0.0.1` | local ComfyUI (HTTP + websocket; /system_stats for path separators, availability and music compatibility checks) and the plugin's own loopback routes |
 | `civitai.com` | LoRA lookup by file sha256, on the user's request |
 | `image.civitai.com` | LoRA preview images of that lookup |
 | `imagecache.civitai.com` | LoRA preview images of that lookup |
 | `optim-images.krea.ai` | style-browser thumbnails of an uncached board |
 | `cloud.cp.jku.at` | Beat This! checkpoint download when the optional beat installer is run |
-| `huggingface.co` | model files of an optional engine when you run its installer (song, scene, LaMa: each file at one pinned revision, accepted only with its pinned sha256), and the Beat This! checkpoint's second source when cloud.cp.jku.at fails. Downloads are redirected to Hugging Face's own file hosts (*.hf.co) |
+| `huggingface.co` | model files of an optional engine when you run its installer (song, scene, LaMa: each file at one pinned revision, accepted only with its pinned sha256), the Beat This! checkpoint's second source when cloud.cp.jku.at fails, and a model file of workflows/model-sources.json when you click Download in the Image model picker while ComfyUI runs on this computer (each file at its pinned address only, followed only to Hugging Face's file hosts *.hf.co and *.huggingface.co over https, put in place only with its size and sha256 on record). Downloads are redirected to Hugging Face's own file hosts (*.hf.co) |
 | `download.pytorch.org` | PyTorch wheels when optional hash-locked engine installers are run (the files come from download-r2.pytorch.org) |
 | `pypi.org` | Python packages when optional hash-locked engine installers are run (the files come from files.pythonhosted.org) |
 | `releases.astral.sh` | Python 3.10 (22 MB) for an engine's own environment, fetched by uv when an optional beat, song or scene installer is run and uv finds no Python 3.10.20 on the machine |
@@ -384,8 +406,10 @@ Only while something you started runs:
 - control-map extraction jobs (Video controls)
 - voice-take jobs (Audio voice)
 - music-take jobs (Audio music)
+- on Windows, a short-lived thread for the Recycle Bin operation when you confirm a take deletion
 - ComfyUI job watchers (websocket to 127.0.0.1 while a generation you submitted runs)
 - picture-mask jobs (asyncio tasks for a mask you asked for)
+- model download line (one thread while files you chose with Download in the Image model picker load into ComfyUI's models folder on this computer, one file after the other; it ends when none waits; Stop ends it after the current block, and what arrived stays beside the destination, its name ending in .continuo-part, for the next Download)
 - style-board thumbnail downloads (a small thread pool while a style board you opened has no cached thumbnails)
 - image readiness check (one short thread while the model list is read: it asks ComfyUI which nodes and files it has and waits at most 60 seconds)
 - graphics memory release (one thread, started when Continuo sends work to ComfyUI: every 30 seconds it reads ComfyUI's queue and its newest history entry at the ComfyUI address in use; when nothing has run there for the minutes set under Free graphics memory after, default 10, it asks ComfyUI once to unload its models and free graphics memory, then ends; 0 minutes turns it off)
@@ -398,10 +422,13 @@ whether that process still runs. It only reads; it never signals or ends a proce
 
 ### Where it keeps data
 
+- work folders: you or Hermes can hide folders within approved locations from the project library. The project saves these choices in media_roles.json, with relative paths inside the project and full paths outside it. This grants no new access
+- when you confirm Delete on a video take, Continuo moves its own verified files to the system trash without a separate folder prompt and records the removal beside the job database. The job record remains
 - your project folders: project.json, script/, state/, pictures/, clips/, sound/, output/ (Deliver) and exports/ (script, picture and previz exports) inside the folder you chose
 - <HERMES_HOME>/plugin-data/film-suite/: recent projects, job databases with a small owner note per running music or voice take, image edits, LoRA cache, style thumbnails
 - <HERMES_HOME>/cache/film-suite/: staging copies of results before they are published to a project
-- %LOCALAPPDATA%\hermes\film-suite\: this machine's own records (approved folders, who started a job, review decisions, analysis caches, posters); without LOCALAPPDATA on macOS ~/Library/Application Support/hermes/film-suite/, on Linux the temp folder
+- %LOCALAPPDATA%\hermes\film-suite\: this machine's own records (approved folders, who started a job, review decisions, analysis caches, posters, the model downloads started from the Image model picker); without LOCALAPPDATA on macOS ~/Library/Application Support/hermes/film-suite/, on Linux the temp folder
+- ComfyUI's models folder on this computer: the model files you chose with Download in the Image model picker, each in the folder of its kind that this ComfyUI reads (subfolders such as loras/krea2/ are created there), and beside a file while it loads its part (name ending in .continuo-part, kept after Stop or a failure for the next Download) and a lock file (name ending in .continuo-lock, removed when the download ends; one that a crashed download left is taken over by the next)
 - %LOCALAPPDATA%\hermes\film-suite\engines\ (without LOCALAPPDATA on macOS ~/Library/Application Support/hermes/film-suite/engines/, on Linux ~/AppData/Local/hermes/film-suite/engines/): optional analysis engines, only if you install them
 - a per-profile receipt key inside the Hermes home, protected with a user+SYSTEM-only ACL on Windows (0600 on POSIX)
 
