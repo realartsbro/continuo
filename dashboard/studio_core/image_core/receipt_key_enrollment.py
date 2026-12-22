@@ -27,6 +27,13 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+# Also loaded by path without the dashboard package.
+_lazy_module_spec = importlib.util.spec_from_file_location(
+    "film_suite_lazy_module", Path(__file__).resolve().parents[2] / "lazy_module.py"
+)
+_lazy_module = importlib.util.module_from_spec(_lazy_module_spec)
+_lazy_module_spec.loader.exec_module(_lazy_module)
+
 try:
     from hermes_constants import get_hermes_home
 except ImportError:  # pragma: no cover - repository tests install Hermes' root
@@ -157,10 +164,7 @@ def _load_path_boundary() -> ModuleType:
     )
     if spec is None or spec.loader is None:
         raise ImportError("path boundary unavailable")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
+    return _lazy_module.load(spec, check_origin=True)
 
 
 path_boundary = _load_path_boundary()
@@ -325,9 +329,10 @@ def _ensure_private_directory(path: Path) -> None:
 def _prepare_profile_directories(paths: _Paths) -> None:
     # These are provisioning roots only.  The first protocol object mutation is
     # still the exclusive pending marker, after the profile lock is held.
-    _ensure_private_directory(paths.home)
-    _ensure_private_directory(paths.home / "plugin-data")
-    _ensure_private_directory(paths.data_dir)
+    try:
+        path_boundary.ensure_private_profile(paths.home, paths.data_dir)
+    except Exception:
+        _fail("image_state_unavailable")
     _ensure_private_directory(state_root(paths.home))
     _ensure_private_directory(paths.receipt_dir)
     if os.name != "nt":

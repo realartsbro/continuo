@@ -3,6 +3,17 @@
 The coordinator is deliberately provider-neutral.  It owns the ledger
 transitions and calls only the injected adapter; it never publishes bytes,
 changes image authoring state, or performs film adoption.
+
+The one engine fact it keeps is where a job went: the ComfyUI address in use
+when an attempt is posted, which the ledger notes before the submit (an adapter
+that does not talk to ComfyUI never reads it).  The job's submit, recovery,
+polls and cancel run inside ``comfy_endpoint.job_engine`` of that address, so
+they reach the engine that took the job also after the address setting changed
+(a job noted before this has no address and keeps using the address in use).
+When that engine is not the address in use and does not answer
+(``comfy_endpoint.engine_gone``), a cancel ends the job here (cancelled) and
+tells its caller the engine and the prompt (``ended_here``), so that prompt can
+be stopped on that engine once it answers again.
 """
 from __future__ import annotations
 
@@ -14,6 +25,7 @@ import time
 from collections.abc import Mapping
 from typing import Any, Protocol
 
+from . import comfy_endpoint
 from .image_contract import ContractError
 from .image_job_store import ImageProducerJobStore
 
@@ -122,14 +134,19 @@ class ImageProducerCoordinator:
         state = job["state"]
         if state == "accepted":
             job = await self._ledger(self.store.mark_submitting, job["image_producer_job_id"])
+            # The address this attempt goes to, noted before anything is posted: the adapter's uploads and prompt and
+            # everything after them go to that one engine.
+            engine = await asyncio.to_thread(comfy_endpoint.engine_in_use)
+            await self._ledger(self.store.keep_engine, job["image_producer_job_id"], engine)
             job = await self._ledger(self.store.record_submission_attempt, job["image_producer_job_id"])
             try:
-                outcome = await self.adapter.submit(
-                    image_producer_job_id=job["image_producer_job_id"],
-                    request_snapshot=job["request_snapshot"],
-                    client_request_id=job["submit_intent"]["client_request_id"],
-                    request_snapshot_sha256=job["request_snapshot_sha256"],
-                )
+                with comfy_endpoint.job_engine(engine):
+                    outcome = await self.adapter.submit(
+                        image_producer_job_id=job["image_producer_job_id"],
+                        request_snapshot=job["request_snapshot"],
+                        client_request_id=job["submit_intent"]["client_request_id"],
+                        request_snapshot_sha256=job["request_snapshot_sha256"],
+                    )
             except Exception:
                 outcome = None
             if _outcome_kind(outcome) == "accepted" and _outcome_prompt(outcome):
@@ -173,12 +190,14 @@ class ImageProducerCoordinator:
             # A crash before the attempt marker is still made safe without a
             # provider operation.  It remains retryable, not submit-ambiguous.
             return await self._ledger(self.store.quarantine, job_id, "submit-attempt-not-recorded")
+        engine = await self._ledger(self.store.engine_of, job_id)
         try:
-            outcome = await self.adapter.recover_submit(
-                job["submit_intent"]["client_request_id"],
-                image_producer_job_id=job_id,
-                request_snapshot_sha256=job["request_snapshot_sha256"],
-            )
+            with comfy_endpoint.job_engine(engine):
+                outcome = await self.adapter.recover_submit(
+                    job["submit_intent"]["client_request_id"],
+                    image_producer_job_id=job_id,
+                    request_snapshot_sha256=job["request_snapshot_sha256"],
+                )
         except Exception:
             outcome = None
         if _outcome_kind(outcome) == "accepted" and _outcome_prompt(outcome):
@@ -227,11 +246,13 @@ class ImageProducerCoordinator:
                 "capability_manifest_sha256": job["capability_manifest_sha256"],
                 "api_graph_sha256": job["api_graph_sha256"],
             }
+            engine = await self._ledger(self.store.engine_of, job["image_producer_job_id"])  # the engine that took it
             try:
-                outcome = await self.adapter.poll(
-                    prompt_id,
-                    expected_identity=expected_identity,
-                )
+                with comfy_endpoint.job_engine(engine):
+                    outcome = await self.adapter.poll(
+                        prompt_id,
+                        expected_identity=expected_identity,
+                    )
             except Exception:
                 outcome = None
             kind = _outcome_kind(outcome)
@@ -240,10 +261,11 @@ class ImageProducerCoordinator:
                 # the two reads is in neither answer. Ask once more before calling it lost (demo
                 # finding: one picture of a batch ended job_lost although ComfyUI had finished it).
                 try:
-                    outcome = await self.adapter.poll(
-                        prompt_id,
-                        expected_identity=expected_identity,
-                    )
+                    with comfy_endpoint.job_engine(engine):
+                        outcome = await self.adapter.poll(
+                            prompt_id,
+                            expected_identity=expected_identity,
+                        )
                 except Exception:
                     outcome = None
                 kind = _outcome_kind(outcome)
@@ -305,8 +327,12 @@ class ImageProducerCoordinator:
         self,
         image_producer_job_id: str,
         provider_prompt_id: str | None = None,
+        *,
+        ended_here: Any = None,
     ) -> dict[str, Any]:
-        """Cancel locally before ownership or cancel the store-owned prompt."""
+        """Cancel locally before ownership or cancel the store-owned prompt. When the cancel ends the job here because
+        its engine is gone, ``ended_here(engine, prompt_id)`` is told so (the caller keeps a tombstone, and that prompt
+        is stopped on that engine once it answers again); it never fails the cancel."""
         job = await self._ledger(self.store.get_job, image_producer_job_id)
         lock = self._lock_for(job["image_producer_job_id"])
         # w25-imgfix P0: a cancel answers within seconds. While a status poll still holds the job, the cancel goes to
@@ -327,13 +353,24 @@ class ImageProducerCoordinator:
                 return self._public(job)
             operation = await self._ledger(self.store.cancel_operation, job["image_producer_job_id"], provider_prompt_id or owned_prompt)
             exact_prompt = operation["provider_prompt_id"]
+            engine = await self._ledger(self.store.engine_of, job["image_producer_job_id"])
             try:
-                outcome = await self.adapter.cancel(exact_prompt)
+                with comfy_endpoint.job_engine(engine):
+                    outcome = await self.adapter.cancel(exact_prompt)
             except Exception:
                 outcome = None
             if _outcome_kind(outcome) == "accepted":
                 return self._public(await self._ledger(self.store.cancel, job["image_producer_job_id"], exact_prompt))
             if _outcome_kind(outcome) == "transport_error" or outcome is None:
+                if await asyncio.to_thread(comfy_endpoint.engine_gone, engine):
+                    # The engine that took it is not the address in use and does not answer: it ends here.
+                    ended = self._public(await self._ledger(self.store.cancel, job["image_producer_job_id"], exact_prompt))
+                    if ended_here is not None:
+                        try:  # its prompt there is stopped once that engine answers again (best effort)
+                            await asyncio.to_thread(ended_here, engine, exact_prompt)
+                        except Exception:  # noqa: BLE001 - without it the prompt is left on that engine, as before
+                            pass
+                    return ended
                 return self._public(await self._ledger(self.store.get_job, job["image_producer_job_id"]))
             return self._public(await self._ledger(self.store.quarantine, job["image_producer_job_id"], "cancel_unknown"))
 

@@ -8,7 +8,7 @@ music and render the film. Hermes works in the same project, on the page you hav
 **Start without any model.** Open the Sample film, change the cut and render an MP4. Only ffmpeg is needed for that.
 Script, Cut, beat analysis and Deliver run on the CPU.
 
-**You and Hermes work on the same film.** Hermes gets 231 tools that cover every page, and the open page shows
+**You and Hermes work on the same film.** Hermes gets 233 tools that cover every page, and the open page shows
 what Hermes did. On Script and Cut you can undo each of its changes. Only you can approve a folder for Continuo.
 
 ```
@@ -82,19 +82,27 @@ Hermes uses the same project and the same job list as you. When it rewrites a sc
 shows the change with before and after, and Undo takes it back. Each edit from Hermes names the revision it read. If
 you changed the scene or the cut since then, the edit is refused and nothing is saved.
 
-## Changes in 1.2.10
+## Changes in 1.2.11
 
-- **Image (#44).** Image lists older jobs it cannot validate separately with the reason, without rewriting them.
-  A damaged job identity can still block Image.
-- **Model downloads (#49).** With ComfyUI on this computer, choose **Download** in the Image model picker for
-  missing files with a known source. Continuo checks the size and SHA-256 before placing each file. A stopped
-  download leaves a partial file for resuming. Hermes cannot start these downloads for you.
-- **Delete a take (#51).** A video take in use in a cut is protected. For an unused take, review the files in the
-  confirmation on the page, even when Hermes asks. Confirming moves the take and its eligible companion files to
-  the system trash. Undo in Cut does not restore those files.
-- **Audio.** Using an Effects result in Cut no longer replaces unrelated music just because the filenames match.
-- **Subtitles.** Quick changes to size and colour are saved in order. When you switch between copies of a project,
-  Continuo checks the open folder before saving subtitle edits or a new transcription.
+- **Long takes (#60).** Continuo follows a local video take with no window open, also after a restart of Hermes, and saves
+  it when it is finished, as long as ComfyUI still has the result.
+- **Jobs stay with their ComfyUI (#55).** A job started in this version is checked, fetched and stopped at the ComfyUI it was
+  sent to, even if you change the address meanwhile. If you cancel a video or image job after such a change and its
+  ComfyUI is away, Continuo keeps trying to stop it there for up to 24 hours. An older ComfyUI may finish a job that is
+  already running.
+- **Opening a project (#62).** Previews of pictures and clips are kept on disk and used again while the file is unchanged.
+- **Start of Hermes (#85).** Continuo now registers its tools with Hermes before it loads the rest. On a slow computer its
+  start could take longer than the ten seconds Hermes allows, for example right after an update of Hermes, and Hermes
+  then had no Continuo tools.
+- **Stop for music and voice.** A waiting or running take has **Stop** in its row and in Jobs, and Hermes can stop it too.
+  Other work in ComfyUI is left alone. When ComfyUI does not confirm the stop, Continuo says so.
+- **Cut.** Right-click a song and choose **Replace sound file…** to change this one use of it; position, trim, level and
+  fades stay. **Use in Cut** leaves songs elsewhere in the cut alone.
+- **Controls per model.** Video and Image show the controls the chosen model uses. **Avoid** works in Qwen Image Edit.
+- **Model downloads (#49).** A download never replaces a file you have. A double click on **Download** no longer stops it.
+- **Image (#44).** Image shows when it sets a saved picture job aside; the tooltip gives the reason.
+- **Scene and Remove** can use a supported graphics card when ComfyUI is not running.
+- **Deliver.** When an export with a speed ramp fails for want of an encoder, the message names the missing encoder.
 
 After updating, restart Hermes and the desktop app together so both use the same version of Continuo.
 
@@ -110,21 +118,25 @@ After updating, restart Hermes and the desktop app together so both use the same
 | ComfyUI | For generation | Generates pictures, video, music and voice. Without a setting Continuo asks this machine: `http://127.0.0.1:8188`, then `http://127.0.0.1:8000` (the ComfyUI desktop app). Another address: Hermes Settings › Plugins › Continuo › ComfyUI address (Test, then Save; it applies to the next request, no restart). The environment variable `FILM_SUITE_COMFY_URL` overrides the setting. An address on another machine sends your prompts and pictures to that machine. |
 | ComfyUI&nbsp;folders | For generation | Where ComfyUI is installed (its models and custom nodes) and, if you keep them elsewhere, your models: Hermes Settings › Plugins › Continuo › ComfyUI folder and Models folder (Choose… or type the path, then Save; it applies to the next request, no restart). Empty: the usual install, `Documents\ComfyUI-Easy-Install\ComfyUI` on Windows (macOS: see [macOS](#macos)), and that folder's `models`. A folder that is missing, relative or on the network is refused with the reason. The environment variables `FILM_SUITE_COMFY_ROOT` and `FILM_SUITE_COMFY_MODELS` override the settings. Only you set these folders; Hermes may read them. |
 | GPU | For generation | Script, Cut, Audio analysis and Deliver run on the CPU, so a GPU is optional for them. Generation uses your GPU. When Continuo has used ComfyUI and nothing has run there for 10 minutes, Continuo asks ComfyUI to free its graphics memory; change the minutes in Hermes Settings › Plugins › Continuo › Free graphics memory after (0 = never). |
-| Disk | 25&nbsp;MB&nbsp;+&nbsp;511&nbsp;MB | Measured: the plugin 25 MB; its Python packages 511 MB, set up by Hermes. Models need extra space, see [Models](#models-optional). |
+| Disk | 26&nbsp;MB&nbsp;+&nbsp;511&nbsp;MB | Measured: the plugin 26 MB; its Python packages 511 MB, set up by Hermes. Models need extra space, see [Models](#models-optional). |
 
 ### macOS
 
 A contributor ran Continuo on macOS 26.5 on an Apple M4 Pro: the Sample film from Script to Deliver, beat tracking, object
-removal, speech detection and one image model through ComfyUI; the song and scene engines installed. Not run on a Mac so far:
-the Continuo pane inside Hermes Desktop, video, the larger image models, and song or scene analysis on real material. Reports
-are welcome, see [Feedback](#feedback).
+removal, speech detection and one image model through ComfyUI; song and scene analysis on short synthetic files, called
+without the app. Inside Hermes Desktop, version 1.2.10 opened the Sample film, showed every page, played the cut and took
+typing and undo in Script. Not run on a Mac so far: moving a clip by hand in Cut, video, the larger image models, and song
+or scene analysis on real material. Reports are welcome, see [Feedback](#feedback).
 
 - **ffmpeg:** `brew install ffmpeg`.
+- The optional Beat, Song and Scene installers need `uv` on `PATH`. On macOS, run `brew install uv` or use [Astral’s installer](https://docs.astral.sh/uv/getting-started/installation/).
 - **Machine-local records** (approved folders, analysis caches, job records) live in
   `~/Library/Application Support/hermes/film-suite/` unless `LOCALAPPDATA` is set, not in the temp folder macOS empties.
+  On the default case-insensitive disk that `hermes` folder is also Hermes Desktop's own data folder (`Hermes`):
+  removing it to reset Desktop also removes Continuo's records and the engines installed below it.
 - **Engines** install from their own macOS hash locks (`scripts/engine-locks/ENGINE.macos.txt`: the same package
-  versions, torch without the CUDA tag). `--cpu-only` is ignored on macOS. The engines use the GPU (`mps`) when
-  ComfyUI's queue is empty, except Beat This!, which stays on the CPU (the contributor measured it no faster on Metal,
+  versions, torch without the CUDA tag). `--cpu-only` is ignored on macOS. The engines use the GPU (`mps`) unless
+  ComfyUI is working on a job, except Beat This!, which stays on the CPU (the contributor measured it no faster on Metal,
   with identical beats); `FILM_SUITE_BEAT_DEVICE`, `FILM_SUITE_SONG_DEVICE`, `FILM_SUITE_SCENE_DEVICE` or
   `FILM_SUITE_INPAINT_DEVICE` set to `mps` or `cpu` overrides.
 - **ComfyUI folder** (models and custom nodes): Hermes Settings › Plugins › Continuo › ComfyUI folder names it; empty,
@@ -132,7 +144,8 @@ are welcome, see [Feedback](#feedback).
   `FILM_SUITE_COMFY_ROOT` overrides the setting.
 - **GPU line** in Jobs shows the Apple GPU and the unified memory in use.
 - **Shortcuts:** labels show ⌘ where Windows shows Ctrl, and the Script page's own keys (focus, undo a scene move,
-  save a synopsis, paste Fountain) answer to ⌘. Find stays Ctrl+H. Not tried inside Hermes Desktop on a Mac.
+  save a synopsis, paste Fountain) answer to ⌘. Find and replace has no working shortcut on a Mac yet, although Script lists
+  Ctrl+H: that deletes the character before the cursor there. Open it from the command palette.
 
 ### Steps
 
@@ -309,7 +322,7 @@ Continuo: each engine has its own installer, which downloads what it needs when 
 <details>
 <summary>Show</summary>
 
-Run these from the plugin directory; they need `uv` and `git` on the PATH. Beat, song and scene create their own Python environments and never modify the Hermes environment. Environment sizes are measured on Windows with the CUDA build of torch; with `--cpu-only` the song environment measured 1.0 GB and the scene environment 1.2 GB. macOS is not measured. Model sizes are the files' own.
+Run these from the plugin directory; they need `uv` and `git` on the PATH. Beat, song and scene create their own Python environments and never modify the Hermes environment. They pass `UV_CACHE_DIR` to uv when it is set; it changes where uv keeps its downloads, not where the engines are installed. Environment sizes are measured on Windows with the CUDA build of torch; with `--cpu-only` the song environment measured 1.0 GB and the scene environment 1.2 GB. macOS is not measured. Model sizes are the files' own.
 
 | Engine | Adds | Installer | Models | Environment |
 |:---|:---|:---|---:|---:|
@@ -336,7 +349,7 @@ Thanks to @ShawnCRMer for reporting the missing installer (#1) and for the macOS
 
 ## Talk to Hermes
 
-Continuo gives Hermes 231 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
+Continuo gives Hermes 233 `continuo_*` tools that cover all pages. Hermes picks the right ones from a plain
 sentence, and the page you have open shows the result live.
 
 | You say | Hermes uses |
@@ -368,7 +381,7 @@ Continuo calls only these hosts:
 
 | Host | Why |
 |:---|:---|
-| `127.0.0.1` | local ComfyUI (HTTP + websocket; /system_stats for path separators, availability and music compatibility checks) and the plugin's own loopback routes |
+| `127.0.0.1` | local ComfyUI (HTTP + websocket; /system_stats for path separators, availability and music compatibility checks; /queue and /history/{prompt_id} to follow a take, /view to fetch its output, and /api/jobs/{prompt_id}/cancel or /queue to stop one owned prompt) and the plugin's own loopback routes. Background follow-up uses the ComfyUI address saved for the job when known, including an address on another machine if you used one |
 | `civitai.com` | LoRA lookup by file sha256, on the user's request |
 | `image.civitai.com` | LoRA preview images of that lookup |
 | `imagecache.civitai.com` | LoRA preview images of that lookup |
@@ -400,14 +413,17 @@ The language model Hermes uses is your Hermes setting, not part of this plugin; 
 
 ### Background work
 
-Only while something you started runs:
+These workers handle work you started. Continuo can resume watching video takes or trying to stop an old prompt after
+Hermes restarts, without a Continuo window open.
 
 - export jobs (one thread per Deliver export; cancellable from Deliver)
 - control-map extraction jobs (Video controls)
 - voice-take jobs (Audio voice)
 - music-take jobs (Audio music)
 - on Windows, a short-lived thread for the Recycle Bin operation when you confirm a take deletion
-- ComfyUI job watchers (websocket to 127.0.0.1 while a generation you submitted runs)
+- ComfyUI job watchers (websocket to the selected ComfyUI while a generation you submitted runs)
+- preview cache workers (two to four threads started on demand to draw or clean up previews; they can finish queued work after a tile closes and wait idle between requests)
+- cancelled-job cleanup (the 15-second cleanup watcher described below also retries on the saved ComfyUI address when a cancel ended an image or video job locally because its previous engine did not answer after the address changed. The record holds the engine address, prompt ID and timestamps for up to 24 hours. An older engine can drop a waiting prompt by ID, but Continuo leaves an already running prompt alone if the engine has no prompt-specific cancel endpoint)
 - picture-mask jobs (asyncio tasks for a mask you asked for)
 - model download line (one thread while files you chose with Download in the Image model picker load into ComfyUI's models folder on this computer, one file after the other; it ends when none waits; Stop ends it after the current block, and what arrived stays beside the destination, its name ending in .continuo-part, for the next Download)
 - style-board thumbnail downloads (a small thread pool while a style board you opened has no cached thumbnails)
@@ -415,20 +431,30 @@ Only while something you started runs:
 - graphics memory release (one thread, started when Continuo sends work to ComfyUI: every 30 seconds it reads ComfyUI's queue and its newest history entry at the ComfyUI address in use; when nothing has run there for the minutes set under Free graphics memory after, default 10, it asks ComfyUI once to unload its models and free graphics memory, then ends; 0 minutes turns it off)
 - The Hermes mark follows the exact operations Hermes asked for; the page is trusted to use them only for that action, and when the record cannot be read the work is shown as the artist's.
 - picture bring-home: there is no background service. A Jobs list or status call that finds a finished picture fetches it from ComfyUI and publishes it into Media, and normally waits for it. At most 4 fetches or publications run at once in the whole process, and one Jobs call selects at most 4 pictures, oldest eligible owned job first, at most 2 runs per call; jobs already publishing or waiting to retry are skipped, and work over the limit is left for a later look. A run of 200 or more older pending jobs that cannot be read or checked can still hold back later ones. A Jobs list fetch still waiting after 20 seconds is stopped and reported on its Jobs API row as TimeoutError with code collect-deadline; the page shows "Slow to arrive; tried again on the next look" on that job. A status fetch has no deadline. Publication runs on a thread of its own: closing or cancelling the request does not stop a publication already running, it continues and finishes unless it gets stuck. A publication still running after 20 seconds is reported as TimeoutError with code publication-overdue on its Jobs API row when that job is in the listed rows, and the page shows "Still saving into Media" on that job; a stuck publication keeps its slot until Hermes is closed. If Hermes stops after the picture is recorded as ingested, a later Jobs look can finish it without fetching again. If it stops before the ingested ledger record, it may need to be fetched again; if provider output is missing by then, the job is marked failed and the picture is not recovered from the stage; the artist can submit a new run with the same settings
-- video-take line (one thread while video takes wait, a waiting take's predecessor runs or a take's cancel is not yet carried out: starts the next take when ComfyUI is free and follows it until it ends; a thread silent past the deadline is replaced by the next request, and every poll, cancel or Jobs list also recovers stalled takes; ends when nothing is left). Timers only decide when Hermes looks: what happened to a take is decided by what ComfyUI lists under the take's marker. Cleaning up late copies is best effort. A submit whose engine ID was lost is checked while Hermes is running and ComfyUI answers; that can take longer than five minutes. A late submission may start before Hermes sees it; Hermes then tries to stop it. A copy that already finished cannot be undone, and its output stays in ComfyUI. Hermes remembers a given-up take for 24 hours and looks in ComfyUI's queue and its last 100 history entries; a copy outside that can be missed. A later take can reach ComfyUI before an earlier delayed one. While a given-up take is remembered, one more thread looks every 15 seconds, also with no page open, and ends when none is left. Media already uploaded to ComfyUI are not deleted. A synchronous operation that hangs cannot be forcibly stopped in Python; its helper thread can remain until it returns or the process exits, and a cancel it was carrying out is taken over by the next recovery check after one minute. A Stop that got no answer may or may not have been kept: check the take and press Stop again if it still runs. A Hermes process that stops responding entirely needs a restart; the line then continues from where it was.
+- video-take line (one thread while video takes wait, a waiting take's predecessor runs or a take's cancel is not yet carried out: starts the next take when ComfyUI is free and follows it until it ends; a thread silent past the deadline is replaced by the next request, and every poll, cancel or Jobs list also recovers stalled takes; ends when nothing is left). Timers only decide when Hermes looks: what happened to a take is decided by what ComfyUI lists under the take's marker. Cleaning up late copies is best effort. A submit whose engine ID was lost is checked while Hermes is running and ComfyUI answers; that can take longer than five minutes. A late submission may start before Hermes sees it; Hermes then tries to stop it. A copy that already finished cannot be undone, and its output stays in ComfyUI. Hermes remembers a given-up take for 24 hours and looks in ComfyUI's queue and its last 100 history entries; a copy outside that can be missed. A later take can reach ComfyUI before an earlier delayed one. While a given-up take is remembered, one more thread looks every 15 seconds, also with no page open, and ends when none is left. A separate thread follows open local video takes, including after a Hermes restart and with no page open. It starts polling each take when no poll has answered for 30 seconds and stops when no local take is open. It reads the ComfyUI queue before the prompt history, then fetches and publishes a finished result if the engine still has it. A take whose engine does not answer stays open and is asked again every 30 seconds until it answers or is cancelled; so does a take that the ComfyUI address in use does not list (ComfyUI was restarted, or the address was changed) when Hermes has not kept the engine the take was sent to, until it is listed there, a poll from the page ends it, or it is cancelled; a take whose poll keeps answering an error is asked less and less often, with up to 32 minutes between tries. Media already uploaded to ComfyUI are not deleted. A synchronous operation that hangs cannot be forcibly stopped in Python; its helper thread can remain until it returns or the process exits, and a cancel it was carrying out is taken over by the next recovery check after one minute. A Stop that got no answer may or may not have been kept: check the take and press Stop again if it still runs. A Hermes process that stops responding entirely needs a restart; the line then continues from where it was.
 
-To tell whether a music or voice take left running belongs to a Hermes that has stopped, Continuo asks the system
-whether that process still runs. It only reads; it never signals or ends a process.
+To tell whether a music or voice take left running belongs to a Hermes that has stopped, Continuo checks whether
+that process still runs. On macOS it reads the process start time and system boot time to distinguish reused process
+IDs. It never signals or ends a process as part of this check.
+
+### Logs
+
+If a route-backed Hermes tool raises an unexpected error, Continuo writes an error line to the Hermes log under
+`continuo.agent_tools`: the tool name, exception type and last location inside the plugin (relative file and line,
+or `unknown`). The line contains no arguments, exception message or traceback. When known, the location can also
+appear as `where` in the tool's error reply.
 
 ### Where it keeps data
 
 - work folders: you or Hermes can hide folders within approved locations from the project library. The project saves these choices in media_roles.json, with relative paths inside the project and full paths outside it. This grants no new access
 - when you confirm Delete on a video take, Continuo moves its own verified files to the system trash without a separate folder prompt and records the removal beside the job database. The job record remains
 - your project folders: project.json, script/, state/, pictures/, clips/, sound/, output/ (Deliver) and exports/ (script, picture and previz exports) inside the folder you chose
-- <HERMES_HOME>/plugin-data/film-suite/: recent projects, job databases with a small owner note per running music or voice take, image edits, LoRA cache, style thumbnails
+- <HERMES_HOME>/plugin-data/film-suite/: recent projects, job databases with a small owner note per running music or voice take, image edits, LoRA cache, style thumbnails; video-line.sqlite3 also holds cancelled-job cleanup records, and generation-jobs.sqlite3 and image-producer-jobs.sqlite3 keep the ComfyUI address bound to a submission when known. An install from an early version can still use its older data folder beside this one
+- thumbs/ under the machine-local records below (or under the older records folder of an early version, when that is in use): JPEG previews of pictures and clips. On preview requests, Continuo schedules cleanup on first use, then at most hourly unless over the size limit. Cleanup removes previews not used for 30 days and temporary files older than an hour. Above 256 MiB it discards least recently used previews until the folder is at or below 90% of the limit; files in use can be retried on a later pass
+- uv's download cache for the optional Beat, Song and Scene installers: uv's default location or UV_CACHE_DIR if set
 - <HERMES_HOME>/cache/film-suite/: staging copies of results before they are published to a project
 - %LOCALAPPDATA%\hermes\film-suite\: this machine's own records (approved folders, who started a job, review decisions, analysis caches, posters, the model downloads started from the Image model picker); without LOCALAPPDATA on macOS ~/Library/Application Support/hermes/film-suite/, on Linux the temp folder
-- ComfyUI's models folder on this computer: the model files you chose with Download in the Image model picker, each in the folder of its kind that this ComfyUI reads (subfolders such as loras/krea2/ are created there), and beside a file while it loads its part (name ending in .continuo-part, kept after Stop or a failure for the next Download) and a lock file (name ending in .continuo-lock, removed when the download ends; one that a crashed download left is taken over by the next)
+- ComfyUI's models folder on this computer: the model files you chose with Download in the Image model picker, each in the folder of its kind that this ComfyUI reads (subfolders such as loras/krea2/ are created there), and beside a file while it loads its part (name ending in .continuo-part, kept after Stop or a failure for the next Download) and a lock file (name ending in .continuo-lock, removed when the download ends; one that a crashed download left is taken over by the next); on Linux and macOS, before the first byte and only for a moment, an empty file of its own under names ending in .continuo-probe, which shows whether a file can get its name there without replacing another (one can stay if Continuo is ended in that moment)
 - %LOCALAPPDATA%\hermes\film-suite\engines\ (without LOCALAPPDATA on macOS ~/Library/Application Support/hermes/film-suite/engines/, on Linux ~/AppData/Local/hermes/film-suite/engines/): optional analysis engines, only if you install them
 - a per-profile receipt key inside the Hermes home, protected with a user+SYSTEM-only ACL on Windows (0600 on POSIX)
 
@@ -449,9 +475,10 @@ Continuo uses no private Hermes interface. Hermes signs in every request to Cont
 | A model is missing | Ask Hermes "Which model files am I missing for &lt;workflow&gt;?" (`continuo_models_missing`), which names each file with its folder, size, sha256 and pinned download link; put the file into that ComfyUI folder. |
 | An analysis shows as unavailable | It may need an optional engine. See [Optional analysis engines](#optional-analysis-engines). |
 
-## Roadmap
+## Helping
 
-What comes next is listed in `ROADMAP.md`.
+Tasks that can be done as written, with no design decision left open, carry the label
+[agent-ready](https://github.com/realartsbro/continuo/labels/agent-ready). [CONTRIBUTING.md](CONTRIBUTING.md) says how work gets in.
 
 ## Feedback
 
@@ -475,7 +502,7 @@ agent. Open issues labelled `help wanted` name what to run, and each states what
 
 | Step | Downloads |
 |:---|:---|
-| Install, enable, export the Sample film | the plugin (25 MB) and its Python packages (511 MB), plus ffmpeg |
+| Install, enable, export the Sample film | the plugin (26 MB) and its Python packages (511 MB), plus ffmpeg |
 | Open Continuo in Hermes Desktop | nothing more |
 | An optional engine | up to 5 GB of model files and 1 to 5 GB for its Python environment; each size is under [Optional analysis engines](#optional-analysis-engines) |
 | A model through ComfyUI | 5 to 46 GB per workflow; each size is under [Models](#models-optional) |
