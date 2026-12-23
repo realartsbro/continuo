@@ -82,20 +82,24 @@ Hermes uses the same project and the same job list as you. When it rewrites a sc
 shows the change with before and after, and Undo takes it back. Each edit from Hermes names the revision it read. If
 you changed the scene or the cut since then, the edit is refused and nothing is saved.
 
-## Changes in 1.2.12
+## Changes in 1.2.13
 
-- **Steps and noise curve of a picture, through Hermes.** Ask Hermes to split the steps between samplers, for example "the
-  first three steps with er_sde and the last three with LCM", or to make a picture again with the noise curve it had.
-  Most local models take both, FLUX.2 Klein takes the split only, Ideogram 4 and GPT Image take neither. Run with real
-  pictures: Krea 2 Turbo, FLUX.2 Klein and Anima. The Image page does not show a split yet.
-- **Pictures from a Hermes chat keep their steps.** The step history and the measured noise curve are saved with no
-  Continuo page open. In 1.2.11 they were lost.
-- **Step numbers.** For most models the history of a finished picture was one step short and its numbers were one too low.
-  Both are right for new pictures; a history that is already saved stays as it is.
-- **Going back to 1.2.11.** Its Image page sets a picture made with a split or with a curve of its own aside. The other
-  pictures stay, and 1.2.12 shows them all again.
+- **Finished pictures arrive without an open page.** Continuo now fetches a finished picture into the project with no
+  Continuo page open, and after a restart of Hermes. Before, the file waited in ComfyUI's temp folder until a page or a
+  Hermes tool asked for it, and ComfyUI empties that folder at its next start. If Hermes was restarted or could not reach
+  ComfyUI in between, the picture can arrive without its step history.
+- **Model files of Krea 2.** The lists no longer offer 16 audio and video files that Continuo knows. A file it does not
+  know stays, so your own fine-tunes do. A saved recipe that names one of the 16 shows it as missing.
+- **MiniMax H3 Image on an older ComfyUI.** The message now names the ComfyUI version the model needs beside the missing
+  node.
+- **Picture settings through Hermes.** When a value is refused, Hermes gets the values or the range the model takes.
+- **Going back to 1.2.11.** Its Image page sets a picture made with split steps or with a noise curve of its own aside.
+  The other pictures stay, and this version shows them all again.
 
 After updating, restart Hermes and the desktop app together so both use the same version of Continuo.
+
+Removing Continuo from Hermes deletes its plugin settings but leaves projects, pictures and takes in place.
+Updating Continuo keeps its settings.
 
 ## Install
 
@@ -404,8 +408,8 @@ The language model Hermes uses is your Hermes setting, not part of this plugin; 
 
 ### Background work
 
-These workers handle work you started. Continuo can resume watching video takes or trying to stop an old prompt after
-Hermes restarts, without a Continuo window open.
+These workers handle work you started. Continuo can resume watching pictures and video takes, or trying to stop an old
+prompt, after Hermes restarts, without a Continuo window open.
 
 - export jobs (one thread per Deliver export; cancellable from Deliver)
 - control-map extraction jobs (Video controls)
@@ -421,7 +425,7 @@ Hermes restarts, without a Continuo window open.
 - image readiness check (one short thread while the model list is read: it asks ComfyUI which nodes and files it has and waits at most 60 seconds)
 - graphics memory release (one thread, started when Continuo sends work to ComfyUI: every 30 seconds it reads ComfyUI's queue and its newest history entry at the ComfyUI address in use; when nothing has run there for the minutes set under Free graphics memory after, default 10, it asks ComfyUI once to unload its models and free graphics memory, then ends; 0 minutes turns it off)
 - The Hermes mark follows the exact operations Hermes asked for; the page is trusted to use them only for that action, and when the record cannot be read the work is shown as the artist's.
-- picture bring-home: there is no background service. A Jobs list or status call that finds a finished picture fetches it from ComfyUI and publishes it into Media, and normally waits for it. At most 4 fetches or publications run at once in the whole process, and one Jobs call selects at most 4 pictures, oldest eligible owned job first, at most 2 runs per call; jobs already publishing or waiting to retry are skipped, and work over the limit is left for a later look. A run of 200 or more older pending jobs that cannot be read or checked can still hold back later ones. A Jobs list fetch still waiting after 20 seconds is stopped and reported on its Jobs API row as TimeoutError with code collect-deadline; the page shows "Slow to arrive; tried again on the next look" on that job. A status fetch has no deadline. Publication runs on a thread of its own: closing or cancelling the request does not stop a publication already running, it continues and finishes unless it gets stuck. A publication still running after 20 seconds is reported as TimeoutError with code publication-overdue on its Jobs API row when that job is in the listed rows, and the page shows "Still saving into Media" on that job; a stuck publication keeps its slot until Hermes is closed. If Hermes stops after the picture is recorded as ingested, a later Jobs look can finish it without fetching again. If it stops before the ingested ledger record, it may need to be fetched again; if provider output is missing by then, the job is marked failed and the picture is not recovered from the stage; the artist can submit a new run with the same settings
+- picture bring-home: one thread follows open picture jobs, also with no page open and after a Hermes restart. It looks again about 8 seconds after its last look ended, takes one project at a time and asks only the ComfyUI address a job was sent to; a job without a saved address stays open until a Jobs list or status call asks for it. A job whose ComfyUI does not answer stays open and is asked less and less often, with a pause of up to 30 minutes; while no other picture work is due, one check about every minute can notice that ComfyUI answers again at the address in use. When ComfyUI answers and no longer knows the job, the job is marked failed. The thread ends when no picture job is open. It sends no job and makes no Keep choice. Each Hermes process has its own thread: one that is running without open pictures does not notice a picture that another process sent before it ended, until Hermes starts again, a picture is sent from the running one, or a Jobs list or status call reaches that picture. A Jobs list or status call that finds a finished picture also fetches it from ComfyUI and publishes it into Media, and normally waits for it. At most 4 fetches or publications run at once in the whole process, and one Jobs call selects at most 4 pictures, oldest eligible owned job first, at most 2 runs per call; jobs already publishing or waiting to retry are skipped, and work over the limit is left for a later look. A run of 200 or more older pending jobs that cannot be read or checked can still hold back later ones. A Jobs list fetch still waiting after 20 seconds is stopped and reported on its Jobs API row as TimeoutError with code collect-deadline; the page shows "Slow to arrive; tried again on the next look" on that job. A status fetch has no deadline. Publication runs on a thread of its own: closing or cancelling the request does not stop a publication already running, it continues and finishes unless it gets stuck. A publication still running after 20 seconds is reported as TimeoutError with code publication-overdue on its Jobs API row when that job is in the listed rows, and the page shows "Still saving into Media" on that job; a stuck publication keeps its slot until Hermes is closed. If Hermes stops after the picture is recorded as ingested, a later Jobs look can finish it without fetching again. If it stops before the ingested ledger record, it may need to be fetched again; if provider output is missing by then, the job is marked failed and the picture is not recovered from the stage; the artist can submit a new run with the same settings
 - video-take line (one thread while video takes wait, a waiting take's predecessor runs or a take's cancel is not yet carried out: starts the next take when ComfyUI is free and follows it until it ends; a thread silent past the deadline is replaced by the next request, and every poll, cancel or Jobs list also recovers stalled takes; ends when nothing is left). Timers only decide when Hermes looks: what happened to a take is decided by what ComfyUI lists under the take's marker. Cleaning up late copies is best effort. A submit whose engine ID was lost is checked while Hermes is running and ComfyUI answers; that can take longer than five minutes. A late submission may start before Hermes sees it; Hermes then tries to stop it. A copy that already finished cannot be undone, and its output stays in ComfyUI. Hermes remembers a given-up take for 24 hours and looks in ComfyUI's queue and its last 100 history entries; a copy outside that can be missed. A later take can reach ComfyUI before an earlier delayed one. While a given-up take is remembered, one more thread looks every 15 seconds, also with no page open, and ends when none is left. A separate thread follows open local video takes, including after a Hermes restart and with no page open. It starts polling each take when no poll has answered for 30 seconds and stops when no local take is open. It reads the ComfyUI queue before the prompt history, then fetches and publishes a finished result if the engine still has it. A take whose engine does not answer stays open and is asked again every 30 seconds until it answers or is cancelled; so does a take that the ComfyUI address in use does not list (ComfyUI was restarted, or the address was changed) when Hermes has not kept the engine the take was sent to, until it is listed there, a poll from the page ends it, or it is cancelled; a take whose poll keeps answering an error is asked less and less often, with up to 32 minutes between tries. Media already uploaded to ComfyUI are not deleted. A synchronous operation that hangs cannot be forcibly stopped in Python; its helper thread can remain until it returns or the process exits, and a cancel it was carrying out is taken over by the next recovery check after one minute. A Stop that got no answer may or may not have been kept: check the take and press Stop again if it still runs. A Hermes process that stops responding entirely needs a restart; the line then continues from where it was.
 
 To tell whether a music or voice take left running belongs to a Hermes that has stopped, Continuo checks whether

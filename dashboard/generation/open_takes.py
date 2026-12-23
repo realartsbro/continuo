@@ -1,14 +1,37 @@
-"""Whether a restart left a local video take behind, told from its two stores without the backend.
+"""Whether a restart left a local video take or a picture behind, told from their stores without the backend.
 
-Plugin registration resumes such a take (video_line_1._vq_on_startup), and that needs the whole backend, which takes
+Plugin registration resumes such work (video_line_1._vq_on_startup), and that needs the whole backend, which takes
 seconds to import. A start with nothing to resume is the usual one, so registration looks here first. This module
-changes no row, loads by path, and needs the standard library alone. A store it cannot read counts as holding a take: the
+changes no row, loads by path, and needs the standard library alone. A store it cannot read counts as holding work: the
 backend then decides, as it does for every store.
 """
 from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
+
+
+def picture_scopes(folder: Path, *, detail: bool = False) -> list:
+    """Find owners with unfinished pictures at startup or while following, without creating a ledger."""
+    ledger = folder / "image-producer-jobs.sqlite3"
+    if not ledger.is_file():
+        return []
+    owners = folder / "image-context-owners.sqlite3"
+    owned = owners.is_file()
+    connection = sqlite3.connect(ledger.absolute().as_uri() + "?mode=ro", uri=True, timeout=1.0)
+    try:
+        query = "SELECT 'film_owner:scratch' FROM image_producer_jobs j "
+        if owned:
+            connection.execute("ATTACH DATABASE ? AS owners", (owners.absolute().as_uri() + "?mode=ro",))
+            query = ("SELECT DISTINCT COALESCE(o.owner_scope, 'film_owner:scratch') FROM image_producer_jobs j "
+                     "LEFT JOIN owners.image_context_owners o ON o.context_id = "
+                     "json_extract(j.request_snapshot_json, '$.context_basis.context_id') ")
+        query += "WHERE j.state IN ('queued', 'running', 'ready', 'ingested')"
+        if detail:
+            return list(connection.execute(query.replace(" FROM ", ", j.image_producer_job_id, j.state FROM ", 1)))
+        return [row[0] for row in connection.execute(query + (" ORDER BY 1" if owned else " LIMIT 1"))]
+    finally:
+        connection.close()
 
 LINE, LEDGER = "video-line.sqlite3", "generation-jobs.sqlite3"
 # What _vq_on_startup looks for: a take that waits or is being started, a cancel not settled yet, a given-up take whose
@@ -26,7 +49,7 @@ LEFT = {
 def left(folder: Path) -> bool:
     """Whether a take may be left in the stores of ``folder``; a store that was never written holds none."""
     try:
-        return any((folder / store).is_file() and _any(folder / store) for store in (LINE, LEDGER))
+        return any((folder / store).is_file() and _any(folder / store) for store in (LINE, LEDGER)) or bool(picture_scopes(folder))
     except (OSError, sqlite3.Error):
         return True
 
