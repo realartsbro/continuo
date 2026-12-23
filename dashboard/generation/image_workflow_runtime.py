@@ -22,18 +22,19 @@ class ImageWorkflowRuntime:
         self.client, self.jobs, self.reader = client, jobs, reader
 
     def _body(self, job):
-        request = job["request_snapshot"]["effective_input"]["workflow"]
+        effective = job["request_snapshot"]["effective_input"]
+        request = effective["workflow"]
         adapter = workflow.compiler(request["target_id"])
         identity = {"provider_id": c.PROVIDER_ID, "image_producer_job_id": job["image_producer_job_id"],
                     "client_request_id": job["provider"]["client_request_id"], "target_id": request["target_id"],
                     "request_snapshot_sha256": job["request_snapshot_sha256"],
                     "capability_manifest_sha256": job["capability_manifest_sha256"], "api_graph_sha256": job["api_graph_sha256"]}
-        return adapter, {"prompt": run.compile_request(adapter, request), "client_id": job["provider"]["client_request_id"], "extra_data": {"studio": identity}}
+        return adapter, {"prompt": run.compile_request(adapter, request, effective.get("sampling")), "client_id": job["provider"]["client_request_id"], "extra_data": {"studio": identity}}
 
-    async def health(self, request):
+    async def health(self, request, *, sampling=None):
         """w45-s1 item 2: the one readiness answer (image_readiness.image_target_readiness), always asked fresh."""
         from . import image_readiness
-        return await image_readiness.image_target_readiness(request["target_id"], client=self.client, request=request, fresh=True)
+        return await image_readiness.image_target_readiness(request["target_id"], client=self.client, request=request, sampling=sampling, fresh=True)
 
     async def submit(self, *, image_producer_job_id, request_snapshot, client_request_id, request_snapshot_sha256=None):
         job = self.jobs.get_job(image_producer_job_id)
@@ -53,6 +54,8 @@ class ImageWorkflowRuntime:
         pid = receipt.get("prompt_id") if isinstance(receipt, Mapping) else None
         if not isinstance(pid, str) or not pid or len(pid) > 256 or any(ord(ch) < 32 for ch in pid) or receipt.get("node_errors"):
             return {"kind": "malformed"}
+        from .image_sampling import remember_preview_passes
+        remember_preview_passes(pid, body["prompt"], request_snapshot["effective_input"])
         return {"kind": "accepted", "provider_prompt_id": pid}
 
     async def recover_submit(self, client_request_id, *, image_producer_job_id=None, request_snapshot_sha256=None):

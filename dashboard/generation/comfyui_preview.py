@@ -5,9 +5,9 @@ One websocket connection for the whole plugin
 read only: the hub never sends anything except ComfyUI's documented
 ``feature_flags`` hello.  It keeps, per *watched* prompt id, the latest preview
 frame and the latest ``progress`` value - nothing else, bounded in count, size
-and age.  Prompts are watched only when the ledger names them (submit/preview
-routes resolve the prompt id from the owner-checked job), so frames of the
-artist's own ComfyUI runs that ComfyUI broadcasts are ignored.
+and age. Prompts are watched only when the ledger names them (submit/preview
+routes resolve the prompt id from the owner-checked job). KJ frames arriving
+before registration on our private socket are held briefly for that exact id.
 
 Wire formats (ComfyUI ``server.py``/``protocol.py``):
 - binary, event 1 ``PREVIEW_IMAGE``: ``>I event`` + ``>I format`` (1 JPEG,
@@ -24,6 +24,7 @@ and optional Pillow; both missing is reported honestly, never raised.
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import base64
 import binascii
 import io
@@ -33,9 +34,11 @@ import re
 import secrets
 import shutil
 import struct
+import threading
 import time
-from collections import OrderedDict
+from collections import OrderedDict, deque
 from datetime import datetime, timezone
+from functools import wraps
 from pathlib import Path
 # Lane w47-q3: the one Windows file-sharing retry rule for replaced state files (studio_core/win_io.py, stdlib, by path).
 import importlib.util as _win_io_import
@@ -43,6 +46,7 @@ _win_io_spec = _win_io_import.spec_from_file_location("film_suite_comfyui_previe
 _win_io = _win_io_import.module_from_spec(_win_io_spec)
 _win_io_spec.loader.exec_module(_win_io)
 from typing import Any, Callable
+from urllib.parse import parse_qs, urlsplit
 
 # w39-p2-tester item 4: the one configured ComfyUI address (generation/comfy_endpoint.py, loaded by path).
 import importlib.util as _endpoint_util
@@ -69,6 +73,9 @@ HISTORY_MAX_FRAMES = 64
 HISTORY_MAX_BYTES = 12 * 1024 * 1024
 HISTORY_HOLD_SECONDS = 1800.0
 HISTORY_HUB_MAX_BYTES = 128 * 1024 * 1024
+EARLY_MAX_EVENTS = 64
+EARLY_MAX_BYTES = 8 * 1024 * 1024
+EARLY_SECONDS = 5.0
 
 
 def history_keep_steps(total: int, limit: int = HISTORY_MAX_FRAMES) -> set[int]:
@@ -86,14 +93,14 @@ def _thin(keys: list[int]) -> list[int]:
     return ordered[1:-1:2] if len(ordered) > 2 else []
 
 
-def parse_binary(message: bytes) -> tuple[int, str | None, bytes, str | None] | None:
-    """Return ``(event, mime, image_bytes, prompt_id)`` or None if not a preview."""
+def parse_binary(message: bytes, *, with_node: bool = False) -> tuple | None:
+    """Decode the preview, optionally including its metadata node id."""
     if type(message) not in (bytes, bytearray) or len(message) < 8:
         return None
     event = struct.unpack(">I", message[:4])[0]
     if event == EVENT_PREVIEW_IMAGE:
         mime = FORMAT_MIME.get(struct.unpack(">I", message[4:8])[0])
-        return (event, mime, bytes(message[8:]), None) if mime else None
+        return (event, mime, bytes(message[8:]), None, *((None,) if with_node else ())) if mime else None
     if event == EVENT_PREVIEW_IMAGE_WITH_METADATA:
         length = struct.unpack(">I", message[4:8])[0]
         if length > 65_536 or 8 + length > len(message):
@@ -108,7 +115,8 @@ def parse_binary(message: bytes) -> tuple[int, str | None, bytes, str | None] | 
         prompt_id = metadata.get("prompt_id")
         if mime not in ("image/jpeg", "image/png"):
             return None
-        return event, mime, bytes(message[8 + length:]), prompt_id if type(prompt_id) is str else None
+        frame = event, mime, bytes(message[8 + length:]), prompt_id if type(prompt_id) is str else None
+        return (*frame, metadata.get("node_id")) if with_node else frame
     return None
 
 
@@ -117,7 +125,8 @@ class _Entry:
     # model catalog), where @dataclass cannot resolve its own module.
     __slots__ = ("state", "value", "maximum", "node", "frame", "mime", "frame_seq", "touched", "updated_at", "encoded",
                  "rev", "kj", "kj_image", "kj_mime", "sigmas", "deltas", "step_times", "progress_at",
-                 "history", "history_bytes", "history_total", "history_wh", "persisted", "announced")
+                 "history", "history_bytes", "history_total", "history_wh", "persisted", "announced",
+                 "pass_steps", "kj_offset", "pass_nodes", "native_frame", "sampler_start")
 
     def __init__(self) -> None:
         self.state: str = "waiting"
@@ -147,6 +156,9 @@ class _Entry:
         self.history_total: int | None = None
         self.history_wh: tuple[int | None, int | None] = (None, None)
         self.persisted: bool = False
+        self.pass_steps: int | None = None
+        self.kj_offset = 0
+        self.pass_nodes, self.native_frame, self.sampler_start = None, False, None
         # (rev, frame_seq, state) last handed to PreviewHub.on_change.
         self.announced: tuple[int, int, str] | None = None
 
@@ -200,8 +212,22 @@ def encode_data_url(frame: bytes | None, mime: str | None) -> str | None:
     return None
 
 
+def _locked(method):
+    @wraps(method)
+    def call(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return call
+
+
+def _shared(name):
+    return property(_locked(lambda self: getattr(self, name)), _locked(lambda self, value: setattr(self, name, value)))
+
+
 class PreviewHub:
-    """Latest frame + progress per watched prompt; one reader task per loop."""
+    """Latest frame + progress per watched prompt; one dedicated reader per hub."""
+
+    available, connected, connects, on_change = map(_shared, ("_available", "_connected", "_connects", "_on_change"))
 
     def __init__(
         self,
@@ -217,59 +243,119 @@ class PreviewHub:
         self._clock = clock
         self._backoff = backoff
         self._entries: "OrderedDict[str, _Entry]" = OrderedDict()
+        self._early: deque[tuple[float, str, bytes]] = deque()
+        self._early_bytes = 0
+        self._lock = threading.RLock()
         self._current: str | None = None
+        self._progress_state: tuple[str, dict] | None = None
+        self._thread: threading.Thread | None = None
+        self._loop: asyncio.AbstractEventLoop | None = None
         self._task: asyncio.Task | None = None
+        self._stopping = self._refresh_queued = False
+        self._next_context = None
         self._handled: str | None = None
         # Weg A1: called as on_change(prompt_id, rev, state) after a message
         # gave a watched prompt a new step/frame or a new state. Runs on the
         # reader's loop; must be cheap and must not raise (guarded anyway).
-        self.on_change: Callable[[str, int, str], Any] | None = None
-        self.connected = False
-        self.available = True
-        self.connects = 0
+        self._on_change: Callable[[str, int, str], Any] | None = None
+        self._connected = self._ready = False
+        self._available = True
+        self._connects = 0
 
     @property
     def url(self) -> str:
         return self._url if self._url is not None else _endpoint.comfy_ws_url(PREVIEW_CLIENT_ID)
 
     # -- lifecycle ---------------------------------------------------------
+    @_locked
     def ensure_started(self) -> None:
-        """Start the single reader on the running loop; never blocks. A reader still on an address that is no
-        longer the configured one is replaced (lane w41-settings item 1: a saved address reaches the preview)."""
-        try:
-            loop = asyncio.get_running_loop()
-        except RuntimeError:
+        """Start once, or ask the reader to check the address off the caller's loop."""
+        if self._stopping:
             return
-        task = self._task
-        if task is not None and not task.done() and task.get_loop() is loop:
-            try:
-                current = self.url
-            except ValueError:  # an invalid address: the reader stays as it is; requests state the fact
+        if self._thread is None or not self._thread.is_alive():
+            context = contextvars.copy_context()
+            self._thread = threading.Thread(target=lambda: context.run(asyncio.run, self._reader()),
+                                            name="filmsuite-comfyui-preview", daemon=True)
+            self._thread.start()
+        elif self._loop is not None and not self._refresh_queued:
+            self._refresh_queued = True
+            self._loop.call_soon_threadsafe(self._refresh)
+
+    def _refresh(self) -> None:
+        with self._lock:
+            self._refresh_queued = False
+            opened = self._opened_url
+        try:
+            if opened is None or self.url == opened:
                 return
-            if self._opened_url is None or self._opened_url == current:
-                return
-            task.cancel()
-        self.connected = False
-        self._task = loop.create_task(self._run(), name="filmsuite-comfyui-preview")
+        except ValueError:
+            return  # an invalid setting does not replace a working connection
+        with self._lock:
+            if not self._stopping:
+                self._opened_url = None
+                self._next_context = contextvars.copy_context()
+                self._reset_socket_state()
+                self._cancel()
+
+    async def _reader(self) -> None:
+        try:
+            while True:
+                with self._lock:
+                    if self._stopping:
+                        return
+                    self._loop = asyncio.get_running_loop()
+                    self._task = asyncio.create_task(self._run(), context=self._next_context)
+                    self._next_context = None
+                try:
+                    await self._task
+                    return
+                except asyncio.CancelledError:
+                    pass  # finish closing before replacing the socket
+        finally:
+            with self._lock:
+                self._loop = self._task = self._opened_url = None
+                self._refresh_queued = False
+                self._reset_socket_state()
+
+    def close(self) -> None:
+        with self._lock:
+            self._stopping = True
+            thread = self._thread
+            if self._loop is not None:
+                self._loop.call_soon_threadsafe(self._cancel)
+        if thread is not None and thread is not threading.current_thread():
+            thread.join(timeout=3)
+        with self._lock:
+            if self._thread is thread and (thread is None or not thread.is_alive()):
+                self._stopping = False
+                self._reset_socket_state()
+
+    def _cancel(self) -> None:
+        if self._task is not None and not self._task.cancelling():
+            self._task.cancel()
 
     async def stop(self) -> None:
-        task, self._task = self._task, None
-        if task is not None and not task.done():
-            task.cancel()
-            try:
-                await task
-            except BaseException:  # noqa: BLE001 - cancellation of our own task
-                pass
+        await asyncio.to_thread(self.close)
+
+    async def wait_ready(self) -> None:
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + 1
+        while loop.time() < deadline:
+            with self._lock:
+                if (self._ready or not self._available or self._stopping
+                        or self._thread is None or not self._thread.is_alive()):
+                    return
+            await asyncio.sleep(.01)
 
     def _open(self) -> Any:
         url = self.url
-        self._opened_url = url
+        self._opened_url = url  # reader-loop only
         if self._connect is not None:
             return self._connect(url)
         from websockets.asyncio.client import connect  # type: ignore[import-not-found]
 
         return connect(url, max_size=MAX_FRAME_BYTES + 65_536, open_timeout=3, proxy=None,
-                       ping_interval=20, ping_timeout=20, compression=None)
+                       close_timeout=1, ping_interval=20, ping_timeout=20, compression=None)
 
     async def _run(self) -> None:
         attempt = 0
@@ -277,7 +363,8 @@ class PreviewHub:
             try:
                 opener = self._open()
             except ImportError:
-                self.available = False
+                with self._lock:
+                    self._available = False
                 return
             except ValueError:  # an invalid configured address: no connection, asked again after the backoff
                 opener = None
@@ -285,31 +372,45 @@ class PreviewHub:
                 if opener is None:
                     raise ConnectionError("no valid ComfyUI address")
                 async with opener as socket:
-                    self.connected = True
-                    self.connects += 1
+                    own_socket = parse_qs(urlsplit(self._opened_url or "").query).get("clientId") == [PREVIEW_CLIENT_ID]
+                    with self._lock:
+                        self._available = self._connected = True
+                        self._connects += 1
                     attempt = 0
                     await socket.send(json.dumps({"type": "feature_flags",
                                                   "data": {"supports_preview_metadata": True}}))
                     async for message in socket:
-                        self.handle(message)
+                        with self._lock:
+                            self._ready = True  # ComfyUI sends status after registering the client id
+                        self.handle(message, _own_socket=own_socket)
             except asyncio.CancelledError:
-                self.connected = False
                 raise
             except Exception:  # noqa: BLE001 - ComfyUI off or dropped: retry later
                 pass
-            self.connected = False
+            finally:
+                self._reset_socket_state()
             delay = self._backoff[min(attempt, len(self._backoff) - 1)]
             attempt += 1
             await asyncio.sleep(delay)
 
     # -- bookkeeping -------------------------------------------------------
-    def watch(self, prompt_id: str) -> None:
+    @_locked
+    def _reset_socket_state(self) -> None:
+        self._connected = self._ready = False
+        self._current = self._progress_state = None
+        self._early.clear()
+        self._early_bytes = 0
+
+    @_locked
+    def watch(self, prompt_id: str, *, pass_steps: int | None = None, pass_nodes: dict[str, tuple[int, int]] | None = None) -> None:
         if type(prompt_id) is not str or not 1 <= len(prompt_id) <= 256:
             return
         self._expire()
         entry = self._entries.get(prompt_id)
         if entry is None:
             entry = self._entries[prompt_id] = _Entry()
+        if entry.pass_steps is None:
+            entry.pass_steps, entry.pass_nodes = pass_steps, dict(pass_nodes) if pass_nodes else None
         entry.touched = self._clock()
         self._entries.move_to_end(prompt_id)
         while len(self._entries) > MAX_WATCHED:
@@ -319,6 +420,39 @@ class PreviewHub:
                 self._entries.popitem(last=False)
             else:
                 del self._entries[victim]
+        self._replay_early(prompt_id)
+
+    def _replay_early(self, prompt_id: str) -> None:
+        self._prune_early()
+        matching = []
+        for _ in range(len(self._early)):
+            expires, pid, raw = self._early.popleft()
+            if pid == prompt_id:
+                self._early_bytes -= len(raw)
+                matching.append(raw)
+            else:
+                self._early.append((expires, pid, raw))
+        for raw in matching:
+            notice = self._receive(raw.decode("utf-8"), False, prompt_id)
+            if notice and self._loop is not None:
+                self._loop.call_soon_threadsafe(self._notify, *notice)
+
+    def _prune_early(self) -> None:
+        now = self._clock()
+        while self._early and self._early[0][0] <= now:
+            self._early_bytes -= len(self._early.popleft()[2])
+
+    def _hold_early(self, prompt_id: Any, message: str) -> None:
+        if type(prompt_id) is not str or not 1 <= len(prompt_id) <= 256 or len(message) > EARLY_MAX_BYTES:
+            return
+        raw = message.encode("utf-8")
+        if len(raw) > EARLY_MAX_BYTES:
+            return
+        self._prune_early()
+        while self._early and (len(self._early) >= EARLY_MAX_EVENTS or self._early_bytes + len(raw) > EARLY_MAX_BYTES):
+            self._early_bytes -= len(self._early.popleft()[2])
+        self._early.append((self._clock() + EARLY_SECONDS, prompt_id, raw))
+        self._early_bytes += len(raw)
 
     def _expire(self) -> None:
         now = self._clock()
@@ -338,34 +472,56 @@ class PreviewHub:
             self._handled = prompt_id
         return entry
 
-    def handle(self, message: Any) -> None:
+    def handle(self, message: Any, *, _own_socket: bool = False, _replay_for: str | None = None) -> None:
         """Apply one websocket message; foreign prompts are ignored."""
+        with self._lock:
+            notice = self._receive(message, _own_socket, _replay_for)
+        if notice:
+            self._notify(*notice)
+
+    def _receive(self, message, own_socket, replay_for):
         self._handled = None
-        self._apply(message)
-        prompt_id, callback = self._handled, self.on_change
-        if prompt_id is None or callback is None:
-            return
-        entry = self._entries.get(prompt_id)
-        if entry is None:
+        self._apply(message, own_socket=own_socket, replay_for=replay_for)
+        prompt_id, callback = self._handled, self._on_change
+        if callback is None or (entry := self._entries.get(prompt_id)) is None:
             return
         mark = (entry.rev, entry.frame_seq, entry.state)
         if mark == entry.announced:
             return
         entry.announced = mark
+        return callback, prompt_id, entry.rev, entry.state
+
+    @staticmethod
+    def _notify(callback, *args) -> None:
         try:
-            callback(prompt_id, entry.rev, entry.state)
+            callback(*args)
         except Exception:  # noqa: BLE001 - a listener never breaks the reader
             pass
 
-    def _apply(self, message: Any) -> None:
+    def _apply(self, message: Any, *, own_socket: bool, replay_for: str | None, decoded: bool = False) -> None:
+        pending, self._progress_state = self._progress_state, None
         if isinstance(message, (bytes, bytearray)):
-            parsed = parse_binary(message)
+            parsed = parse_binary(message, with_node=True)
             if parsed is None:
                 return
-            _event, mime, image, prompt_id = parsed
+            _event, mime, image, prompt_id, frame_node = parsed
             entry = self._entry(prompt_id if prompt_id is not None else self._current)
             if entry is None or entry.state in _TERMINAL or not image or len(image) > MAX_FRAME_BYTES:
                 return
+            if entry.kj is None:
+                # The metadata frame follows its progress_state, not its plain progress.
+                if pending and isinstance(frame_node, str):
+                    row = pending[1].get(frame_node) if prompt_id == pending[0] else None
+                    if not isinstance(row, dict) or row.get("state") != "running":
+                        return
+                    value, maximum = row.get("value"), row.get("max")
+                    if type(value) is not int or type(maximum) is not int or not 1 <= value <= maximum <= KJ_MAX_STEPS:
+                        return
+                    self._apply({"type": "progress", "data": {**row, "prompt_id": prompt_id, "node": frame_node}},
+                                own_socket=own_socket, replay_for=replay_for, decoded=True)
+                if ((entry.node is not None and frame_node not in (None, entry.node))
+                        or ((entry.pass_nodes or entry.value is not None) and not entry.native_frame)):
+                    return
             entry.frame, entry.mime = image, mime
             entry.frame_seq += 1
             entry.encoded = None
@@ -376,28 +532,50 @@ class PreviewHub:
                              None, None, entry.step_times[-1] if entry.step_times else None)
             return
         try:
-            payload = json.loads(message) if isinstance(message, str) else None
+            payload = message if decoded else (json.loads(message) if isinstance(message, str) else None)
         except ValueError:
             return
         if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
             return
         kind, data = payload.get("type"), payload["data"]
+        if own_socket and data.get("client_id", PREVIEW_CLIENT_ID) != PREVIEW_CLIENT_ID:
+            if kind in ("execution_start", "executing", "progress"):
+                self._current = None
+            return
         if kind == KJ_EVENT:
             # Sent by the preview node to our client id; it names its node,
             # not the prompt: it belongs to the prompt ComfyUI is executing.
-            entry = self._entry(self._current)
+            pid = replay_for if replay_for is not None else self._current
+            if data.get("prompt_id", pid) != pid:
+                return
+            entry = self._entry(pid)
             if entry is not None and entry.state not in _TERMINAL:
                 self._handle_kj(entry, data)
+            elif entry is None and own_socket and type(data.get("node_id")) is str and data["node_id"] in KJ_NODE_IDS:
+                self._hold_early(pid, message)
             return
         prompt_id = data.get("prompt_id")
-        if kind in ("execution_start", "executing", "progress") and type(prompt_id) is str:
+        terminal = (kind in ("execution_success", "execution_error", "execution_interrupted")
+                    or (kind == "executing" and data.get("node") is None))
+        if own_socket and terminal:
+            if prompt_id == self._current:
+                self._current = None
+        elif replay_for is None and kind in ("execution_start", "executing", "progress") and type(prompt_id) is str:
             self._current = prompt_id
         entry = self._entry(prompt_id)
         if entry is None:
+            if own_socket and terminal and any(pid == prompt_id for _, pid, _ in self._early):
+                self._hold_early(prompt_id, message)
             return
-        if kind == "progress":
+        native_passes = entry.kj is None and entry.pass_nodes and entry.pass_steps
+        if entry.kj is None and kind == "progress_state" and isinstance(nodes := data.get("nodes"), dict):
+            self._progress_state = (prompt_id, nodes)
+        if kind == "progress" and (not native_passes or entry.state not in _TERMINAL):
             value, maximum = data.get("value"), data.get("max")
+            if native_passes:
+                frame_allowed, entry.native_frame = entry.native_frame, False
             if type(maximum) is int and maximum > KJ_MAX_STEPS:
+                entry.native_frame = False
                 # Not a sampler: e.g. the Qwen edit's prompt enhancer reports
                 # token progress (max 8192).  Running, but no step to show.
                 if entry.state not in _TERMINAL:
@@ -405,19 +583,42 @@ class PreviewHub:
                 return
             if type(value) is int and type(maximum) is int and 0 <= value <= maximum <= 1_000_000:
                 now = self._clock()
-                if entry.kj is None and entry.value is not None and value == entry.value + 1 and entry.progress_at is not None:
-                    # Without the preview node: step times from progress alone.
-                    if len(entry.step_times) < KJ_MAX_STEPS:
-                        entry.step_times.append(round((now - entry.progress_at) * 1000.0, 1))
-                if entry.value != value:
+                node = data.get("node")
+                previous = entry.value or 0
+                if native_passes:
+                    offset, size = entry.pass_nodes.get(node, (0, 0)) if type(node) is str else (0, 0)
+                    if not size or maximum != size:
+                        return
+                    value += offset
+                    entry.native_frame = frame_allowed and node == entry.node and value == previous
+                    if not (offset <= previous < value and offset + maximum <= entry.pass_steps):
+                        return  # the previous pass must finish; an old node cannot move progress back
+                    maximum = entry.pass_steps
+                elif entry.kj is None and node == entry.node and maximum == entry.maximum and value < previous < maximum:
+                    entry.native_frame = False
+                    return
+                if entry.kj is None:
+                    if not native_passes and (node != entry.node or value < previous):
+                        entry.step_times.clear()
+                        previous = 0
+                    if value > previous:
+                        start = entry.progress_at if previous else None
+                        if not previous and entry.sampler_start and node == entry.sampler_start[0]:
+                            start, entry.sampler_start = entry.sampler_start[1], None
+                        elapsed = round((now - start) * 1000, 1) if value == previous + 1 and start is not None else None
+                        entry.step_times[previous:] = [None] * (value - previous - 1) + [elapsed]
+                if entry.value != value or (entry.kj is None and entry.node != node):
                     entry.progress_at = now
                     entry.rev += 1
-                entry.value, entry.maximum = value, maximum
-                node = data.get("node")
+                entry.value, entry.maximum, entry.native_frame = value, maximum, True
                 entry.node = node if type(node) is str and len(node) <= 64 else None
                 if entry.state not in _TERMINAL:
                     entry.state = "running"
         elif kind in ("execution_start", "executing", "execution_cached"):
+            if kind == "executing" and entry.kj is None:
+                entry.native_frame = False
+                if isinstance(node := data.get("node"), str):
+                    entry.sampler_start = (node, self._clock())
             if kind == "executing" and data.get("node") is None:
                 self._finish(entry, "done")
             elif entry.state == "waiting":
@@ -436,6 +637,13 @@ class PreviewHub:
         entry.kj_image = entry.kj_mime = None
         entry.rev += 1
 
+    @staticmethod
+    def _resize_history(entry: _Entry, total: int) -> None:
+        keep = history_keep_steps(total)
+        for key in entry.history.keys() - keep:
+            entry.history_bytes -= entry.history.pop(key)[5]
+        entry.history_total = total
+
     def _record(self, entry: _Entry, step: int, total: int, image_b64: str, mime: str,
                 sigma: float | None, delta: float | None, step_ms: float | None) -> None:
         """Keep one step frame, bounded: <= 64 frames, <= 12 MB per take, <= 128 MB per hub."""
@@ -446,10 +654,7 @@ class PreviewHub:
             return
         if entry.history_total != total:
             # A new sigma schedule (or the first frame): steps outside the new keep set go.
-            keep = history_keep_steps(total)
-            for key in [k for k in entry.history if k not in keep]:
-                entry.history_bytes -= entry.history.pop(key)[5]
-            entry.history_total = total
+            self._resize_history(entry, total)
         old = entry.history.pop(step, None)
         if old is not None:
             entry.history_bytes -= old[5]
@@ -470,6 +675,7 @@ class PreviewHub:
                 other.history.clear()
                 other.history_bytes = 0
 
+    @_locked
     def history(self, prompt_id: Any) -> dict[str, Any] | None:
         """The step history of one prompt (frames as received), or None."""
         entry = self._entries.get(prompt_id) if type(prompt_id) is str else None
@@ -479,8 +685,9 @@ class PreviewHub:
         frames = [{"step": k, "image_b64": v[0], "mime": v[1], "sigma": v[2], "delta": v[3], "step_ms": v[4], "bytes": v[5]}
                   for k, v in sorted(entry.history.items())]
         return {"total": entry.history_total, "w": w, "h": h, "sigmas": list(entry.sigmas), "deltas": list(entry.deltas),
-                "step_times": list(entry.step_times), "frames": frames, "done": entry.state in _TERMINAL}
+                "step_times": entry.step_times[:entry.history_total], "frames": frames, "done": entry.state in _TERMINAL}
 
+    @_locked
     def mark_persisted(self, prompt_id: Any) -> None:
         """The take's steps are on disk: free the memory, never record again."""
         entry = self._entries.get(prompt_id) if type(prompt_id) is str else None
@@ -488,6 +695,22 @@ class PreviewHub:
             entry.persisted = True
             entry.history.clear()
             entry.history_bytes = 0
+
+    def _continue_schedule(self, entry: _Entry, total: int, curve: list[float]) -> bool:
+        entry.kj_offset = 0
+        previous = entry.kj
+        if previous is None or total < 1 or len(curve) != total + 1:
+            return False
+        end = previous["total"]
+        if not (0 < end <= KJ_MAX_STEPS - total and previous["step"] == end
+                and len(entry.deltas) == end and len(entry.sigmas) == end + 1
+                and entry.sigmas[-1] != 0 and entry.sigmas[-1] == curve[0]):
+            return False
+        entry.kj_offset = end
+        entry.sigmas.extend(curve[1:])
+        if entry.history:
+            self._resize_history(entry, end + total)
+        return True
 
     def _handle_kj(self, entry: _Entry, data: dict[str, Any]) -> None:
         """One 'kj_preview_override' payload: picture + per-step stats, bounded."""
@@ -498,19 +721,38 @@ class PreviewHub:
         if type(step) is not int or type(total) is not int or not 0 <= step <= total <= KJ_MAX_STEPS:
             return
         sigmas = data.get("sigmas")
-        if isinstance(sigmas, list) and sigmas:
-            entry.sigmas = [v for v in (_num(s) for s in sigmas[:KJ_MAX_STEPS + 1]) if v is not None]
-        if step == 0:
-            entry.deltas, entry.step_times = [], []
-        elif step == len(entry.deltas) + 1:
-            entry.deltas.append(_num(data.get("delta")))
-            entry.step_times.append(_num(data.get("step_ms")))
+        has_curve = isinstance(sigmas, list) and bool(sigmas)
+        curve = [v for v in (_num(s) for s in sigmas[:KJ_MAX_STEPS + 1]) if v is not None] if has_curve else []
+        joined = False
+        if entry.pass_steps is not None:
+            if step == 0:
+                # An incomplete boundary is not evidence that the schedules meet.
+                if not has_curve or len(sigmas) != total + 1 or len(curve) != total + 1:
+                    curve = []
+                joined = self._continue_schedule(entry, total, curve)
+                if not joined:
+                    if entry.kj is not None:  # an independent stage keeps its own progress denominator
+                        entry.pass_steps = 0
+                    entry.sigmas = curve
+        elif has_curve:
+            entry.sigmas = curve
+        if entry.kj_offset:
+            step, total = step + entry.kj_offset, total + entry.kj_offset
+            if not joined and (total != entry.kj["total"] or step < entry.kj["step"]):
+                return  # a late step from another schedule is not part of this pass
+        if step == 0 or entry.kj is None or (not joined and total != entry.kj["total"]):
+            entry.deltas, entry.step_times = [], []  # KJ owns the times, even when its boundary was missed
+        if step > len(entry.deltas):
+            gaps = [None] * (step - len(entry.deltas) - 1)
+            entry.deltas.extend(gaps + [_num(data.get("delta"))])
+            entry.step_times.extend(gaps + [_num(data.get("step_ms"))])
         image, mime = data.get("image"), data.get("mime") or "image/jpeg"
         w, h = data.get("w"), data.get("h")
         if type(image) is str and 0 < len(image) <= KJ_MAX_IMAGE_CHARS and mime in ("image/jpeg", "image/png", "image/webp"):
             entry.kj_image, entry.kj_mime = image, mime
             entry.history_wh = (w if type(w) is int and 0 < w <= 16384 else None, h if type(h) is int and 0 < h <= 16384 else None)
-            self._record(entry, step, total, image, mime, _num(data.get("sigma")), _num(data.get("delta")), _num(data.get("step_ms")))
+            if not joined or step not in entry.history:  # keep the previous pass's completed frame at the shared boundary
+                self._record(entry, step, total, image, mime, _num(data.get("sigma")), _num(data.get("delta")), _num(data.get("step_ms")))
         entry.kj = {"node_id": node, "step": step, "total": total,
                     "w": w if type(w) is int and 0 < w <= 16384 else None,
                     "h": h if type(h) is int and 0 < h <= 16384 else None,
@@ -520,6 +762,7 @@ class PreviewHub:
         if entry.state == "waiting":
             entry.state = "running"
 
+    @_locked
     def live(self, prompt_id: str) -> dict[str, Any]:
         """The live step view of one prompt (KJ node if it reported, else progress)."""
         self._expire()
@@ -531,7 +774,7 @@ class PreviewHub:
                     "step_times": [], "image_b64": None, "mime": None}
         kj = entry.kj
         step = kj["step"] if kj else entry.value
-        total = kj["total"] if kj else entry.maximum
+        total = max(kj["total"], entry.pass_steps or 0) if kj else entry.maximum
         avg = kj["avg_step_ms"] if kj and kj["avg_step_ms"] is not None else None
         if avg is None:
             known = [t for t in entry.step_times[-8:] if t is not None]
@@ -545,11 +788,12 @@ class PreviewHub:
                 "step_times": list(entry.step_times), "image_b64": entry.kj_image, "mime": entry.kj_mime}
 
     # -- reads -------------------------------------------------------------
+    @_locked
     def snapshot(self, prompt_id: str) -> dict[str, Any]:
         """Public, path-free state for one prompt; never encodes (cheap)."""
         self._expire()
         entry = self._entries.get(prompt_id)
-        if not self.available:
+        if not self._available:
             state = "unavailable"
         elif entry is None:
             state = "waiting"
@@ -571,17 +815,20 @@ class PreviewHub:
         }
 
     async def data_url(self, prompt_id: str) -> str | None:
-        entry = self._entries.get(prompt_id)
-        if entry is None or entry.frame is None:
-            return None
-        if entry.encoded is not None and entry.encoded[0] == entry.frame_seq:
-            return entry.encoded[1]
-        seq, frame, mime = entry.frame_seq, entry.frame, entry.mime
+        with self._lock:
+            entry = self._entries.get(prompt_id)
+            if entry is None or entry.frame is None:
+                return None
+            if entry.encoded is not None and entry.encoded[0] == entry.frame_seq:
+                return entry.encoded[1]
+            seq, frame, mime = entry.frame_seq, entry.frame, entry.mime
         url = await asyncio.to_thread(encode_data_url, frame, mime)
-        if entry.frame_seq == seq:
-            entry.encoded = (seq, url)
+        with self._lock:
+            if self._entries.get(prompt_id) is entry and entry.frame_seq == seq:
+                entry.encoded = (seq, url)
         return url
 
+    @_locked
     def size(self) -> int:
         return len(self._entries)
 
