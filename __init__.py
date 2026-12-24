@@ -127,7 +127,9 @@ def _route_tools() -> Any:
 
 def _route_api() -> Any:
     """The backend facade the route tools dispatch to (agent_tools.backend_api: the mounted one when Desktop runs)."""
-    return _route_tools().backend_api()
+    api = _route_tools().backend_api()
+    api._require_backend_profile()
+    return api
 
 
 def _approved_source(args: dict[str, Any]) -> Path:
@@ -524,6 +526,7 @@ def _image_readiness_now() -> dict[str, Any]:
     and submit give) for every catalog image target, asked of the engine running now (one /object_info per class).
     Runs on its own thread so a tool call inside Hermes' event loop can wait for it."""
     import asyncio
+    import contextvars
     import threading
 
     api = _route_api()
@@ -536,7 +539,7 @@ def _image_readiness_now() -> dict[str, Any]:
         except BaseException as exc:  # noqa: BLE001 - handed to the caller below
             box["error"] = exc
 
-    worker = threading.Thread(target=run, name="continuo-image-readiness", daemon=True)
+    worker = threading.Thread(target=contextvars.copy_context().run, args=(run,), name="continuo-image-readiness", daemon=True)
     worker.start()
     worker.join(60)
     if "value" in box:

@@ -1,8 +1,13 @@
-"""Serialize manual lazy imports without changing their synthetic module names."""
+"""Serialize manual lazy imports and keep the modules of two plugin copies in one process apart."""
 
 import _thread
+import hashlib
 import importlib.util
+import os
 import sys
+from importlib.machinery import SourceFileLoader
+from importlib.util import spec_from_file_location
+from pathlib import Path
 from types import ModuleType, SimpleNamespace
 
 # The facade and standalone leaves can execute this file under different names.
@@ -16,6 +21,32 @@ _state.pending = {}
 _state = sys.modules.setdefault(_state_name, _state)
 
 
+def _copy_id():
+    """This plugin copy: its folder and its release. Hermes can hold several in one process (a profile each, or the
+    release before an update in the same folder); a module of one must never serve the routes of another."""
+    folder = Path(__file__).resolve().parent
+    try:
+        release = (folder.parent / "plugin.yaml").read_bytes()
+    except OSError:
+        release = b""
+    return hashlib.sha256(os.fsencode(os.path.normcase(folder)) + b"\0" + release).hexdigest()[:8]
+
+
+_COPY = _copy_id()
+
+
+def own_name(name):
+    """``name`` in sys.modules for this copy alone."""
+    return f"{name}_{_COPY}"
+
+
+def _own_spec(spec):
+    """The file of ``spec`` under this copy's own name. The plain name stays free: a release up to 1.2.14 takes what it
+    finds there for its own."""
+    loader = None if type(spec.loader) is SourceFileLoader else spec.loader  # that one is bound to the plain name
+    return spec_from_file_location(own_name(spec.name), spec.origin, loader=loader)
+
+
 def load(spec, *, temporary=False, check_origin=False):
     """Return a finished module, or the same attempt's error to all its callers.
 
@@ -25,10 +56,12 @@ def load(spec, *, temporary=False, check_origin=False):
     """
     if spec is None or spec.loader is None:
         raise ImportError("Local module is unavailable.")
-    name = spec.name
     # Standalone copies can use the same synthetic name for different files.
     # They share the execution lock, but not a result or failure across origins.
-    pending_key = (name, spec.origin if check_origin else None)
+    if not temporary:
+        spec = _own_spec(spec)
+    name = spec.name
+    pending_key = (name, spec.origin, _COPY)
     with _state.guard:
         attempt = _state.pending.get(pending_key)
         if attempt is None:

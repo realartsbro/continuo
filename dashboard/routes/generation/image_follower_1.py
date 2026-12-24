@@ -3,19 +3,20 @@ from __future__ import annotations
 
 import sqlite3
 
-from film_suite_generation import comfy_endpoint as _image_follow_endpoint
+_image_follow_endpoint = importlib.import_module(_GENERATION_PACKAGE_NAME + ".comfy_endpoint")
 
 _IMAGE_FOLLOW_STATES = {"queued", "running", "ready", "ingested"}
 _IMAGE_FOLLOW_SECONDS = 8.0
-_IMAGE_FOLLOW = vars(sys.modules.setdefault("_film_suite_image_follower", type(sys)("_film_suite_image_follower"))).setdefault(
-    "state", SimpleNamespace(lock=threading.Lock(), thread=None, stop=None, beat=0.0, wake=set(), home=None))
+
+
+def _image_follow_state() -> dict[str, Any]:
+    return _profile_watch_state("pictures", stop=None, beat=0.0, wake=set())
 
 
 def _image_follow_scopes(*, detail: bool = False) -> list:
-    from film_suite_generation.open_takes import picture_scopes
-
+    open_takes = importlib.import_module(_GENERATION_PACKAGE_NAME + ".open_takes")
     home = _active_hermes_home()
-    return picture_scopes(state_root(home / "plugin-data"), detail=detail) if home is not None else []
+    return open_takes.picture_scopes(state_root(home / "plugin-data"), detail=detail) if home is not None else []
 
 
 def _image_follow_services(scope: str) -> tuple[Any, Any, Any]:
@@ -54,19 +55,20 @@ def _image_follow_wait(misses: int) -> float:
 
 
 def _image_follow_loop(stop: threading.Event, home: Path) -> None:
+    state = _image_follow_state()
     previous, swept, cursors, delay, faults, hint = "", set(), {}, {}, 0, 0.0
     while not stop.wait(_image_follow_wait(faults)) and home == _active_hermes_home():
-        with _IMAGE_FOLLOW.lock:
-            if _IMAGE_FOLLOW.stop is not stop:
+        with state["lock"]:
+            if state["stop"] is not stop:
                 return
-            reset, _IMAGE_FOLLOW.wake = _IMAGE_FOLLOW.wake, set()
-            _IMAGE_FOLLOW.beat = time.monotonic()
+            reset, state["wake"] = state["wake"], set()
+            state["beat"] = time.monotonic()
         try:
             rows = _image_follow_scopes(detail=True)
             if not rows:
-                with _IMAGE_FOLLOW.lock:
-                    if not _IMAGE_FOLLOW.wake and _IMAGE_FOLLOW.stop is stop:
-                        _IMAGE_FOLLOW.thread = None
+                with state["lock"]:
+                    if not state["wake"] and state["stop"] is stop:
+                        state["thread"] = None
                         return
                 continue
             delay = {job: delay[job] for scope, job, _state in rows if job in delay and scope not in reset}
@@ -97,32 +99,22 @@ def _image_follow_start(*, startup: bool = False, scope: str | None = None) -> N
             return
     except (OSError, sqlite3.Error):
         pass  # The worker backs off and retries an unreadable ledger.
-    with _IMAGE_FOLLOW.lock:
-        state = _IMAGE_FOLLOW
-        state.wake.add(scope)
-        if state.thread is not None and state.thread.is_alive():
-            if state.home == home and time.monotonic() - state.beat < 300:
-                return
-            state.stop.set()
+    state = _image_follow_state()
+    with state["lock"]:
+        state["wake"].add(scope)
+        fresh = time.monotonic() - state["beat"] < 300
+        if not _profile_watch_can_start(state, fresh=fresh):
+            return
+        if state["stop"] is not None:
+            state["stop"].set()
         stop = threading.Event()
-        state.stop, state.beat, state.home = stop, time.monotonic(), home
-        # Background work needs the profile, not the authority of the request that woke it.
-        context = contextvars.Context()
-        setter = getattr(sys.modules.get("hermes_constants"), "set_hermes_home_override", None)
-        if setter is not None:
-            context.run(setter, home)
-        state.thread = threading.Thread(target=context.run, args=(_image_follow_loop, stop, home),
-                                        name="fs-image-follower", daemon=True)
-        state.thread.start()
+        state["stop"], state["beat"] = stop, time.monotonic()
+        _profile_watch_launch(state, _image_follow_loop, (stop, home), "fs-image-follower", drain=fresh)
 
 
 def _image_follow_stop(timeout: float = 10.0) -> None:
-    with _IMAGE_FOLLOW.lock:
-        thread = _IMAGE_FOLLOW.thread
-        if thread is not None:
-            _IMAGE_FOLLOW.stop.set()
-    if thread is not None and thread is not threading.current_thread():
-        thread.join(timeout)
+    with _profile_watch_halt(_image_follow_state(), timeout):
+        pass
 
 
 router.on_shutdown.append(_image_follow_stop)

@@ -47,6 +47,10 @@ timeline as FCPXML 1.9, FCP 7 XML, OpenTimelineIO and EDL, the exchange formats 
 **Create** pictures from a prompt with a local model through ComfyUI, then **Edit** a selection or a mask. Each picture
 keeps the prompt, seed and settings that made it; **Use these settings** puts them back into the controls.
 
+**Pictures carry how they were made. Check this before you share one.** A new picture made by ComfyUI holds ComfyUI's
+node graph and Continuo's recipe inside the file, and the recipe contains your prompt. Anyone who gets the file can read
+it. An export with metadata off carries neither.
+
 ## Video
 
 ![The Video page](docs/media/03-video.png)
@@ -82,23 +86,25 @@ Hermes uses the same project and the same job list as you. When it rewrites a sc
 shows the change with before and after, and Undo takes it back. Each edit from Hermes names the revision it read. If
 you changed the scene or the cut since then, the edit is refused and nothing is saved.
 
-## Changes in 1.2.14
+## Changes in 1.2.15
 
-- **Hermes plans the camera.** Its instructions now ask it to settle a shot first: camera position and height,
-  distance, lens, hold or move, with a short reason. It writes the camera sentence into the video prompt, where you can
-  read it.
-- **Pictures carry how they were made. Check this before you share one.** A new picture made by ComfyUI holds
-  ComfyUI's node graph and Continuo's recipe inside the file, and the recipe contains your prompt. Anyone who gets the
-  file can read it. A PNG export keeps the graph. An export with metadata off carries neither. A version you accept in
-  Edit does not carry the graph that painted it. A ComfyUI started with `--disable-metadata` writes nothing into its
-  pictures. Older pictures are not changed. GPT Image originals carry no recipe, their exports do.
-- **Hermes checks and exports the saved cut** without sending the whole cut back first.
-- **Waiting for the GPU.** Beat analysis looks at ComfyUI's queue right before it starts. A stem separation that waits
-  in that queue now tells Hermes so. The Audio page shows a percentage as before.
-- **Song maps on Windows.** A finished song map is no longer reported missing when the song engine's record file is
-  locked for a moment.
-- **Video finishing.** The model list Hermes reads now says that Continuo does not offer Time 2x/3x, de-rope, Ref2V
-  upscale, LMS sharpening or audio refine.
+- **Two versions of Continuo in one Hermes.** When profiles use different versions, each version now runs its own code.
+  Before, reading and editing the cut could answer HTTP 500. An update still needs a restart of Hermes.
+- **Two profiles.** A take waiting in the second profile no longer ends with `project_folder_missing`, which also
+  happened with a single version of Continuo. Stem separations and song maps in progress survive a change of profile,
+  and finished pictures are collected for each profile. A Continuo backend that is open for one profile refuses a
+  request from another one.
+- **Background work keeps its profile.** Song maps, subtitles, stems, effects, downloads and exports, among others, used
+  the profile Hermes was started with, also when another one had asked. Song maps and subtitles looked for the project
+  there, and GPT Image could use the wrong sign-in.
+- **New projects.** Two projects created at the same moment no longer disturb each other.
+- **Errors with a reason.** A malformed cut edit is refused and says which edit it was. On the project routes, a full
+  disk, too many open files and an unreadable file are now named instead of a bare HTTP 500.
+- **Reviewing a take.** Hermes has a rule for it: look at frames and references before judging, and say what only
+  playing the take can show.
+- **Listed and corrected.** This README now names more of the programs Continuo starts. The list of controls that
+  Hermes reads no longer says that LBH + Refine is missing.
+- **Not tested:** two versions on macOS, two profiles with a real engine, and the review rule in a real chat.
 
 After updating, restart Hermes and the desktop app together so both use the same version of Continuo.
 
@@ -409,6 +415,11 @@ The language model Hermes uses is your Hermes setting, not part of this plugin; 
 | `ffprobe` | read the length, size and streams of media you add |
 | `engine venv pythons` | optional analysis engines (beat tracking, song map, scene analysis, speech detection, inpainting), each in its own Python environment, only when you start that analysis and only if the engine is installed |
 | `explorer/open/xdg-open` | "Show in folder" for a file you asked to reveal |
+| `nvidia-smi` | on Windows and Linux, when it is found on PATH: GPU name and memory for the line in the Jobs popover (while it is open, and when Hermes asks for it), and the memory in use before and after an optional beat, song or scene analysis or a stem split; it only reads |
+| `ioreg/sysctl` | on macOS instead of nvidia-smi, for the same GPU memory line; they only read |
+| `Python (faster-whisper)` | to write down the words of a sound (voice clips and takes, subtitles): a separate Python process runs faster-whisper on the CPU, when a Python on this machine has it; it downloads no model |
+| `uv` | builds the Python environment of the optional beat, song and scene engines and installs their locked packages, only when you run one of those installers |
+| `git` | fetches the pinned model code of the song and scene engines, only when you run their installers |
 
 ### Background work
 
