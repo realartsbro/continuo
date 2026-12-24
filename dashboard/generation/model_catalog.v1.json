@@ -2812,7 +2812,8 @@
                 "MinimaxH3LatentUpscaler3D"
               ],
               "notes": [
-                "Shared target 1.5 MP, multiple of 32; optional LMS sharpening."
+                "Shared target 1.5 MP, multiple of 32.",
+                "Not offered by Continuo: Ref2V upscale and LMS sharpening."
               ]
             },
             {
@@ -2832,6 +2833,7 @@
               ],
               "notes": [
                 "needs_padding_fix",
+                "Not offered by Continuo: Time 2x/3x and de-rope.",
                 "The H3 workbench graph 0.6 (2026-10-02) removed the 17k+5 padding/crop nodes of Simple Temporal that RC2 verified."
               ]
             },
@@ -2857,7 +2859,8 @@
               ],
               "classes": [],
               "notes": [
-                "Delivered audio is never replaced by the temporal pass."
+                "Delivered audio is never replaced by the temporal pass.",
+                "Not offered by Continuo: audio refine."
               ]
             }
           ],

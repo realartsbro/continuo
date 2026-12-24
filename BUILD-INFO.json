@@ -15,10 +15,10 @@
     "tests",
     "README.md"
   ],
-  "files": 560,
+  "files": 561,
   "license": "MIT",
   "requires_hermes": ">=0.22.7",
   "schema": "film-suite.catalog-build/1",
-  "source_commit": "932d74ec4c14a29584f45faeea359dd68a3573ea",
+  "source_commit": "3562382c526651c98a69a6f454188cc887542116",
   "tools": 233
 }
