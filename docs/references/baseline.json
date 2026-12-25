@@ -41,7 +41,7 @@
     "plugin_manifest": {
       "repository_path": "backend/film-suite/plugin.yaml",
       "live_path_relative_to_hermes_home": "plugins/film-suite/plugin.yaml",
-      "sha256": "1d1f131fd725538016ffe81b1979c0177334a3adde4b4ea9dd2b3df8dc73fe9b"
+      "sha256": "22c8e35bc3bd8de2c2ee90ef3684e056c2b01ca2b855795922f87d6e899450a4"
     },
     "dashboard_manifest": {
       "repository_path": "backend/film-suite/dashboard/manifest.json",
@@ -855,14 +855,14 @@
         "projects/script_1.py": "ef47630c3c42728049f72f0c44bb47348d5a0e3bcf58abb213bcda30e4692c09",
         "projects/settings_1.py": "f4d1e6e46d60876950218ec1a787b19ed20aaedc7eb264c065a3f1fb88d8a955",
         "projects/state_1.py": "b9cf4d40dfa5462845cd99173076da85885b8f7571e9f7f763fe7751254b20e2",
-        "projects/subtitles_1.py": "4b2151826d400df35d710f1524f39c887ced88a9878db16a0e77a8b1a053bc08",
+        "projects/subtitles_1.py": "1a48cef879e32238d346e21d3434594198269c31e9d103b506fa83c4a2b2fe82",
         "projects/timeline_1.py": "0cdca331ca3aade5052aed9c48174ff5b4a6c445d0a9e4b13b2363012701835d",
         "projects/timeline_audio_1.py": "ce535676f393dc5b57e7ce1da06d6f1373891bb585555c9000632a1456c1fb39",
         "projects/timeline_deliver_1.py": "bdbd50931ecddb596754a0d415ef4f04e525b1b69f38cebeb22c2e64d6a79dfe",
         "projects/timeline_duck_1.py": "7af568673bad20527b11367a74fd68b031318576f1fbe48b67219a9b4b93dd95",
         "projects/timeline_export_1.py": "d6d7d30cce1dfc201a3d14ad27a2a796ec51369fc82dce95bde36137f1b7ba48",
         "projects/timeline_footage_1.py": "04023bb52b277fd6b60e147cfc12e0643295b8b5e01c29e75cafd3e550e5f756",
-        "projects/timeline_peaks_1.py": "4829d67291cafc6d4e97c53abcd25a2f8561fd5fb407ab4c33c3a3bad5a10b66",
+        "projects/timeline_peaks_1.py": "9a878513a15a208e049ac10f63d0637c127b1ade49d27ee350be4d9d20b9d464",
         "projects/timeline_place_jobs_1.py": "20076fae438f0c4b189dbc8c23df511d0b47b9d00ff6ca849890d810668f1972",
         "projects/timeline_place_submit_1.py": "a68cd5c3292cb76b71f0b4b013c5ed6494d97614afa2635b80a98ed062ceff94",
         "projects/timeline_qc_1.py": "076797e0111d831322e23366df96075394739b454e5e3ba255720700a0479054",
@@ -1001,7 +1001,7 @@
         "resolver.py": "551f29d996a8831bef3006fe03227d41f1cac10dfdc8829f9a1a6549d2b78d2c",
         "retarget.py": "76e12c3fe48460820386a2e34cc8f637ed3fcfe9db5c44ab5608cf0d61bace1b",
         "schema.py": "93802ddcb60b5ad983daa42f0924173c8f4b71d0dbea44b9c8dd21dfb3a949ff",
-        "speech.py": "9bb5a2b98b083a9cdc313dc30b5b0123882a2b66241fcf52da5122fa6db1b847",
+        "speech.py": "c1651e967107327af51b8f9e0c2a15117ac428663d554611c770ee9f3e63984b",
         "speed_curve.py": "a3593e40dfd0cf5659eff2041d62cade3eb956a59174163815d31f02485c2e90",
         "words.py": "9d3a0b1b3246d69b4967df0c93891febd7f79aad021707f5f3e3581201accfd3"
       }
@@ -1030,12 +1030,12 @@
         "model.py": "b6643bd551b1a29b480411131f80b1d8982fae349fe9e6290b195796cbbb259d",
         "render_film.py": "d89fda0cec77cbc6c2de32d9b3b8b01de6721766b23113f448f0f5c667e3b9b5",
         "render_mix.py": "3180719fc0542705a41c0d38a7b59457b34d9899f00e1e600cba3105581fe785",
-        "resolver.py": "9d32c617de7725c9dcd5975e52f6bf89557b480060fd30c2133b1de009f2c022",
+        "resolver.py": "b39ab48fd88eca64458c7d107a9d9ecf55331f005fa739908320702fbb4bd476",
         "rife_comfy.py": "d340ecc2c146052e66ab76b175fa39a1a9e06e22c526e2c1b678a7bad9bb9e82",
         "subtitle_raster.py": "547c5ed4af15c52878d488b8ff1ba7d91206039df24df7f22d02ca7163f64f50",
         "subtitle_store.py": "297b8dd70ed0744e6349079b59dffffd9a076b1c9f037ffd84b6891578ab6a2f",
         "subtitles.py": "e283756e28f6a453bb1e134061161ce6313ce9b223dbc62947a72e3971885990",
-        "timebase.py": "1fd689fe0f56d2dd978c2e7f074e189a44d5c1b90f2a9b20b6c2a65ce5b91614"
+        "timebase.py": "129c4f21438b3eab9e46fc9bef39c380d2b96edc4a9ad6c1f0e8c4b563edcb02"
       }
     },
     "voice": {
