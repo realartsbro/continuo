@@ -39,7 +39,7 @@ def _timeline_peaks_source(project_id: str, ref: str) -> dict[str, Any]:
 
 
 def _timeline_peaks_decode(path: str) -> tuple[Any, int, int]:
-    """(float32 samples [n, channels] from the start of the file, sample rate, channels) of the first sound stream, by ffmpeg."""
+    """(float32 samples [n, channels] from the start of the picture, sample rate, channels) of the first sound stream, by ffmpeg."""
     probe = subprocess.run([str(FFPROBE_PATH), "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate,channels",
                             "-of", "json", path], capture_output=True, text=True, encoding="utf-8", timeout=120, check=False, shell=False, env=_child_env())
     streams = json.loads(probe.stdout or "{}").get("streams") or [] if probe.returncode == 0 else []

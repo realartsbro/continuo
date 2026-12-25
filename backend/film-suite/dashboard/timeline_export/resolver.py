@@ -53,7 +53,7 @@ class SourceInfo:
     color_primaries: str | None = None
     color_transfer: str | None = None
     color_space: str | None = None
-    sound_start: Fraction = Fraction(0)  # seconds from the start of the file to its first sound (see sound_start)
+    sound_start: Fraction = Fraction(0)  # seconds from the start of the picture to its first sound (see sound_start)
 
     @property
     def is_still(self) -> bool:
@@ -77,7 +77,7 @@ class SoundInfo:
     path: Path
     sample_rate: int
     channels: int
-    samples: int | None = None  # per channel, from the start of the file (None: not counted, e.g. a take's own sound)
+    samples: int | None = None  # per channel, from the start of the picture (None: not counted, e.g. a take's own sound)
     # Lane p12-cut (CUT-021, charter cut decision 8): the original the hand-over links when ``path`` is the Music
     # analysis cache's playback copy of the same recording (the render reads ``path``; FCPXML / FCP7 / OTIO ``link``).
     link: Path | None = None
@@ -122,7 +122,7 @@ def _ffprobe_json(ffprobe: Path, path: Path) -> dict[str, Any]:
     try:
         proc = subprocess.run(
             [str(ffprobe), "-v", "error", "-show_entries",
-             "format=duration,start_time:stream=index,codec_type,codec_name,width,height,avg_frame_rate,r_frame_rate,nb_frames,start_time,duration,sample_rate,channels,color_primaries,color_transfer,color_space",
+             "format=duration,start_time:stream=index,codec_type,codec_name,width,height,avg_frame_rate,r_frame_rate,nb_frames,start_time,duration,sample_rate,channels,color_primaries,color_transfer,color_space:stream_disposition=attached_pic",
              "-of", "json", str(path)],
             capture_output=True, text=True, encoding="utf-8", timeout=120, check=True, env=child_env(),
         )
@@ -210,12 +210,17 @@ def nominal_rate(avg: Fraction | None, real: Fraction | None) -> tuple[Fraction 
 
 
 def sound_start(payload: Mapping[str, Any]) -> Fraction:
-    """Seconds from the start of the file to its first sound: a sound track can start later than the picture.
+    """Seconds from the start of the picture to the first sound: a sound track can start later than the picture. A file without
+    a picture stream (a cover picture is none) counts from its own start. timeline/speech.py gives the same answer.
 
-    ffmpeg hands out samples from the first sound on, so whoever counts samples from the start of the file adds this."""
-    audio = next((s for s in payload.get("streams") or [] if s.get("codec_type") == "audio"), {})
+    ffmpeg hands out samples from the first sound on, so whoever counts samples from the start of the picture adds this."""
+    streams = payload.get("streams") or []
+    audio = next((s for s in streams if s.get("codec_type") == "audio"), {})
+    picture = next((s for s in streams if s.get("codec_type") == "video" and not (s.get("disposition") or {}).get("attached_pic")), {})
     try:
-        return max(Fraction(0), Fraction(audio["start_time"]) - Fraction(payload["format"]["start_time"]))
+        # Not the file's start where there is a picture: another track, such as subtitles, can start before both.
+        origin = picture.get("start_time", payload["format"]["start_time"])
+        return max(Fraction(0), Fraction(audio["start_time"]) - Fraction(origin))
     except (KeyError, TypeError, ValueError):
         return Fraction(0)  # no time stamps: the sound counts from the start
 

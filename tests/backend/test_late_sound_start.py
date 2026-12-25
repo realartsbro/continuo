@@ -138,3 +138,41 @@ def test_a_joined_file_keeps_exactly_its_samples(tmp_path, second):
 
 def test_the_speech_detector_hears_the_sound_at_its_place_in_the_file(clip):
     assert abs(onset(_heard_by_the_detector(clip)) - (FLASH + LATE) / 24 * 16000) <= 32  # 2 ms
+
+
+def _with_picture_at(folder, picture, sound, suffix=".mkv"):
+    """A subtitle from 0 s, the picture and the sound starting ``picture`` and ``sound`` seconds later."""
+    words = folder / "words.srt"
+    words.write_text("1\n00:00:00,000 --> 00:00:01,000\nwords\n", encoding="utf-8")
+    path = folder / f"subtitled{suffix}"
+    support.run(FFMPEG, "-itsoffset", str(picture), "-f", "lavfi", "-i", "color=black:s=320x180:r=25:d=2",
+                "-itsoffset", str(sound), "-f", "lavfi", "-i", f"sine=r={RATE}:d=2", "-i", str(words),
+                "-map", "0:v", "-map", "1:a", "-map", "2:s", "-c:v", "libx264", "-c:a", "pcm_s16le", "-c:s", "srt", str(path))
+    return path
+
+
+def _delays(path):
+    """The delay as the export reads it and as the speech detector, waveform and subtitles read it."""
+    resolver = support.submodule("resolver")
+    return float(resolver.sound_start(resolver._ffprobe_json(FFPROBE, path))), _speech().sound_start(path, FFPROBE)
+
+
+@pytest.mark.parametrize("picture,sound,delay", [(0.2, 0.2, 0.0), (0.2, 0.4, 0.2), (0.4, 0.2, 0.0)],
+                         ids=["together", "sound later", "sound earlier"])
+def test_the_delay_counts_from_the_start_of_the_picture(tmp_path, picture, sound, delay):
+    """Another track, here a subtitle, can start before the picture: that is no delay of the sound."""
+    assert _delays(_with_picture_at(tmp_path, picture, sound)) == pytest.approx((delay, delay), abs=0.001)
+
+
+def test_a_cover_picture_is_not_the_picture_and_a_sound_file_has_no_delay(tmp_path):
+    cover, song, covered = tmp_path / "cover.png", tmp_path / "song.mp3", tmp_path / "covered.mp3"
+    support.run(FFMPEG, "-f", "lavfi", "-i", "color=red:s=64x64", "-frames:v", "1", str(cover))
+    support.run(FFMPEG, "-f", "lavfi", "-i", f"sine=r={RATE}:d=2", str(song))
+    support.run(FFMPEG, "-i", str(song), "-i", str(cover), "-map", "0:a", "-map", "1:v", "-c", "copy",
+                "-disposition:v", "attached_pic", str(covered))
+    assert _delays(song) == _delays(covered) == (0.0, 0.0)
+    # An MP3's sound starts a little after 0 s and its cover at 0 s: measured against the cover that would be a delay.
+    payload = {"format": {"start_time": "0.025057"}, "streams": [
+        {"codec_type": "audio", "start_time": "0.025057"},
+        {"codec_type": "video", "start_time": "0.000000", "disposition": {"attached_pic": 1}}]}
+    assert support.submodule("resolver").sound_start(payload) == 0

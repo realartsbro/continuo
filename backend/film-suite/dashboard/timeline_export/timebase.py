@@ -33,8 +33,8 @@ def seconds(frames: int | Fraction, rate: Fraction) -> Fraction:
 
 
 def lead_silence(sound_start: Fraction, rate: int) -> str:
-    """Filter step that puts silence in front of a sound that starts later than its file, so sample N is N / rate seconds
-    into the file; empty for every other sound. The length is given (not left to ``aresample``'s time stamps): resampling
+    """Filter step that puts silence in front of a sound that starts later than its picture, so sample N is N / rate seconds
+    into it; empty for every other sound. The length is given (not left to ``aresample``'s time stamps): resampling
     by time stamps cuts sound out of joined files and pads again where a file changes its channels or rate."""
     count = round(sound_start * rate)
     return f"adelay=delays={count}S:all=1," if count else ""

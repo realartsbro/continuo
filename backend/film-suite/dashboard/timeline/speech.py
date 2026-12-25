@@ -48,7 +48,7 @@ CONTEXT = 64
 GAP_MS = 200
 MIN_MS = 100
 MAX_SECONDS = 4 * 3600
-DETECTOR = f"{ENGINE_ID}:t{THRESHOLD}:g{GAP_MS}:m{MIN_MS}:from-file-start"
+DETECTOR = f"{ENGINE_ID}:t{THRESHOLD}:g{GAP_MS}:m{MIN_MS}:from-picture-start"
 
 
 class SpeechError(RuntimeError):
@@ -124,16 +124,22 @@ def available() -> bool:
 
 
 def sound_start(path: str | Path, ffprobe: str | Path) -> float:
-    """Seconds from the start of the file to its first sound: a sound track can start later than the picture. A decoder hands
-    out samples from the first sound on; the cut counts from the start of the file, as the export does (its resolver.py)."""
-    done = subprocess.run([str(ffprobe), "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=start_time:format=start_time",
+    """Seconds from the start of the picture to the first sound: a sound track can start later than the picture. A file without
+    a picture stream (a cover picture is none) counts from its own start. A decoder hands out samples from the first sound on;
+    the cut counts from the start of the picture, as the export does (its resolver.py gives the same answer)."""
+    done = subprocess.run([str(ffprobe), "-v", "error", "-show_entries", "stream=codec_type,start_time:stream_disposition=attached_pic:format=start_time",
                            "-of", "json", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120, check=False, shell=False, env=child_env())
     if done.returncode != 0:
         raise OSError("ffprobe could not read the file")  # says nothing about the sound: never a delay of 0
     try:
         facts = json.loads(done.stdout)
-        return max(0.0, float(facts["streams"][0]["start_time"]) - float(facts["format"]["start_time"]))
-    except (ValueError, KeyError, IndexError):
+        streams = facts["streams"]
+        audio = next((s for s in streams if s.get("codec_type") == "audio"), {})
+        picture = next((s for s in streams if s.get("codec_type") == "video" and not (s.get("disposition") or {}).get("attached_pic")), {})
+        # Not the file's start where there is a picture: another track, such as subtitles, can start before both.
+        origin = picture.get("start_time", facts["format"]["start_time"])
+        return max(0.0, float(audio["start_time"]) - float(origin))
+    except (ValueError, KeyError, TypeError):
         return 0.0  # no time stamps: the sound counts from the start
 
 
