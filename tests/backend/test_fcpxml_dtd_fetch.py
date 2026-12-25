@@ -8,8 +8,11 @@ takes its download as an argument.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import importlib.util
+import io
 import re
+import urllib.error
 
 import pytest
 
@@ -103,3 +106,50 @@ def test_without_fcpxml_dtd_the_lookup_reads_the_sha_pinned_cache_of_the_startin
     assert helpers.pinned_fcpxml_dtd() is None  # the name alone is not trusted
     (cache / f"{digest}.dtd").write_bytes(data)
     assert helpers.pinned_fcpxml_dtd() == cache / f"{digest}.dtd"
+
+
+def _opener(*answers):
+    """Stands in for urlopen: each call takes the next answer, an exception to raise or bytes to serve."""
+    calls, left = [], list(answers)
+
+    def open_url(url, timeout):
+        calls.append(url)
+        answer = left.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return io.BytesIO(answer)
+
+    return open_url, calls
+
+
+def _http(code):
+    return urllib.error.HTTPError("https://example.invalid/dtd", code, "answer", None, None)
+
+
+@pytest.mark.parametrize("failure", [_http(429), _http(503), urllib.error.URLError("refused"), ConnectionResetError(), TimeoutError(),
+                                     http.client.IncompleteRead(b"half")],
+                         ids=["429", "503", "unreachable", "reset", "timeout", "cut off"])
+def test_a_temporary_failure_is_tried_again_after_a_pause(fetcher, failure):
+    opener, calls = _opener(failure, failure, b"dtd")
+    pauses = []
+    assert fetcher.download(opener=opener, sleep=pauses.append) == b"dtd"
+    assert len(calls) == 3 and pauses == [2, 4]
+
+
+def test_a_server_that_stays_busy_is_given_up_after_four_more_tries(fetcher):
+    opener, calls = _opener(*[_http(503)] * 5)
+    pauses = []
+    with pytest.raises(urllib.error.HTTPError):
+        fetcher.download(opener=opener, sleep=pauses.append)
+    assert len(calls) == 5 and pauses == [2, 4, 8, 16]
+
+
+def test_a_missing_file_and_a_wrong_checksum_are_not_tried_again(fetcher, tmp_path):
+    opener, calls = _opener(_http(404))
+    with pytest.raises(urllib.error.HTTPError):
+        fetcher.download(opener=opener, sleep=pytest.fail)
+    assert len(calls) == 1
+    opener, calls = _opener(WRONG)
+    with pytest.raises(ValueError, match="sha256"):
+        fetcher.fetch(tmp_path / "cache", read=lambda: fetcher.download(opener=opener, sleep=pytest.fail))
+    assert len(calls) == 1
