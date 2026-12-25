@@ -19,6 +19,6 @@
   "license": "MIT",
   "requires_hermes": ">=0.22.7",
   "schema": "film-suite.catalog-build/1",
-  "source_commit": "7792f5708c7bb15efca0b2e4fdda614000c58ec2",
+  "source_commit": "d6a2e199a59de91f811d98e0a21c54d21cb43749",
   "tools": 233
 }

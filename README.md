@@ -86,25 +86,17 @@ Hermes uses the same project and the same job list as you. When it rewrites a sc
 shows the change with before and after, and Undo takes it back. Each edit from Hermes names the revision it read. If
 you changed the scene or the cut since then, the edit is refused and nothing is saved.
 
-## Changes in 1.2.15
+## Changes in 1.2.16
 
-- **Two versions of Continuo in one Hermes.** When profiles use different versions, each version now runs its own code.
-  Before, reading and editing the cut could answer HTTP 500. An update still needs a restart of Hermes.
-- **Two profiles.** A take waiting in the second profile no longer ends with `project_folder_missing`, which also
-  happened with a single version of Continuo. Stem separations and song maps in progress survive a change of profile,
-  and finished pictures are collected for each profile. A Continuo backend that is open for one profile refuses a
-  request from another one.
-- **Background work keeps its profile.** Song maps, subtitles, stems, effects, downloads and exports, among others, used
-  the profile Hermes was started with, also when another one had asked. Song maps and subtitles looked for the project
-  there, and GPT Image could use the wrong sign-in.
-- **New projects.** Two projects created at the same moment no longer disturb each other.
-- **Errors with a reason.** A malformed cut edit is refused and says which edit it was. On the project routes, a full
-  disk, too many open files and an unreadable file are now named instead of a bare HTTP 500.
-- **Reviewing a take.** Hermes has a rule for it: look at frames and references before judging, and say what only
-  playing the take can show.
-- **Listed and corrected.** This README now names more of the programs Continuo starts. The list of controls that
-  Hermes reads no longer says that LBH + Refine is missing.
-- **Not tested:** two versions on macOS, two profiles with a real engine, and the review rule in a real chat.
+- **Late sound.** A sound that starts later than its picture now keeps its place in the exported film, the waveform, the
+  preview sound, ducking and subtitles. Volume keys and subtitles already stored in a cut stay as they are until you make
+  them again. Stems, effects and beat analysis still count from the first sound.
+- **Song maps.** A song map made while ComfyUI was off is completed by the next **Analyse**, once the stems can be made.
+- **Transcription.** Continuo now finds faster-whisper in the package environment of newer Hermes versions.
+- **Measure sync.** It counts the late start of a sound too. If the scene engine is already installed, run its installer
+  (`python scripts/install-scene-engine.py`) once more to get this; without it, sync is measured as before.
+- **Analysed songs** open with less computing. On a busy computer the page could give up before the song was read.
+- **Thanks** to @Sahil-SS9, who reported and fixed these on Linux.
 
 After updating, restart Hermes and the desktop app together so both use the same version of Continuo.
 
@@ -117,7 +109,7 @@ Updating Continuo keeps its settings.
 
 | Part | Requirement | Notes |
 |:---|:---|:---|
-| Platform | Windows 11, macOS (Apple Silicon) | Tested on Windows 11. A contributor ran it on macOS 26.5 on an Apple M4 Pro; see [macOS](#macos) for what ran there and what did not. The code is written to run on Linux too, not yet tested; reports are welcome, see [Feedback](#feedback). |
+| Platform | Windows 11, macOS (Apple Silicon), Linux | Tested on Windows 11. A contributor ran it on macOS 26.5 on an Apple M4 Pro; see [macOS](#macos) for what ran there and what did not. A contributor's agent ran 1.2.15 on Arch Linux with an NVIDIA RTX 3090, inside Hermes Desktop on a virtual display: the five engine installers, stem separation, one image model through ComfyUI and an MP4 export; no video generation. Reports are welcome, see [Feedback](#feedback). |
 | Hermes&nbsp;Agent | `>=0.22.7` | With the Hermes desktop app. |
 | ffmpeg | Required | For Cut, Deliver and Audio; tested with 7.1.1. Looked up in `FFMPEG_PATH`, then `PATH`, then `C:\ffmpeg\bin`. macOS: `brew install ffmpeg`. |
 | ComfyUI | For generation | Generates pictures, video, music and voice. Without a setting Continuo asks this machine: `http://127.0.0.1:8188`, then `http://127.0.0.1:8000` (the ComfyUI desktop app). Another address: Hermes Settings › Plugins › Continuo › ComfyUI address (Test, then Save; it applies to the next request, no restart). The environment variable `FILM_SUITE_COMFY_URL` overrides the setting. An address on another machine sends your prompts and pictures to that machine. |
