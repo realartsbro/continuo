@@ -93,6 +93,9 @@ you changed the scene or the cut since then, the edit is refused and nothing is 
   them again. Stems, effects and beat analysis still count from the first sound.
 - **Song maps.** A song map made while ComfyUI was off is completed by the next **Analyse**, once the stems can be made.
 - **Transcription.** Continuo now finds faster-whisper in the package environment of newer Hermes versions.
+- **Measure sync.** It counts the late start of a sound too. If the scene engine is already installed, run its installer
+  (`python scripts/install-scene-engine.py`) once more to get this; without it, sync is measured as before.
+- **Analysed songs** open with less computing. On a busy computer the page could give up before the song was read.
 - **Thanks** to @Sahil-SS9, who reported and fixed these on Linux.
 
 After updating, restart Hermes and the desktop app together so both use the same version of Continuo.
