@@ -1290,16 +1290,25 @@ class ProjectPathTests(unittest.TestCase):
 
     def test_profile_key_project_flush_error_rolls_back_and_flushes_parent(self) -> None:
         key_path = self.hermes_home / "plugin-data" / "film-suite" / "path-identity.key"
+        # On POSIX the key is published as a hard link, so rollback removes two
+        # links to the same inode (the final key and the temp name) and flushes
+        # the directory after each removal. That is one failed publication flush
+        # plus one flush per removed link. Windows moves the temp file onto the
+        # key, leaving only the published key to remove and flush.
+        expected_flushes = 2 if os.name == "nt" else 3
         with mock.patch.object(
             path_boundary,
             "_fsync_parent",
-            side_effect=[path_boundary.ProjectError("project_io_failed"), None],
+            side_effect=[
+                path_boundary.ProjectError("project_io_failed"),
+                *([None] * (expected_flushes - 1)),
+            ],
         ) as flush_parent:
             with self.assertRaises(path_boundary.ProjectError) as context:
                 path_boundary.profile_identity_key(hermes_home=self.hermes_home)
         self.assertEqual(context.exception.code, "private_state_unavailable")
         self.assertFalse(key_path.exists())
-        self.assertEqual(flush_parent.call_count, 2)
+        self.assertEqual(flush_parent.call_count, expected_flushes)
 
     def test_windows_parent_flush_success_uses_checked_writable_directory_handle(self) -> None:
         if os.name != "nt":
